@@ -102,7 +102,7 @@ export const STAGES: Record<string, { label: string; description: string }> = {
   post_fault_writes: { label: "Toparlanma sonrası yazma", description: "Küme sağlıklı olduktan sonra yazıcı birkaç saniye daha yazar." },
   verify: { label: "Doğrulama", description: "Onaylanmış her yazmanın tabloda olup olmadığına bakılır (RPO)." },
   save: { label: "Kayıt", description: "Ham veri ve özetler results/ klasörüne yazılır." },
-  rest: { label: "Dinlenme", description: "Bir sonraki tekrardan önce küme dinlendirilir." },
+  rest: { label: "Dinlenme", description: "Her tekrardan önce (ilki dahil) küme dinlendirilir; böylece her arıza, aynı süredir sağlıklı olan bir kümeye verilir." },
 };
 export const STAGE_ORDER = ["preflight", "prepare_table", "warmup", "inject_fault", "failover_watch", "post_fault_writes", "verify", "save"];
 
@@ -303,7 +303,7 @@ export const UI = {
     warmup: "Isınma (s)",
     warmupHelp: "Arızadan önce normal yazma süresi.",
     postFault: "Toparlanma sonrası yazma (s)",
-    rest: "Tekrarlar arası dinlenme (s)",
+    rest: "Her tekrardan önce dinlenme (s)",
     faultDuration: "Arıza süresi (s)",
     faultDurationHelp: "Ağ ayrımı ya da node dondurma bu süre sonunda kendiliğinden kaldırılır.",
     replication: "Replikasyon",
@@ -468,7 +468,7 @@ export const GUIDE = {
     { n: "3", title: "Elle yönetim", detail: "Resmî postgres imajıyla StatefulSet + elle failover betiği + insan tepki süresi.", status: "todo" },
     { n: "5", title: "Yedekleme ve geri yükleme", detail: "Kümede nesne depolama, yedek/PITR, geri dönüş süresi ve veri doğruluğu.", status: "todo" },
     { n: "6", title: "Küçük sürüm yükseltme (rolling update)", detail: "Yükseltme sırasında RTO/RPO; yükseltme sırasında arıza.", status: "todo" },
-    { n: "7", title: "Toplu koşu ve istatistik (sıradaki)", detail: "10 tekrarlı otomatik koşu; p99 gecikme, standart sapma, güven aralığı.", status: "todo" },
+    { n: "7", title: "Toplu koşu ve istatistik (ön test bitti)", detail: "Kampanya aracı ve istatistik (ortalama, standart sapma, %95 güven aralığı) hazır. campaign-01 (10 senaryo × 10 koşu) ön test sayıldı; protokol düzeltildi (ilk koşudan önce de dinlenme). Asıl kampanya tüm işlemler eklenince sıfırdan koşulacak. Rapor: docs/campaign-01.md", status: "partial" },
     { n: "8", title: "Tam deney kampanyası", detail: "Bütün senaryo matrisi × en az 10 tekrar → tezin bulgular tabloları.", status: "todo" },
   ] as { n: string; title: string; detail: string; status: Progress }[],
   formsTitle: "Formlarla karşılaştırma (YÖK ve SABİS, 2026-12-07)",
@@ -480,12 +480,12 @@ export const GUIDE = {
     { item: "Hata alan istek sayısı", status: "done", note: "Ölçülüyor" },
     { item: "İç mimari analizi, akış diyagramları", status: "partial", note: "Lease ve smart shutdown bulguları var; diyagram yok" },
     { item: "Gecikme değerleri", status: "partial", note: "Her yazmanın süresi kaydediliyor; p99 henüz hesaplanmıyor" },
-    { item: "Arızalar Chaos Mesh ile: pod öldürme, düğüm kapatma, ağ ayrımı", status: "done", note: "Pod öldürme ve ağ ayrımı Chaos Mesh ile; düğüm arızası Docker ile (Chaos Mesh'in Kubernetes modunda yok). Hepsi 1'er koşu" },
-    { item: "Percona Operator for PostgreSQL", status: "partial", note: "Kuruldu; pod öldürme, node dondurma, ağ ayrımı 1'er koşu" },
+    { item: "Arızalar Chaos Mesh ile: pod öldürme, düğüm kapatma, ağ ayrımı", status: "done", note: "Pod öldürme ve ağ ayrımı Chaos Mesh ile; düğüm arızası Docker ile (Chaos Mesh'in Kubernetes modunda yok). Ön testte (campaign-01) 10'ar koşu" },
+    { item: "Percona Operator for PostgreSQL", status: "partial", note: "Kuruldu; ön testte CNPG ile aynı 5 senaryo, 10'ar koşu. Yedek ve sürüm yükseltme yok" },
     { item: "Operatörsüz elle yönetimle kıyas", status: "todo", note: "" },
     { item: "Yedekleme ve geri yükleme; küçük sürüm yükseltme", status: "todo", note: "Şimdilik yalnız failover" },
     { item: "Kullanıcı panelinden Chaos Mesh ile saldırı (hocanın isteği)", status: "done", note: "Panelde Chaos Mesh arızaları seçilebiliyor" },
-    { item: "Her senaryo en az 10 tekrar", status: "todo", note: "Şimdilik 3" },
-    { item: "Ortalama, medyan, standart sapma, güven aralığı", status: "partial", note: "Şimdilik medyan, en az, en çok" },
+    { item: "Her senaryo en az 10 tekrar", status: "partial", note: "Ön testte 10 senaryo × 10 koşu; asıl kampanya sıfırdan koşulacak" },
+    { item: "Ortalama, medyan, standart sapma, güven aralığı", status: "done", note: "Ortalama ± sd, %95 güven aralığı (Student t), medyan, en az–en çok" },
   ] as { item: string; status: Progress; note: string }[],
 };

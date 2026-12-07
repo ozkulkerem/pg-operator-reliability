@@ -1,0 +1,32 @@
+{
+  "run": 5,
+  "timestamp": "2026-12-07T07:26:46.823+03:00",
+  "target": "percona",
+  "fault": "chaos-partition-full",
+  "fault_duration_s": 90,
+  "old_primary": "pg-exp-instance1-vv4t-0",
+  "new_primary": "pg-exp-instance1-z79l-0",
+  "target_selected_s": 91.394,
+  "primary_switched_s": 32.175,
+  "fault_healed_s": 90.211,
+  "full_recovery_s": 98.934,
+  "metrics_max_primaries": null,
+  "attempt_count": 1904,
+  "max_commit_gap_s": 31.929,
+  "longest_attempt_s": 18.551,
+  "confirmed_writes": 1638,
+  "failed_writes": 266,
+  "first_error_s": 0.449,
+  "rto_write_s": 32.336,
+  "outage_window_s": 31.929,
+  "rpo_lost_count": 0,
+  "rpo_lost_span_s": 0.0,
+  "lost_ids": [],
+  "ambiguous_writes": 0,
+  "error_types": {
+    "OperationalError": 266
+  },
+  "lost_before_switch": 0,
+  "split_brain_writes": 0,
+  "split_brain_window_s": 0.0
+}

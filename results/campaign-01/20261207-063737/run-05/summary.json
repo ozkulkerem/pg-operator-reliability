@@ -1,0 +1,33 @@
+{
+  "run": 5,
+  "timestamp": "2026-12-07T06:44:25.378+03:00",
+  "target": "percona",
+  "fault": "node-freeze",
+  "fault_duration_s": 60,
+  "old_primary": "pg-exp-instance1-z79l-0",
+  "new_primary": "pg-exp-instance1-vv4t-0",
+  "target_selected_s": 61.691,
+  "primary_switched_s": 26.968,
+  "fault_healed_s": 60.537,
+  "full_recovery_s": 66.348,
+  "metrics_max_primaries": null,
+  "attempt_count": 1074,
+  "max_commit_gap_s": 28.169,
+  "longest_attempt_s": 2.014,
+  "confirmed_writes": 1060,
+  "failed_writes": 14,
+  "first_error_s": 0.25,
+  "rto_write_s": 28.373,
+  "outage_window_s": 28.169,
+  "rpo_lost_count": 0,
+  "rpo_lost_span_s": 0.0,
+  "lost_ids": [],
+  "ambiguous_writes": 0,
+  "error_types": {
+    "TimeoutError": 13,
+    "ConnectionTimeout": 1
+  },
+  "lost_before_switch": 0,
+  "split_brain_writes": 0,
+  "split_brain_window_s": 0.0
+}

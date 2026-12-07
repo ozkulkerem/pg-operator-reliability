@@ -58,6 +58,11 @@ def write_report(campaign: str) -> Path:
         "> Ham veri: `results/" + campaign + "/<deney>/run-NN/`. Ortam: lokal Kind kümesi; sayılar aynı koşullardaki "
         "karşılaştırma için anlamlıdır, mutlak değer değildir.",
         "",
+    ]
+    notes = root / "NOTES.md"  # optional hand-written notes (status of the campaign, deviations)
+    if notes.exists():
+        lines += [notes.read_text(encoding="utf-8").strip(), ""]
+    lines += [
         "## Durum",
         "",
         "| Senaryo | Durum | Koşu | Deney klasörü |",

@@ -1,0 +1,33 @@
+{
+  "run": 4,
+  "timestamp": "2026-12-07T06:07:14.001+03:00",
+  "target": "percona",
+  "fault": "primary-pod-kill",
+  "fault_duration_s": null,
+  "old_primary": "pg-exp-instance1-vv4t-0",
+  "new_primary": "pg-exp-instance1-z79l-0",
+  "target_selected_s": 1.696,
+  "primary_switched_s": 1.696,
+  "fault_healed_s": null,
+  "full_recovery_s": 1.696,
+  "metrics_max_primaries": null,
+  "attempt_count": 295,
+  "max_commit_gap_s": 3.26,
+  "longest_attempt_s": 1.041,
+  "confirmed_writes": 271,
+  "failed_writes": 24,
+  "first_error_s": 0.199,
+  "rto_write_s": 3.417,
+  "outage_window_s": 3.26,
+  "rpo_lost_count": 0,
+  "rpo_lost_span_s": 0.0,
+  "lost_ids": [],
+  "ambiguous_writes": 0,
+  "error_types": {
+    "AdminShutdown": 1,
+    "OperationalError": 23
+  },
+  "lost_before_switch": 0,
+  "split_brain_writes": 0,
+  "split_brain_window_s": 0.0
+}

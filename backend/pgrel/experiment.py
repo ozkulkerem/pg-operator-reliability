@@ -291,9 +291,11 @@ def _run_all(target, cfg, exp_dir, emit, cancel, on_attempt) -> list[dict]:
          settings=meta["settings"])
     results: list[dict] = []
     for i in range(1, cfg.repetitions + 1):
+        # Rest before every run, the first one included: each fault then hits a cluster that has
+        # been healthy for the same time (campaign-01 had no rest before run 1 and its first CNPG
+        # runs behaved differently). wait_healthy in run_once still runs after the rest.
+        emit("stage", run=i, stage="rest")
+        _wait(cancel, cfg.rest_s)
         results.append(run_once(target, cfg, i, exp_dir / f"run-{i:02d}", emit, cancel, on_attempt))
         write_summary(exp_dir, results, meta)
-        if i < cfg.repetitions:
-            emit("stage", run=i, stage="rest")
-            _wait(cancel, cfg.rest_s)
     return results

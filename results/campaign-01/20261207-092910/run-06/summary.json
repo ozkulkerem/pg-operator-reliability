@@ -1,0 +1,32 @@
+{
+  "run": 6,
+  "timestamp": "2026-12-07T09:51:54.495+03:00",
+  "target": "cnpg",
+  "fault": "chaos-partition-full",
+  "fault_duration_s": 90,
+  "old_primary": "pg-exp-2",
+  "new_primary": "pg-exp-1",
+  "target_selected_s": 62.64,
+  "primary_switched_s": 79.402,
+  "fault_healed_s": 90.317,
+  "full_recovery_s": 230.328,
+  "metrics_max_primaries": 1,
+  "attempt_count": 689,
+  "max_commit_gap_s": 211.027,
+  "longest_attempt_s": 210.964,
+  "confirmed_writes": 688,
+  "failed_writes": 1,
+  "first_error_s": 0.449,
+  "rto_write_s": 211.431,
+  "outage_window_s": 211.027,
+  "rpo_lost_count": 0,
+  "rpo_lost_span_s": 0.0,
+  "lost_ids": [],
+  "ambiguous_writes": 0,
+  "error_types": {
+    "OperationalError": 1
+  },
+  "lost_before_switch": 0,
+  "split_brain_writes": 0,
+  "split_brain_window_s": 0.0
+}

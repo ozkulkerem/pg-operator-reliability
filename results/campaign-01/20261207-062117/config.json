@@ -1,0 +1,35 @@
+{
+  "config": {
+    "target": "percona",
+    "fault": "node-freeze",
+    "repetitions": 10,
+    "interval_s": 0.05,
+    "warmup_s": 10,
+    "post_fault_s": 5,
+    "rest_s": 20,
+    "fault_duration_s": 60,
+    "smart_shutdown_timeout_s": null,
+    "client_timeout_s": null,
+    "sync_replicas": null,
+    "watch_timeout_s": 300,
+    "group": "campaign-01",
+    "extra": {
+      "scenario": "percona-node-freeze"
+    }
+  },
+  "started_at": "2026-12-07T06:21:17+03:00",
+  "versions": {
+    "operator_image": "docker.io/percona/percona-postgresql-operator:3.1.1",
+    "postgres_image": "docker.io/percona/percona-distribution-postgresql:18.7.1-2",
+    "patroni_version": "4.1.5",
+    "chaos_mesh_image": "cr.chaos-mesh.dev/chaos-mesh/chaos-mesh:v2.8.9"
+  },
+  "settings": {
+    "lease_duration_s": 30,
+    "lease_holder": "pg-exp-instance1-z79l-0",
+    "loop_wait_s": 10,
+    "smart_shutdown_timeout_s": null,
+    "synchronous": null,
+    "retry_timeout_s": null
+  }
+}

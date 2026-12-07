@@ -1,0 +1,136 @@
+[2026-12-07 06:05:02] campaign campaign-01: 10 scenarios to run, ~228 min (~3.8 h) at 10 repetitions
+[2026-12-07 06:05:02]   percona-pod-kill: percona primary-pod-kill {} ~8 min
+[2026-12-07 06:05:02]   percona-node-freeze: percona node-freeze {'fault_duration_s': 60} ~19 min
+[2026-12-07 06:05:02]   percona-node-freeze-to2: percona node-freeze {'fault_duration_s': 60, 'client_timeout_s': 2} ~19 min
+[2026-12-07 06:05:02]   percona-partition-async: percona chaos-partition-full {'fault_duration_s': 90} ~23 min
+[2026-12-07 06:05:02]   percona-partition-sync: percona chaos-partition-full {'fault_duration_s': 90, 'sync_replicas': 1} ~23 min
+[2026-12-07 06:05:02]   cnpg-pod-kill: cnpg primary-pod-kill {} ~12 min
+[2026-12-07 06:05:02]   cnpg-node-freeze: cnpg node-freeze {'fault_duration_s': 60} ~19 min
+[2026-12-07 06:05:02]   cnpg-node-freeze-to2: cnpg node-freeze {'fault_duration_s': 60, 'client_timeout_s': 2} ~19 min
+[2026-12-07 06:05:02]   cnpg-partition-async: cnpg chaos-partition-full {'fault_duration_s': 90} ~43 min
+[2026-12-07 06:05:02]   cnpg-partition-sync: cnpg chaos-partition-full {'fault_duration_s': 90, 'sync_replicas': 1} ~43 min
+[2026-12-07 06:05:02] percona-pod-kill: start (20261207-060502)
+[2026-12-07 06:05:20]   percona-pod-kill run 1: gap=3.276 s switch=1.883 s lost=0
+[2026-12-07 06:06:05]   percona-pod-kill run 2: gap=3.306 s switch=1.694 s lost=0
+[2026-12-07 06:06:43]   percona-pod-kill run 3: gap=2.204 s switch=1.621 s lost=0
+[2026-12-07 06:07:21]   percona-pod-kill run 4: gap=3.26 s switch=1.696 s lost=0
+[2026-12-07 06:08:05]   percona-pod-kill run 5: gap=2.311 s switch=2.148 s lost=0
+[2026-12-07 06:08:42]   percona-pod-kill run 6: gap=2.356 s switch=1.649 s lost=0
+[2026-12-07 06:09:20]   percona-pod-kill run 7: gap=3.146 s switch=1.649 s lost=0
+[2026-12-07 06:10:04]   percona-pod-kill run 8: gap=3.266 s switch=2.133 s lost=0
+[2026-12-07 06:15:40]   percona-pod-kill run 9: gap=6.275 s switch=None s lost=0
+[2026-12-07 06:21:17]   percona-pod-kill run 10: gap=5.531 s switch=None s lost=0
+[2026-12-07 06:21:17] percona-pod-kill: done
+[2026-12-07 06:21:17] percona-node-freeze: start (20261207-062117)
+[2026-12-07 06:22:36]   percona-node-freeze run 1: gap=60.154 s switch=32.207 s lost=3
+[2026-12-07 06:24:14]   percona-node-freeze run 2: gap=60.19 s switch=26.804 s lost=3
+[2026-12-07 06:25:56]   percona-node-freeze run 3: gap=60.176 s switch=32.836 s lost=2
+[2026-12-07 06:27:37]   percona-node-freeze run 4: gap=60.258 s switch=24.177 s lost=2
+[2026-12-07 06:29:17]   percona-node-freeze run 5: gap=60.167 s switch=27.991 s lost=3
+[2026-12-07 06:30:55]   percona-node-freeze run 6: gap=60.184 s switch=31.296 s lost=3
+[2026-12-07 06:32:37]   percona-node-freeze run 7: gap=60.178 s switch=26.944 s lost=3
+[2026-12-07 06:34:16]   percona-node-freeze run 8: gap=60.256 s switch=28.696 s lost=0
+[2026-12-07 06:35:54]   percona-node-freeze run 9: gap=60.149 s switch=32.996 s lost=3
+[2026-12-07 06:37:37]   percona-node-freeze run 10: gap=60.174 s switch=28.612 s lost=2
+[2026-12-07 06:37:37] percona-node-freeze: done
+[2026-12-07 06:37:37] percona-node-freeze-to2: start (20261207-063737)
+[2026-12-07 06:38:56]   percona-node-freeze-to2 run 1: gap=30.189 s switch=29.223 s lost=0
+[2026-12-07 06:40:34]   percona-node-freeze-to2 run 2: gap=24.135 s switch=23.505 s lost=0
+[2026-12-07 06:42:16]   percona-node-freeze-to2 run 3: gap=30.176 s switch=29.187 s lost=0
+[2026-12-07 06:43:54]   percona-node-freeze-to2 run 4: gap=32.181 s switch=30.946 s lost=0
+[2026-12-07 06:45:37]   percona-node-freeze-to2 run 5: gap=28.169 s switch=26.968 s lost=0
+[2026-12-07 06:47:16]   percona-node-freeze-to2 run 6: gap=28.205 s switch=28.164 s lost=0
+[2026-12-07 06:48:55]   percona-node-freeze-to2 run 7: gap=32.213 s switch=32.013 s lost=0
+[2026-12-07 06:50:36]   percona-node-freeze-to2 run 8: gap=28.219 s switch=27.419 s lost=0
+[2026-12-07 06:52:14]   percona-node-freeze-to2 run 9: gap=30.218 s switch=29.697 s lost=0
+[2026-12-07 06:53:56]   percona-node-freeze-to2 run 10: gap=26.143 s switch=25.307 s lost=0
+[2026-12-07 06:53:56] percona-node-freeze-to2: done
+[2026-12-07 06:53:56] percona-partition-async: start (20261207-065356)
+[2026-12-07 06:55:50]   percona-partition-async run 1: gap=13.522 s switch=26.41 s lost=242
+[2026-12-07 06:58:04]   percona-partition-async run 2: gap=13.472 s switch=26.972 s lost=257
+[2026-12-07 07:00:37]   percona-partition-async run 3: gap=13.375 s switch=26.456 s lost=252
+[2026-12-07 07:02:51]   percona-partition-async run 4: gap=13.171 s switch=27.034 s lost=269
+[2026-12-07 07:05:09]   percona-partition-async run 5: gap=13.173 s switch=26.848 s lost=263
+[2026-12-07 07:07:23]   percona-partition-async run 6: gap=13.065 s switch=32.709 s lost=382
+[2026-12-07 07:09:38]   percona-partition-async run 7: gap=13.617 s switch=32.933 s lost=371
+[2026-12-07 07:11:52]   percona-partition-async run 8: gap=12.968 s switch=31.368 s lost=358
+[2026-12-07 07:14:14]   percona-partition-async run 9: gap=12.777 s switch=30.131 s lost=343
+[2026-12-07 07:16:30]   percona-partition-async run 10: gap=13.512 s switch=32.363 s lost=364
+[2026-12-07 07:16:30] percona-partition-async: done
+[2026-12-07 07:16:30] percona-partition-sync: start (20261207-071630)
+[2026-12-07 07:18:27]   percona-partition-sync run 1: gap=29.146 s switch=29.741 s lost=0
+[2026-12-07 07:20:45]   percona-partition-sync run 2: gap=28.883 s switch=29.108 s lost=0
+[2026-12-07 07:24:01]   percona-partition-sync run 3: gap=25.229 s switch=25.569 s lost=0
+[2026-12-07 07:26:15]   percona-partition-sync run 4: gap=33.021 s switch=33.342 s lost=0
+[2026-12-07 07:28:31]   percona-partition-sync run 5: gap=31.929 s switch=32.175 s lost=0
+[2026-12-07 07:30:58]   percona-partition-sync run 6: gap=30.0 s switch=30.658 s lost=0
+[2026-12-07 07:33:12]   percona-partition-sync run 7: gap=27.289 s switch=27.655 s lost=0
+[2026-12-07 07:35:27]   percona-partition-sync run 8: gap=26.281 s switch=26.561 s lost=0
+[2026-12-07 07:37:40]   percona-partition-sync run 9: gap=25.281 s switch=25.801 s lost=0
+[2026-12-07 07:39:57]   percona-partition-sync run 10: gap=26.031 s switch=26.493 s lost=0
+[2026-12-07 07:39:57] percona-partition-sync: done
+[2026-12-07 07:39:57] switching to cnpg
+[2026-12-07 07:39:58]   stopping percona
+[2026-12-07 07:40:01]   starting cnpg
+[2026-12-07 07:40:26]   cnpg is active and healthy
+[2026-12-07 07:40:26] cnpg-pod-kill: start (20261207-074026)
+[2026-12-07 07:41:12]   cnpg-pod-kill run 1: gap=19.574 s switch=19.725 s lost=0
+[2026-12-07 07:42:20]   cnpg-pod-kill run 2: gap=19.557 s switch=19.694 s lost=0
+[2026-12-07 07:43:26]   cnpg-pod-kill run 3: gap=17.677 s switch=19.714 s lost=0
+[2026-12-07 07:44:32]   cnpg-pod-kill run 4: gap=19.544 s switch=19.711 s lost=0
+[2026-12-07 07:45:38]   cnpg-pod-kill run 5: gap=17.604 s switch=19.704 s lost=0
+[2026-12-07 07:46:44]   cnpg-pod-kill run 6: gap=19.571 s switch=19.738 s lost=0
+[2026-12-07 07:47:50]   cnpg-pod-kill run 7: gap=17.686 s switch=19.747 s lost=0
+[2026-12-07 07:48:57]   cnpg-pod-kill run 8: gap=18.527 s switch=20.045 s lost=0
+[2026-12-07 07:50:03]   cnpg-pod-kill run 9: gap=19.603 s switch=20.05 s lost=0
+[2026-12-07 07:51:11]   cnpg-pod-kill run 10: gap=18.537 s switch=19.649 s lost=0
+[2026-12-07 07:51:11] cnpg-pod-kill: done
+[2026-12-07 07:51:11] cnpg-node-freeze: start (20261207-075111)
+[2026-12-07 07:52:35]   cnpg-node-freeze run 1: gap=60.167 s switch=None s lost=0
+[2026-12-07 07:54:23]   cnpg-node-freeze run 2: gap=60.147 s switch=62.48 s lost=0
+[2026-12-07 07:56:10]   cnpg-node-freeze run 3: gap=60.159 s switch=62.505 s lost=0
+[2026-12-07 07:58:03]   cnpg-node-freeze run 4: gap=60.143 s switch=63.264 s lost=0
+[2026-12-07 08:00:00]   cnpg-node-freeze run 5: gap=60.138 s switch=68.669 s lost=0
+[2026-12-07 08:02:13]   cnpg-node-freeze run 6: gap=60.14 s switch=68.364 s lost=0
+[2026-12-07 08:04:20]   cnpg-node-freeze run 7: gap=60.124 s switch=63.626 s lost=0
+[2026-12-07 08:06:43]   cnpg-node-freeze run 8: gap=60.151 s switch=62.496 s lost=0
+[2026-12-07 08:09:10]   cnpg-node-freeze run 9: gap=60.125 s switch=67.888 s lost=0
+[2026-12-07 08:12:23]   cnpg-node-freeze run 10: gap=60.159 s switch=62.829 s lost=0
+[2026-12-07 08:12:23] cnpg-node-freeze: done
+[2026-12-07 08:12:23] cnpg-node-freeze-to2: start (20261207-081223)
+[2026-12-07 08:13:45]   cnpg-node-freeze-to2 run 1: gap=66.701 s switch=None s lost=0
+[2026-12-07 08:17:00]   cnpg-node-freeze-to2 run 2: gap=70.786 s switch=67.586 s lost=0
+[2026-12-07 08:21:34]   cnpg-node-freeze-to2 run 3: gap=71.833 s switch=67.195 s lost=0
+[2026-12-07 08:26:10]   cnpg-node-freeze-to2 run 4: gap=65.627 s switch=62.464 s lost=0
+[2026-12-07 08:32:44]   cnpg-node-freeze-to2 run 5: gap=67.519 s switch=62.068 s lost=0
+[2026-12-07 08:37:00]   cnpg-node-freeze-to2 run 6: gap=66.798 s switch=63.29 s lost=0
+[2026-12-07 08:39:03]   cnpg-node-freeze-to2 run 7: gap=75.047 s switch=69.813 s lost=0
+[2026-12-07 08:40:59]   cnpg-node-freeze-to2 run 8: gap=67.685 s switch=63.193 s lost=0
+[2026-12-07 08:43:13]   cnpg-node-freeze-to2 run 9: gap=72.884 s switch=67.891 s lost=0
+[2026-12-07 08:45:20]   cnpg-node-freeze-to2 run 10: gap=65.727 s switch=62.19 s lost=0
+[2026-12-07 08:45:20] cnpg-node-freeze-to2: done
+[2026-12-07 08:45:20] cnpg-partition-async: start (20261207-084520)
+[2026-12-07 08:49:23]   cnpg-partition-async run 1: gap=4.212 s switch=211.083 s lost=4168
+[2026-12-07 08:53:50]   cnpg-partition-async run 2: gap=0.749 s switch=79.603 s lost=4226
+[2026-12-07 08:58:13]   cnpg-partition-async run 3: gap=0.115 s switch=76.886 s lost=4164
+[2026-12-07 09:02:40]   cnpg-partition-async run 4: gap=0.112 s switch=79.343 s lost=4209
+[2026-12-07 09:07:03]   cnpg-partition-async run 5: gap=0.243 s switch=77.316 s lost=4168
+[2026-12-07 09:11:30]   cnpg-partition-async run 6: gap=0.431 s switch=79.808 s lost=4220
+[2026-12-07 09:15:53]   cnpg-partition-async run 7: gap=0.113 s switch=77.049 s lost=4173
+[2026-12-07 09:20:20]   cnpg-partition-async run 8: gap=0.218 s switch=79.77 s lost=4211
+[2026-12-07 09:24:44]   cnpg-partition-async run 9: gap=1.498 s switch=76.947 s lost=4164
+[2026-12-07 09:29:10]   cnpg-partition-async run 10: gap=1.748 s switch=79.577 s lost=4204
+[2026-12-07 09:29:10] cnpg-partition-async: done
+[2026-12-07 09:29:10] cnpg-partition-sync: start (20261207-092910)
+[2026-12-07 09:33:14]   cnpg-partition-sync run 1: gap=215.011 s switch=209.945 s lost=0
+[2026-12-07 09:37:40]   cnpg-partition-sync run 2: gap=210.961 s switch=79.304 s lost=0
+[2026-12-07 09:42:04]   cnpg-partition-sync run 3: gap=208.89 s switch=76.855 s lost=0
+[2026-12-07 09:46:40]   cnpg-partition-sync run 4: gap=210.624 s switch=78.721 s lost=0
+[2026-12-07 09:51:23]   cnpg-partition-sync run 5: gap=208.524 s switch=76.948 s lost=0
+[2026-12-07 09:55:50]   cnpg-partition-sync run 6: gap=211.027 s switch=79.402 s lost=0
+[2026-12-07 10:00:13]   cnpg-partition-sync run 7: gap=208.365 s switch=76.523 s lost=0
+[2026-12-07 10:04:40]   cnpg-partition-sync run 8: gap=211.153 s switch=79.512 s lost=0
+[2026-12-07 10:09:03]   cnpg-partition-sync run 9: gap=208.569 s switch=76.766 s lost=0
+[2026-12-07 10:13:29]   cnpg-partition-sync run 10: gap=211.063 s switch=79.149 s lost=0
+[2026-12-07 10:13:30] cnpg-partition-sync: done
+[2026-12-07 10:13:30] campaign finished

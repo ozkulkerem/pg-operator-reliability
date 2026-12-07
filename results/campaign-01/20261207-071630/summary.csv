@@ -1,0 +1,11 @@
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,max_commit_gap_s,longest_attempt_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-07T07:16:44.599+03:00,chaos-partition-full,pg-exp-instance1-pj68-0,pg-exp-instance1-vv4t-0,0.449,29.553,29.146,29.146,15.443,92.301,29.741,90.528,97.459,1666,273,0,0.0,0,0,0.0,,0
+2,2026-12-07T07:18:58.576+03:00,chaos-partition-full,pg-exp-instance1-vv4t-0,pg-exp-instance1-pj68-0,0.449,29.29,28.883,28.883,15.81,91.463,29.108,90.315,100.846,1733,260,0,0.0,0,0,0.0,,0
+3,2026-12-07T07:21:15.954+03:00,chaos-partition-full,pg-exp-instance1-pj68-0,pg-exp-instance1-z79l-0,0.449,25.636,25.229,25.229,11.494,151.83,25.569,90.432,159.377,2982,273,0,0.0,0,0,0.0,,0
+4,2026-12-07T07:24:31.945+03:00,chaos-partition-full,pg-exp-instance1-z79l-0,pg-exp-instance1-vv4t-0,0.449,33.431,33.021,33.021,20.038,90.809,33.342,90.206,98.317,1599,259,0,0.0,0,0,0.0,,0
+5,2026-12-07T07:26:46.823+03:00,chaos-partition-full,pg-exp-instance1-vv4t-0,pg-exp-instance1-z79l-0,0.449,32.336,31.929,31.929,18.551,91.394,32.175,90.211,98.934,1638,266,0,0.0,0,0,0.0,,0
+6,2026-12-07T07:29:02.341+03:00,chaos-partition-full,pg-exp-instance1-z79l-0,pg-exp-instance1-pj68-0,0.449,30.409,30.0,30.0,16.934,91.296,30.658,90.13,110.068,1903,261,0,0.0,0,0,0.0,,0
+7,2026-12-07T07:31:28.917+03:00,chaos-partition-full,pg-exp-instance1-pj68-0,pg-exp-instance1-vv4t-0,0.399,27.642,27.289,27.289,14.296,91.207,27.655,90.023,98.095,1719,259,0,0.0,0,0,0.0,,0
+8,2026-12-07T07:33:43.602+03:00,chaos-partition-full,pg-exp-instance1-vv4t-0,pg-exp-instance1-z79l-0,0.449,26.688,26.281,26.281,12.923,91.325,26.561,90.144,98.232,1740,266,0,0.0,0,0,0.0,,0
+9,2026-12-07T07:35:58.350+03:00,chaos-partition-full,pg-exp-instance1-z79l-0,pg-exp-instance1-vv4t-0,0.399,25.634,25.281,25.281,12.309,90.275,25.801,90.275,96.524,1719,259,0,0.0,0,0,0.0,,0
+10,2026-12-07T07:38:11.379+03:00,chaos-partition-full,pg-exp-instance1-vv4t-0,pg-exp-instance1-pj68-0,0.45,26.437,26.031,26.031,12.283,92.16,26.493,90.455,100.238,1776,273,0,0.0,0,0,0.0,,0

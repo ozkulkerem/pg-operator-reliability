@@ -36,7 +36,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
       : fault === "chaos-partition-full" ? Math.max(faultDuration, 225)
       : isPartition ? faultDuration + 5
       : 35);
-  const estimateMin = Math.ceil((perRun * repetitions + rest * (repetitions - 1)) / 60);
+  const estimateMin = Math.ceil((perRun * repetitions + rest * repetitions) / 60);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();

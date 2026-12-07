@@ -1,0 +1,33 @@
+{
+  "run": 9,
+  "timestamp": "2026-12-07T08:07:14.259+03:00",
+  "target": "cnpg",
+  "fault": "node-freeze",
+  "fault_duration_s": 60,
+  "old_primary": "pg-exp-2",
+  "new_primary": "pg-exp-1",
+  "target_selected_s": 51.149,
+  "primary_switched_s": 67.888,
+  "fault_healed_s": 60.066,
+  "full_recovery_s": 110.653,
+  "metrics_max_primaries": 1,
+  "attempt_count": 1079,
+  "max_commit_gap_s": 60.125,
+  "longest_attempt_s": 60.077,
+  "confirmed_writes": 1067,
+  "failed_writes": 12,
+  "first_error_s": 60.677,
+  "rto_write_s": 73.029,
+  "outage_window_s": 12.398,
+  "rpo_lost_count": 0,
+  "rpo_lost_span_s": 0.0,
+  "lost_ids": [],
+  "ambiguous_writes": 0,
+  "error_types": {
+    "AdminShutdown": 1,
+    "OperationalError": 11
+  },
+  "lost_before_switch": 0,
+  "split_brain_writes": 0,
+  "split_brain_window_s": 0.0
+}

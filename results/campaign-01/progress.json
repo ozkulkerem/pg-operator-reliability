@@ -1,0 +1,124 @@
+{
+  "scenarios": {
+    "percona-pod-kill": {
+      "status": "done",
+      "started_at": "2026-12-07T06:05:02+03:00",
+      "target": "percona",
+      "fault": "primary-pod-kill",
+      "extra": {},
+      "repetitions": 10,
+      "experiment_dir": "20261207-060502",
+      "finished_at": "2026-12-07T06:21:17+03:00"
+    },
+    "percona-node-freeze": {
+      "status": "done",
+      "started_at": "2026-12-07T06:21:17+03:00",
+      "target": "percona",
+      "fault": "node-freeze",
+      "extra": {
+        "fault_duration_s": 60
+      },
+      "repetitions": 10,
+      "experiment_dir": "20261207-062117",
+      "finished_at": "2026-12-07T06:37:37+03:00"
+    },
+    "percona-node-freeze-to2": {
+      "status": "done",
+      "started_at": "2026-12-07T06:37:37+03:00",
+      "target": "percona",
+      "fault": "node-freeze",
+      "extra": {
+        "fault_duration_s": 60,
+        "client_timeout_s": 2
+      },
+      "repetitions": 10,
+      "experiment_dir": "20261207-063737",
+      "finished_at": "2026-12-07T06:53:56+03:00"
+    },
+    "percona-partition-async": {
+      "status": "done",
+      "started_at": "2026-12-07T06:53:56+03:00",
+      "target": "percona",
+      "fault": "chaos-partition-full",
+      "extra": {
+        "fault_duration_s": 90
+      },
+      "repetitions": 10,
+      "experiment_dir": "20261207-065356",
+      "finished_at": "2026-12-07T07:16:30+03:00"
+    },
+    "percona-partition-sync": {
+      "status": "done",
+      "started_at": "2026-12-07T07:16:30+03:00",
+      "target": "percona",
+      "fault": "chaos-partition-full",
+      "extra": {
+        "fault_duration_s": 90,
+        "sync_replicas": 1
+      },
+      "repetitions": 10,
+      "experiment_dir": "20261207-071630",
+      "finished_at": "2026-12-07T07:39:57+03:00"
+    },
+    "cnpg-pod-kill": {
+      "status": "done",
+      "started_at": "2026-12-07T07:39:57+03:00",
+      "target": "cnpg",
+      "fault": "primary-pod-kill",
+      "extra": {},
+      "repetitions": 10,
+      "experiment_dir": "20261207-074026",
+      "finished_at": "2026-12-07T07:51:11+03:00"
+    },
+    "cnpg-node-freeze": {
+      "status": "done",
+      "started_at": "2026-12-07T07:51:11+03:00",
+      "target": "cnpg",
+      "fault": "node-freeze",
+      "extra": {
+        "fault_duration_s": 60
+      },
+      "repetitions": 10,
+      "experiment_dir": "20261207-075111",
+      "finished_at": "2026-12-07T08:12:23+03:00"
+    },
+    "cnpg-node-freeze-to2": {
+      "status": "done",
+      "started_at": "2026-12-07T08:12:23+03:00",
+      "target": "cnpg",
+      "fault": "node-freeze",
+      "extra": {
+        "fault_duration_s": 60,
+        "client_timeout_s": 2
+      },
+      "repetitions": 10,
+      "experiment_dir": "20261207-081223",
+      "finished_at": "2026-12-07T08:45:20+03:00"
+    },
+    "cnpg-partition-async": {
+      "status": "done",
+      "started_at": "2026-12-07T08:45:20+03:00",
+      "target": "cnpg",
+      "fault": "chaos-partition-full",
+      "extra": {
+        "fault_duration_s": 90
+      },
+      "repetitions": 10,
+      "experiment_dir": "20261207-084520",
+      "finished_at": "2026-12-07T09:29:10+03:00"
+    },
+    "cnpg-partition-sync": {
+      "status": "done",
+      "started_at": "2026-12-07T09:29:10+03:00",
+      "target": "cnpg",
+      "fault": "chaos-partition-full",
+      "extra": {
+        "fault_duration_s": 90,
+        "sync_replicas": 1
+      },
+      "repetitions": 10,
+      "experiment_dir": "20261207-092910",
+      "finished_at": "2026-12-07T10:13:30+03:00"
+    }
+  }
+}
