@@ -1,0 +1,5 @@
+t_s,event,detail
+0.0,fault_injected,chaos-partition-peers pg-exp-instance1-vv4t-0
+0.403,fault_command_returned,
+0.724,status,primary=pg-exp-instance1-vv4t-0 target=pg-exp-instance1-vv4t-0 ready=3/3 phase=ready
+45.391,fault_healed,chaos-partition-peers

@@ -22,6 +22,10 @@ export const SOURCES = {
     label: "CNPG izleme dokümanı (release-1.30)",
     url: "https://github.com/cloudnative-pg/cloudnative-pg/blob/release-1.30/docs/src/monitoring.md",
   },
+  patroniHa: {
+    label: "Patroni kaynak kodu, ha.py (v4.1.5)",
+    url: "https://github.com/patroni/patroni/blob/v4.1.5/patroni/ha.py",
+  },
   chaosMeshPodChaos: {
     label: "Chaos Mesh PodChaos dokümanı",
     url: "https://github.com/chaos-mesh/website/blob/master/docs/simulate-pod-chaos-on-kubernetes.md",
@@ -81,7 +85,11 @@ export const PARTITION_FAULTS = ["chaos-partition-peers", "chaos-partition-full"
 export const TARGETS: Record<string, { label: string; description: string }> = {
   cnpg: {
     label: "CloudNativePG (CNPG)",
-    description: "PostgreSQL'i Kubernetes'te yöneten operatör. Failover'ı kendi instance manager'ı yapar.",
+    description: "PostgreSQL'i Kubernetes'te yöneten operatör. Failover'ı kendi instance manager'ı yapar; primary olmak için Kubernetes Lease (kira) kullanır.",
+  },
+  percona: {
+    label: "Percona Operator for PostgreSQL",
+    description: "Percona'nın PostgreSQL operatörü. Failover'ı Patroni yapar; lider anahtarını Kubernetes API'de (bir Endpoints nesnesinde) tutar.",
   },
 };
 
@@ -208,7 +216,8 @@ export const METHOD = {
     heading: "Deney düzeneği",
     items: [
       "Lokal Kind kümesi: 1 kontrol + 3 işçi node (Kubernetes v1.37.0).",
-      "CloudNativePG v1.30.2 ile PostgreSQL 18.7: 1 primary + 2 standby, her biri ayrı node'da. Replikasyon CNPG varsayılanı: senkron replikasyon kapalı.",
+      "CloudNativePG v1.30.2 ve Percona Operator for PostgreSQL v3.1.1 (Patroni 4.1.5), ikisinde de PostgreSQL 18.7: 1 primary + 2 standby, her biri ayrı node'da, aynı kaynaklar. Replikasyon varsayılan olarak asenkron.",
+      "Aynı anda tek PostgreSQL kümesi çalışır (bellek). Hedef değiştirilince diğeri durdurulur (CNPG: hibernation, Percona: pause), verisi korunur ve 30432 kapısı devredilir.",
       "Yazıcı bilgisayarda çalışır, kümeye NodePort ile bağlanır. Servisin seçicisini CNPG yönetir, servis her zaman primary'yi gösterir.",
       "Prometheus ve Grafana kümenin içinde çalışır. Canlı izleme içindir; tezdeki sayılar her zaman sonuç dosyalarından gelir.",
       "Yönetim bileşenleri (CNPG operatörü, Chaos Mesh kontrolcüsü, Prometheus, Grafana) kontrol düzlemi node'unda, PostgreSQL sunucuları işçi node'larında çalışır. Böylece bir node arızası operatörü de götürüp iki senaryoyu karıştırmaz (2026-12-07'den beri; öncesindeki pod ve ağ deneylerinde operatör node'u etkilenmedi).",
@@ -249,6 +258,11 @@ export const METHOD = {
         source: "cnpgInstanceManager" as const,
       },
       {
+        title: "Patroni kapanırken lider anahtarını bırakır (Percona)",
+        text: "Patroni kaynak koduna göre lider kapatılırken, standby'lar son kontrol noktasını aldıysa lider anahtarını siler ve standby'ların hemen yarışmasına izin verir. Örnek 2'de pod silinince yeni primary 2,3 s'de geldi; CNPG'de aynı silmede kira bırakılmadı ve 15 s beklendi. Bu yüzden pod silme Patroni için gerçek bir çökme değildir.",
+        source: "patroniHa" as const,
+      },
+      {
         title: "Ayrım sırasındaki yazma penceresi",
         text: "Doküman, izole primary'nin smart shutdown sırasında açık oturumlardan smartShutdownTimeout (180 s) boyunca yazma kabul edebileceğini, bunun pencereyi daralttığını ama kapatmadığını söyler ve gerekirse smartShutdownTimeout: 0 önerir. Örnek 4'teki tam ayrımda tam bu görüldü: yeni primary devredeyken eski primary ~131 s yazma kabul etti, toplam 4061 onaylı yazma kayboldu.",
         source: "cnpgFailover" as const,
@@ -266,6 +280,8 @@ export const UI = {
     healthy: "Sağlıklı",
     unhealthy: "Sağlıklı değil",
     lease: "Primary lease süresi",
+    patroniTtl: "Patroni lider anahtarı (ttl)",
+    activeTarget: "Etkin hedef",
     smartShutdown: "Smart shutdown süresi",
     unreachable: "Kümeye ya da API'ye ulaşılamadı.",
     versions: "Sürümler",
@@ -295,6 +311,10 @@ export const UI = {
     starting: "Başlatılıyor…",
     busy: "Şu anda çalışan bir deney var.",
     goToActive: "Çalışan deneye git",
+    notActive: "Bu hedef şu an etkin değil. Aynı anda tek PostgreSQL kümesi çalışır (bellek); etkinleştirince diğeri durdurulur ve verisi korunur (~1 dk).",
+    activate: "Bu hedefi etkinleştir",
+    switching: "Hedef değiştiriliyor…",
+    cnpgOnly: "Bu ayarlar şimdilik yalnız CNPG için.",
     estimate: "Tahmini süre",
   },
   experiment: {
@@ -436,11 +456,11 @@ export const GUIDE = {
     { n: "1", title: "CNPG + primary pod öldürme", detail: "Kind, CNPG, yazıcı, doğrulayıcı, deney motoru. 3 sert + 3 nazik koşu; lease ve smart shutdown bulguları.", status: "done" },
     { n: "Panel", title: "Deney paneli", detail: "Next.js + FastAPI + Prometheus/Grafana; canlı takip, sonuç, otomatik yorum, not. Adlar İngilizce.", status: "done" },
     { n: "4", title: "Chaos Mesh ile arıza + node arızası", detail: "Chaos Mesh v2.8.9 kuruldu; panelden pod öldürme ve ağ ayrımı (komşu / tam), Docker ile node dondurma verilebiliyor. 1'er koşu: tam ayrımda split-brain ve 4061 kayıp yazma; smartShutdownTimeout 0 ile split-brain yazması 0, kayıp 589; senkron replikasyonla kayıp 0 (2×2 karşılaştırma); node dondurmada kayıp 0, yazma 60 s askıda. Kalan: 10'ar tekrar.", status: "partial" },
-    { n: "2", title: "Percona Operator for PostgreSQL", detail: "Aynı deneyler ikinci operatörle (Patroni). Yeni hedef adaptörü: targets/percona.py.", status: "next" },
+    { n: "2", title: "Percona Operator for PostgreSQL", detail: "Percona v3.1.1 (Patroni 4.1.5) kuruldu; hedefler arası geçiş (aynı anda tek küme). 1'er koşu: pod öldürmede yeni primary 2,3 s (CNPG ~19,7 s; Patroni kilidi bırakıyor), node dondurmada 29,9 s (CNPG 67 s), tam ayrımda 398 kayıp ve 0 çift primary yazması (CNPG 4061 / 2619). Kalan: 10'ar tekrar, Patroni senkron modu.", status: "partial" },
     { n: "3", title: "Elle yönetim", detail: "Resmî postgres imajıyla StatefulSet + elle failover betiği + insan tepki süresi.", status: "todo" },
     { n: "5", title: "Yedekleme ve geri yükleme", detail: "Kümede nesne depolama, yedek/PITR, geri dönüş süresi ve veri doğruluğu.", status: "todo" },
     { n: "6", title: "Küçük sürüm yükseltme (rolling update)", detail: "Yükseltme sırasında RTO/RPO; yükseltme sırasında arıza.", status: "todo" },
-    { n: "7", title: "Toplu koşu ve istatistik", detail: "10 tekrarlı otomatik koşu; p99 gecikme, standart sapma, güven aralığı.", status: "todo" },
+    { n: "7", title: "Toplu koşu ve istatistik (sıradaki)", detail: "10 tekrarlı otomatik koşu; p99 gecikme, standart sapma, güven aralığı.", status: "todo" },
     { n: "8", title: "Tam deney kampanyası", detail: "Bütün senaryo matrisi × en az 10 tekrar → tezin bulgular tabloları.", status: "todo" },
   ] as { n: string; title: string; detail: string; status: Progress }[],
   formsTitle: "Formlarla karşılaştırma (YÖK ve SABİS, 2026-12-07)",
@@ -453,7 +473,7 @@ export const GUIDE = {
     { item: "İç mimari analizi, akış diyagramları", status: "partial", note: "Lease ve smart shutdown bulguları var; diyagram yok" },
     { item: "Gecikme değerleri", status: "partial", note: "Her yazmanın süresi kaydediliyor; p99 henüz hesaplanmıyor" },
     { item: "Arızalar Chaos Mesh ile: pod öldürme, düğüm kapatma, ağ ayrımı", status: "done", note: "Pod öldürme ve ağ ayrımı Chaos Mesh ile; düğüm arızası Docker ile (Chaos Mesh'in Kubernetes modunda yok). Hepsi 1'er koşu" },
-    { item: "Percona Operator for PostgreSQL", status: "next", note: "Sırada" },
+    { item: "Percona Operator for PostgreSQL", status: "partial", note: "Kuruldu; pod öldürme, node dondurma, ağ ayrımı 1'er koşu" },
     { item: "Operatörsüz elle yönetimle kıyas", status: "todo", note: "" },
     { item: "Yedekleme ve geri yükleme; küçük sürüm yükseltme", status: "todo", note: "Şimdilik yalnız failover" },
     { item: "Kullanıcı panelinden Chaos Mesh ile saldırı (hocanın isteği)", status: "done", note: "Panelde Chaos Mesh arızaları seçilebiliyor" },

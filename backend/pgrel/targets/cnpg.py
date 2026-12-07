@@ -94,6 +94,13 @@ class CnpgTarget:
         body = json.dumps({"spec": {"postgresql": {"synchronous": stanza}}})
         kubectl("-n", self.namespace, "patch", "cluster", self.cluster, "--type", "merge", "-p", body)
 
+    def replica_selector(self) -> dict:
+        return {"namespaces": [self.namespace],
+                "labelSelectors": {"cnpg.io/cluster": self.cluster, "cnpg.io/instanceRole": "replica"}}
+
+    def operator_selector(self) -> dict:
+        return {"namespaces": ["cnpg-system"], "labelSelectors": {"app.kubernetes.io/name": "cloudnative-pg"}}
+
     def operator_log(self, since_seconds: int) -> str:
         return kubectl("-n", "cnpg-system", "logs", "deployment/cnpg-controller-manager",
                        f"--since={since_seconds}s")

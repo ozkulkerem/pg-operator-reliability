@@ -1,0 +1,13 @@
+# Strategic-merge patch for the Percona operator Deployment: run it on the control-plane node,
+# away from the PostgreSQL instances on the worker nodes. Otherwise a node failure could take
+# down the primary *and* the operator at once, which would mix two different scenarios.
+# Applied by deploy/setup.ps1 after the operator manifest:
+#   kubectl -n percona-exp patch deployment percona-postgresql-operator --patch-file deploy/percona/operator-placement.yaml
+spec:
+  template:
+    spec:
+      nodeSelector:
+        node-role.kubernetes.io/control-plane: ""
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          effect: NoSchedule

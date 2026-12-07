@@ -25,11 +25,14 @@ export interface ClusterStatus {
 
 export interface ClusterInfo {
   target: string;
+  active_target: string | null;
+  available_targets: string[];
+  switch: { running: boolean; target: string | null; log: string[]; error: string | null };
   cluster: string;
   namespace: string;
   status: ClusterStatus | null;
   settings: { smart_shutdown_timeout_s: number | null; lease_duration_s: number | null; lease_holder: string | null } | null;
-  versions: { operator_image: string; postgres_image: string } | null;
+  versions: { operator_image: string; postgres_image: string; patroni_version?: string } | null;
   error: string | null;
   busy: boolean;
   active_experiment: string | null;
@@ -189,6 +192,8 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(cfg),
     }),
+  activateTarget: (name: string) =>
+    request<{ ok: boolean }>(`/api/targets/${name}/activate`, { method: "POST" }),
   cancel: (id: string) => request<{ ok: boolean }>(`/api/experiments/${id}/cancel`, { method: "POST" }),
   saveComment: (id: string, text: string) =>
     request<{ text: string; updated_at: string }>(`/api/experiments/${id}/comments`, {

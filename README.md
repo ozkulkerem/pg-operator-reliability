@@ -14,7 +14,8 @@ Yüksek lisans tezi deney düzeneği. **PostgreSQL Kubernetes operatörlerinin**
 | 1 | CNPG + primary pod öldürme | ✅ [rapor](docs/examples/example-01.md) |
 | Panel | Next.js arayüz + FastAPI + Prometheus/Grafana | ✅ |
 | 4 | Chaos Mesh: pod öldürme, ağ ayrımı (komşu / tam) | 🟡 ilk koşular, [rapor](docs/examples/example-04.md) |
-| 2, 3, 5-8 | Percona, elle yönetim, yedek, rolling update, toplu koşu, tam kampanya | ⏳ |
+| 2 | Percona Operator for PostgreSQL v3.1.1 (Patroni) | 🟡 ilk koşular, [rapor](docs/examples/example-02.md) |
+| 3, 5-8 | Elle yönetim, yedek, rolling update, toplu koşu, tam kampanya | ⏳ |
 
 ## Mimari
 ```
@@ -40,6 +41,11 @@ powershell -File deploy\start.ps1                           # API ve arayüz (ik
 | http://127.0.0.1:8000/docs | API dokümanı |
 | http://127.0.0.1:13000 | Grafana (anonim görüntüleme; düzenleme için admin/admin, yalnız lokal) |
 | http://127.0.0.1:19090 | Prometheus |
+
+Hedef değiştirme (aynı anda tek PostgreSQL kümesi çalışır; diğeri durdurulur, verisi korunur), `backend/` içinden ya da panelden:
+```powershell
+..\.venv\Scripts\python -m pgrel.switch percona   # ya da: cnpg | status
+```
 
 Komut satırından deney (panel olmadan), `backend/` içinden:
 ```powershell

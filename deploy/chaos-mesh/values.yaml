@@ -4,6 +4,13 @@
 chaosDaemon:
   runtime: containerd                              # kind nodes use containerd
   socketPath: /run/containerd/containerd.sock
+  # The daemon applies network rules inside pods on its own node. The operators run on the
+  # control-plane node, so the daemon must run there too; otherwise a partition between the
+  # primary and the operator is only applied on the primary side and the chaos object's
+  # finalizer never completes.
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      effect: NoSchedule
 controllerManager:
   replicaCount: 1        # default 3; one is enough locally and saves memory
   # Run the controller on the control-plane node, away from the PostgreSQL workers, so that

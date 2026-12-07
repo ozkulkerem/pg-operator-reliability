@@ -49,6 +49,14 @@ helm repo add chaos-mesh https://charts.chaos-mesh.org 2>$null
 Invoke-Checked { helm repo update chaos-mesh } "helm repo update"
 Invoke-Checked { helm upgrade --install chaos-mesh chaos-mesh/chaos-mesh -n chaos-mesh --create-namespace --version 2.8.9 -f deploy\chaos-mesh\values.yaml --wait --timeout 10m } "chaos mesh"
 
+Write-Host "4c/7 Percona Operator for PostgreSQL v3.1.1 (operator only)"
+# The Percona cluster is created the first time it is activated:  python -m pgrel.switch percona
+# (only one PostgreSQL cluster runs at a time; it owns NodePort 30432).
+kubectl create namespace percona-exp --dry-run=client -o yaml | kubectl apply -f -
+Invoke-Checked { kubectl apply --server-side -f deploy\percona\bundle-3.1.1.yaml -n percona-exp } "percona operator"
+Invoke-Checked { kubectl -n percona-exp patch deployment percona-postgresql-operator --patch-file deploy\percona\operator-placement.yaml } "percona operator placement"
+Invoke-Checked { kubectl -n percona-exp rollout status deployment/percona-postgresql-operator --timeout=300s } "percona operator rollout"
+
 Write-Host "5/7 waiting for the PostgreSQL cluster"
 Invoke-Checked { kubectl -n cnpg-exp wait cluster/pg-exp --for=condition=Ready --timeout=900s } "cluster ready"
 

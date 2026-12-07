@@ -1,0 +1,32 @@
+{
+  "config": {
+    "target": "percona",
+    "fault": "primary-pod-kill",
+    "repetitions": 1,
+    "interval_s": 0.05,
+    "warmup_s": 8.0,
+    "post_fault_s": 5,
+    "rest_s": 20,
+    "fault_duration_s": 60,
+    "smart_shutdown_timeout_s": null,
+    "sync_replicas": null,
+    "watch_timeout_s": 300,
+    "group": "example-02",
+    "extra": {}
+  },
+  "started_at": "2026-12-07T05:31:40+03:00",
+  "versions": {
+    "operator_image": "docker.io/percona/percona-postgresql-operator:3.1.1",
+    "postgres_image": "docker.io/percona/percona-distribution-postgresql:18.7.1-2",
+    "patroni_version": "4.1.5",
+    "chaos_mesh_image": "cr.chaos-mesh.dev/chaos-mesh/chaos-mesh:v2.8.9"
+  },
+  "settings": {
+    "lease_duration_s": 30,
+    "lease_holder": "pg-exp-instance1-pj68-0",
+    "loop_wait_s": 10,
+    "smart_shutdown_timeout_s": null,
+    "synchronous": null,
+    "retry_timeout_s": null
+  }
+}

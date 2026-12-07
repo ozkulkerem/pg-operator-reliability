@@ -8,7 +8,8 @@ import json
 import urllib.request
 
 from ..kube import kubectl_json
-from ..targets.cnpg import CnpgTarget
+from ..experiment import TARGETS
+from ..switch import active_target
 
 GRAFANA_URL = "http://127.0.0.1:13000"
 PROMETHEUS_URL = "http://127.0.0.1:19090"
@@ -36,16 +37,24 @@ def _kind():
     return ready == len(nodes) and ready > 0, f"{ready}/{len(nodes)} node Ready"
 
 
+OPERATORS = {"cnpg": ("cnpg-system", "cnpg-controller-manager"),
+             "percona": ("percona-exp", "percona-postgresql-operator")}
+
+
 def _operator():
-    dep = kubectl_json("-n", "cnpg-system", "get", "deployment", "cnpg-controller-manager", timeout=10)
+    ns, name = OPERATORS[active_target() or "cnpg"]
+    dep = kubectl_json("-n", ns, "get", "deployment", name, timeout=10)
     available = dep.get("status", {}).get("availableReplicas", 0) or 0
     image = dep["spec"]["template"]["spec"]["containers"][0]["image"].split("/")[-1]
     return available >= 1, f"{image}, {available} kopya hazır"
 
 
 def _postgres():
-    s = CnpgTarget().status()
-    return s.healthy, f"primary {s.primary}, {s.ready}/{s.desired} hazır, {s.phase}"
+    active = active_target()
+    if active is None:
+        return False, "Hiçbir hedef 30432 kapısına bağlı değil"
+    s = TARGETS[active]().status()
+    return s.healthy, f"{active}: primary {s.primary}, {s.ready}/{s.desired} hazır, {s.phase}"
 
 
 def _prometheus():

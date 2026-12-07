@@ -10,6 +10,10 @@ const T = UI.startForm;
 
 export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) {
   const router = useRouter();
+  const [chosenTarget, setChosenTarget] = useState<string | null>(null);
+  const target = chosenTarget ?? cluster?.active_target ?? "cnpg";
+  const switching = cluster?.switch?.running ?? false;
+  const targetActive = cluster?.active_target === target;
   const [fault, setFault] = useState<FaultKey>("primary-pod-kill");
   const [repetitions, setRepetitions] = useState(1);
   const [intervalMs, setIntervalMs] = useState(50);
@@ -39,7 +43,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
     setError(null);
     try {
       const { id } = await api.start({
-        target: "cnpg",
+        target,
         fault,
         repetitions,
         interval_s: intervalMs / 1000,
@@ -47,8 +51,8 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
         post_fault_s: postFault,
         rest_s: rest,
         fault_duration_s: faultDuration,
-        smart_shutdown_timeout_s: smartShutdown === "" ? null : Number(smartShutdown),
-        sync_replicas: syncReplicas === "" ? null : Number(syncReplicas),
+        smart_shutdown_timeout_s: target !== "cnpg" || smartShutdown === "" ? null : Number(smartShutdown),
+        sync_replicas: target !== "cnpg" || syncReplicas === "" ? null : Number(syncReplicas),
       });
       router.push(experimentHref(id));
     } catch (err) {
@@ -63,11 +67,27 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
     <section className="card">
       <h2 className="text-base font-semibold">{T.title}</h2>
       <form onSubmit={submit} className="mt-4 space-y-5">
-        <Field label={T.target} help={TARGETS.cnpg.description}>
-          <select className="input" disabled value="cnpg">
-            <option value="cnpg">{TARGETS.cnpg.label}</option>
+        <Field label={T.target} help={TARGETS[target]?.description}>
+          <select className="input" value={target} onChange={(e) => setChosenTarget(e.target.value)} disabled={switching}>
+            {(cluster?.available_targets ?? ["cnpg"]).map((t) => (
+              <option key={t} value={t}>{TARGETS[t]?.label ?? t}</option>
+            ))}
           </select>
         </Field>
+        {cluster && !targetActive && (
+          <div className="rounded-lg border border-[var(--border)] p-3 text-sm">
+            <p>{T.notActive}</p>
+            <button type="button" disabled={switching || busy}
+              onClick={() => api.activateTarget(target).catch((e: Error) => setError(e.message))}
+              className="mt-2 rounded-lg border border-[var(--border)] px-3 py-1.5 font-medium disabled:opacity-50">
+              {switching ? T.switching : `↻ ${T.activate}`}
+            </button>
+            {cluster.switch?.log?.length > 0 && (
+              <p className="mt-2 font-mono text-xs text-ink-2">{cluster.switch.log.join(" → ")}</p>
+            )}
+            {cluster.switch?.error && <p className="mt-1 text-xs text-critical">✕ {cluster.switch.error}</p>}
+          </div>
+        )}
 
         <fieldset>
           <legend className="text-sm font-medium">{T.fault}</legend>
@@ -107,22 +127,22 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
               <input className="input" type="number" min={10} max={600} value={faultDuration} onChange={(e) => setFaultDuration(Number(e.target.value))} />
             </Field>
           )}
-          <Field label={T.replication} help={T.replicationHelp}>
-            <select className="input" value={syncReplicas} onChange={(e) => setSyncReplicas(e.target.value)}>
+          <Field label={T.replication} help={target === "cnpg" ? T.replicationHelp : T.cnpgOnly}>
+            <select className="input" value={syncReplicas} disabled={target !== "cnpg"} onChange={(e) => setSyncReplicas(e.target.value)}>
               <option value="">{T.replicationKeep}</option>
               <option value="0">{T.replicationAsync}</option>
               <option value="1">{T.replicationSync1}</option>
             </select>
           </Field>
-          <Field label={T.smartShutdown} help={T.smartShutdownHelp}>
-            <input className="input" type="number" min={0} max={1800} placeholder="180" value={smartShutdown} onChange={(e) => setSmartShutdown(e.target.value)} />
+          <Field label={T.smartShutdown} help={target === "cnpg" ? T.smartShutdownHelp : T.cnpgOnly}>
+            <input className="input" type="number" min={0} max={1800} placeholder="180" value={smartShutdown} disabled={target !== "cnpg"} onChange={(e) => setSmartShutdown(e.target.value)} />
           </Field>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
           <button
             type="submit"
-            disabled={busy || submitting || !cluster?.status}
+            disabled={busy || submitting || !cluster?.status || !targetActive || switching}
             className="rounded-lg px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-40"
             style={{ background: "var(--accent)" }}
           >

@@ -23,6 +23,8 @@ from ..interpretation import interpret
 from ..paths import RESULTS_DIR
 from ..summary import medians
 from .components import check_all
+from ..switch import activate, active_target
+import threading
 from .runner import TICK_S, experiment_dir, experiment_id, manager
 
 GRAFANA_URL = "http://127.0.0.1:13000"
@@ -84,9 +86,38 @@ def health():
     return {"ok": True}
 
 
+# Target switching runs in the background (it takes ~30-60 s).
+_switch = {"running": False, "target": None, "log": [], "error": None}
+_switch_lock = threading.Lock()
+
+
+def _do_switch(name: str) -> None:
+    try:
+        activate(name, log=lambda m: _switch["log"].append(m))
+    except Exception as e:  # noqa: BLE001
+        _switch["error"] = str(e)[:300]
+    finally:
+        _switch["running"] = False
+
+
+@app.post("/api/targets/{name}/activate", status_code=202)
+def activate_target(name: str):
+    if name not in TARGETS:
+        raise HTTPException(404, "unknown target")
+    with _switch_lock:
+        if manager.busy():
+            raise HTTPException(409, "An experiment is running")
+        if _switch["running"]:
+            raise HTTPException(409, "A target switch is already running")
+        _switch.update(running=True, target=name, log=[], error=None)
+        threading.Thread(target=_do_switch, args=(name,), daemon=True).start()
+    return {"ok": True}
+
+
 @app.get("/api/cluster")
 def cluster():
-    target = TARGETS["cnpg"]()
+    active = active_target()
+    target = TARGETS[active or "cnpg"]()
     try:
         status = target.status().to_dict()
         settings = target.settings()
@@ -95,7 +126,9 @@ def cluster():
     except Exception as e:  # noqa: BLE001
         status, settings, versions, error = None, None, None, str(e)[:300]
     return {
-        "target": "cnpg", "cluster": target.cluster, "namespace": target.namespace,
+        "target": target.name, "active_target": active, "available_targets": list(TARGETS),
+        "switch": dict(_switch),
+        "cluster": target.cluster, "namespace": target.namespace,
         "status": status, "settings": settings, "versions": versions, "error": error,
         "busy": manager.busy(), "active_experiment": manager.current.id if manager.busy() else None,
         "links": {"grafana": GRAFANA_URL, "prometheus": PROMETHEUS_URL,
@@ -115,7 +148,7 @@ def options():
 
 
 class StartRequest(BaseModel):
-    target: Literal["cnpg"] = "cnpg"
+    target: Literal["cnpg", "percona"] = "cnpg"
     fault: Literal["primary-pod-kill", "primary-pod-delete-graceful", "chaos-pod-kill",
                    "chaos-partition-peers", "chaos-partition-full", "node-freeze"] = "primary-pod-kill"
     repetitions: int = Field(3, ge=1, le=20)
@@ -130,6 +163,13 @@ class StartRequest(BaseModel):
 
 @app.post("/api/experiments", status_code=201)
 def start(req: StartRequest):
+    if _switch["running"]:
+        raise HTTPException(409, "A target switch is running")
+    active = active_target()
+    if req.target != active:
+        raise HTTPException(409, f"Target '{req.target}' is not active (active: {active}). Activate it first.")
+    if req.target != "cnpg" and (req.smart_shutdown_timeout_s is not None or req.sync_replicas is not None):
+        raise HTTPException(422, "smartShutdownTimeout and synchronous replication switches are CNPG-only for now")
     cfg = ExperimentConfig(**req.model_dump(), group="ui")
     try:
         session = manager.start(cfg)

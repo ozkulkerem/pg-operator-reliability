@@ -25,10 +25,11 @@ from typing import Callable
 from .faults import FAULT_KEYS, cleanup_leftovers, make_fault
 from .observability import max_primaries
 from .targets.cnpg import CnpgTarget
+from .targets.percona import PerconaTarget
 from .verifier import compute_metrics, split_brain_metrics, table_ids
 from .writer import Writer
 
-TARGETS = {"cnpg": CnpgTarget}
+TARGETS = {"cnpg": CnpgTarget, "percona": PerconaTarget}
 FAULTS = FAULT_KEYS
 STAGES = ["preflight", "prepare_table", "warmup", "inject_fault", "failover_watch",
           "post_fault_writes", "verify", "save"]
@@ -152,7 +153,7 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
                 emit("cluster", run=run_no, t_s=now, status=s.to_dict())
                 previous = key
             if (target_selected is None and s.target_primary
-                    and s.target_primary not in (old_primary, "pending")):
+                    and s.target_primary not in (old_primary, "pending", "multiple")):
                 target_selected = now
                 emit("milestone", run=run_no, name="target_primary_selected", t_s=now,
                      detail=s.target_primary)

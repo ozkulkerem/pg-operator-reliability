@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { api, type ClusterInfo } from "@/lib/api";
 import { shortImage } from "@/lib/format";
-import { UI } from "@/content/tr";
+import { TARGETS, UI } from "@/content/tr";
 
 const T = UI.clusterCard;
 
@@ -32,7 +32,10 @@ export default function ClusterCard({ info, error }: { info: ClusterInfo | null;
   return (
     <section className="card">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-base font-semibold">{T.title}</h2>
+        <h2 className="text-base font-semibold">
+          {T.title}
+          {info && <span className="ml-2 font-normal text-ink-2">· {T.activeTarget}: {TARGETS[info.target]?.label ?? info.target}</span>}
+        </h2>
         {s && (
           <span
             className="rounded-full px-2.5 py-0.5 text-xs font-medium"
@@ -48,11 +51,14 @@ export default function ClusterCard({ info, error }: { info: ClusterInfo | null;
           <Item label={T.primary} value={s.primary} mono />
           <Item label={T.ready} value={`${s.ready} / ${s.desired}`} />
           <Item label={T.phase} value={s.phase} />
-          <Item label={T.lease} value={info?.settings?.lease_duration_s != null ? `${info.settings.lease_duration_s} s` : "—"} />
-          <Item
-            label={T.smartShutdown}
-            value={info?.settings?.smart_shutdown_timeout_s != null ? `${info.settings.smart_shutdown_timeout_s} s` : "—"}
-          />
+          <Item label={info?.target === "percona" ? T.patroniTtl : T.lease}
+            value={info?.settings?.lease_duration_s != null ? `${info.settings.lease_duration_s} s` : "—"} />
+          {info?.target === "cnpg" ? (
+            <Item label={T.smartShutdown}
+              value={info?.settings?.smart_shutdown_timeout_s != null ? `${info.settings.smart_shutdown_timeout_s} s` : "—"} />
+          ) : (
+            <Item label="Patroni" value={info?.versions?.patroni_version ?? "—"} />
+          )}
           <Item
             label={T.versions}
             value={`${shortImage(info?.versions?.operator_image)} · ${shortImage(info?.versions?.postgres_image)}`}

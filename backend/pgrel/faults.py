@@ -16,8 +16,6 @@ import threading
 from .kube import kubectl, kubectl_json
 
 CHAOS_LABEL = "pgrel.io/experiment"
-OPERATOR_NAMESPACE = "cnpg-system"
-OPERATOR_LABELS = {"app.kubernetes.io/name": "cloudnative-pg"}
 
 
 def _apply(manifest: dict) -> None:
@@ -68,13 +66,13 @@ class ChaosPodKill(Fault):
         }))
 
     def cleanup(self, target) -> None:
-        kubectl("-n", target.namespace, "delete", "podchaos", "pgrel-pod-kill", "--ignore-not-found")
+        kubectl("-n", target.namespace, "delete", "podchaos", "pgrel-pod-kill", "--ignore-not-found", "--wait=false")
 
 
 class ChaosPartition(Fault):
     """Chaos Mesh NetworkChaos, action partition, on the current primary for `duration_s`.
 
-    scope "peers": primary <-> replicas and primary <-> CNPG operator are cut.
+    scope "peers": primary <-> replicas and primary <-> operator are cut.
                    The primary can still reach the Kubernetes API (and renew its lease).
     scope "full":  as "peers", plus primary -> Kubernetes API (10.96.0.1) is cut, so the
                    primary can no longer renew its lease.
@@ -97,17 +95,12 @@ class ChaosPartition(Fault):
             _chaos("NetworkChaos", "pgrel-partition-replicas", target.namespace, {
                 "action": "partition", "mode": "all", "selector": selector, "direction": "both",
                 "duration": duration,
-                "target": {"mode": "all", "selector": {
-                    "namespaces": [target.namespace],
-                    "labelSelectors": {"cnpg.io/cluster": target.cluster, "cnpg.io/instanceRole": "replica"},
-                }},
+                "target": {"mode": "all", "selector": target.replica_selector()},
             }),
             _chaos("NetworkChaos", "pgrel-partition-operator", target.namespace, {
                 "action": "partition", "mode": "all", "selector": selector, "direction": "both",
                 "duration": duration,
-                "target": {"mode": "all", "selector": {
-                    "namespaces": [OPERATOR_NAMESPACE], "labelSelectors": OPERATOR_LABELS,
-                }},
+                "target": {"mode": "all", "selector": target.operator_selector()},
             }),
         ]
         if self.scope == "full":
@@ -123,9 +116,17 @@ class ChaosPartition(Fault):
             self._names.append(("networkchaos", obj["metadata"]["name"]))
 
     def cleanup(self, target) -> None:
+        # Try every object even if one fails; do not block on Chaos Mesh's finalizer
+        # (it completes once the daemons have removed the network rules).
+        errors = []
         for kind, name in self._names:
-            kubectl("-n", target.namespace, "delete", kind, name, "--ignore-not-found")
+            try:
+                kubectl("-n", target.namespace, "delete", kind, name, "--ignore-not-found", "--wait=false")
+            except Exception as e:  # noqa: BLE001
+                errors.append(str(e)[:200])
         self._names = []
+        if errors:
+            raise RuntimeError("; ".join(errors))
 
 
 class DockerNodeFreeze(Fault):
@@ -203,4 +204,4 @@ def make_fault(key: str, duration_s: float = 60) -> Fault:
 def cleanup_leftovers(namespace: str) -> None:
     """Removes chaos objects left by an interrupted run."""
     for kind in ("podchaos", "networkchaos"):
-        kubectl("-n", namespace, "delete", kind, "-l", f"{CHAOS_LABEL}=true", "--ignore-not-found")
+        kubectl("-n", namespace, "delete", kind, "-l", f"{CHAOS_LABEL}=true", "--ignore-not-found", "--wait=false")

@@ -14,6 +14,8 @@ INSTANCE_MANAGER_DOC = ("https://github.com/cloudnative-pg/cloudnative-pg/blob/r
 REPLICATION_DOC = "https://www.postgresql.org/docs/18/warm-standby.html#SYNCHRONOUS-REPLICATION"
 CNPG_REPLICATION_DOC = ("https://github.com/cloudnative-pg/cloudnative-pg/blob/release-1.30/docs/src/"
                         "replication.md#required-data-durability")
+PATRONI_HA_SOURCE = "https://github.com/patroni/patroni/blob/v4.1.5/patroni/ha.py"
+PATRONI_CONFIG_DOC = "https://github.com/patroni/patroni/blob/v4.1.5/docs/dynamic_configuration.rst"
 DEFAULT_LEASE_DURATION_S = 15
 DEFAULT_SMART_SHUTDOWN_TIMEOUT_S = 180
 
@@ -40,9 +42,13 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
     cfg = meta.get("config", {})
     settings = meta.get("settings", {}) or {}
     fault = cfg.get("fault") or runs[0].get("fault")
+    target = cfg.get("target") or runs[0].get("target") or "cnpg"
     notes: list[dict] = []
 
-    if fault in ("primary-pod-kill", "chaos-pod-kill"):
+    if target == "percona":
+        notes += _patroni_notes(runs, fault, settings)
+
+    if target == "cnpg" and fault in ("primary-pod-kill", "chaos-pod-kill"):
         lease = _setting(settings, "lease_duration_s", DEFAULT_LEASE_DURATION_S)
         switched = _median(runs, "primary_switched_s")
         selected = _median(runs, "target_selected_s")
@@ -60,7 +66,7 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
                     "source": FAILOVER_DOC,
                 })
 
-    if fault == "primary-pod-delete-graceful":
+    if target == "cnpg" and fault == "primary-pod-delete-graceful":
         smart = _setting(settings, "smart_shutdown_timeout_s", DEFAULT_SMART_SHUTDOWN_TIMEOUT_S)
         first_error = _median(runs, "first_error_s")
         if first_error is not None and abs(first_error - smart) <= 10:
@@ -75,7 +81,7 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
                 "source": INSTANCE_MANAGER_DOC,
             })
 
-    if fault == "chaos-partition-peers":
+    if target == "cnpg" and fault == "chaos-partition-peers":
         no_switch = all(r.get("primary_switched_s") is None for r in runs)
         no_errors = all((r.get("failed_writes") or 0) == 0 for r in runs)
         if no_switch:
@@ -90,7 +96,7 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
                 "source": INSTANCE_MANAGER_DOC,
             })
 
-    if fault == "chaos-partition-full":
+    if target == "cnpg" and fault == "chaos-partition-full":
         smart = _setting(settings, "smart_shutdown_timeout_s", DEFAULT_SMART_SHUTDOWN_TIMEOUT_S)
         sb = [r for r in runs if (r.get("split_brain_writes") or 0) > 0]
         if sb:
@@ -212,4 +218,42 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
                      "bağlantı denemesinin ~1 s sürdüğü görüldü; bu yüzden kesintinin bitişi en fazla "
                      "~1 s geç yakalanabilir."),
         })
+    return notes
+
+
+def _patroni_notes(runs: list[dict], fault: str, settings: dict) -> list[dict]:
+    """Rules for Patroni-based targets (Percona). Facts: Patroni v4.1.5 docs and source."""
+    notes: list[dict] = []
+    ttl = _setting(settings, "lease_duration_s", 30)
+    switched = _median(runs, "primary_switched_s")
+    if fault in ("primary-pod-kill", "chaos-pod-kill", "primary-pod-delete-graceful") and switched is not None and switched < ttl / 2:
+        notes.append({
+            "level": "info",
+            "title": "Patroni lider anahtarını kapanırken bıraktı.",
+            "text": (f"Yeni primary medyan {_s(switched)} s'de devreye girdi; lider anahtarının süresi (ttl {ttl} s) "
+                     "beklenmedi. Pod silinince Patroni kapatma sinyali alır; kaynak koduna göre lider, standby'ların "
+                     "son kontrol noktasını aldığını biliyorsa lider anahtarını siler ve standby'ların hemen yarışmasına izin verir. "
+                     "Bu yüzden pod silme Patroni için gerçek bir çökme değildir; çökme için node arızası ya da ağ ayrımı kullanılmalı."),
+            "source": PATRONI_HA_SOURCE,
+        })
+    if fault in ("node-freeze", "chaos-partition-full") and switched is not None and abs(switched - ttl) <= 8:
+        notes.append({
+            "level": "info",
+            "title": "Devir, lider anahtarının süresiyle uyumlu.",
+            "text": (f"Yeni primary medyan {_s(switched)} s'de devreye girdi; Patroni'nin ttl'si {ttl} s. Doküman ttl'yi "
+                     "'otomatik failover başlamadan önceki süre' diye tanımlar: eski lider anahtarı yenileyemeyince "
+                     "standby'lar bu süre dolduktan sonra yarışa girer."),
+            "source": PATRONI_CONFIG_DOC,
+        })
+    if fault == "chaos-partition-full":
+        stop = _median(runs, "first_error_s")
+        if stop is not None and all((r.get("split_brain_writes") or 0) == 0 for r in runs):
+            notes.append({
+                "level": "info",
+                "title": "Eski primary kendini erken indirdi; çift primary yazması yok.",
+                "text": (f"Kubernetes API'ye (Patroni'nin DCS'i) ulaşamayan eski primary medyan {_s(stop)} s'de yazma kabul etmeyi "
+                         "bıraktı; yeni primary devreye girdiğinde eski primary artık yazmıyordu. Doküman, retry_timeout'tan "
+                         "kısa DCS sorunlarının lideri indirmediğini söyler (varsayılan 10 s); daha uzun kopukluk lideri indirir."),
+                "source": PATRONI_CONFIG_DOC,
+            })
     return notes

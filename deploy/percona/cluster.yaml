@@ -1,0 +1,57 @@
+# Percona Operator for PostgreSQL v3.1.1 experiment cluster: 3 instances (Patroni picks 1 primary).
+# Kept as close as possible to deploy/cnpg/cluster.yaml for a fair comparison:
+# - same PostgreSQL major/minor (18.7), 3 instances, one per worker node (required anti-affinity),
+#   same storage size and resources;
+# - the primary is reached from the host through the Patroni-managed "<cluster>-ha" Service, the only
+#   Service that honours expose.type (Percona docs, expose.md, checked 2026-12-07), as NodePort 30432
+#   (kind maps it to 127.0.0.1:15432);
+# - disabled because they do not take part in the measurement and cost memory: backups (pgBackRest
+#   repo host; allowed for disposable test clusters per docs, backups-disable.md), pgBouncer, PMM,
+#   log collector.
+# Fields checked against deploy/cr.yaml and deploy/crd.yaml at tag v3.1.1 (2026-12-07).
+apiVersion: pgv2.percona.com/v2
+kind: PerconaPGCluster
+metadata:
+  name: pg-exp
+  namespace: percona-exp
+spec:
+  crVersion: 3.1.1
+  image: docker.io/percona/percona-distribution-postgresql:18.7.1-2
+  imagePullPolicy: IfNotPresent
+  postgresVersion: 18
+  instances:
+    - name: instance1
+      replicas: 3
+      resources:
+        requests:
+          memory: "512Mi"
+          cpu: "250m"
+        limits:
+          memory: "1Gi"
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  postgres-operator.crunchydata.com/cluster: pg-exp
+                  postgres-operator.crunchydata.com/data: postgres
+              topologyKey: kubernetes.io/hostname
+      dataVolumeClaimSpec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi
+  expose:
+    type: NodePort
+    nodePort: 30432
+  backups:
+    enabled: false
+  pmm:
+    enabled: false
+    image: docker.io/percona/pmm-client:3.11.0
+    secret: pg-exp-pmm-secret
+    serverHost: monitoring-service
+  logcollector:
+    enabled: false
+    image: docker.io/percona/fluentbit:5.1.4-2   # required by the schema even when disabled
