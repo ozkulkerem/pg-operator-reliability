@@ -11,7 +11,8 @@ export type FaultKey =
   | "primary-pod-delete-graceful"
   | "chaos-pod-kill"
   | "chaos-partition-peers"
-  | "chaos-partition-full";
+  | "chaos-partition-full"
+  | "node-freeze";
 
 export interface ClusterStatus {
   primary: string;
@@ -65,6 +66,8 @@ export interface RunResult {
   first_error_s: number | null;
   rto_write_s: number | null;
   outage_window_s: number | null;
+  max_commit_gap_s?: number | null;
+  longest_attempt_s?: number;
   rpo_lost_count: number;
   rpo_lost_span_s: number;
   ambiguous_writes: number;

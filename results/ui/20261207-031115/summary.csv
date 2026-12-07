@@ -1,2 +1,2 @@
-run,timestamp,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,target_selected_s,primary_switched_s,full_recovery_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,ambiguous_writes
-1,2026-12-07T03:11:21.424+03:00,pg-exp-1,pg-exp-2,2.142,21.745,19.649,2.973,20.008,31.537,400,21,0,0.0,0
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,max_commit_gap_s,longest_attempt_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-07T03:11:21.424+03:00,primary-pod-kill,pg-exp-1,pg-exp-2,2.142,21.745,19.649,19.649,1.035,2.973,20.008,,31.537,400,21,0,0.0,0,0,0.0,,0

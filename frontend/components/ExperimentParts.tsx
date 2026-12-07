@@ -62,6 +62,7 @@ const COLUMNS: { key: keyof RunResult; label: string; kind: "s" | "n" }[] = [
   { key: "first_error_s", label: "İlk hata", kind: "s" },
   { key: "rto_write_s", label: "RTO (yazma)", kind: "s" },
   { key: "outage_window_s", label: "Kesinti penceresi", kind: "s" },
+  { key: "max_commit_gap_s", label: "En uzun commit boşluğu", kind: "s" },
   { key: "target_selected_s", label: "Aday seçildi", kind: "s" },
   { key: "primary_switched_s", label: "Primary değişti", kind: "s" },
   { key: "full_recovery_s", label: "Tam toparlanma", kind: "s" },
@@ -106,7 +107,7 @@ export function ResultsTable({ runs, selected, onSelect }: { runs: RunResult[]; 
 export function MedianTiles({ medians }: { medians: Record<string, Stat | null> }) {
   const tiles: { key: string; label: string; unit: "s" | "n" }[] = [
     { key: "rto_write_s", label: "RTO (yazma)", unit: "s" },
-    { key: "outage_window_s", label: "Kesinti penceresi", unit: "s" },
+    { key: "max_commit_gap_s", label: "En uzun commit boşluğu", unit: "s" },
     { key: "full_recovery_s", label: "Tam toparlanma (T2)", unit: "s" },
     { key: "rpo_lost_count", label: "RPO kayıp yazma", unit: "n" },
   ];

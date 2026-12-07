@@ -111,6 +111,29 @@ Deneyde ayar yalnız bu deney için 0 yapıldı ve deney bitince 180'e geri yük
 - Bu dört ayar içinde hem veri kaybının hem kesintinin en düşük olduğu bileşim **senkron × 0** oldu (RPO 0, ~111 s kesinti). Kesintinin büyük kısmı, operatörün yeni adayı ancak ~88 s'de seçmesinden geliyor (açık soru).
 - Bu tablo "varsayılan ayarlar ağ ayrımında güvenli mi?" sorusuna ölçülmüş bir cevap: **hayır.** Varsayılan ayarlarla (asenkron × 180) uygulama hiçbir hata görmeden 4061 onaylı yazma kaybetti.
 
+### Gözlem 7 — Node arızası (Docker ile dondurma)
+**Neden Docker, neden dondurma?** Chaos Mesh'in Kubernetes modunda node kapatma yok, yalnız bulut sağlayıcılar için var (Örnek 4, bölüm 1). Kind'da her node bir Docker konteyneri. `docker stop` + `start` sonrası node'un IP adresi değişebileceği için `docker pause` / `unpause` (dondurma) kullanıldı. Dondurmada node'daki her şey (kubelet, PostgreSQL) bir anda cevap vermez: donmuş ya da ağı kopmuş bir makine gibi. Arıza `faults.py` → `DockerNodeFreeze`; kontrol düzlemi node'u dondurulmaz.
+
+**Ön düzenleme:** CNPG operatörü ve Chaos Mesh kontrolcüsü işçi node'larından kontrol düzlemine taşındı (`deploy/cnpg/operator-placement.yaml`, `deploy/chaos-mesh/values.yaml`). Böylece primary'nin node'u donunca operatör de onunla gitmiyor. Önceki pod ve ağ deneylerinde operatörün node'u etkilenmediği için o sonuçlar geçerli.
+
+**Sonuç (60 s dondurma, 1 koşu):** RTO 72,1 s, tam toparlanma 79,8 s, **kayıp 0.**
+
+| T0'a göre | Olay | Kaynak |
+|---|---|---|
+| +5 s | Standby primary'den veri alamadığını fark etti (`terminating walreceiver due to timeout`) | pg-exp-2 günlüğü |
+| +46 s | Küme 2/3 hazır | Cluster durumu |
+| +47 s | Operatör: `Current primary isn't healthy, initiating a failover` | operatör günlüğü |
+| +48 s | Aday kirayı almaya başladı (`Acquiring primary lease`) | pg-exp-2 günlüğü |
+| +60 s | Node çözüldü | arıza süresi |
+| +66 s | Aday kirayı aldı ve primary oldu (`Acquired primary lease`, `Promoting instance`) | pg-exp-2 günlüğü |
+| +61–71 s | Çözülen eski primary bağlantıları kesti (`AdminShutdown`); yazıcı ~10 s hata aldı, sonra yeni primary'ye geçti | yazıcı kaydı |
+
+**Gözlemler:**
+- **Yazıcının isteği 60 s askıda kaldı.** Donmuş node bağlantıyı koparmadı; istek ne hata ne başarı döndürdü. Node çözülünce başarılı döndü. Bu yüzden hataya bakan "kesinti penceresi" bu koşuda ~11 s gösterdi, oysa uygulama 60 s ilerleyemedi. Yeni ölçüt **en uzun commit boşluğu** (`max_commit_gap_s`) bunu doğru gösteriyor: **60,2 s.** Bütün eski sonuçlar bu ölçütle yeniden hesaplandı; pod ve ağ deneylerinde kesinti penceresiyle aynı çıktı, fark yalnız askıda kalan isteklerde (node dondurma 60 s, senkron × 180'de 208 s).
+- Failover'ı başlatan, operatörün primary'yi sağlıksız görmesi oldu (+47 s). Bunun ne kadarının Kubernetes'in node'u "hazır değil" sayma süresinden geldiği ayrıca doğrulanmadı (**açık soru**).
+- Aday kirayı aldıktan ~18 s sonra primary oldu. Donmuş primary kirayı temiz bırakamadığı için adayın `leaseDurationSeconds` (15 s) kadar beklemesi gerekiyordu (Gözlem 1 ile aynı mekanizma).
+- Bu koşuda dondurma (60 s), failover'ın kendi süresinden kısaydı: yeni primary node çözüldükten sonra geldi. Daha uzun dondurma (ör. 180 s) ile "node gerçekten geri gelmiyor" durumu ayrıca ölçülmeli.
+
 ---
 
 ## 4. Ölçüm düzeneği hakkında
@@ -125,5 +148,5 @@ Deneyde ayar yalnız bu deney için 0 yapıldı ve deney bitince 180'e geri yük
 ## 5. Sonraki adım önerileri
 1. ✅ `smartShutdownTimeout: 0` ile tam ayrım yapıldı (Gözlem 5). Tekrarlarla doğrulanmalı.
 2. ✅ Senkron replikasyonla tam ayrım yapıldı (Gözlem 6): kayıp 0.
-3. Node kapatma (Docker ile) ve 10'ar tekrar.
+3. ✅ Node arızası (Docker ile dondurma) yapıldı (Gözlem 7). Kalan: daha uzun dondurma ve 10'ar tekrar.
 4. Percona ile aynı arızalar. Patroni'nin ayrımdaki davranışıyla karşılaştırma tezin en güçlü kısmı olabilir.

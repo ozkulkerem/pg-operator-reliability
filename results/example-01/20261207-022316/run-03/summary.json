@@ -20,5 +20,10 @@
   "error_types": {
     "OperationalError": 18
   },
-  "target_selected_s": 2.895
+  "target_selected_s": 2.895,
+  "max_commit_gap_s": 17.566,
+  "longest_attempt_s": 1.04,
+  "lost_before_switch": 0,
+  "split_brain_writes": 0,
+  "split_brain_window_s": 0.0
 }

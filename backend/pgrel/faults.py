@@ -10,8 +10,10 @@ kubectl faults delete the pod directly. Chaos Mesh faults create a chaos object
 Field names checked against the Chaos Mesh v2.8.9 CRDs and docs (2026-12-07).
 """
 import json
+import subprocess
+import threading
 
-from .kube import kubectl
+from .kube import kubectl, kubectl_json
 
 CHAOS_LABEL = "pgrel.io/experiment"
 OPERATOR_NAMESPACE = "cnpg-system"
@@ -126,12 +128,59 @@ class ChaosPartition(Fault):
         self._names = []
 
 
+class DockerNodeFreeze(Fault):
+    """Freezes the kind node (a Docker container) that runs the primary: `docker pause`.
+
+    Every process on the node, the kubelet and the PostgreSQL primary included, stops
+    answering at once, like a hung machine or a node that lost its network. After
+    `duration_s` the node is unfrozen (`docker unpause`). Not Chaos Mesh: Chaos Mesh has no
+    node shutdown in Kubernetes mode (only for cloud providers). `pause` is used instead of
+    `stop` because a stopped kind node may come back with a different IP address.
+    """
+    key = "node-freeze"
+
+    def __init__(self, duration_s: float):
+        self.duration_s = duration_s
+        self.node: str | None = None
+        self._timer: threading.Timer | None = None
+        self._lock = threading.Lock()
+
+    @staticmethod
+    def _docker(*args: str) -> str:
+        r = subprocess.run(["docker", *args], capture_output=True, text=True, timeout=60)
+        if r.returncode != 0:
+            raise RuntimeError(f"docker {' '.join(args)}: {r.stderr.strip()}")
+        return r.stdout.strip()
+
+    def inject(self, target, primary: str) -> None:
+        node = kubectl_json("-n", target.namespace, "get", "pod", primary)["spec"]["nodeName"]
+        labels = kubectl_json("get", "node", node)["metadata"].get("labels", {})
+        if "node-role.kubernetes.io/control-plane" in labels:
+            raise RuntimeError(f"refusing to freeze the control-plane node {node}")
+        self.node = node
+        self._docker("pause", node)
+        self._timer = threading.Timer(self.duration_s, self._unfreeze)
+        self._timer.daemon = True
+        self._timer.start()
+
+    def _unfreeze(self) -> None:
+        with self._lock:
+            if self.node and self._docker("inspect", "-f", "{{.State.Paused}}", self.node) == "true":
+                self._docker("unpause", self.node)
+
+    def cleanup(self, target) -> None:
+        if self._timer is not None:
+            self._timer.cancel()
+        self._unfreeze()
+
+
 FAULT_KEYS = [
     "primary-pod-kill",
     "primary-pod-delete-graceful",
     "chaos-pod-kill",
     "chaos-partition-peers",
     "chaos-partition-full",
+    "node-freeze",
 ]
 
 
@@ -146,6 +195,8 @@ def make_fault(key: str, duration_s: float = 60) -> Fault:
         return ChaosPartition("peers", duration_s)
     if key == "chaos-partition-full":
         return ChaosPartition("full", duration_s)
+    if key == "node-freeze":
+        return DockerNodeFreeze(duration_s)
     raise ValueError(f"unknown fault: {key}")
 
 

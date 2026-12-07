@@ -29,6 +29,8 @@ Invoke-Checked { kubectl wait --for=condition=Ready nodes --all --timeout=180s }
 
 Write-Host "2/7 CloudNativePG operator (v1.30.2)"
 Invoke-Checked { kubectl apply --server-side -f deploy\cnpg\operator-1.30.2.yaml } "cnpg operator"
+# Keep the operator on the control-plane node, away from the PostgreSQL workers (node faults).
+Invoke-Checked { kubectl -n cnpg-system patch deployment cnpg-controller-manager --patch-file deploy\cnpg\operator-placement.yaml } "operator placement"
 Invoke-Checked { kubectl -n cnpg-system rollout status deployment/cnpg-controller-manager --timeout=300s } "operator rollout"
 
 Write-Host "3/7 PostgreSQL cluster (1 primary + 2 standbys)"

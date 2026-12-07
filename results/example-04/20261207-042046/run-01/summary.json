@@ -24,5 +24,7 @@
   "lost_before_switch": 0,
   "split_brain_writes": 0,
   "split_brain_window_s": 0.0,
-  "metrics_max_primaries": 1
+  "metrics_max_primaries": 1,
+  "max_commit_gap_s": 0.054,
+  "longest_attempt_s": 0.006
 }

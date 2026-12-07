@@ -1,4 +1,4 @@
-run,timestamp,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,target_selected_s,primary_switched_s,full_recovery_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,ambiguous_writes
-1,2026-12-07T02:26:28.416+03:00,pgdeney-1,pgdeney-2,180.6,189.878,9.324,181.997,188.79,200.182,4120,9,0,0.0,0
-2,2026-12-07T02:30:24.257+03:00,pgdeney-2,pgdeney-1,180.6,182.749,2.195,181.591,182.374,193.685,4131,4,0,0.0,0
-3,2026-12-07T02:34:13.507+03:00,pgdeney-1,pgdeney-2,180.6,182.714,2.16,181.465,182.243,193.943,4138,2,0,0.0,0
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,max_commit_gap_s,longest_attempt_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-07T02:26:28.416+03:00,primary-pod-delete-graceful,pgdeney-1,pgdeney-2,180.6,189.878,9.324,9.324,1.04,181.997,188.79,,200.182,4120,9,0,0.0,0,0,0.0,,0
+2,2026-12-07T02:30:24.257+03:00,primary-pod-delete-graceful,pgdeney-2,pgdeney-1,180.6,182.749,2.195,2.195,1.024,181.591,182.374,,193.685,4131,4,0,0.0,0,0,0.0,,0
+3,2026-12-07T02:34:13.507+03:00,primary-pod-delete-graceful,pgdeney-1,pgdeney-2,180.6,182.714,2.16,2.16,1.041,181.465,182.243,,193.943,4138,2,0,0.0,0,0,0.0,,0

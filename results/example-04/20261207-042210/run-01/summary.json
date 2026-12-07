@@ -77,5 +77,7 @@
   "lost_before_switch": 1442,
   "split_brain_writes": 2619,
   "split_brain_window_s": 130.925,
-  "metrics_max_primaries": 1
+  "metrics_max_primaries": 1,
+  "max_commit_gap_s": 0.12,
+  "longest_attempt_s": 0.06
 }

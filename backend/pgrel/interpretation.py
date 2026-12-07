@@ -151,6 +151,19 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
                          "RPO'yu yalnız uygulama tarafı ölçüm yakaladı."),
             })
 
+    hung = [r for r in runs if (r.get("longest_attempt_s") or 0) >= 10]
+    if hung:
+        notes.append({
+            "level": "warning",
+            "title": "Yazmalar askıda kaldı.",
+            "text": ("Bazı yazma istekleri ne hata ne başarı döndürerek uzun süre bekledi (en uzun: "
+                     + ", ".join(f"koşu {r['run']}: {_s(r['longest_attempt_s'])} s" for r in hung)
+                     + "). Uygulama bu sırada hata görmez, yalnızca bekler; bu yüzden asıl kesinti, hataya bakan "
+                     "kesinti penceresinden değil 'en uzun commit boşluğu'ndan okunmalı ("
+                     + ", ".join(f"koşu {r['run']}: {_s(r['max_commit_gap_s'])} s" for r in hung if r.get("max_commit_gap_s") is not None)
+                     + "). Uygulamalarda sorgu zaman aşımı kullanmanın önemini gösterir."),
+        })
+
     lost = [r for r in runs if (r.get("rpo_lost_count") or 0) > 0]
     if lost:
         notes.append({

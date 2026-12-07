@@ -21,5 +21,10 @@
     "AdminShutdown": 1,
     "OperationalError": 8
   },
-  "target_selected_s": 181.997
+  "target_selected_s": 181.997,
+  "max_commit_gap_s": 9.324,
+  "longest_attempt_s": 1.04,
+  "lost_before_switch": 0,
+  "split_brain_writes": 0,
+  "split_brain_window_s": 0.0
 }

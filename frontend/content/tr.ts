@@ -69,8 +69,14 @@ export const FAULTS: Record<string, { label: string; short: string; description:
     description:
       "Komşu ayrımına ek olarak primary Kubernetes API'den de koparılır; kirasını yenileyemez. Uygulama trafiği kesilmez: eski primary yazma kabul etmeye devam edebilir. Split-brain testi.",
   },
+  "node-freeze": {
+    label: "Primary'nin node'unu dondur (Docker)",
+    short: "Node dondurma",
+    description:
+      "Primary'nin çalıştığı Kind node'u (bir Docker konteyneri) belirtilen süre boyunca dondurulur (docker pause). Node'daki her şey bir anda cevap vermez: donmuş ya da ağı kopmuş bir makine gibi. Chaos Mesh'in Kubernetes modunda node kapatma olmadığı için Docker ile yapılır.",
+  },
 };
-export const PARTITION_FAULTS = ["chaos-partition-peers", "chaos-partition-full"];
+export const PARTITION_FAULTS = ["chaos-partition-peers", "chaos-partition-full", "node-freeze"];
 
 export const TARGETS: Record<string, { label: string; description: string }> = {
   cnpg: {
@@ -120,6 +126,12 @@ export const METRICS: { key: string; label: string; definition: string; why: str
     label: "Kesinti penceresi",
     definition: "Kesintiden önceki son başarılı yazma ile kesintiden sonraki ilk başarılı yazma arasındaki süre.",
     why: "RTO arıza anından ölçülür. Ama nazik silmede eski primary bir süre daha yazma kabul edebilir. Kesinti penceresi, yazıcının gerçekten yazamadığı süreyi gösterir.",
+  },
+  {
+    key: "max_commit_gap_s",
+    label: "En uzun commit boşluğu",
+    definition: "Arızadan önceki son başarılı yazmadan itibaren, art arda iki başarılı yazmanın tamamlanması arasındaki en uzun süre.",
+    why: "Uygulamanın ilerleyemediği süreyi, hata alsın ya da isteği askıda kalsın, doğrudan gösterir. Donmuş bir node bağlantıyı koparmaz; istek hata vermeden bekler. Kesinti penceresi bunu göremez, bu ölçüt görür.",
   },
   {
     key: "first_error_s",
@@ -199,6 +211,7 @@ export const METHOD = {
       "CloudNativePG v1.30.2 ile PostgreSQL 18.7: 1 primary + 2 standby, her biri ayrı node'da. Replikasyon CNPG varsayılanı: senkron replikasyon kapalı.",
       "Yazıcı bilgisayarda çalışır, kümeye NodePort ile bağlanır. Servisin seçicisini CNPG yönetir, servis her zaman primary'yi gösterir.",
       "Prometheus ve Grafana kümenin içinde çalışır. Canlı izleme içindir; tezdeki sayılar her zaman sonuç dosyalarından gelir.",
+      "Yönetim bileşenleri (CNPG operatörü, Chaos Mesh kontrolcüsü, Prometheus, Grafana) kontrol düzlemi node'unda, PostgreSQL sunucuları işçi node'larında çalışır. Böylece bir node arızası operatörü de götürüp iki senaryoyu karıştırmaz (2026-12-07'den beri; öncesindeki pod ve ağ deneylerinde operatör node'u etkilenmedi).",
     ],
   },
   steps: {
@@ -269,8 +282,8 @@ export const UI = {
     warmupHelp: "Arızadan önce normal yazma süresi.",
     postFault: "Toparlanma sonrası yazma (s)",
     rest: "Tekrarlar arası dinlenme (s)",
-    faultDuration: "Ağ ayrımı süresi (s)",
-    faultDurationHelp: "Ayrım bu süre sonunda Chaos Mesh tarafından kendiliğinden kaldırılır.",
+    faultDuration: "Arıza süresi (s)",
+    faultDurationHelp: "Ağ ayrımı ya da node dondurma bu süre sonunda kendiliğinden kaldırılır.",
     replication: "Replikasyon",
     replicationHelp: "Senkron: commit en az 1 standby onaylamadan tamamlanmaz (dataDurability: required). Deney bitince eski ayar geri yüklenir.",
     replicationKeep: "Kümenin ayarı (şu an asenkron)",
@@ -422,7 +435,7 @@ export const GUIDE = {
   roadmap: [
     { n: "1", title: "CNPG + primary pod öldürme", detail: "Kind, CNPG, yazıcı, doğrulayıcı, deney motoru. 3 sert + 3 nazik koşu; lease ve smart shutdown bulguları.", status: "done" },
     { n: "Panel", title: "Deney paneli", detail: "Next.js + FastAPI + Prometheus/Grafana; canlı takip, sonuç, otomatik yorum, not. Adlar İngilizce.", status: "done" },
-    { n: "4", title: "Chaos Mesh ile arıza", detail: "Chaos Mesh v2.8.9 kuruldu; panelden pod öldürme ve ağ ayrımı (komşu / tam) verilebiliyor. 1'er koşu yapıldı: tam ayrımda split-brain ve 4061 kayıp yazma; smartShutdownTimeout 0 ile split-brain yazması 0, kayıp 589 (ama ~78 s kesinti); senkron replikasyonla kayıp 0 (2×2 karşılaştırma). Kalan: node kapatma (Chaos Mesh'in Kubernetes modunda yok; Docker ile yapılacak) ve 10'ar tekrar.", status: "partial" },
+    { n: "4", title: "Chaos Mesh ile arıza + node arızası", detail: "Chaos Mesh v2.8.9 kuruldu; panelden pod öldürme ve ağ ayrımı (komşu / tam), Docker ile node dondurma verilebiliyor. 1'er koşu: tam ayrımda split-brain ve 4061 kayıp yazma; smartShutdownTimeout 0 ile split-brain yazması 0, kayıp 589; senkron replikasyonla kayıp 0 (2×2 karşılaştırma); node dondurmada kayıp 0, yazma 60 s askıda. Kalan: 10'ar tekrar.", status: "partial" },
     { n: "2", title: "Percona Operator for PostgreSQL", detail: "Aynı deneyler ikinci operatörle (Patroni). Yeni hedef adaptörü: targets/percona.py.", status: "next" },
     { n: "3", title: "Elle yönetim", detail: "Resmî postgres imajıyla StatefulSet + elle failover betiği + insan tepki süresi.", status: "todo" },
     { n: "5", title: "Yedekleme ve geri yükleme", detail: "Kümede nesne depolama, yedek/PITR, geri dönüş süresi ve veri doğruluğu.", status: "todo" },
@@ -439,7 +452,7 @@ export const GUIDE = {
     { item: "Hata alan istek sayısı", status: "done", note: "Ölçülüyor" },
     { item: "İç mimari analizi, akış diyagramları", status: "partial", note: "Lease ve smart shutdown bulguları var; diyagram yok" },
     { item: "Gecikme değerleri", status: "partial", note: "Her yazmanın süresi kaydediliyor; p99 henüz hesaplanmıyor" },
-    { item: "Arızalar Chaos Mesh ile: pod öldürme, düğüm kapatma, ağ ayrımı", status: "partial", note: "Pod öldürme ve ağ ayrımı Chaos Mesh ile yapıldı; düğüm kapatma kaldı (Docker ile)" },
+    { item: "Arızalar Chaos Mesh ile: pod öldürme, düğüm kapatma, ağ ayrımı", status: "done", note: "Pod öldürme ve ağ ayrımı Chaos Mesh ile; düğüm arızası Docker ile (Chaos Mesh'in Kubernetes modunda yok). Hepsi 1'er koşu" },
     { item: "Percona Operator for PostgreSQL", status: "next", note: "Sırada" },
     { item: "Operatörsüz elle yönetimle kıyas", status: "todo", note: "" },
     { item: "Yedekleme ve geri yükleme; küçük sürüm yükseltme", status: "todo", note: "Şimdilik yalnız failover" },

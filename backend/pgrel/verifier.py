@@ -34,8 +34,17 @@ def compute_metrics(attempts: list[Attempt], in_table: set[int], t0: float) -> d
     else:
         last_success = before[-1].end if before else None
 
+    # Longest time without any commit completing, from the last commit before T0 onwards.
+    # Catches both failing writes and writes that hang (e.g. a frozen node never answers).
+    commits = sorted(a.end for a in attempts if a.success)
+    start = max((c for c in commits if c <= t0), default=None)
+    tail = [c for c in commits if start is not None and c >= start]
+    max_gap = max((b - a for a, b in zip(tail, tail[1:])), default=None)
+
     return {
         "attempt_count": len(attempts),
+        "max_commit_gap_s": round(max_gap, 3) if max_gap is not None else None,
+        "longest_attempt_s": round(max((a.end - a.start for a in attempts if a.end > t0), default=0.0), 3),
         "confirmed_writes": len(confirmed),
         "failed_writes": len(failed_after),
         "first_error_s": round(first_error.start - t0, 3) if first_error else None,

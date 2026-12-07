@@ -6,6 +6,13 @@ chaosDaemon:
   socketPath: /run/containerd/containerd.sock
 controllerManager:
   replicaCount: 1        # default 3; one is enough locally and saves memory
+  # Run the controller on the control-plane node, away from the PostgreSQL workers, so that
+  # a node fault on a worker never takes the fault injector down with it.
+  nodeSelector:
+    node-role.kubernetes.io/control-plane: ""
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      effect: NoSchedule
 dashboard:
   create: false          # our own panel injects faults; Chaos Mesh's dashboard is not needed
 dnsServer:

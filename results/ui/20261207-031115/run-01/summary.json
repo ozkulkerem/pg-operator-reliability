@@ -20,5 +20,10 @@
   "ambiguous_writes": 0,
   "error_types": {
     "OperationalError": 21
-  }
+  },
+  "max_commit_gap_s": 19.649,
+  "longest_attempt_s": 1.035,
+  "lost_before_switch": 0,
+  "split_brain_writes": 0,
+  "split_brain_window_s": 0.0
 }

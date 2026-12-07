@@ -6,12 +6,12 @@ from pathlib import Path
 from .interpretation import interpret
 
 SUMMARY_FIELDS = ["run", "timestamp", "fault", "old_primary", "new_primary", "first_error_s", "rto_write_s",
-                  "outage_window_s", "target_selected_s", "primary_switched_s", "fault_healed_s",
+                  "outage_window_s", "max_commit_gap_s", "longest_attempt_s", "target_selected_s", "primary_switched_s", "fault_healed_s",
                   "full_recovery_s", "confirmed_writes", "failed_writes",
                   "rpo_lost_count", "rpo_lost_span_s", "lost_before_switch", "split_brain_writes",
                   "split_brain_window_s", "metrics_max_primaries", "ambiguous_writes"]
-MEDIAN_FIELDS = ["rto_write_s", "outage_window_s", "primary_switched_s", "full_recovery_s",
-                 "rpo_lost_count"]
+MEDIAN_FIELDS = ["rto_write_s", "outage_window_s", "max_commit_gap_s", "primary_switched_s",
+                 "full_recovery_s", "rpo_lost_count"]
 
 
 def medians(runs: list[dict]) -> dict:
@@ -38,14 +38,14 @@ def write_summary(exp_dir: Path, runs: list[dict], meta: dict) -> None:
         f"- Ayarlar: {meta.get('settings')}",
         "- Bu dosya otomatik üretildi. Süreler saniye; T0 = arıza komutunun verildiği an.",
         "",
-        "| Koşu | Eski → yeni primary | İlk hata | RTO (yazma) | Kesinti penceresi | Aday seçildi "
+        "| Koşu | Eski → yeni primary | İlk hata | RTO (yazma) | Kesinti penceresi | En uzun commit boşluğu | Aday seçildi "
         "| Primary değişti | Tam toparlanma | Onaylı | Hatalı | RPO kayıp | Çift primary yazması | Belirsiz |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in runs:
         lines.append(
             f"| {r['run']} | {r['old_primary']} → {r['new_primary']} | {r['first_error_s']} | "
-            f"**{r['rto_write_s']}** | {r['outage_window_s']} | {r.get('target_selected_s')} | "
+            f"**{r['rto_write_s']}** | {r['outage_window_s']} | {r.get('max_commit_gap_s')} | {r.get('target_selected_s')} | "
             f"{r['primary_switched_s']} | {r['full_recovery_s']} | {r['confirmed_writes']} | "
             f"{r['failed_writes']} | **{r['rpo_lost_count']}** | {r.get('split_brain_writes', 0)} | {r['ambiguous_writes']} |")
     lines += ["", "**Medyan (en az, en çok):**"]

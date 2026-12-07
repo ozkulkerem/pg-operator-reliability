@@ -117,7 +117,7 @@ def options():
 class StartRequest(BaseModel):
     target: Literal["cnpg"] = "cnpg"
     fault: Literal["primary-pod-kill", "primary-pod-delete-graceful", "chaos-pod-kill",
-                   "chaos-partition-peers", "chaos-partition-full"] = "primary-pod-kill"
+                   "chaos-partition-peers", "chaos-partition-full", "node-freeze"] = "primary-pod-kill"
     repetitions: int = Field(3, ge=1, le=20)
     interval_s: float = Field(0.05, ge=0.01, le=1)
     warmup_s: float = Field(10, ge=3, le=120)

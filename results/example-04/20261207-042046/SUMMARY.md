@@ -5,13 +5,14 @@
 - Ayarlar: {'smart_shutdown_timeout_s': 180, 'lease_duration_s': 15, 'lease_holder': 'pg-exp-1'}
 - Bu dosya otomatik üretildi. Süreler saniye; T0 = arıza komutunun verildiği an.
 
-| Koşu | Eski → yeni primary | İlk hata | RTO (yazma) | Kesinti penceresi | Aday seçildi | Primary değişti | Tam toparlanma | Onaylı | Hatalı | RPO kayıp | Çift primary yazması | Belirsiz |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | pg-exp-1 → pg-exp-1 | None | **0.0** | None | None | None | 45.14 | 1163 | 0 | **0** | 0 | 0 |
+| Koşu | Eski → yeni primary | İlk hata | RTO (yazma) | Kesinti penceresi | En uzun commit boşluğu | Aday seçildi | Primary değişti | Tam toparlanma | Onaylı | Hatalı | RPO kayıp | Çift primary yazması | Belirsiz |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | pg-exp-1 → pg-exp-1 | None | **0.0** | None | 0.054 | None | None | 45.14 | 1163 | 0 | **0** | 0 | 0 |
 
 **Medyan (en az, en çok):**
 - `rto_write_s`: 0.00 (0.00, 0.00)
 - `outage_window_s`: —
+- `max_commit_gap_s`: 0.05 (0.05, 0.05)
 - `primary_switched_s`: —
 - `full_recovery_s`: 45.14 (45.14, 45.14)
 - `rpo_lost_count`: 0.00 (0.00, 0.00)
