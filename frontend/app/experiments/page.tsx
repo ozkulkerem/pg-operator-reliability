@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { api, type ExperimentListItem } from "@/lib/api";
+import { api, experimentHref, type ExperimentListItem } from "@/lib/api";
 import { count, dateTime, seconds } from "@/lib/format";
 import { FAULTS, STATUS, TARGETS, UI } from "@/content/tr";
 
@@ -39,7 +39,7 @@ export default function ExperimentsPage() {
               {items.map((x) => (
                 <tr key={x.id} className="border-b border-[var(--border)] last:border-0">
                   <td className="px-4 py-2.5">
-                    <Link className="underline" href={`/experiments/${x.id}`}>{dateTime(x.started_at)}</Link>
+                    <Link className="underline" href={experimentHref(x.id)}>{dateTime(x.started_at)}</Link>
                     <div className="text-xs text-ink-2">{x.group}</div>
                   </td>
                   <td className="px-4 py-2.5">{TARGETS[x.target]?.label ?? x.target}</td>

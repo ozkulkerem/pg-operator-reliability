@@ -1,6 +1,11 @@
 // Typed client for the FastAPI backend (backend/pgrel/api/main.py).
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 
+/** Link to an experiment page (id in the query string, see app/experiments/view/page.tsx). */
+export function experimentHref(id: string): string {
+  return `/experiments/view?id=${encodeURIComponent(id)}`;
+}
+
 export type FaultKey =
   | "primary-pod-kill"
   | "primary-pod-delete-graceful"

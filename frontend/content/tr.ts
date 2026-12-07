@@ -305,7 +305,7 @@ export const UI = {
     waiting: "Veri bekleniyor…",
     source: "kaynak",
     migrated: "Bu deney eski (Türkçe adlı) sonuçlardan taşındı; canlı olay kaydı yok.",
-    noGrafanaData: "Bu deney için kayıtlı bir zaman aralığı yok (eski kümede, olay kaydı tutulmadan yapıldı). Grafana verisi gösterilemiyor; sonuçlar aşağıdaki tablodadır.",
+    noGrafanaData: "Bu deney için kayıtlı bir zaman aralığı yok. Grafana verisi gösterilemiyor; sonuçlar aşağıdaki tablodadır.",
   },
   list: {
     title: "Deneyler",

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { api, type ClusterInfo, type FaultKey } from "@/lib/api";
+import { api, experimentHref, type ClusterInfo, type FaultKey } from "@/lib/api";
 import { FAULTS, PARTITION_FAULTS, TARGETS, UI } from "@/content/tr";
 
 const T = UI.startForm;
@@ -48,7 +48,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
         fault_duration_s: faultDuration,
         smart_shutdown_timeout_s: smartShutdown === "" ? null : Number(smartShutdown),
       });
-      router.push(`/experiments/${id}`);
+      router.push(experimentHref(id));
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -125,7 +125,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
           {busy && cluster?.active_experiment && (
             <span className="text-sm">
               {T.busy}{" "}
-              <Link className="underline" href={`/experiments/${cluster.active_experiment}`}>
+              <Link className="underline" href={experimentHref(cluster.active_experiment)}>
                 {T.goToActive}
               </Link>
             </span>

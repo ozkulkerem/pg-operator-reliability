@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { api, type RunTimeline, type Tick } from "@/lib/api";
 import { useExperiment } from "@/lib/useExperiment";
@@ -28,7 +28,18 @@ function outageFrom(ticks: Tick[]): { start: number; end: number } | null {
 }
 
 export default function ExperimentView() {
-  const { id } = useParams<{ id: string }>();
+  const id = useSearchParams().get("id") ?? "";
+  if (!id) {
+    return (
+      <p className="text-ink-2">
+        Deney seçilmedi. <Link href="/experiments" className="underline">Deneyler listesine dön</Link>
+      </p>
+    );
+  }
+  return <ExperimentBody key={id} id={id} />;
+}
+
+function ExperimentBody({ id }: { id: string }) {
   const x = useExperiment(id);
   const [selectedRun, setSelectedRun] = useState<number | null>(null);
   const [loaded, setLoaded] = useState<{ key: string; data: RunTimeline } | null>(null);
@@ -56,6 +67,17 @@ export default function ExperimentView() {
 
   const d = x.detail;
   const cfg = d.meta.config;
+  // Experiments run from the CLI have no event log: derive the Grafana range from the runs'
+  // fault times (T0 wall clock) and their recovery times.
+  const runTimes = d.runs
+    .map((r) => ({ t0: Date.parse(r.timestamp), end: (r.full_recovery_s ?? 0) + (cfg.post_fault_s ?? 5) }))
+    .filter((r) => !Number.isNaN(r.t0));
+  const runRange = runTimes.length
+    ? {
+        from: Math.min(...runTimes.map((r) => r.t0)) - ((cfg.warmup_s ?? 10) + 5) * 1000,
+        to: Math.max(...runTimes.map((r) => r.t0 + r.end * 1000)) + 10000,
+      }
+    : null;
   const status = x.live ? "running" : d.status;
   const runsDone = d.runs.length;
   const fault = FAULTS[cfg.fault];
@@ -140,8 +162,8 @@ export default function ExperimentView() {
         <p className="mt-1 text-xs text-ink-2">{T.grafanaHelp}</p>
         <div className="mt-3">
           <GrafanaPanels grafanaUrl={GRAFANA_URL} live={x.live}
-            from={x.firstEventTs ? x.firstEventTs * 1000 - 5000 : null}
-            to={x.lastEventTs ? x.lastEventTs * 1000 + 5000 : null} />
+            from={x.firstEventTs ? x.firstEventTs * 1000 - 5000 : runRange?.from ?? null}
+            to={x.lastEventTs ? x.lastEventTs * 1000 + 5000 : runRange?.to ?? null} />
         </div>
       </section>
 
