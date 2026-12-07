@@ -1,0 +1,23 @@
+# Experiment cluster: 1 control plane + 3 worker nodes.
+# 3 workers so that each PostgreSQL instance lands on its own node.
+# Node image pinned to the default of kind v0.33.0 (see docs/IMPLEMENTATION-PLAN.md, section 6).
+# Host ports (all bound to 127.0.0.1):
+#   15432 -> 30432  PostgreSQL primary (NodePort, managed by CNPG)
+#   13000 -> 30300  Grafana
+#   19090 -> 30090  Prometheus
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: pgrel
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+    extraPortMappings:
+      - { containerPort: 30432, hostPort: 15432, listenAddress: "127.0.0.1", protocol: TCP }
+      - { containerPort: 30300, hostPort: 13000, listenAddress: "127.0.0.1", protocol: TCP }
+      - { containerPort: 30090, hostPort: 19090, listenAddress: "127.0.0.1", protocol: TCP }
+  - role: worker
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+  - role: worker
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+  - role: worker
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
