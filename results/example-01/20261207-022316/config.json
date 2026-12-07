@@ -1,0 +1,25 @@
+{
+  "config": {
+    "target": "cnpg",
+    "fault": "primary-pod-kill",
+    "repetitions": 3,
+    "interval_s": 0.05,
+    "warmup_s": 10,
+    "post_fault_s": 5,
+    "rest_s": 20,
+    "watch_timeout_s": 300,
+    "group": "example-01",
+    "extra": {}
+  },
+  "started_at": "2026-12-07T02:23:16+03:00",
+  "versions": {
+    "operator_image": "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
+    "postgres_image": "ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie"
+  },
+  "settings": {
+    "lease_duration_s": 15,
+    "smart_shutdown_timeout_s": null,
+    "lease_holder": null
+  },
+  "migrated_from": "sonuclar/ornek-01/20261207-022316"
+}

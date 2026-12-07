@@ -1,0 +1,24 @@
+{
+  "run": 1,
+  "timestamp": "2026-12-07T03:11:21.424+03:00",
+  "target": "cnpg",
+  "fault": "primary-pod-kill",
+  "old_primary": "pg-exp-1",
+  "new_primary": "pg-exp-2",
+  "target_selected_s": 2.973,
+  "primary_switched_s": 20.008,
+  "full_recovery_s": 31.537,
+  "attempt_count": 421,
+  "confirmed_writes": 400,
+  "failed_writes": 21,
+  "first_error_s": 2.142,
+  "rto_write_s": 21.745,
+  "outage_window_s": 19.649,
+  "rpo_lost_count": 0,
+  "rpo_lost_span_s": 0.0,
+  "lost_ids": [],
+  "ambiguous_writes": 0,
+  "error_types": {
+    "OperationalError": 21
+  }
+}

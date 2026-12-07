@@ -1,0 +1,9 @@
+t_s,event,detail
+0.0,fault_injected,pg-exp-2
+0.118,fault_command_returned,
+0.218,status,primary=pg-exp-2 target=pg-exp-2 ready=3/3 phase=Cluster in healthy state
+0.607,status,primary=pg-exp-2 target=pending ready=2/3 phase=Failing over
+2.958,status,primary=pg-exp-2 target=pg-exp-3 ready=2/3 phase=Failing over
+19.649,status,primary=pg-exp-3 target=pg-exp-3 ready=2/3 phase=Failing over
+20.041,status,primary=pg-exp-3 target=pg-exp-3 ready=2/3 phase=Waiting for the instances to become active
+30.665,status,primary=pg-exp-3 target=pg-exp-3 ready=3/3 phase=Cluster in healthy state

@@ -1,0 +1,4 @@
+run,timestamp,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,target_selected_s,primary_switched_s,full_recovery_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,ambiguous_writes
+1,2026-12-07T02:23:27.115+03:00,pgdeney-2,pgdeney-1,2.099,21.622,19.568,2.905,19.898,30.761,525,19,0,0.0,0
+2,2026-12-07T02:24:33.392+03:00,pgdeney-1,pgdeney-2,2.099,21.618,19.564,2.92,19.882,30.745,524,19,0,0.0,0
+3,2026-12-07T02:25:39.626+03:00,pgdeney-2,pgdeney-1,2.149,19.667,17.566,2.895,19.474,30.29,557,18,0,0.0,0

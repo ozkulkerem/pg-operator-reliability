@@ -1,0 +1,2 @@
+run,timestamp,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,target_selected_s,primary_switched_s,full_recovery_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,ambiguous_writes
+1,2026-12-07T03:11:21.424+03:00,pg-exp-1,pg-exp-2,2.142,21.745,19.649,2.973,20.008,31.537,400,21,0,0.0,0

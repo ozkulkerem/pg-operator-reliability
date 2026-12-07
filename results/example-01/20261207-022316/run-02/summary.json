@@ -1,0 +1,24 @@
+{
+  "run": 2,
+  "timestamp": "2026-12-07T02:24:33.392+03:00",
+  "target": "cnpg",
+  "fault": "primary-pod-kill",
+  "old_primary": "pgdeney-1",
+  "new_primary": "pgdeney-2",
+  "primary_switched_s": 19.882,
+  "full_recovery_s": 30.745,
+  "attempt_count": 543,
+  "confirmed_writes": 524,
+  "failed_writes": 19,
+  "first_error_s": 2.099,
+  "rto_write_s": 21.618,
+  "outage_window_s": 19.564,
+  "rpo_lost_count": 0,
+  "rpo_lost_span_s": 0.0,
+  "lost_ids": [],
+  "ambiguous_writes": 0,
+  "error_types": {
+    "OperationalError": 19
+  },
+  "target_selected_s": 2.92
+}

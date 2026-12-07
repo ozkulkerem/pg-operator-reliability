@@ -1,0 +1,9 @@
+t_s,event,detail
+0.0,fault_injected,pgdeney-1
+0.099,fault_command_returned,
+0.216,status,primary=pgdeney-1 target=pgdeney-1 ready=2/3 phase=Cluster in healthy state
+0.607,status,primary=pgdeney-1 target=pending ready=2/3 phase=Failing over
+181.997,status,primary=pgdeney-1 target=pgdeney-2 ready=2/3 phase=Failing over
+188.79,status,primary=pgdeney-2 target=pgdeney-2 ready=2/3 phase=Failing over
+189.589,status,primary=pgdeney-2 target=pgdeney-2 ready=2/3 phase=Waiting for the instances to become active
+200.182,status,primary=pgdeney-2 target=pgdeney-2 ready=3/3 phase=Cluster in healthy state
