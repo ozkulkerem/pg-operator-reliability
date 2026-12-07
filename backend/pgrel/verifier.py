@@ -1,0 +1,58 @@
+"""Verifier: compares the writer's attempts with the final table and computes metrics."""
+import psycopg
+
+from .writer import TABLE, Attempt
+
+
+def table_ids(conninfo: dict) -> set[int]:
+    with psycopg.connect(**conninfo, autocommit=True, connect_timeout=5,
+                         target_session_attrs="read-write") as c:
+        return {r[0] for r in c.execute(f"SELECT id FROM {TABLE}")}
+
+
+def compute_metrics(attempts: list[Attempt], in_table: set[int], t0: float) -> dict:
+    """t0: moment the fault was injected (perf_counter). All durations in seconds."""
+    confirmed = {a.id: a for a in attempts if a.success}
+    lost = sorted(i for i in confirmed if i not in in_table)
+    ambiguous = [a for a in attempts if not a.success and a.id in in_table]
+
+    before = [a for a in attempts if a.success and a.end <= t0]
+    after = [a for a in attempts if a.start >= t0]
+    first_error = next((a for a in after if not a.success), None)
+    t1 = None
+    if first_error is not None:
+        t1_attempt = next((a for a in after if a.success and a.start > first_error.start), None)
+        t1 = t1_attempt.end if t1_attempt else None
+    failed_after = [a for a in after if not a.success]
+
+    # Outage window: last successful write before the first error -> T1.
+    # (After a graceful delete the old primary may keep accepting writes for a
+    #  while, so the window starts at the real last success, not at T0.)
+    if first_error is not None:
+        earlier = [a for a in attempts if a.success and a.end <= first_error.start]
+        last_success = earlier[-1].end if earlier else None
+    else:
+        last_success = before[-1].end if before else None
+
+    return {
+        "attempt_count": len(attempts),
+        "confirmed_writes": len(confirmed),
+        "failed_writes": len(failed_after),
+        "first_error_s": round(first_error.start - t0, 3) if first_error else None,
+        "rto_write_s": round(t1 - t0, 3) if t1 is not None else (0.0 if first_error is None else None),
+        "outage_window_s": (round(t1 - last_success, 3)
+                            if t1 is not None and last_success is not None else None),
+        "rpo_lost_count": len(lost),
+        "rpo_lost_span_s": (round(confirmed[lost[-1]].end - confirmed[lost[0]].start, 3) if lost else 0.0),
+        "lost_ids": lost[:50],
+        "ambiguous_writes": len(ambiguous),
+        "error_types": _error_types(failed_after),
+    }
+
+
+def _error_types(attempts: list[Attempt]) -> dict:
+    counts: dict[str, int] = {}
+    for a in attempts:
+        kind = a.error.split(":")[0]
+        counts[kind] = counts.get(kind, 0) + 1
+    return counts

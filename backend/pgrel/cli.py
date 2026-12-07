@@ -1,0 +1,48 @@
+"""Command line interface for the experiment engine.
+
+Example (from backend/):
+    python -m pgrel.cli --target cnpg --fault primary-pod-kill --repetitions 3 --group example-01
+"""
+import argparse
+import sys
+from datetime import datetime
+
+from .experiment import FAULTS, TARGETS, ExperimentConfig, run_experiment
+from .paths import RESULTS_DIR
+
+
+def print_event(kind, **p):
+    now = f"{datetime.now():%H:%M:%S}"
+    if kind == "stage":
+        print(f"[{now}] run {p['run']}: {p['stage']}", flush=True)
+    elif kind == "milestone":
+        print(f"[{now}]   {p['name']} at {p['t_s']} s ({p['detail']})", flush=True)
+    elif kind == "run_result":
+        r = p["result"]
+        print(f"[{now}]   RTO(write)={r['rto_write_s']} s  T2={r['full_recovery_s']} s  "
+              f"RPO lost={r['rpo_lost_count']}  {r['old_primary']}->{r['new_primary']}", flush=True)
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(description="PostgreSQL operator reliability experiment")
+    p.add_argument("--target", choices=TARGETS, default="cnpg")
+    p.add_argument("--fault", choices=FAULTS, default="primary-pod-kill")
+    p.add_argument("--repetitions", type=int, default=3)
+    p.add_argument("--group", default="cli", help="results/<group>/<timestamp>/")
+    p.add_argument("--warmup", type=float, default=10)
+    p.add_argument("--post-fault", type=float, default=5)
+    p.add_argument("--interval", type=float, default=0.05)
+    p.add_argument("--rest", type=float, default=20, help="pause between runs (s)")
+    a = p.parse_args(argv)
+
+    cfg = ExperimentConfig(target=a.target, fault=a.fault, repetitions=a.repetitions,
+                           interval_s=a.interval, warmup_s=a.warmup, post_fault_s=a.post_fault,
+                           rest_s=a.rest, group=a.group)
+    exp_dir = RESULTS_DIR / a.group / datetime.now().strftime("%Y%m%d-%H%M%S")
+    run_experiment(cfg, exp_dir, emit=print_event)
+    print(f"Results: {exp_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
