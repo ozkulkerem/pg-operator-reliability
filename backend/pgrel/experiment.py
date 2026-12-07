@@ -50,6 +50,7 @@ class ExperimentConfig:
     post_fault_s: float = 5
     rest_s: float = 20
     fault_duration_s: float = 60     # only for faults that heal by themselves (partition)
+    smart_shutdown_timeout_s: int | None = None  # None = keep the cluster's value; restored afterwards
     watch_timeout_s: float = 300     # extra time allowed after the fault (duration is added)
     group: str = "ui"
     extra: dict = field(default_factory=dict)
@@ -226,10 +227,29 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
 
 def run_experiment(cfg: ExperimentConfig, exp_dir: Path, emit: Emit = _noop,
                    cancel: threading.Event | None = None, on_attempt=None) -> list[dict]:
-    from .summary import write_summary
 
     target = TARGETS[cfg.target]()
     exp_dir.mkdir(parents=True, exist_ok=True)
+    original_smart = None
+    if cfg.smart_shutdown_timeout_s is not None:
+        original_smart = target.settings().get("smart_shutdown_timeout_s")
+        if original_smart != cfg.smart_shutdown_timeout_s:
+            emit("cluster_setting", name="smartShutdownTimeout", value=cfg.smart_shutdown_timeout_s,
+                 previous=original_smart)
+            target.set_smart_shutdown_timeout(cfg.smart_shutdown_timeout_s)
+        else:
+            original_smart = None
+    try:
+        return _run_all(target, cfg, exp_dir, emit, cancel, on_attempt)
+    finally:
+        if original_smart is not None:
+            target.set_smart_shutdown_timeout(original_smart)
+            emit("cluster_setting", name="smartShutdownTimeout", value=original_smart, restored=True)
+
+
+def _run_all(target, cfg, exp_dir, emit, cancel, on_attempt) -> list[dict]:
+    from .summary import write_summary
+
     meta = {
         "config": asdict(cfg),
         "started_at": datetime.now().astimezone().isoformat(timespec="seconds"),

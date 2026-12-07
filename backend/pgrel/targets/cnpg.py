@@ -73,6 +73,11 @@ class CnpgTarget:
             args += ["--grace-period=0", "--force"]
         kubectl(*args)
 
+    def set_smart_shutdown_timeout(self, seconds: int) -> None:
+        """Changes .spec.smartShutdownTimeout (seconds of smart shutdown before a fast shutdown)."""
+        kubectl("-n", self.namespace, "patch", "cluster", self.cluster, "--type", "merge",
+                "-p", f'{{"spec":{{"smartShutdownTimeout":{int(seconds)}}}}}')
+
     def operator_log(self, since_seconds: int) -> str:
         return kubectl("-n", "cnpg-system", "logs", "deployment/cnpg-controller-manager",
                        f"--since={since_seconds}s")

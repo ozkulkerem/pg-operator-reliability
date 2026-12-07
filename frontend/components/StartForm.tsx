@@ -17,6 +17,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
   const [postFault, setPostFault] = useState(5);
   const [rest, setRest] = useState(20);
   const [faultDuration, setFaultDuration] = useState(60);
+  const [smartShutdown, setSmartShutdown] = useState("");
   const isPartition = PARTITION_FAULTS.includes(fault);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,6 +46,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
         post_fault_s: postFault,
         rest_s: rest,
         fault_duration_s: faultDuration,
+        smart_shutdown_timeout_s: smartShutdown === "" ? null : Number(smartShutdown),
       });
       router.push(`/experiments/${id}`);
     } catch (err) {
@@ -103,6 +105,9 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
               <input className="input" type="number" min={10} max={600} value={faultDuration} onChange={(e) => setFaultDuration(Number(e.target.value))} />
             </Field>
           )}
+          <Field label={T.smartShutdown} help={T.smartShutdownHelp}>
+            <input className="input" type="number" min={0} max={1800} placeholder="180" value={smartShutdown} onChange={(e) => setSmartShutdown(e.target.value)} />
+          </Field>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">

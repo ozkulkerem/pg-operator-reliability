@@ -67,6 +67,25 @@ Zaman çizelgesi. T0 = 04:22:20; günlük saatleri UTC'den çevrildi:
 ### Gözlem 4 — İzleme split-brain'i göremedi
 Prometheus'a göre aynı anda en çok 1 primary vardı. Nedeni: eski primary smart shutdown'a girdiği andan (04:22:43) yeniden başlayana kadar (04:25:53) CNPG metrik toplayıcısı onu ölçemedi (`cnpg_collector_up = 0`). Smart shutdown yeni bağlantıları reddettiği için toplayıcı da bağlanamadı. **Veri kaybını yalnız uygulama tarafındaki ölçüm (yazıcı + doğrulayıcı) yakaladı.** Bu, tezin yöntem seçimi için güçlü bir gerekçe.
 
+### Gözlem 5 — `smartShutdownTimeout: 0` ile tam ayrım (dokümanın önerdiği ayar)
+**Ayar ne demek?** CNPG bir PostgreSQL'i kapatırken önce **smart shutdown** ister. PostgreSQL dokümanına göre smart shutdown'da sunucu yeni bağlantıları reddeder ama açık oturumların işlerini normal bitirmesine izin verir. `smartShutdownTimeout` bu bekleyişin en uzun süresidir (varsayılan 180 s). Süre dolunca **fast shutdown** gelir: açık işlemler iptal edilir ve süreçler hemen kapanır ([PostgreSQL 18, Shutting Down the Server](https://www.postgresql.org/docs/18/server-shutdown.html); `kubectl explain cluster.spec.smartShutdownTimeout`, 2026-12-07). Değer **0** ise beklemeden doğrudan fast shutdown yapılır. CNPG dokümanı izole primary için bunu öneriyor.
+
+Deneyde ayar yalnız bu deney için 0 yapıldı ve deney bitince 180'e geri yüklendi (`config.json` → `smart_shutdown_timeout_s: 0`). Ayarı değiştirmek pod'ları yeniden başlatmadı; önceden ayrıca kontrol edildi.
+
+| Tam ayrım, 90 s | smartShutdownTimeout 180 (varsayılan) | smartShutdownTimeout 0 |
+|---|---|---|
+| Eski primary yazma kabul etmeyi bıraktı | +203,9 s | **+29,9 s** (`Requesting fast shutdown`) |
+| Yazıcının gördüğü kesinti | 0,12 s (fark etmedi) | **78,1 s** (hata aldı) |
+| Yeni primary devrede | +73,0 s | +105,8 s |
+| Kaybolan onaylı yazma | **4061** | **589** |
+| — devir öncesi (asenkron replikasyon) | 1442 | 589 |
+| — çift primary penceresinde (split-brain) | **2619** | **0** |
+
+**Yorum (1'er koşu, kesin değil):**
+- Ayar, split-brain yazmalarını tamamen önledi. Kalan 589 kayıp, ayrım başladıktan sonra eski primary'nin henüz kapanmadığı ~30 s içinde yazılıp standby'lara ulaşmayan yazmalar; bunlar asenkron replikasyonun bedeli.
+- **Takas açık:** 180 s'de uygulama hiç hata görmedi ama verisi *sessizce* kayboldu. 0 s'de uygulama ~78 s hata aldı ama kaybolan veri çok daha az ve "kaydedildi" denip kaybolan yazma penceresi çok daha kısa. Bu, "erişilebilirlik mi tutarlılık mı" sorusunun ölçülmüş bir örneği.
+- **Açık soru:** Bu koşuda operatör yeni adayı ancak 89. saniyede seçti (180'li koşuda 55,9 s). Neden geciktiği incelenmedi; tekrarlarla bakılmalı.
+
 ---
 
 ## 4. Ölçüm düzeneği hakkında
@@ -79,7 +98,7 @@ Prometheus'a göre aynı anda en çok 1 primary vardı. Nedeni: eski primary sma
 | Tam ayrımda operatörün adayı neden 55,9. saniyede seçtiği | Açık soru: günlüklerden incelenmedi |
 
 ## 5. Sonraki adım önerileri
-1. **`smartShutdownTimeout: 0` ile tam ayrımı tekrarlamak.** Doküman bu ayarı öneriyor; bulgunun "çözüm" tarafı ölçülmüş olur.
+1. ✅ `smartShutdownTimeout: 0` ile tam ayrım yapıldı (Gözlem 5). Tekrarlarla doğrulanmalı.
 2. **Senkron replikasyonla tam ayrım:** devir öncesi kaybın (1442) kaybolup kaybolmadığını görmek için.
 3. Node kapatma (Docker ile) ve 10'ar tekrar.
 4. Percona ile aynı arızalar. Patroni'nin ayrımdaki davranışıyla karşılaştırma tezin en güçlü kısmı olabilir.

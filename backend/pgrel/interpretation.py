@@ -21,6 +21,12 @@ def _s(value: float) -> str:
     return f"{value:.1f}".replace(".", ",")
 
 
+def _setting(settings: dict, key: str, default):
+    """Value from the live cluster settings; 0 is a real value, only None means unknown."""
+    value = settings.get(key)
+    return default if value is None else value
+
+
 def _median(runs, name):
     values = [r[name] for r in runs if r.get(name) is not None]
     return statistics.median(values) if values else None
@@ -35,7 +41,7 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
     notes: list[dict] = []
 
     if fault in ("primary-pod-kill", "chaos-pod-kill"):
-        lease = settings.get("lease_duration_s") or DEFAULT_LEASE_DURATION_S
+        lease = _setting(settings, "lease_duration_s", DEFAULT_LEASE_DURATION_S)
         switched = _median(runs, "primary_switched_s")
         selected = _median(runs, "target_selected_s")
         if switched is not None and selected is not None:
@@ -53,7 +59,7 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
                 })
 
     if fault == "primary-pod-delete-graceful":
-        smart = settings.get("smart_shutdown_timeout_s") or DEFAULT_SMART_SHUTDOWN_TIMEOUT_S
+        smart = _setting(settings, "smart_shutdown_timeout_s", DEFAULT_SMART_SHUTDOWN_TIMEOUT_S)
         first_error = _median(runs, "first_error_s")
         if first_error is not None and abs(first_error - smart) <= 10:
             notes.append({
@@ -83,7 +89,7 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
             })
 
     if fault == "chaos-partition-full":
-        smart = settings.get("smart_shutdown_timeout_s") or DEFAULT_SMART_SHUTDOWN_TIMEOUT_S
+        smart = _setting(settings, "smart_shutdown_timeout_s", DEFAULT_SMART_SHUTDOWN_TIMEOUT_S)
         sb = [r for r in runs if (r.get("split_brain_writes") or 0) > 0]
         if sb:
             window = _median(sb, "split_brain_window_s")
@@ -97,6 +103,17 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
                          f"smartShutdownTimeout ({smart} s) dolana kadar yazmaya devam edebilir. Doküman bunun yazma "
                          "penceresini daralttığını ama kapatmadığını söyler ve pencere önemliyse smartShutdownTimeout: 0 önerir."),
                 "source": FAILOVER_DOC,
+            })
+        if not sb and smart == 0:
+            notes.append({
+                "level": "info",
+                "title": "Çift primary yazması olmadı (smartShutdownTimeout: 0).",
+                "text": ("İzole primary smart shutdown beklemeden fast shutdown ile kapatıldı: açık bağlantılar hemen kesildi, "
+                         "yeni primary devredeyken eski primary yazma kabul etmedi. Bedeli: yazıcı, yeni primary devreye "
+                         "girene kadar hata aldı (kesinti penceresi "
+                         + ", ".join(f"koşu {r['run']}: {_s(r['outage_window_s'])} s" for r in runs if r.get("outage_window_s") is not None)
+                         + ")."),
+                "source": INSTANCE_MANAGER_DOC,
             })
         before = [r for r in runs if (r.get("lost_before_switch") or 0) > 0]
         if before:
