@@ -106,6 +106,48 @@ export const STAGES: Record<string, { label: string; description: string }> = {
 };
 export const STAGE_ORDER = ["preflight", "prepare_table", "warmup", "inject_fault", "failover_watch", "post_fault_writes", "verify", "save"];
 
+// "Neyi nasıl ölçüyoruz?" diagram on the start form (components/MeasurementDiagram.tsx).
+export const MEASUREMENT = {
+  title: "Neyi nasıl ölçüyoruz?",
+  intro:
+    "Her koşuda dört parça birlikte çalışır. Yazıcı, gözlemci ve arıza anı (T0) aynı bilgisayarın saatini kullanır; bu yüzden süreler birbiriyle doğrudan karşılaştırılabilir.",
+  actors: [
+    { n: "1", name: "Yazıcı", does: "Her 50 ms'de numaralı bir satır yazar (1, 2, 3…). Bağlantı sabit adrese (NodePort 15432) gider; operatör bu adresi o anki primary'ye yönlendirir.", output: "attempts.csv: her denemenin başlangıcı, bitişi, başarılı/hatalı" },
+    { n: "2", name: "Arıza", does: "Isınmadan sonra seçilen arızayı o anki primary'ye verir. Bu an T0'dır.", output: "events.csv: fault_injected, fault_healed" },
+    { n: "3", name: "Gözlemci", does: "~0,3 s'de bir kümeye sorar: primary kim, aday kim, kaç sunucu hazır? Değişiklikleri zamanıyla yazar.", output: "events.csv + operator.log" },
+    { n: "4", name: "Doğrulayıcı", does: "Koşu bitince tabloyu okur; yazıcının \"onaylandı\" dediği numaralarla karşılaştırır.", output: "summary.json: bütün ölçütler" },
+  ],
+  selectedFault: "Seçili arıza",
+  timelineTitle: "Bir koşunun zaman çizelgesi (ölçeksiz şema)",
+  lanes: { writer: "Yazıcı", observer: "Gözlemci" },
+  marks: {
+    warmup: "ısınma",
+    t0: "T0 arıza",
+    firstError: "ilk hata",
+    selected: "aday seçildi",
+    switched: "yeni primary",
+    t1: "T1 yazma döndü",
+    t2: "T2 hepsi hazır",
+    allReady: "3/3 hazır",
+  },
+  spans: {
+    gap: "En uzun commit boşluğu",
+    rto: "RTO (yazma) = T1 − T0",
+    recovery: "Tam toparlanma = T2 − T0",
+  },
+  legend: { ok: "başarılı yazma", fail: "hatalı ya da asılı yazma" },
+  timelineNote:
+    "Kırmızı bölge her arızada farklı görünür: pod öldürmede yazmalar hata verir; node dondurmada hata vermeden asılı kalır (RTO bunu göremez, en uzun commit boşluğu görür); tam ağ ayrımında eski primary bir süre yazmayı kabul etmeye devam edebilir (boşluk küçük kalır ama yazmalar sonra kaybolabilir).",
+  verifyTitle: "Koşu bitince doğrulama",
+  verify: [
+    { name: "Kaybolan onaylı yazma (RPO)", how: "\"Onaylandı\" denen ama tabloda olmayan numaralar. Asıl veri kaybı." },
+    { name: "Çift primary yazması", how: "Yeni primary devreye girdikten sonra eski primary'nin onayladığı yazmalar (split-brain kanıtı)." },
+    { name: "Belirsiz yazma", how: "Hata aldığı hâlde tabloda olan yazma: bağlantı commit anında koptu, istemci sonucu bilemedi." },
+  ],
+  limits:
+    "Çözünürlük: yazmalar 50 ms, küme durumu ~0,3 s; 1 s'den küçük farklar anlamlı değildir. Ortam tek bilgisayarda Kind: sayılar operatörleri aynı koşullarda karşılaştırmak içindir. Ayrıntı: Amaç ve yöntem sayfası.",
+};
+
 export const MILESTONES: Record<string, string> = {
   target_primary_selected: "Operatör yeni primary adayını seçti",
   primary_switched: "Yeni primary devrede",

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { api, experimentHref, type ClusterInfo, type FaultKey } from "@/lib/api";
 import { FAULTS, PARTITION_FAULTS, TARGETS, UI } from "@/content/tr";
+import MeasurementDiagram from "@/components/MeasurementDiagram";
 
 const T = UI.startForm;
 
@@ -68,6 +69,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
   return (
     <section className="card">
       <h2 className="text-base font-semibold">{T.title}</h2>
+      <MeasurementDiagram fault={fault} />
       <form onSubmit={submit} className="mt-4 space-y-5">
         <Field label={T.target} help={TARGETS[target]?.description}>
           <select className="input" value={target} onChange={(e) => setChosenTarget(e.target.value)} disabled={switching}>
