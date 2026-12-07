@@ -9,13 +9,15 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | pg-exp-1 → pg-exp-1 | None | **0.0** | None | 0.054 | None | None | 45.14 | 1163 | 0 | **0** | 0 | 0 |
 
-**Medyan (en az, en çok):**
-- `rto_write_s`: 0.00 (0.00, 0.00)
+**İstatistik** (n · ortalama ± standart sapma · %95 güven aralığı · medyan · en az–en çok):
+- `rto_write_s`: n=1 · 0.00 · 0.00 · 0.00–0.00
 - `outage_window_s`: —
-- `max_commit_gap_s`: 0.05 (0.05, 0.05)
+- `max_commit_gap_s`: n=1 · 0.05 · 0.05 · 0.05–0.05
 - `primary_switched_s`: —
-- `full_recovery_s`: 45.14 (45.14, 45.14)
-- `rpo_lost_count`: 0.00 (0.00, 0.00)
+- `full_recovery_s`: n=1 · 45.14 · 45.14 · 45.14–45.14
+- `rpo_lost_count`: n=1 · 0.00 · 0.00 · 0.00–0.00
+- `split_brain_writes`: n=1 · 0.00 · 0.00 · 0.00–0.00
+- `longest_attempt_s`: n=1 · 0.01 · 0.01 · 0.01–0.01
 
 ## Otomatik ön yorum
 

@@ -9,13 +9,15 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | pg-exp-instance1-pj68-0 → pg-exp-instance1-z79l-0 | 0.649 | **3.045** | 2.443 | 2.443 | 2.299 | 2.299 | 8.097 | 376 | 27 | **0** | 0 | 0 |
 
-**Medyan (en az, en çok):**
-- `rto_write_s`: 3.04 (3.04, 3.04)
-- `outage_window_s`: 2.44 (2.44, 2.44)
-- `max_commit_gap_s`: 2.44 (2.44, 2.44)
-- `primary_switched_s`: 2.30 (2.30, 2.30)
-- `full_recovery_s`: 8.10 (8.10, 8.10)
-- `rpo_lost_count`: 0.00 (0.00, 0.00)
+**İstatistik** (n · ortalama ± standart sapma · %95 güven aralığı · medyan · en az–en çok):
+- `rto_write_s`: n=1 · 3.04 · 3.04 · 3.04–3.04
+- `outage_window_s`: n=1 · 2.44 · 2.44 · 2.44–2.44
+- `max_commit_gap_s`: n=1 · 2.44 · 2.44 · 2.44–2.44
+- `primary_switched_s`: n=1 · 2.30 · 2.30 · 2.30–2.30
+- `full_recovery_s`: n=1 · 8.10 · 8.10 · 8.10–8.10
+- `rpo_lost_count`: n=1 · 0.00 · 0.00 · 0.00–0.00
+- `split_brain_writes`: n=1 · 0.00 · 0.00 · 0.00–0.00
+- `longest_attempt_s`: n=1 · 1.05 · 1.05 · 1.05–1.05
 
 ## Otomatik ön yorum
 

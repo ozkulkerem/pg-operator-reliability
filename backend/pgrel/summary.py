@@ -1,9 +1,9 @@
 """Writes the experiment-level summary files: summary.csv and SUMMARY.md."""
 import csv
-import statistics
 from pathlib import Path
 
 from .interpretation import interpret
+from .stats import describe
 
 SUMMARY_FIELDS = ["run", "timestamp", "fault", "old_primary", "new_primary", "first_error_s", "rto_write_s",
                   "outage_window_s", "max_commit_gap_s", "longest_attempt_s", "target_selected_s", "primary_switched_s", "fault_healed_s",
@@ -11,16 +11,12 @@ SUMMARY_FIELDS = ["run", "timestamp", "fault", "old_primary", "new_primary", "fi
                   "rpo_lost_count", "rpo_lost_span_s", "lost_before_switch", "split_brain_writes",
                   "split_brain_window_s", "metrics_max_primaries", "ambiguous_writes"]
 MEDIAN_FIELDS = ["rto_write_s", "outage_window_s", "max_commit_gap_s", "primary_switched_s",
-                 "full_recovery_s", "rpo_lost_count"]
+                 "full_recovery_s", "rpo_lost_count", "split_brain_writes", "longest_attempt_s"]
 
 
 def medians(runs: list[dict]) -> dict:
-    out = {}
-    for name in MEDIAN_FIELDS:
-        values = [r[name] for r in runs if r.get(name) is not None]
-        out[name] = ({"median": statistics.median(values), "min": min(values), "max": max(values)}
-                     if values else None)
-    return out
+    """Per metric: n, mean, sd, 95% CI, median, min, max (see stats.describe)."""
+    return {name: describe([r.get(name) for r in runs]) for name in MEDIAN_FIELDS}
 
 
 def write_summary(exp_dir: Path, runs: list[dict], meta: dict) -> None:
@@ -48,9 +44,14 @@ def write_summary(exp_dir: Path, runs: list[dict], meta: dict) -> None:
             f"**{r['rto_write_s']}** | {r['outage_window_s']} | {r.get('max_commit_gap_s')} | {r.get('target_selected_s')} | "
             f"{r['primary_switched_s']} | {r['full_recovery_s']} | {r['confirmed_writes']} | "
             f"{r['failed_writes']} | **{r['rpo_lost_count']}** | {r.get('split_brain_writes', 0)} | {r['ambiguous_writes']} |")
-    lines += ["", "**Medyan (en az, en çok):**"]
+    lines += ["", "**İstatistik** (n · ortalama ± standart sapma · %95 güven aralığı · medyan · en az–en çok):"]
     for name, m in medians(runs).items():
-        lines.append(f"- `{name}`: " + (f"{m['median']:.2f} ({m['min']:.2f}, {m['max']:.2f})" if m else "—"))
+        if not m:
+            lines.append(f"- `{name}`: —")
+            continue
+        spread = (f" ± {m['sd']:.2f} · [{m['ci95_low']:.2f}, {m['ci95_high']:.2f}]" if m["sd"] is not None else "")
+        lines.append(f"- `{name}`: n={m['n']} · {m['mean']:.2f}{spread} · {m['median']:.2f} · "
+                     f"{m['min']:.2f}–{m['max']:.2f}")
     lines += ["", "## Otomatik ön yorum", ""]
     for note in interpret(runs, meta):
         source = f" ([kaynak]({note['source']}))" if note.get("source") else ""
