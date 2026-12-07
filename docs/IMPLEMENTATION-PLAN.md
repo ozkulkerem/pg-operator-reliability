@@ -1,0 +1,140 @@
+# Uygulama Planı — Büyük Resim
+
+> Oluşturma: **2026-12-07** · Sahibi: Kerem · Hazırlayan: Claude (bu dosyadaki tasarım kararları **öneridir**; olgular kaynak linki ve kontrol tarihiyle verilmiştir)
+> Tez: *PostgreSQL Kubernetes Operatörleri ile Otomatik Yedekleme, Yük Devretme ve Sürüm Yükseltme İşlemlerinin Güvenilirlik Analizi* (başlık hoca onayında)
+> Tezin yöntemi ve senaryo matrisi: `D:\Thesis\10-GECIS-PostgreSQL-Operator-Yasam-Dongusu\03-Ne-Neden-Nasil.md`
+
+> **Not (2026-12-07):** Depodaki adlar İngilizceye çevrildi (ör. `olcum/` → `backend/pgrel/`, `sonuclar/` → `results/`, `kurulum/` + `hedefler/` → `deploy/`, küme `pgtez`/`pgdeney` → `pgrel`/`pg-exp`). Bu dosyadaki eski adlar o tarihteki hâli anlatır; güncel yapı için `README.md`.
+
+---
+
+## 1. Tek cümlede
+Tek komutla çalışan bir **deney makinesi** kuruyoruz: *"Şu yönetim şeklinde, şu işlemi yaparken, şu arızayı çıkar, N kez tekrarla, RTO ve RPO'yu ölç, CSV'ye yaz."* Panel, grafikler ve tez tabloları bu makinenin çıktısını kullanır.
+
+**Benzetme:** Bir test pisti kuruyoruz. Arabalar (CNPG, Percona, elle yönetim) değişir, engeller (pod öldürme, node kapatma, ağ kesme) değişir, ama kronometre ve kamera (ölçüm katmanı) hep aynıdır. Böylece arabaları adil karşılaştırabiliriz.
+
+---
+
+## 2. Büyük resim (bileşenler)
+
+```
+                    ┌────────────────────────────┐
+                    │  PANEL (Örnek 7)           │  düğmeler + gömülü Grafana
+                    │  "Deneyi başlat" → CLI'yi  │  (panel ölçmez, CLI'yi çağırır)
+                    │  çağırır                   │
+                    └─────────────┬──────────────┘
+                                  │
+                    ┌─────────────▼──────────────┐
+                    │  DENEY CLI  (olcum/deney)  │  deney = hedef × işlem × arıza × tekrar
+                    └──┬──────────┬───────────┬──┘
+          ┌────────────┘          │           └──────────────┐
+┌─────────▼────────┐   ┌──────────▼─────────┐   ┌────────────▼──────────┐
+│ HEDEF ADAPTÖRÜ   │   │ ARIZA              │   │ ÖLÇÜM                 │
+│ cnpg / percona / │   │ kubectl (Örnek 1)  │   │ yazıcı: her yazma     │
+│ elle             │   │ Chaos Mesh (Örn.4) │   │  benzersiz no + zaman │
+│ - primary kim?   │   │ pod öldür, node    │   │ durum izleyici: T2    │
+│ - küme sağlıklı? │   │ kapat, ağ kes ...  │   │ doğrulayıcı: RPO      │
+│ - işlem başlat   │   └──────────┬─────────┘   └────────────┬──────────┘
+└─────────┬────────┘              │                          │
+          └──────────┬────────────┘                          │
+          ┌──────────▼────────────────────────┐              │
+          │ KIND KÜMESİ (lokal, 1 CP + 3 W)   │◄─────────────┘ NodePort ile
+          │ PostgreSQL: 1 primary + 2 standby │   (port-forward değil)
+          └───────────────────────────────────┘
+                                  │
+                    ┌─────────────▼──────────────┐
+                    │ sonuclar/  (CSV + JSON)    │──► analiz/ (tablo, grafik) ──► TEZ
+                    └────────────────────────────┘──► Grafana (Örnek 7)
+```
+
+**Neden böyle? (öneri)**
+- **Hedef adaptörü:** Üç yönetim şeklinin "primary kim, küme sağlıklı mı" sorusuna cevabı farklı (CNPG: `Cluster` durumu; Percona: CR + Patroni; elle: `pg_stat_replication`). Bu farkı tek bir dosyada saklarsak ölçüm kodu üçü için aynı kalır. Adil karşılaştırmanın temeli bu.
+- **Arıza ayrı:** Örnek 1'de arıza basit `kubectl` komutu. Örnek 4'te Chaos Mesh gelir. Ölçüm kodu değişmez.
+- **Panel ince:** Panel yalnız CLI'yi çağırır. Sayılar her zaman aynı yerden (CSV) gelir; panelin hatası ölçümü bozamaz.
+
+---
+
+## 3. Ölçüm tasarımı (bütün örneklerde aynı)
+
+| Ad | Tanım | Nasıl ölçülür |
+|---|---|---|
+| **T0** | Arızanın verildiği an | Arıza komutu çalışmadan hemen önce (bilgisayar saati) |
+| **T1** | Arızadan sonra ilk başarılı yazma | Yazıcı kaydından |
+| **RTO (yazma)** | T1 − T0 | |
+| **Kesinti penceresi** | Arızadan önceki son başarılı yazma ile T1 arası | Yazıcı kaydından |
+| **T2** | Küme tamamen sağlıklı (3 sunucu hazır) | Durum izleyici (hedef adaptörü sorar) |
+| **Tam toparlanma** | T2 − T0 | |
+| **RPO (adet)** | Onaylanmış (`COMMIT` başarılı dönmüş) ama tabloda bulunmayan kayıt sayısı | Doğrulayıcı, deney sonunda |
+| **RPO (süre)** | Kaybolan onaylı kayıtların kapsadığı zaman aralığı | Doğrulayıcı |
+| **Hatalı istek** | Arıza süresince hata alan yazma denemesi sayısı | Yazıcı kaydından |
+| **Belirsiz yazma** | Hata döndüğü hâlde tabloda bulunan kayıt (bağlantı commit sırasında koptu) | Doğrulayıcı (bilgi amaçlı) |
+
+**Kritik tasarım kararı — yazıcı nerede çalışıyor? (öneri, Örnek 1'de denenecek)**
+Yazıcı **bilgisayarda** çalışır ve kümeye **NodePort** üzerinden bağlanır.
+- `kubectl port-forward` kullanılmaz: port-forward tek bir pod'a bağlanır, primary değişince kopar. O zaman failover'ı değil port-forward'ı ölçmüş oluruz.
+- Bilgisayarda çalışınca T0 (arıza komutu) ve T1 (yazıcı) **aynı saatten** okunur. Yazıcı küme içinde olsaydı iki farklı saat (Windows ve Docker sanal makinesi) karşılaştırılacaktı.
+- NodePort servisini CNPG'nin kendi özelliğiyle (`managed.services.additional`, `selectorType: rw`) tanımlıyoruz. Servisin seçicisini operatör yönetir; servis her zaman primary'yi gösterir, tıpkı CNPG'nin `-rw` servisi gibi ([kaynak](https://github.com/cloudnative-pg/cloudnative-pg/blob/release-1.30/docs/src/service_management.md), 2026-12-07). Trafik Kubernetes'in kendi servis yönlendirmesinden geçer.
+
+---
+
+## 4. Depo yapısı (hedef hâli)
+
+```
+pg-operator-reliability/
+├── README.md                 nasıl kurulur, nasıl çalıştırılır
+├── docs/
+│   ├── UYGULAMA-PLANI.md     bu dosya
+│   └── ornekler/             her örneğin notu ve raporu
+├── kurulum/                  kind kümesi, araç sürümleri, kur/sil betikleri
+├── hedefler/
+│   ├── cnpg/                 operatör kurulumu + Cluster + NodePort   (Örnek 1)
+│   ├── percona/                                                         (Örnek 2)
+│   └── elle/                 StatefulSet + runbook betikleri            (Örnek 3)
+├── arizalar/                 Chaos Mesh tanımları                       (Örnek 4)
+├── olcum/                    Python: yazıcı, doğrulayıcı, deney CLI, hedef adaptörleri
+├── analiz/                   CSV → tablo/grafik                         (Örnek 5+)
+├── panel/                    küçük web arayüzü + Grafana                (Örnek 7)
+└── sonuclar/                 her koşunun ham verisi ve özeti (git'e girer)
+```
+Kod içi adlar ve yorumlar Türkçe; dosya adlarında Türkçe karakter yok.
+
+---
+
+## 5. Büyütme yolu: örnekler
+
+Her örnek bir öncekinin üstüne eklenir; hiçbiri baştan yazılmaz. Her örneğin sonunda **çalışan bir şey + bir sonuç dosyası** olur.
+
+| # | Örnek | Eklenen parça | Bitti sayılması için | Senaryo matrisindeki karşılığı |
+|---|---|---|---|---|
+| **1** | **CNPG + primary pod öldürme** | Kind kümesi, CNPG, yazıcı, doğrulayıcı, deney CLI, CNPG adaptörü | 3 tekrarlık RTO/RPO tablosu | Failover × pod öldürme × CNPG |
+| 2 | Percona ile aynı deney | Percona adaptörü (Patroni) | Aynı tablo Percona için; ilk karşılaştırma | × Percona |
+| 3 | Elle yönetim | Resmî `postgres` imajıyla StatefulSet, elle failover runbook betiği, insan tepki süresi parametresi | Aynı tablo elle yönetim için | × Elle |
+| 4 | Chaos Mesh | Arıza katmanı: pod öldürme → node kapatma → ağ ayrımı (split-brain testi) | Üç arıza türü × üç hedef | Failover satırlarının tamamı |
+| 5 | Yedek + geri yükleme | Kümede nesne depolama, yedek/PITR işlemi, geri yükleme doğrulaması; `analiz/` ilk grafikler | Yedekten dönüş süresi + veri doğruluğu | Yedekleme satırları |
+| 6 | Minor rolling update | İşlem katmanı: sürüm yükseltme, "yükseltme sırasında arıza" | Yükseltme süresince RTO/RPO | Rolling update satırları |
+| 7 | Panel + otomatik koşu | Panel (Grafana + küçük web arayüzü), 10 tekrarlı toplu koşu, Prometheus/Grafana | Panelden deney başlatılıyor | Hocanın panel isteği |
+| 8 | Tam deney kampanyası | Bütün matris × ≥10 tekrar, istatistik ve grafikler | Tezin "Bulgular" tabloları | Hepsi |
+| ⏩ | Zaman kalırsa | Major upgrade, operatör pod'unun ölmesi, ölçekleme | | ⏩ satırlar |
+
+---
+
+## 6. Sabitlenen sürümler (Örnek 1)
+
+| Araç | Sürüm | Kaynak (kontrol: 2026-12-07) |
+|---|---|---|
+| kind | v0.33.0 | https://github.com/kubernetes-sigs/kind/releases/tag/v0.33.0 |
+| Kubernetes (kind node imajı) | v1.37.0 (`kindest/node:v1.37.0@sha256:a1ed56cf…0ae5`) | kind v0.33.0 varsayılanı: https://github.com/kubernetes-sigs/kind/blob/v0.33.0/pkg/apis/config/defaults/image.go |
+| CloudNativePG | v1.30.2 (yayın: 2026-11-17) | https://github.com/cloudnative-pg/cloudnative-pg/releases/tag/v1.30.2 |
+| Docker Engine | 29.2.0 | `docker version` çıktısı |
+| kubectl | v1.34.1 | `kubectl version --client` çıktısı |
+| Python | 3.11.0 | `py -3.11 --version` |
+
+Sürümler tez boyunca sabit tutulur. Değişirse bu tablo ve tezdeki "Deney ortamı" bölümü birlikte güncellenir.
+
+---
+
+## 7. Açık sorular
+- Yazıcının saniyede kaç yazma yapacağı (Örnek 1'de 20/sn ile başlanıyor; ölçüm çözünürlüğü yaklaşık 50 ms). Daha sıkı mı olmalı?
+- "Pod öldürme" sert mi (`--grace-period=0 --force`; Chaos Mesh pod-kill'de de `gracePeriod` varsayılanı 0, [kaynak](https://github.com/chaos-mesh/website/blob/master/docs/simulate-pod-chaos-on-kubernetes.md), 2026-12-07) yoksa nazik mi (varsayılan silme) yapılacak? Örnek 1 sert olanla başlıyor; ikisi de senaryo olabilir.
+- CNPG'de senkron replikasyon varsayılan olarak kapalı (*"Synchronous replication is disabled by default"*, [kaynak](https://github.com/cloudnative-pg/cloudnative-pg/blob/release-1.30/docs/src/replication.md), 2026-12-07); Örnek 1 bu varsayılanla çalışıyor. Senkron replikasyon senaryosu matriste ayrı satır.
+- Docker Desktop'a ayrılan ~8 GB bellek üç hedefi **sırayla** çalıştırmaya yetiyor mu? Örnek 2'de görülecek.

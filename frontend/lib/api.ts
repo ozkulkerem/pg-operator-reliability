@@ -1,0 +1,174 @@
+// Typed client for the FastAPI backend (backend/pgrel/api/main.py).
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
+
+export type FaultKey = "primary-pod-kill" | "primary-pod-delete-graceful";
+
+export interface ClusterStatus {
+  primary: string;
+  target_primary: string;
+  ready: number;
+  desired: number;
+  phase: string;
+  healthy: boolean;
+}
+
+export interface ClusterInfo {
+  target: string;
+  cluster: string;
+  namespace: string;
+  status: ClusterStatus | null;
+  settings: { smart_shutdown_timeout_s: number | null; lease_duration_s: number | null; lease_holder: string | null } | null;
+  versions: { operator_image: string; postgres_image: string } | null;
+  error: string | null;
+  busy: boolean;
+  active_experiment: string | null;
+  links: { grafana: string; prometheus: string; dashboard_uid: string };
+}
+
+export interface ExperimentConfig {
+  target: string;
+  fault: FaultKey;
+  repetitions: number;
+  interval_s: number;
+  warmup_s: number;
+  post_fault_s: number;
+  rest_s: number;
+  group?: string;
+}
+
+export interface RunResult {
+  run: number;
+  timestamp: string;
+  target: string;
+  fault: FaultKey;
+  old_primary: string;
+  new_primary: string;
+  target_selected_s: number | null;
+  primary_switched_s: number | null;
+  full_recovery_s: number | null;
+  attempt_count: number;
+  confirmed_writes: number;
+  failed_writes: number;
+  first_error_s: number | null;
+  rto_write_s: number | null;
+  outage_window_s: number | null;
+  rpo_lost_count: number;
+  rpo_lost_span_s: number;
+  ambiguous_writes: number;
+  error_types: Record<string, number>;
+}
+
+export interface Stat {
+  median: number;
+  min: number;
+  max: number;
+}
+
+export interface Note {
+  level: "info" | "warning";
+  title: string;
+  text: string;
+  source?: string;
+}
+
+export interface ExperimentDetail {
+  id: string;
+  status: "running" | "done" | "failed" | "cancelled" | "incomplete";
+  error: string | null;
+  meta: {
+    config: ExperimentConfig;
+    started_at?: string;
+    versions?: { operator_image: string; postgres_image: string };
+    settings?: { smart_shutdown_timeout_s: number | null; lease_duration_s: number | null };
+    migrated_from?: string;
+  };
+  runs: RunResult[];
+  medians: Record<string, Stat | null>;
+  interpretation: Note[];
+  comments: { text: string; updated_at: string | null };
+  live: boolean;
+}
+
+export interface ExperimentListItem {
+  id: string;
+  group: string;
+  started_at: string | null;
+  target: string;
+  fault: FaultKey;
+  repetitions: number;
+  runs_done: number;
+  status: ExperimentDetail["status"];
+  median_rto_write_s: number | null;
+  median_outage_window_s: number | null;
+  lost_writes: number;
+}
+
+export interface StreamEvent {
+  seq: number;
+  ts: number;
+  kind: string;
+  run?: number;
+  stage?: string;
+  name?: string;
+  t_s?: number | null;
+  t_run_s?: number;
+  detail?: string;
+  status?: ClusterStatus | string;
+  result?: RunResult;
+  ok?: number;
+  fail?: number;
+  max_latency_ms?: number;
+  error?: string | null;
+  [key: string]: unknown;
+}
+
+export interface Tick {
+  t_s: number; // seconds relative to T0
+  ok: number;
+  fail: number;
+  max_latency_ms: number;
+}
+
+export interface RunTimeline {
+  ticks: Tick[];
+  events: { t_s: string; event: string; detail: string }[];
+  summary: RunResult | null;
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${API_URL}${path}`, { cache: "no-store", ...init });
+  if (!res.ok) {
+    let detail = res.statusText;
+    try {
+      detail = (await res.json()).detail ?? detail;
+    } catch {
+      /* body was not JSON */
+    }
+    throw new Error(`${res.status}: ${detail}`);
+  }
+  return res.json() as Promise<T>;
+}
+
+export const api = {
+  cluster: () => request<ClusterInfo>("/api/cluster"),
+  experiments: () => request<ExperimentListItem[]>("/api/experiments"),
+  experiment: (id: string) => request<ExperimentDetail>(`/api/experiments/${id}`),
+  savedEvents: (id: string) => request<StreamEvent[]>(`/api/experiments/${id}/events`),
+  timeline: (id: string, run: number) => request<RunTimeline>(`/api/experiments/${id}/runs/${run}/timeline`),
+  start: (cfg: Omit<ExperimentConfig, "group">) =>
+    request<{ id: string }>("/api/experiments", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(cfg),
+    }),
+  cancel: (id: string) => request<{ ok: boolean }>(`/api/experiments/${id}/cancel`, { method: "POST" }),
+  saveComment: (id: string, text: string) =>
+    request<{ text: string; updated_at: string }>(`/api/experiments/${id}/comments`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
+    }),
+  streamUrl: (id: string, after = 0) => `${API_URL}/api/experiments/${id}/stream?after=${after}`,
+  downloadUrl: (id: string, file: string) =>
+    `${API_URL}/api/experiments/${id}/download?file=${encodeURIComponent(file)}`,
+};

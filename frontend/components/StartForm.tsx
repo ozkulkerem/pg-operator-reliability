@@ -1,0 +1,130 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { api, type ClusterInfo, type FaultKey } from "@/lib/api";
+import { FAULTS, TARGETS, UI } from "@/content/tr";
+
+const T = UI.startForm;
+
+export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) {
+  const router = useRouter();
+  const [fault, setFault] = useState<FaultKey>("primary-pod-kill");
+  const [repetitions, setRepetitions] = useState(1);
+  const [intervalMs, setIntervalMs] = useState(50);
+  const [warmup, setWarmup] = useState(10);
+  const [postFault, setPostFault] = useState(5);
+  const [rest, setRest] = useState(20);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const busy = cluster?.busy ?? false;
+  // Rough estimate from Example 1 (hard kill ~31 s, graceful ~195 s until healthy) — a guide only.
+  const perRun = warmup + postFault + (fault === "primary-pod-kill" ? 35 : 200) + 10;
+  const estimateMin = Math.ceil((perRun * repetitions + rest * (repetitions - 1)) / 60);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setSubmitting(true);
+    setError(null);
+    try {
+      const { id } = await api.start({
+        target: "cnpg",
+        fault,
+        repetitions,
+        interval_s: intervalMs / 1000,
+        warmup_s: warmup,
+        post_fault_s: postFault,
+        rest_s: rest,
+      });
+      router.push(`/experiments/${id}`);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      // Next 16 keeps this page's state when navigating away (Activity), so always reset.
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <section className="card">
+      <h2 className="text-base font-semibold">{T.title}</h2>
+      <form onSubmit={submit} className="mt-4 space-y-5">
+        <Field label={T.target} help={TARGETS.cnpg.description}>
+          <select className="input" disabled value="cnpg">
+            <option value="cnpg">{TARGETS.cnpg.label}</option>
+          </select>
+        </Field>
+
+        <fieldset>
+          <legend className="text-sm font-medium">{T.fault}</legend>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            {(Object.keys(FAULTS) as FaultKey[]).map((key) => (
+              <label
+                key={key}
+                className="cursor-pointer rounded-lg border p-3 text-sm"
+                style={{ borderColor: fault === key ? "var(--accent)" : "var(--border)" }}
+              >
+                <input type="radio" name="fault" value={key} checked={fault === key} onChange={() => setFault(key)} className="mr-2" />
+                <span className="font-medium">{FAULTS[key].label}</span>
+                <span className="mt-1 block text-xs text-ink-2">{FAULTS[key].description}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Field label={T.repetitions} help={T.repetitionsHelp}>
+            <input className="input" type="number" min={1} max={20} value={repetitions} onChange={(e) => setRepetitions(Number(e.target.value))} />
+          </Field>
+          <Field label={T.interval} help={T.intervalHelp}>
+            <input className="input" type="number" min={10} max={1000} step={10} value={intervalMs} onChange={(e) => setIntervalMs(Number(e.target.value))} />
+          </Field>
+          <Field label={T.warmup} help={T.warmupHelp}>
+            <input className="input" type="number" min={3} max={120} value={warmup} onChange={(e) => setWarmup(Number(e.target.value))} />
+          </Field>
+          <Field label={T.postFault}>
+            <input className="input" type="number" min={1} max={60} value={postFault} onChange={(e) => setPostFault(Number(e.target.value))} />
+          </Field>
+          <Field label={T.rest}>
+            <input className="input" type="number" min={5} max={300} value={rest} onChange={(e) => setRest(Number(e.target.value))} />
+          </Field>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <button
+            type="submit"
+            disabled={busy || submitting || !cluster?.status}
+            className="rounded-lg px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-40"
+            style={{ background: "var(--accent)" }}
+          >
+            {submitting ? T.starting : `▶ ${T.start}`}
+          </button>
+          <span className="text-sm text-ink-2">
+            {T.estimate}: ~{estimateMin} dk
+          </span>
+          {busy && cluster?.active_experiment && (
+            <span className="text-sm">
+              {T.busy}{" "}
+              <Link className="underline" href={`/experiments/${cluster.active_experiment}`}>
+                {T.goToActive}
+              </Link>
+            </span>
+          )}
+        </div>
+        {error && <p className="text-sm text-critical">✕ {error}</p>}
+      </form>
+    </section>
+  );
+}
+
+function Field({ label, help, children }: { label: string; help?: string; children: React.ReactNode }) {
+  return (
+    <label className="block text-sm">
+      <span className="font-medium">{label}</span>
+      <div className="mt-1">{children}</div>
+      {help && <span className="mt-1 block text-xs text-ink-2">{help}</span>}
+    </label>
+  );
+}
