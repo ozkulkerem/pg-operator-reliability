@@ -1,0 +1,270 @@
+"""HTTP API for the experiment UI.
+
+Run (from backend/):  ..\\.venv\\Scripts\\python -m uvicorn pgrel.api.main:app --host 0.0.0.0 --port 8000
+(0.0.0.0 so that Prometheus inside the kind cluster can scrape /metrics via host.docker.internal.)
+"""
+import asyncio
+import csv
+import json
+import re
+from dataclasses import asdict
+from datetime import datetime
+from pathlib import Path
+from typing import Literal
+
+from fastapi import FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, Response, StreamingResponse
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
+from pydantic import BaseModel, Field
+
+from ..experiment import FAULTS, TARGETS, ExperimentConfig
+from ..interpretation import interpret
+from ..paths import RESULTS_DIR
+from ..summary import medians
+from .runner import TICK_S, experiment_dir, experiment_id, manager
+
+GRAFANA_URL = "http://127.0.0.1:13000"
+PROMETHEUS_URL = "http://127.0.0.1:19090"
+GRAFANA_DASHBOARD_UID = "pgrel-experiment"
+ID_PATTERN = re.compile(r"^[a-z0-9-]+--\d{8}-\d{6}$")
+FILE_PATTERN = re.compile(r"^(summary\.csv|SUMMARY\.md|config\.json|run-\d{2}/(attempts\.csv|events\.csv|operator\.log))$")
+
+app = FastAPI(title="pgrel experiment API")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:3000", "http://localhost:3000"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/metrics", include_in_schema=False)
+def prometheus_metrics():
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
+
+# ---------------------------------------------------------------- helpers
+def _read_json(path: Path, default=None):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def _checked_dir(exp_id: str) -> Path:
+    if not ID_PATTERN.match(exp_id):
+        raise HTTPException(400, "invalid experiment id")
+    d = experiment_dir(exp_id)
+    if not d.is_dir():
+        raise HTTPException(404, "experiment not found")
+    return d
+
+
+def _runs(d: Path) -> list[dict]:
+    return [r for r in (_read_json(p / "summary.json") for p in sorted(d.glob("run-*"))) if r]
+
+
+def _status(exp_id: str, d: Path) -> str:
+    live = manager.get(exp_id)
+    if live is not None:
+        return live.status
+    saved = _read_json(d / "status.json")
+    if saved:
+        return saved["status"]
+    meta = _read_json(d / "config.json", {})
+    planned = meta.get("config", {}).get("repetitions")
+    return "done" if planned and len(_runs(d)) >= planned else "incomplete"
+
+
+# ---------------------------------------------------------------- endpoints
+@app.get("/api/health")
+def health():
+    return {"ok": True}
+
+
+@app.get("/api/cluster")
+def cluster():
+    target = TARGETS["cnpg"]()
+    try:
+        status = target.status().to_dict()
+        settings = target.settings()
+        versions = target.versions()
+        error = None
+    except Exception as e:  # noqa: BLE001
+        status, settings, versions, error = None, None, None, str(e)[:300]
+    return {
+        "target": "cnpg", "cluster": target.cluster, "namespace": target.namespace,
+        "status": status, "settings": settings, "versions": versions, "error": error,
+        "busy": manager.busy(), "active_experiment": manager.current.id if manager.busy() else None,
+        "links": {"grafana": GRAFANA_URL, "prometheus": PROMETHEUS_URL,
+                  "dashboard_uid": GRAFANA_DASHBOARD_UID},
+    }
+
+
+@app.get("/api/options")
+def options():
+    return {"targets": list(TARGETS), "faults": list(FAULTS), "defaults": asdict(ExperimentConfig())}
+
+
+class StartRequest(BaseModel):
+    target: Literal["cnpg"] = "cnpg"
+    fault: Literal["primary-pod-kill", "primary-pod-delete-graceful"] = "primary-pod-kill"
+    repetitions: int = Field(3, ge=1, le=20)
+    interval_s: float = Field(0.05, ge=0.01, le=1)
+    warmup_s: float = Field(10, ge=3, le=120)
+    post_fault_s: float = Field(5, ge=1, le=60)
+    rest_s: float = Field(20, ge=5, le=300)
+
+
+@app.post("/api/experiments", status_code=201)
+def start(req: StartRequest):
+    cfg = ExperimentConfig(**req.model_dump(), group="ui")
+    try:
+        session = manager.start(cfg)
+    except RuntimeError as e:
+        raise HTTPException(409, str(e)) from e
+    return {"id": session.id}
+
+
+@app.get("/api/experiments")
+def list_experiments():
+    items = []
+    if RESULTS_DIR.is_dir():
+        for group in RESULTS_DIR.iterdir():
+            if not group.is_dir():
+                continue
+            for d in group.iterdir():
+                meta = _read_json(d / "config.json")
+                if not d.is_dir() or meta is None:
+                    continue
+                exp_id = experiment_id(group.name, d.name)
+                runs = _runs(d)
+                m = medians(runs)
+                items.append({
+                    "id": exp_id, "group": group.name, "started_at": meta.get("started_at"),
+                    "target": meta["config"]["target"], "fault": meta["config"]["fault"],
+                    "repetitions": meta["config"]["repetitions"], "runs_done": len(runs),
+                    "status": _status(exp_id, d),
+                    "median_rto_write_s": m["rto_write_s"]["median"] if m["rto_write_s"] else None,
+                    "median_outage_window_s": (m["outage_window_s"]["median"]
+                                               if m["outage_window_s"] else None),
+                    "lost_writes": sum(r.get("rpo_lost_count") or 0 for r in runs),
+                })
+    items.sort(key=lambda x: x["started_at"] or "", reverse=True)
+    return items
+
+
+@app.get("/api/experiments/{exp_id}")
+def get_experiment(exp_id: str):
+    live = manager.get(exp_id)
+    d = experiment_dir(exp_id) if live else _checked_dir(exp_id)
+    meta = _read_json(d / "config.json") or {"config": asdict(live.cfg) if live else {}}
+    runs = _runs(d)
+    return {
+        "id": exp_id,
+        "status": _status(exp_id, d) if d.is_dir() else "running",
+        "error": (live.error if live else (_read_json(d / "status.json", {}) or {}).get("error")),
+        "meta": meta,
+        "runs": runs,
+        "medians": medians(runs),
+        "interpretation": interpret(runs, meta) if runs else [],
+        "comments": _read_json(d / "comments.json", {"text": "", "updated_at": None}),
+        "live": live is not None and live.status == "running",
+    }
+
+
+@app.get("/api/experiments/{exp_id}/events")
+def saved_events(exp_id: str):
+    """Event log of a finished experiment (the live one is served by /stream)."""
+    live = manager.get(exp_id)
+    if live is not None:
+        return live.events
+    d = _checked_dir(exp_id)
+    path = d / "events.jsonl"
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+
+
+@app.get("/api/experiments/{exp_id}/stream")
+async def stream(exp_id: str, after: int = 0, last_event_id: str | None = Header(None)):
+    # EventSource sends Last-Event-ID when it reconnects: resume from there, not from `after`.
+    if last_event_id and last_event_id.isdigit():
+        after = max(after, int(last_event_id))
+    session = manager.get(exp_id)
+    if session is None:
+        raise HTTPException(404, "experiment is not running in this API process")
+
+    async def gen():
+        seen = after
+        while True:
+            events = await asyncio.to_thread(session.wait_events, seen, 10)
+            if not events:
+                yield ": keep-alive\n\n"
+            for e in events:
+                seen = e["seq"]
+                yield f"id: {e['seq']}\nevent: {e['kind']}\ndata: {json.dumps(e, ensure_ascii=False)}\n\n"
+            if session.status != "running" and seen >= len(session.events):
+                break
+
+    return StreamingResponse(gen(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+@app.post("/api/experiments/{exp_id}/cancel")
+def cancel(exp_id: str):
+    session = manager.get(exp_id)
+    if session is None or session.status != "running":
+        raise HTTPException(409, "experiment is not running")
+    session.cancel.set()
+    return {"ok": True}
+
+
+class Comment(BaseModel):
+    text: str = Field("", max_length=20000)
+
+
+@app.get("/api/experiments/{exp_id}/comments")
+def get_comments(exp_id: str):
+    return _read_json(_checked_dir(exp_id) / "comments.json", {"text": "", "updated_at": None})
+
+
+@app.put("/api/experiments/{exp_id}/comments")
+def put_comments(exp_id: str, body: Comment):
+    d = _checked_dir(exp_id)
+    data = {"text": body.text, "updated_at": datetime.now().astimezone().isoformat(timespec="seconds")}
+    (d / "comments.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    return data
+
+
+@app.get("/api/experiments/{exp_id}/runs/{run}/timeline")
+def run_timeline(exp_id: str, run: int):
+    """Writes per 0.25 s bucket (time relative to T0) and the cluster events of one run."""
+    d = _checked_dir(exp_id)
+    run_dir = d / f"run-{run:02d}"
+    if not (run_dir / "attempts.csv").exists():
+        raise HTTPException(404, "run not found")
+    buckets: dict[int, dict] = {}
+    with open(run_dir / "attempts.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            end = float(r["end_s"])
+            i = int(end // TICK_S)
+            b = buckets.setdefault(i, {"t_s": round(i * TICK_S, 2), "ok": 0, "fail": 0, "max_latency_ms": 0.0})
+            b["ok" if r["success"] == "1" else "fail"] += 1
+            b["max_latency_ms"] = max(b["max_latency_ms"], round((end - float(r["start_s"])) * 1000, 1))
+    with open(run_dir / "events.csv", encoding="utf-8") as f:
+        events = list(csv.DictReader(f))
+    return {"ticks": [buckets[k] for k in sorted(buckets)], "events": events,
+            "summary": _read_json(run_dir / "summary.json")}
+
+
+@app.get("/api/experiments/{exp_id}/download")
+def download(exp_id: str, file: str = "summary.csv"):
+    d = _checked_dir(exp_id)
+    if not FILE_PATTERN.match(file):
+        raise HTTPException(400, "file not allowed")
+    path = d / file
+    if not path.exists():
+        raise HTTPException(404, "file not found")
+    return FileResponse(path, filename=f"{exp_id}-{file.replace('/', '-')}")
