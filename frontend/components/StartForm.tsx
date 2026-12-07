@@ -118,10 +118,10 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
           <Field label={T.warmup} help={T.warmupHelp}>
             <input className="input" type="number" min={3} max={120} value={warmup} onChange={(e) => setWarmup(Number(e.target.value))} />
           </Field>
-          <Field label={T.postFault}>
+          <Field label={T.postFault} help={T.postFaultHelp}>
             <input className="input" type="number" min={1} max={60} value={postFault} onChange={(e) => setPostFault(Number(e.target.value))} />
           </Field>
-          <Field label={T.rest}>
+          <Field label={T.rest} help={T.restHelp}>
             <input className="input" type="number" min={5} max={300} value={rest} onChange={(e) => setRest(Number(e.target.value))} />
           </Field>
           {isPartition && (
