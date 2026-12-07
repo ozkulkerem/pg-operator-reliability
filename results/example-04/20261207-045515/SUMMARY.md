@@ -1,0 +1,23 @@
+# Deney sonucu: cnpg × chaos-partition-full
+
+- Başlangıç: 2026-12-07T04:55:15+03:00 · Tekrar: 1 · Yazma aralığı: 0.05 s
+- Sürümler: {'operator_image': 'ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2', 'postgres_image': 'ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie', 'chaos_mesh_image': 'cr.chaos-mesh.dev/chaos-mesh/chaos-mesh:v2.8.9'}
+- Ayarlar: {'smart_shutdown_timeout_s': 180, 'synchronous': {'dataDurability': 'required', 'failoverQuorum': False, 'method': 'any', 'number': 1}, 'lease_duration_s': 15, 'lease_holder': 'pg-exp-1'}
+- Bu dosya otomatik üretildi. Süreler saniye; T0 = arıza komutunun verildiği an.
+
+| Koşu | Eski → yeni primary | İlk hata | RTO (yazma) | Kesinti penceresi | Aday seçildi | Primary değişti | Tam toparlanma | Onaylı | Hatalı | RPO kayıp | Çift primary yazması | Belirsiz |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | pg-exp-1 → pg-exp-2 | 0.499 | **216.253** | 215.797 | 87.79 | 210.746 | 236.887 | 681 | 4 | **0** | 0 | 0 |
+
+**Medyan (en az, en çok):**
+- `rto_write_s`: 216.25 (216.25, 216.25)
+- `outage_window_s`: 215.80 (215.80, 215.80)
+- `primary_switched_s`: 210.75 (210.75, 210.75)
+- `full_recovery_s`: 236.89 (236.89, 236.89)
+- `rpo_lost_count`: 0.00 (0.00, 0.00)
+
+## Otomatik ön yorum
+
+- **Senkron replikasyon veriyi korudu.** Commit, en az bir standby'a ulaşmadan onaylanmadı (dataDurability: required). Ayrımda standby'lara ulaşılamadığı için eski primary hiçbir yazmayı onaylamadı; 'kaydedildi' denip kaybolan yazma yok (RPO = 0). Bedeli: yazmalar bekledi ya da hata aldı (kesinti penceresi koşu 1: 215,8 s). Doküman bunu 'veri güvenliğini erişilebilirliğin önüne koyar' diye tanımlar. ([kaynak](https://github.com/cloudnative-pg/cloudnative-pg/blob/release-1.30/docs/src/replication.md#required-data-durability))
+- **Veri kaybı yok.** 1 koşunun hiçbirinde onaylanmış bir yazma kaybolmadı (RPO = 0). Yük hafif olduğu için bu, ağır yükte de kayıp olmayacağı anlamına gelmez.
+- **Ölçüm çözünürlüğü.** Yazıcı 50 ms'de bir yazıyor. Örnek 1'de kesinti sırasında her bağlantı denemesinin ~1 s sürdüğü görüldü; bu yüzden kesintinin bitişi en fazla ~1 s geç yakalanabilir.

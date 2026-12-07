@@ -51,6 +51,7 @@ class ExperimentConfig:
     rest_s: float = 20
     fault_duration_s: float = 60     # only for faults that heal by themselves (partition)
     smart_shutdown_timeout_s: int | None = None  # None = keep the cluster's value; restored afterwards
+    sync_replicas: int | None = None  # None = keep; 0 = asynchronous; N = quorum ("any") of N standbys, required durability
     watch_timeout_s: float = 300     # extra time allowed after the fault (duration is added)
     group: str = "ui"
     extra: dict = field(default_factory=dict)
@@ -230,21 +231,28 @@ def run_experiment(cfg: ExperimentConfig, exp_dir: Path, emit: Emit = _noop,
 
     target = TARGETS[cfg.target]()
     exp_dir.mkdir(parents=True, exist_ok=True)
-    original_smart = None
+    # Cluster settings changed for this experiment only; each is restored afterwards.
+    restore: list[tuple[str, Callable[[], None], object]] = []
     if cfg.smart_shutdown_timeout_s is not None:
-        original_smart = target.settings().get("smart_shutdown_timeout_s")
-        if original_smart != cfg.smart_shutdown_timeout_s:
-            emit("cluster_setting", name="smartShutdownTimeout", value=cfg.smart_shutdown_timeout_s,
-                 previous=original_smart)
+        before = target.settings().get("smart_shutdown_timeout_s")
+        if before != cfg.smart_shutdown_timeout_s:
             target.set_smart_shutdown_timeout(cfg.smart_shutdown_timeout_s)
-        else:
-            original_smart = None
+            restore.append(("smartShutdownTimeout", lambda v=before: target.set_smart_shutdown_timeout(v), before))
+            emit("cluster_setting", name="smartShutdownTimeout", value=cfg.smart_shutdown_timeout_s, previous=before)
+    if cfg.sync_replicas is not None:
+        before_sync = target.synchronous()
+        wanted = None if cfg.sync_replicas == 0 else {"method": "any", "number": cfg.sync_replicas}
+        if before_sync != wanted:
+            target.set_synchronous(wanted)
+            restore.append(("synchronous", lambda v=before_sync: target.set_synchronous(v), before_sync))
+            emit("cluster_setting", name="synchronous", value=wanted, previous=before_sync)
+            wait_healthy(target, cancel=cancel)
     try:
         return _run_all(target, cfg, exp_dir, emit, cancel, on_attempt)
     finally:
-        if original_smart is not None:
-            target.set_smart_shutdown_timeout(original_smart)
-            emit("cluster_setting", name="smartShutdownTimeout", value=original_smart, restored=True)
+        for name, undo, value in reversed(restore):
+            undo()
+            emit("cluster_setting", name=name, value=value, restored=True)
 
 
 def _run_all(target, cfg, exp_dir, emit, cancel, on_attempt) -> list[dict]:

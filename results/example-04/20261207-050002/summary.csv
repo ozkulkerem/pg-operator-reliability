@@ -1,0 +1,2 @@
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-07T05:00:12.368+03:00,chaos-partition-full,pg-exp-2,pg-exp-1,0.449,111.209,110.802,88.416,105.599,90.367,118.564,413,640,0,0.0,0,0,0.0,1,0

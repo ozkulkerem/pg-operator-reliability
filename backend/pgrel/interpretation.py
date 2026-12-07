@@ -12,6 +12,8 @@ INSTANCE_MANAGER_DOC = ("https://github.com/cloudnative-pg/cloudnative-pg/blob/r
 # does not report a value.
 # PostgreSQL 18 docs, 26.2.8: "streaming replication is asynchronous by default" (checked 2026-12-07)
 REPLICATION_DOC = "https://www.postgresql.org/docs/18/warm-standby.html#SYNCHRONOUS-REPLICATION"
+CNPG_REPLICATION_DOC = ("https://github.com/cloudnative-pg/cloudnative-pg/blob/release-1.30/docs/src/"
+                        "replication.md#required-data-durability")
 DEFAULT_LEASE_DURATION_S = 15
 DEFAULT_SMART_SHUTDOWN_TIMEOUT_S = 180
 
@@ -114,6 +116,17 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
                          + ", ".join(f"koşu {r['run']}: {_s(r['outage_window_s'])} s" for r in runs if r.get("outage_window_s") is not None)
                          + ")."),
                 "source": INSTANCE_MANAGER_DOC,
+            })
+        if settings.get("synchronous") and all((r.get("rpo_lost_count") or 0) == 0 for r in runs):
+            notes.append({
+                "level": "info",
+                "title": "Senkron replikasyon veriyi korudu.",
+                "text": ("Commit, en az bir standby'a ulaşmadan onaylanmadı (dataDurability: required). Ayrımda "
+                         "standby'lara ulaşılamadığı için eski primary hiçbir yazmayı onaylamadı; 'kaydedildi' denip kaybolan "
+                         "yazma yok (RPO = 0). Bedeli: yazmalar bekledi ya da hata aldı (kesinti penceresi "
+                         + ", ".join(f"koşu {r['run']}: {_s(r['outage_window_s'])} s" for r in runs if r.get("outage_window_s") is not None)
+                         + "). Doküman bunu 'veri güvenliğini erişilebilirliğin önüne koyar' diye tanımlar."),
+                "source": CNPG_REPLICATION_DOC,
             })
         before = [r for r in runs if (r.get("lost_before_switch") or 0) > 0]
         if before:

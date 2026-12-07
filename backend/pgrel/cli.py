@@ -36,12 +36,15 @@ def main(argv=None) -> int:
     p.add_argument("--fault-duration", type=float, default=60, help="network partition length (s)")
     p.add_argument("--smart-shutdown-timeout", type=int, default=None,
                    help="set the cluster's smartShutdownTimeout for this experiment (restored afterwards)")
+    p.add_argument("--sync-replicas", type=int, default=None,
+                   help="0 = asynchronous, N = synchronous quorum of N standbys (restored afterwards)")
     a = p.parse_args(argv)
 
     cfg = ExperimentConfig(target=a.target, fault=a.fault, repetitions=a.repetitions,
                            interval_s=a.interval, warmup_s=a.warmup, post_fault_s=a.post_fault,
                            rest_s=a.rest, fault_duration_s=a.fault_duration,
-                           smart_shutdown_timeout_s=a.smart_shutdown_timeout, group=a.group)
+                           smart_shutdown_timeout_s=a.smart_shutdown_timeout,
+                           sync_replicas=a.sync_replicas, group=a.group)
     exp_dir = RESULTS_DIR / a.group / datetime.now().strftime("%Y%m%d-%H%M%S")
     run_experiment(cfg, exp_dir, emit=print_event)
     print(f"Results: {exp_dir}")

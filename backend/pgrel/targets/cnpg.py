@@ -7,6 +7,7 @@ Every target (cnpg now; percona and manual later) answers the same questions:
 The measurement code only uses this interface, so all targets are measured the same way.
 """
 import base64
+import json
 from dataclasses import asdict, dataclass
 
 from ..kube import kubectl, kubectl_json
@@ -78,6 +79,21 @@ class CnpgTarget:
         kubectl("-n", self.namespace, "patch", "cluster", self.cluster, "--type", "merge",
                 "-p", f'{{"spec":{{"smartShutdownTimeout":{int(seconds)}}}}}')
 
+    def synchronous(self) -> dict | None:
+        """Current .spec.postgresql.synchronous stanza (None = asynchronous replication)."""
+        c = kubectl_json("-n", self.namespace, "get", "cluster", self.cluster)
+        return c["spec"].get("postgresql", {}).get("synchronous")
+
+    def set_synchronous(self, stanza: dict | None) -> None:
+        """Sets or removes .spec.postgresql.synchronous (applied without restarting pods)."""
+        if stanza is None:
+            if self.synchronous() is not None:
+                kubectl("-n", self.namespace, "patch", "cluster", self.cluster, "--type", "json",
+                        "-p", '[{"op":"remove","path":"/spec/postgresql/synchronous"}]')
+            return
+        body = json.dumps({"spec": {"postgresql": {"synchronous": stanza}}})
+        kubectl("-n", self.namespace, "patch", "cluster", self.cluster, "--type", "merge", "-p", body)
+
     def operator_log(self, since_seconds: int) -> str:
         return kubectl("-n", "cnpg-system", "logs", "deployment/cnpg-controller-manager",
                        f"--since={since_seconds}s")
@@ -88,6 +104,7 @@ class CnpgTarget:
         spec = c["spec"]
         out = {
             "smart_shutdown_timeout_s": spec.get("smartShutdownTimeout"),
+            "synchronous": spec.get("postgresql", {}).get("synchronous"),
             "lease_duration_s": None,
             "lease_holder": None,
         }

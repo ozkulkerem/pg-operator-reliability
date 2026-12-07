@@ -18,6 +18,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
   const [rest, setRest] = useState(20);
   const [faultDuration, setFaultDuration] = useState(60);
   const [smartShutdown, setSmartShutdown] = useState("");
+  const [syncReplicas, setSyncReplicas] = useState("");
   const isPartition = PARTITION_FAULTS.includes(fault);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,6 +48,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
         rest_s: rest,
         fault_duration_s: faultDuration,
         smart_shutdown_timeout_s: smartShutdown === "" ? null : Number(smartShutdown),
+        sync_replicas: syncReplicas === "" ? null : Number(syncReplicas),
       });
       router.push(experimentHref(id));
     } catch (err) {
@@ -105,6 +107,13 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
               <input className="input" type="number" min={10} max={600} value={faultDuration} onChange={(e) => setFaultDuration(Number(e.target.value))} />
             </Field>
           )}
+          <Field label={T.replication} help={T.replicationHelp}>
+            <select className="input" value={syncReplicas} onChange={(e) => setSyncReplicas(e.target.value)}>
+              <option value="">{T.replicationKeep}</option>
+              <option value="0">{T.replicationAsync}</option>
+              <option value="1">{T.replicationSync1}</option>
+            </select>
+          </Field>
           <Field label={T.smartShutdown} help={T.smartShutdownHelp}>
             <input className="input" type="number" min={0} max={1800} placeholder="180" value={smartShutdown} onChange={(e) => setSmartShutdown(e.target.value)} />
           </Field>

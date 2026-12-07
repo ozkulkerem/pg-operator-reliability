@@ -86,6 +86,31 @@ Deneyde ayar yalnız bu deney için 0 yapıldı ve deney bitince 180'e geri yük
 - **Takas açık:** 180 s'de uygulama hiç hata görmedi ama verisi *sessizce* kayboldu. 0 s'de uygulama ~78 s hata aldı ama kaybolan veri çok daha az ve "kaydedildi" denip kaybolan yazma penceresi çok daha kısa. Bu, "erişilebilirlik mi tutarlılık mı" sorusunun ölçülmüş bir örneği.
 - **Açık soru:** Bu koşuda operatör yeni adayı ancak 89. saniyede seçti (180'li koşuda 55,9 s). Neden geciktiği incelenmedi; tekrarlarla bakılmalı.
 
+### Gözlem 6 — Senkron replikasyon ve 2×2 karşılaştırma
+**Ayar:** `.spec.postgresql.synchronous: {method: any, number: 1}`. `dataDurability` varsayılanı `required`: commit, en az bir standby'a ulaşmadan onaylanmaz. Doküman bunu *"veri güvenliğini erişilebilirliğin önüne koyar"* diye tanımlar: standby yoksa yazmalar bekler, ama RPO = 0 olur ([CNPG replication, Required Data Durability](https://github.com/cloudnative-pg/cloudnative-pg/blob/release-1.30/docs/src/replication.md#required-data-durability), 2026-12-07). Ayar yalnız deney için açıldı ve deney bitince kaldırıldı; pod'lar yeniden başlamadı. Primary'de `synchronous_standby_names = ANY 1 ("pg-exp-2","pg-exp-3","pg-exp-1")` görüldü.
+
+**Tam ağ ayrımı (90 s), 1'er koşu:**
+
+| Replikasyon × smartShutdownTimeout | Kaybolan onaylı yazma | — çift primary penceresinde | Yazıcının kesintisi | Yeni primary devrede |
+|---|---|---|---|---|
+| Asenkron × 180 (varsayılan) | **4061** | 2619 | 0,1 s (fark etmedi) | 73,0 s |
+| Asenkron × 0 | 589 | 0 | 78,1 s | 105,8 s |
+| Senkron × 180 | **0** | 0 | **215,8 s** | 210,7 s |
+| Senkron × 0 | **0** | 0 | 110,8 s | 105,6 s |
+
+**Senkron × 180'de ne oldu?** Günlüklerle doğrulandı:
+1. Ayrım başlar başlamaz eski primary hiçbir yazmayı onaylayamadı; yazıcının isteği bekledi (ilk deneme 0,5 s'de başladı, ~208 s sürdü). Onaylanmayan yazma kaybolmuş sayılmaz: **RPO = 0.**
+2. Eski primary +27 s'de smart shutdown'a girdi (`Requesting smart shutdown`).
+3. Ayrım +90 s'de bitti. Standby'lar eski primary'ye yeniden bağlanmaya çalıştı, ama smart shutdown yeni bağlantıları reddettiği için bağlanamadı (`could not connect to the primary server`). Bekleyen commit bu yüzden hiç tamamlanmadı.
+4. Ayrım bitince eski primary API'ye yeniden ulaştı ve **kirayı yeniden aldı** (`Successfully acquired lease`, 01:56:55 UTC). Yeni aday `pg-exp-2` iki dakika boyunca `Primary lease not yet acquired, retrying` dedi.
+5. Smart shutdown'ın 180 s'si dolunca eski primary fast shutdown ile kapandı ve kirayı bıraktı (01:58:53). Aday kirayı 1 s içinde aldı ve primary oldu (01:58:54). Kira temiz bırakıldığı için 15 s bekleme olmadı; bu da dokümanla uyumlu.
+
+**Yorum (1'er koşu):**
+- **Veri kaybını yalnız senkron replikasyon önledi.** `smartShutdownTimeout: 0` split-brain yazmalarını önledi ama asenkron replikasyondaki kaybı (589) önleyemedi.
+- **Erişilebilirliği en çok smart shutdown süresi belirledi.** 180 s'de, senkron kümede bile, eski primary hem yeni bağlantıları reddedip hem de kirayı tutarak devri geciktirdi.
+- Bu dört ayar içinde hem veri kaybının hem kesintinin en düşük olduğu bileşim **senkron × 0** oldu (RPO 0, ~111 s kesinti). Kesintinin büyük kısmı, operatörün yeni adayı ancak ~88 s'de seçmesinden geliyor (açık soru).
+- Bu tablo "varsayılan ayarlar ağ ayrımında güvenli mi?" sorusuna ölçülmüş bir cevap: **hayır.** Varsayılan ayarlarla (asenkron × 180) uygulama hiçbir hata görmeden 4061 onaylı yazma kaybetti.
+
 ---
 
 ## 4. Ölçüm düzeneği hakkında
@@ -99,6 +124,6 @@ Deneyde ayar yalnız bu deney için 0 yapıldı ve deney bitince 180'e geri yük
 
 ## 5. Sonraki adım önerileri
 1. ✅ `smartShutdownTimeout: 0` ile tam ayrım yapıldı (Gözlem 5). Tekrarlarla doğrulanmalı.
-2. **Senkron replikasyonla tam ayrım:** devir öncesi kaybın (1442) kaybolup kaybolmadığını görmek için.
+2. ✅ Senkron replikasyonla tam ayrım yapıldı (Gözlem 6): kayıp 0.
 3. Node kapatma (Docker ile) ve 10'ar tekrar.
 4. Percona ile aynı arızalar. Patroni'nin ayrımdaki davranışıyla karşılaştırma tezin en güçlü kısmı olabilir.

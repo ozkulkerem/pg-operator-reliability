@@ -125,6 +125,7 @@ class StartRequest(BaseModel):
     rest_s: float = Field(20, ge=5, le=300)
     fault_duration_s: float = Field(60, ge=10, le=600)
     smart_shutdown_timeout_s: int | None = Field(None, ge=0, le=1800)
+    sync_replicas: int | None = Field(None, ge=0, le=2)
 
 
 @app.post("/api/experiments", status_code=201)
