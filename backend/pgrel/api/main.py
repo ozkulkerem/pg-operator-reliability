@@ -116,12 +116,14 @@ def options():
 
 class StartRequest(BaseModel):
     target: Literal["cnpg"] = "cnpg"
-    fault: Literal["primary-pod-kill", "primary-pod-delete-graceful"] = "primary-pod-kill"
+    fault: Literal["primary-pod-kill", "primary-pod-delete-graceful", "chaos-pod-kill",
+                   "chaos-partition-peers", "chaos-partition-full"] = "primary-pod-kill"
     repetitions: int = Field(3, ge=1, le=20)
     interval_s: float = Field(0.05, ge=0.01, le=1)
     warmup_s: float = Field(10, ge=3, le=120)
     post_fault_s: float = Field(5, ge=1, le=60)
     rest_s: float = Field(20, ge=5, le=300)
+    fault_duration_s: float = Field(60, ge=10, le=600)
 
 
 @app.post("/api/experiments", status_code=201)

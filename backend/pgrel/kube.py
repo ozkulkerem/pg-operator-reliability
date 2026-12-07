@@ -11,13 +11,14 @@ class KubectlError(RuntimeError):
     pass
 
 
-def kubectl(*args: str, timeout: float = 60) -> str:
+def kubectl(*args: str, timeout: float = 60, stdin: str | None = None) -> str:
     result = subprocess.run(
         ["kubectl", *args],
         capture_output=True,
         text=True,
         encoding="utf-8",
         timeout=timeout,
+        input=stdin,
     )
     if result.returncode != 0:
         raise KubectlError(f"kubectl {' '.join(args)}: {result.stderr.strip()}")

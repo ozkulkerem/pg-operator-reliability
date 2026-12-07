@@ -1,0 +1,26 @@
+{
+  "config": {
+    "target": "cnpg",
+    "fault": "chaos-pod-kill",
+    "repetitions": 1,
+    "interval_s": 0.05,
+    "warmup_s": 8.0,
+    "post_fault_s": 5,
+    "rest_s": 20,
+    "fault_duration_s": 60,
+    "watch_timeout_s": 300,
+    "group": "example-04",
+    "extra": {}
+  },
+  "started_at": "2026-12-07T04:19:54+03:00",
+  "versions": {
+    "operator_image": "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
+    "postgres_image": "ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie",
+    "chaos_mesh_image": "cr.chaos-mesh.dev/chaos-mesh/chaos-mesh:v2.8.9"
+  },
+  "settings": {
+    "smart_shutdown_timeout_s": 180,
+    "lease_duration_s": 15,
+    "lease_holder": "pg-exp-3"
+  }
+}

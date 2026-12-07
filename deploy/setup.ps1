@@ -41,6 +41,12 @@ Invoke-Checked { kubectl apply -f deploy\monitoring\grafana.yaml } "grafana"
 Invoke-Checked { kubectl -n monitoring rollout status deployment/prometheus --timeout=300s } "prometheus rollout"
 Invoke-Checked { kubectl -n monitoring rollout status deployment/grafana --timeout=300s } "grafana rollout"
 
+Write-Host "4b/7 Chaos Mesh v2.8.9 (Helm)"
+if (-not (Get-Command helm -ErrorAction SilentlyContinue)) { throw "helm not found (install Helm v3 and add it to PATH; here: D:\Araclar\bin)" }
+helm repo add chaos-mesh https://charts.chaos-mesh.org 2>$null
+Invoke-Checked { helm repo update chaos-mesh } "helm repo update"
+Invoke-Checked { helm upgrade --install chaos-mesh chaos-mesh/chaos-mesh -n chaos-mesh --create-namespace --version 2.8.9 -f deploy\chaos-mesh\values.yaml --wait --timeout 10m } "chaos mesh"
+
 Write-Host "5/7 waiting for the PostgreSQL cluster"
 Invoke-Checked { kubectl -n cnpg-exp wait cluster/pg-exp --for=condition=Ready --timeout=900s } "cluster ready"
 

@@ -51,7 +51,26 @@ export const FAULTS: Record<string, { label: string; short: string; description:
     description:
       "Primary sunucunun pod'u normal şekilde silinir (kubectl delete pod). Bakım sırasında bir pod'un taşınmasına benzer: eski primary kendini düzenli kapatmaya çalışır.",
   },
+  "chaos-pod-kill": {
+    label: "Chaos Mesh: primary pod'u öldür",
+    short: "Chaos Mesh pod öldürme",
+    description:
+      "Chaos Mesh PodChaos (pod-kill, gracePeriod 0) primary pod'u öldürür. Sert öldürmenin Chaos Mesh ile yapılan hâlidir; iki yöntemin aynı sonucu verdiğini göstermek için.",
+  },
+  "chaos-partition-peers": {
+    label: "Chaos Mesh: primary'yi standby'lardan ayır",
+    short: "Ağ ayrımı (komşular)",
+    description:
+      "Chaos Mesh NetworkChaos ile primary, belirtilen süre boyunca standby'lardan ve CNPG operatöründen koparılır. Kubernetes API'ye ulaşmaya devam eder. Uygulama trafiği kesilmez.",
+  },
+  "chaos-partition-full": {
+    label: "Chaos Mesh: primary'yi tamamen ayır (API dahil)",
+    short: "Ağ ayrımı (tam)",
+    description:
+      "Komşu ayrımına ek olarak primary Kubernetes API'den de koparılır; kirasını yenileyemez. Uygulama trafiği kesilmez: eski primary yazma kabul etmeye devam edebilir. Split-brain testi.",
+  },
 };
+export const PARTITION_FAULTS = ["chaos-partition-peers", "chaos-partition-full"];
 
 export const TARGETS: Record<string, { label: string; description: string }> = {
   cnpg: {
@@ -77,6 +96,7 @@ export const MILESTONES: Record<string, string> = {
   target_primary_selected: "Operatör yeni primary adayını seçti",
   primary_switched: "Yeni primary devrede",
   cluster_healthy: "Küme yeniden sağlıklı (T2)",
+  fault_healed: "Ağ ayrımı bitti",
 };
 
 export const STATUS: Record<string, { label: string; icon: string }> = {
@@ -138,6 +158,24 @@ export const METRICS: { key: string; label: string; definition: string; why: str
     why: "Kayıp değildir, ama uygulama yeniden denerse aynı kaydı iki kez yazma riski doğurur.",
   },
   {
+    key: "split_brain_writes",
+    label: "Çift primary yazması (split-brain)",
+    definition: "Yeni primary devreye girdikten sonra eski primary'nin kabul ettiği ('kaydedildi' dediği) ama sonunda kaybolan yazmalar.",
+    why: "İki sunucunun aynı anda primary gibi davranması (split-brain) en tehlikeli arıza türüdür. Bu sayı, o pencerede kaç işlemin sessizce kaybolduğunu gösterir.",
+  },
+  {
+    key: "lost_before_switch",
+    label: "Devir öncesi kayıp",
+    definition: "Yeni primary devreye girmeden önce eski primary'nin onayladığı ama standby'lara ulaşmadığı için kaybolan yazmalar.",
+    why: "Asenkron replikasyonun bedelini gösterir: onay, standby'a ulaşmayı beklemez.",
+  },
+  {
+    key: "metrics_max_primaries",
+    label: "Metriklerde görülen en çok primary",
+    definition: "Prometheus'a göre aynı anda primary olduğunu bildiren en çok sunucu sayısı (CNPG metriği).",
+    why: "İzleme sisteminin split-brain'i görüp göremediğini sınamak için. Örnek 4'te göremedi: tehlikeli pencerede eski primary ölçülemiyordu.",
+  },
+  {
     key: "failed_writes",
     label: "Hatalı deneme",
     definition: "Arızadan sonra hata alan yazma denemesi sayısı.",
@@ -192,6 +230,16 @@ export const METHOD = {
         text: "CNPG pod'u kapatırken önce smart shutdown yapar: yeni bağlantıları reddeder, açık bağlantıların çalışmasına izin verir. Bu, smartShutdownTimeout (varsayılan 180 s) kadar sürer; sonra fast shutdown ile açık bağlantılar kesilir.",
         source: "cnpgInstanceManager" as const,
       },
+      {
+        title: "Primary izolasyonu (ağ ayrımı)",
+        text: "CNPG bir primary'yi ancak iki koşul birlikte sağlanırsa 'izole' sayar: Kubernetes API'ye ulaşamıyor ve hiçbir diğer sunucuya ulaşamıyor. O zaman liveness yoklaması başarısız olur ve konteyner smart shutdown ile yeniden başlatılır. Örnek 4'te komşu ayrımında API açık kaldığı için failover olmadı; tam ayrımda primary yeniden başlatıldı.",
+        source: "cnpgInstanceManager" as const,
+      },
+      {
+        title: "Ayrım sırasındaki yazma penceresi",
+        text: "Doküman, izole primary'nin smart shutdown sırasında açık oturumlardan smartShutdownTimeout (180 s) boyunca yazma kabul edebileceğini, bunun pencereyi daralttığını ama kapatmadığını söyler ve gerekirse smartShutdownTimeout: 0 önerir. Örnek 4'teki tam ayrımda tam bu görüldü: yeni primary devredeyken eski primary ~131 s yazma kabul etti, toplam 4061 onaylı yazma kayboldu.",
+        source: "cnpgFailover" as const,
+      },
     ],
   },
 };
@@ -221,6 +269,8 @@ export const UI = {
     warmupHelp: "Arızadan önce normal yazma süresi.",
     postFault: "Toparlanma sonrası yazma (s)",
     rest: "Tekrarlar arası dinlenme (s)",
+    faultDuration: "Ağ ayrımı süresi (s)",
+    faultDurationHelp: "Ayrım bu süre sonunda Chaos Mesh tarafından kendiliğinden kaldırılır.",
     start: "Deneyi başlat",
     starting: "Başlatılıyor…",
     busy: "Şu anda çalışan bir deney var.",
@@ -295,11 +345,12 @@ export const GUIDE = {
     prometheus: { label: "Prometheus (:19090)", layer: 3 },
     prometheus_api_scrape: { label: "Prometheus → API metrikleri", layer: 3 },
     grafana: { label: "Grafana (:13000)", layer: 3 },
+    chaos_mesh: { label: "Chaos Mesh (arıza aracı)", layer: 3 },
   } as Record<string, { label: string; layer: number }>,
   layers: [
     { n: 5, name: "Arayüz (Next.js)", role: "Gördüğün ekran", by: "start.ps1" },
     { n: 4, name: "API (FastAPI) + deney motoru", role: "Düğmeye basınca ölçümü yapar", by: "start.ps1" },
-    { n: 3, name: "Prometheus + Grafana", role: "Canlı grafikler (kümenin içinde)", by: "setup.ps1" },
+    { n: 3, name: "Prometheus + Grafana, Chaos Mesh", role: "Canlı grafikler ve arıza aracı (kümenin içinde)", by: "setup.ps1" },
     { n: 2, name: "CNPG + PostgreSQL (3 sunucu)", role: "Ölçtüğümüz şey", by: "setup.ps1" },
     { n: 1, name: "Kind kümesi (4 node)", role: "Bilgisayardaki küçük Kubernetes", by: "setup.ps1" },
     { n: 0, name: "Docker Desktop", role: "Hepsinin zemini", by: "Sen açarsın" },
@@ -313,6 +364,7 @@ export const GUIDE = {
         ["CNPG operatörü", "Failover'ı yapan 'müdür'. O olmadan yeni primary seçilmez."],
         ["PostgreSQL kümesi: 1 primary + 2 standby", "Ölçtüğümüz şeyin kendisi. Bilgisayardan 127.0.0.1:15432 ile ulaşılır."],
         ["Prometheus + Grafana", "Canlı grafikler için."],
+        ["Chaos Mesh v2.8.9 (Helm ile; deploy\\chaos-mesh\\values.yaml)", "Pod öldürme ve ağ ayrımı gibi arızaları verir. Kind containerd kullandığı için containerd ayarıyla kurulur; bellek için tek kontrolcü, dashboard kapalı."],
         ["Kümenin hazır olmasını bekler", "Hazır olmadan deney başlarsa sonuç anlamsız olur."],
         ["Python ortamı (.venv) ve paketleri", "Ölçüm motoru ve API bunlarla çalışır."],
         ["Arayüz paketleri (npm install)", "Next.js'in çalışması için."],
@@ -345,6 +397,7 @@ export const GUIDE = {
       ["API", "Arayüz veri alamaz, deney başlatamaz.", "cli"],
       ["Arayüz", "Ekran yok.", "cli"],
       ["Prometheus / Grafana", "Gömülü grafikler boş kalır.", "yes"],
+      ["Chaos Mesh", "Chaos Mesh arızaları başlatılamaz; kubectl ile pod silme çalışır.", "yes"],
     ] as [string, string, "yes" | "no" | "cli"][],
     note: "Kritik zincir: Docker → Kind → CNPG → PostgreSQL → deney motoru. Grafana bu zincirde değil, yalnızca seyir ekranı. Tezdeki sayılar her zaman motorun yazdığı dosyalardan gelir.",
   },
@@ -362,8 +415,8 @@ export const GUIDE = {
   roadmap: [
     { n: "1", title: "CNPG + primary pod öldürme", detail: "Kind, CNPG, yazıcı, doğrulayıcı, deney motoru. 3 sert + 3 nazik koşu; lease ve smart shutdown bulguları.", status: "done" },
     { n: "Panel", title: "Deney paneli", detail: "Next.js + FastAPI + Prometheus/Grafana; canlı takip, sonuç, otomatik yorum, not. Adlar İngilizce.", status: "done" },
-    { n: "4", title: "Chaos Mesh ile arıza", detail: "Pod öldürmeyi Chaos Mesh ile yapmak; sonra node kapatma ve ağ ayrımı (split-brain testi). Hocanın 'panelden saldırı' isteği. Önerilen sıra: öne alındı.", status: "next" },
-    { n: "2", title: "Percona Operator for PostgreSQL", detail: "Aynı deneyler ikinci operatörle (Patroni). Yeni hedef adaptörü: targets/percona.py.", status: "todo" },
+    { n: "4", title: "Chaos Mesh ile arıza", detail: "Chaos Mesh v2.8.9 kuruldu; panelden pod öldürme ve ağ ayrımı (komşu / tam) verilebiliyor. 1'er koşu yapıldı: tam ayrımda split-brain ve 4061 kayıp yazma. Kalan: node kapatma (Chaos Mesh'in Kubernetes modunda yok; Docker ile yapılacak) ve 10'ar tekrar.", status: "partial" },
+    { n: "2", title: "Percona Operator for PostgreSQL", detail: "Aynı deneyler ikinci operatörle (Patroni). Yeni hedef adaptörü: targets/percona.py.", status: "next" },
     { n: "3", title: "Elle yönetim", detail: "Resmî postgres imajıyla StatefulSet + elle failover betiği + insan tepki süresi.", status: "todo" },
     { n: "5", title: "Yedekleme ve geri yükleme", detail: "Kümede nesne depolama, yedek/PITR, geri dönüş süresi ve veri doğruluğu.", status: "todo" },
     { n: "6", title: "Küçük sürüm yükseltme (rolling update)", detail: "Yükseltme sırasında RTO/RPO; yükseltme sırasında arıza.", status: "todo" },
@@ -379,10 +432,11 @@ export const GUIDE = {
     { item: "Hata alan istek sayısı", status: "done", note: "Ölçülüyor" },
     { item: "İç mimari analizi, akış diyagramları", status: "partial", note: "Lease ve smart shutdown bulguları var; diyagram yok" },
     { item: "Gecikme değerleri", status: "partial", note: "Her yazmanın süresi kaydediliyor; p99 henüz hesaplanmıyor" },
-    { item: "Arızalar Chaos Mesh ile: pod öldürme, düğüm kapatma, ağ ayrımı", status: "next", note: "Pod öldürme kubectl ile yapıldı; Chaos Mesh kurulmadı" },
-    { item: "Percona Operator for PostgreSQL", status: "todo", note: "Sırada" },
+    { item: "Arızalar Chaos Mesh ile: pod öldürme, düğüm kapatma, ağ ayrımı", status: "partial", note: "Pod öldürme ve ağ ayrımı Chaos Mesh ile yapıldı; düğüm kapatma kaldı (Docker ile)" },
+    { item: "Percona Operator for PostgreSQL", status: "next", note: "Sırada" },
     { item: "Operatörsüz elle yönetimle kıyas", status: "todo", note: "" },
     { item: "Yedekleme ve geri yükleme; küçük sürüm yükseltme", status: "todo", note: "Şimdilik yalnız failover" },
+    { item: "Kullanıcı panelinden Chaos Mesh ile saldırı (hocanın isteği)", status: "done", note: "Panelde Chaos Mesh arızaları seçilebiliyor" },
     { item: "Her senaryo en az 10 tekrar", status: "todo", note: "Şimdilik 3" },
     { item: "Ortalama, medyan, standart sapma, güven aralığı", status: "partial", note: "Şimdilik medyan, en az, en çok" },
   ] as { item: string; status: Progress; note: string }[],

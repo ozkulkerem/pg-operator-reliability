@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { api, type ClusterInfo, type FaultKey } from "@/lib/api";
-import { FAULTS, TARGETS, UI } from "@/content/tr";
+import { FAULTS, PARTITION_FAULTS, TARGETS, UI } from "@/content/tr";
 
 const T = UI.startForm;
 
@@ -16,12 +16,19 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
   const [warmup, setWarmup] = useState(10);
   const [postFault, setPostFault] = useState(5);
   const [rest, setRest] = useState(20);
+  const [faultDuration, setFaultDuration] = useState(60);
+  const isPartition = PARTITION_FAULTS.includes(fault);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const busy = cluster?.busy ?? false;
   // Rough estimate from Example 1 (hard kill ~31 s, graceful ~195 s until healthy) — a guide only.
-  const perRun = warmup + postFault + (fault === "primary-pod-kill" ? 35 : 200) + 10;
+  // Rough guide from Examples 1 and 4: kill ~31 s, graceful ~195 s, full partition ~220 s to healthy.
+  const perRun = warmup + postFault + 10 + (
+    fault === "primary-pod-delete-graceful" ? 200
+      : fault === "chaos-partition-full" ? Math.max(faultDuration, 225)
+      : isPartition ? faultDuration + 5
+      : 35);
   const estimateMin = Math.ceil((perRun * repetitions + rest * (repetitions - 1)) / 60);
 
   async function submit(e: React.FormEvent) {
@@ -37,6 +44,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
         warmup_s: warmup,
         post_fault_s: postFault,
         rest_s: rest,
+        fault_duration_s: faultDuration,
       });
       router.push(`/experiments/${id}`);
     } catch (err) {
@@ -59,7 +67,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
 
         <fieldset>
           <legend className="text-sm font-medium">{T.fault}</legend>
-          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {(Object.keys(FAULTS) as FaultKey[]).map((key) => (
               <label
                 key={key}
@@ -90,6 +98,11 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
           <Field label={T.rest}>
             <input className="input" type="number" min={5} max={300} value={rest} onChange={(e) => setRest(Number(e.target.value))} />
           </Field>
+          {isPartition && (
+            <Field label={T.faultDuration} help={T.faultDurationHelp}>
+              <input className="input" type="number" min={10} max={600} value={faultDuration} onChange={(e) => setFaultDuration(Number(e.target.value))} />
+            </Field>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-4">

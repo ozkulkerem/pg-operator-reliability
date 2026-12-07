@@ -97,7 +97,13 @@ class CnpgTarget:
     def versions(self) -> dict:
         dep = kubectl_json("-n", "cnpg-system", "get", "deployment", "cnpg-controller-manager")
         c = kubectl_json("-n", self.namespace, "get", "cluster", self.cluster)
-        return {
+        out = {
             "operator_image": dep["spec"]["template"]["spec"]["containers"][0]["image"],
             "postgres_image": c.get("status", {}).get("image", c["spec"].get("imageName", "")),
         }
+        try:
+            cm = kubectl_json("-n", "chaos-mesh", "get", "deployment", "chaos-controller-manager")
+            out["chaos_mesh_image"] = cm["spec"]["template"]["spec"]["containers"][0]["image"]
+        except Exception:  # noqa: BLE001 - Chaos Mesh is optional for kubectl faults
+            pass
+        return out

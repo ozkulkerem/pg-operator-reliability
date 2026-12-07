@@ -1,0 +1,12 @@
+# Helm values for Chaos Mesh v2.8.9 on the kind cluster (keys checked against
+# helm/chaos-mesh/values.yaml at tag v2.8.9, 2026-12-07).
+# Source for the containerd settings: chaos-mesh/website docs/production-installation-using-helm.mdx
+chaosDaemon:
+  runtime: containerd                              # kind nodes use containerd
+  socketPath: /run/containerd/containerd.sock
+controllerManager:
+  replicaCount: 1        # default 3; one is enough locally and saves memory
+dashboard:
+  create: false          # our own panel injects faults; Chaos Mesh's dashboard is not needed
+dnsServer:
+  create: false          # only needed for DNSChaos, which we do not use

@@ -50,6 +50,27 @@ def compute_metrics(attempts: list[Attempt], in_table: set[int], t0: float) -> d
     }
 
 
+def split_brain_metrics(attempts: list[Attempt], in_table: set[int], t0: float,
+                        primary_switched_s: float | None) -> dict:
+    """Splits the lost confirmed writes at the moment the new primary took over.
+
+    Lost writes confirmed *after* the switch were accepted by the old primary while a new
+    primary already existed: a dual-primary (split-brain) write window. Lost writes confirmed
+    *before* the switch were accepted while the replicas could not receive them.
+    """
+    lost = [a for a in attempts if a.success and a.id not in in_table]
+    if primary_switched_s is None or not lost:
+        return {"lost_before_switch": len(lost) if primary_switched_s is None else 0,
+                "split_brain_writes": 0, "split_brain_window_s": 0.0}
+    switch = t0 + primary_switched_s
+    after = [a for a in lost if a.end > switch]
+    return {
+        "lost_before_switch": len(lost) - len(after),
+        "split_brain_writes": len(after),
+        "split_brain_window_s": round(max(a.end for a in after) - switch, 3) if after else 0.0,
+    }
+
+
 def _error_types(attempts: list[Attempt]) -> dict:
     counts: dict[str, int] = {}
     for a in attempts:

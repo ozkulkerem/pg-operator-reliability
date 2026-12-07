@@ -13,7 +13,8 @@ Yüksek lisans tezi deney düzeneği. **PostgreSQL Kubernetes operatörlerinin**
 |---|---|---|
 | 1 | CNPG + primary pod öldürme | ✅ [rapor](docs/examples/example-01.md) |
 | Panel | Next.js arayüz + FastAPI + Prometheus/Grafana | ✅ |
-| 2-8 | Percona, elle yönetim, Chaos Mesh, yedek, rolling update, tam kampanya | ⏳ |
+| 4 | Chaos Mesh: pod öldürme, ağ ayrımı (komşu / tam) | 🟡 ilk koşular, [rapor](docs/examples/example-04.md) |
+| 2, 3, 5-8 | Percona, elle yönetim, yedek, rolling update, toplu koşu, tam kampanya | ⏳ |
 
 ## Mimari
 ```
@@ -26,11 +27,11 @@ Tarayıcı ─► frontend/ (Next.js, :3000) ── REST + SSE ──► backend
 Arayüz ölçmez, deney motorunu çağırır. Tez sayıları her zaman `results/` altındaki dosyalardan gelir.
 
 ## Gerekenler (Windows)
-Docker Desktop, `kind` v0.33.0, `kubectl`, Python 3.11, Node.js ≥ 20.9.
+Docker Desktop, `kind` v0.33.0, `kubectl`, Helm v3 (Chaos Mesh için), Python 3.11, Node.js ≥ 20.9.
 
 ## Kurulum ve çalıştırma
 ```powershell
-powershell -ExecutionPolicy Bypass -File deploy\setup.ps1   # küme + CNPG + PostgreSQL + Prometheus + Grafana + bağımlılıklar
+powershell -ExecutionPolicy Bypass -File deploy\setup.ps1   # küme + CNPG + PostgreSQL + Prometheus + Grafana + Chaos Mesh + bağımlılıklar
 powershell -File deploy\start.ps1                           # API ve arayüz (iki pencere)
 ```
 | Adres | Ne |

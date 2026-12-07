@@ -10,6 +10,8 @@ INSTANCE_MANAGER_DOC = ("https://github.com/cloudnative-pg/cloudnative-pg/blob/r
                         "docs/src/instance_manager.md")
 # Documented defaults (checked 2026-12-07 in the docs above); used only when the live object
 # does not report a value.
+# PostgreSQL 18 docs, 26.2.8: "streaming replication is asynchronous by default" (checked 2026-12-07)
+REPLICATION_DOC = "https://www.postgresql.org/docs/18/warm-standby.html#SYNCHRONOUS-REPLICATION"
 DEFAULT_LEASE_DURATION_S = 15
 DEFAULT_SMART_SHUTDOWN_TIMEOUT_S = 180
 
@@ -32,7 +34,7 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
     fault = cfg.get("fault") or runs[0].get("fault")
     notes: list[dict] = []
 
-    if fault == "primary-pod-kill":
+    if fault in ("primary-pod-kill", "chaos-pod-kill"):
         lease = settings.get("lease_duration_s") or DEFAULT_LEASE_DURATION_S
         switched = _median(runs, "primary_switched_s")
         selected = _median(runs, "target_selected_s")
@@ -63,6 +65,60 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
                          "sürede kesinti görmedi. Yeni bağlantı açmak isteyen bir uygulama ise bu sürede "
                          "hata alabilir (bu deneyde ölçülmedi)."),
                 "source": INSTANCE_MANAGER_DOC,
+            })
+
+    if fault == "chaos-partition-peers":
+        no_switch = all(r.get("primary_switched_s") is None for r in runs)
+        no_errors = all((r.get("failed_writes") or 0) == 0 for r in runs)
+        if no_switch:
+            notes.append({
+                "level": "info",
+                "title": "Failover olmadı.",
+                "text": ("Primary standby'lardan ve operatörden koparıldı ama Kubernetes API'ye ulaşabildi. "
+                         "CNPG bir primary'yi ancak API'ye de, diğer sunuculara da ulaşamıyorsa 'izole' sayar; "
+                         "bu yüzden primary canlı sayıldı ve kirasını tuttu, başka sunucu primary olamadı."
+                         + (" Yazıcı hiç kesinti görmedi." if no_errors else "")
+                         + " Bu sırada standby'lar primary'den kopuk olduğu için yeni yazmalar onlara ulaşmadı."),
+                "source": INSTANCE_MANAGER_DOC,
+            })
+
+    if fault == "chaos-partition-full":
+        smart = settings.get("smart_shutdown_timeout_s") or DEFAULT_SMART_SHUTDOWN_TIMEOUT_S
+        sb = [r for r in runs if (r.get("split_brain_writes") or 0) > 0]
+        if sb:
+            window = _median(sb, "split_brain_window_s")
+            notes.append({
+                "level": "warning",
+                "title": "Split-brain: iki primary aynı anda yazma kabul etti.",
+                "text": ("Yeni primary devreye girdikten sonra eski primary açık bağlantıdan yazma kabul etmeye devam etti "
+                         f"(medyan ~{_s(window)} s); bu yazmalar 'kaydedildi' denmesine rağmen kayboldu: "
+                         + ", ".join(f"koşu {r['run']}: {r['split_brain_writes']}" for r in sb) + ". "
+                         "Dokümana göre izole primary smart shutdown ile yeniden başlatılır; açık oturumlar "
+                         f"smartShutdownTimeout ({smart} s) dolana kadar yazmaya devam edebilir. Doküman bunun yazma "
+                         "penceresini daralttığını ama kapatmadığını söyler ve pencere önemliyse smartShutdownTimeout: 0 önerir."),
+                "source": FAILOVER_DOC,
+            })
+        before = [r for r in runs if (r.get("lost_before_switch") or 0) > 0]
+        if before:
+            notes.append({
+                "level": "warning",
+                "title": "Ayrım başlar başlamaz yazılanlar da kayboldu.",
+                "text": ("Ayrımla birlikte standby'lar primary'den koptu; yeni primary devreye girene kadar eski primary'nin "
+                         "onayladığı yazmalar standby'lara hiç ulaşmadı ve kayboldu: "
+                         + ", ".join(f"koşu {r['run']}: {r['lost_before_switch']}" for r in before)
+                         + ". PostgreSQL dokümanına göre replikasyon varsayılan olarak asenkrondur; commit edilmiş işlemler "
+                         "standby'a ulaşmadan primary kaybedilirse veri kaybolur."),
+                "source": REPLICATION_DOC,
+            })
+        blind = [r for r in sb if r.get("metrics_max_primaries") == 1]
+        if blind:
+            notes.append({
+                "level": "info",
+                "title": "İzleme split-brain'i göstermedi.",
+                "text": ("Prometheus'a göre aynı anda en çok 1 primary vardı, ama yazıcı ölçümü iki primary'nin aynı anda "
+                         "yazma kabul ettiğini gösteriyor. Örnek 4'te nedeni görüldü: eski primary smart shutdown sırasında yeni "
+                         "bağlantıları reddettiği için metrik toplayıcısı onu ölçemedi (cnpg_collector_up = 0). "
+                         "RPO'yu yalnız uygulama tarafı ölçüm yakaladı."),
             })
 
     lost = [r for r in runs if (r.get("rpo_lost_count") or 0) > 0]

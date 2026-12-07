@@ -1,7 +1,12 @@
 // Typed client for the FastAPI backend (backend/pgrel/api/main.py).
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 
-export type FaultKey = "primary-pod-kill" | "primary-pod-delete-graceful";
+export type FaultKey =
+  | "primary-pod-kill"
+  | "primary-pod-delete-graceful"
+  | "chaos-pod-kill"
+  | "chaos-partition-peers"
+  | "chaos-partition-full";
 
 export interface ClusterStatus {
   primary: string;
@@ -33,6 +38,7 @@ export interface ExperimentConfig {
   warmup_s: number;
   post_fault_s: number;
   rest_s: number;
+  fault_duration_s?: number;
   group?: string;
 }
 
@@ -55,6 +61,11 @@ export interface RunResult {
   rpo_lost_count: number;
   rpo_lost_span_s: number;
   ambiguous_writes: number;
+  fault_healed_s?: number | null;
+  lost_before_switch?: number;
+  split_brain_writes?: number;
+  split_brain_window_s?: number;
+  metrics_max_primaries?: number | null;
   error_types: Record<string, number>;
 }
 

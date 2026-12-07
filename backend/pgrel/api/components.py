@@ -69,6 +69,13 @@ def _grafana():
     return data.get("database") == "ok", f"Grafana {data.get('version', '?')}"
 
 
+def _chaos_mesh():
+    dep = kubectl_json("-n", "chaos-mesh", "get", "deployment", "chaos-controller-manager", timeout=10)
+    available = dep.get("status", {}).get("availableReplicas", 0) or 0
+    image = dep["spec"]["template"]["spec"]["containers"][0]["image"].split("/")[-1]
+    return available >= 1, f"{image}, {available} kontrolcü hazır"
+
+
 def check_all() -> list[dict]:
     return [
         _check("kind", _kind),
@@ -77,4 +84,5 @@ def check_all() -> list[dict]:
         _check("prometheus", _prometheus),
         _check("prometheus_api_scrape", _prometheus_scrapes_api),
         _check("grafana", _grafana),
+        _check("chaos_mesh", _chaos_mesh),
     ]

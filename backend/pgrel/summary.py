@@ -5,10 +5,11 @@ from pathlib import Path
 
 from .interpretation import interpret
 
-SUMMARY_FIELDS = ["run", "timestamp", "old_primary", "new_primary", "first_error_s", "rto_write_s",
-                  "outage_window_s", "target_selected_s", "primary_switched_s", "full_recovery_s",
-                  "confirmed_writes", "failed_writes", "rpo_lost_count", "rpo_lost_span_s",
-                  "ambiguous_writes"]
+SUMMARY_FIELDS = ["run", "timestamp", "fault", "old_primary", "new_primary", "first_error_s", "rto_write_s",
+                  "outage_window_s", "target_selected_s", "primary_switched_s", "fault_healed_s",
+                  "full_recovery_s", "confirmed_writes", "failed_writes",
+                  "rpo_lost_count", "rpo_lost_span_s", "lost_before_switch", "split_brain_writes",
+                  "split_brain_window_s", "metrics_max_primaries", "ambiguous_writes"]
 MEDIAN_FIELDS = ["rto_write_s", "outage_window_s", "primary_switched_s", "full_recovery_s",
                  "rpo_lost_count"]
 
@@ -38,15 +39,15 @@ def write_summary(exp_dir: Path, runs: list[dict], meta: dict) -> None:
         "- Bu dosya otomatik üretildi. Süreler saniye; T0 = arıza komutunun verildiği an.",
         "",
         "| Koşu | Eski → yeni primary | İlk hata | RTO (yazma) | Kesinti penceresi | Aday seçildi "
-        "| Primary değişti | Tam toparlanma | Onaylı | Hatalı | RPO kayıp | Belirsiz |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Primary değişti | Tam toparlanma | Onaylı | Hatalı | RPO kayıp | Çift primary yazması | Belirsiz |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in runs:
         lines.append(
             f"| {r['run']} | {r['old_primary']} → {r['new_primary']} | {r['first_error_s']} | "
             f"**{r['rto_write_s']}** | {r['outage_window_s']} | {r.get('target_selected_s')} | "
             f"{r['primary_switched_s']} | {r['full_recovery_s']} | {r['confirmed_writes']} | "
-            f"{r['failed_writes']} | **{r['rpo_lost_count']}** | {r['ambiguous_writes']} |")
+            f"{r['failed_writes']} | **{r['rpo_lost_count']}** | {r.get('split_brain_writes', 0)} | {r['ambiguous_writes']} |")
     lines += ["", "**Medyan (en az, en çok):**"]
     for name, m in medians(runs).items():
         lines.append(f"- `{name}`: " + (f"{m['median']:.2f} ({m['min']:.2f}, {m['max']:.2f})" if m else "—"))

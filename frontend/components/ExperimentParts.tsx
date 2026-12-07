@@ -68,6 +68,7 @@ const COLUMNS: { key: keyof RunResult; label: string; kind: "s" | "n" }[] = [
   { key: "confirmed_writes", label: "Onaylı", kind: "n" },
   { key: "failed_writes", label: "Hatalı", kind: "n" },
   { key: "rpo_lost_count", label: "RPO kayıp", kind: "n" },
+  { key: "split_brain_writes", label: "Çift primary yazması", kind: "n" },
   { key: "ambiguous_writes", label: "Belirsiz", kind: "n" },
 ];
 

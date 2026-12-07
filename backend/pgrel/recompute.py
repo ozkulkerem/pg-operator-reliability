@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from .summary import write_summary
-from .verifier import compute_metrics
+from .verifier import compute_metrics, split_brain_metrics
 from .writer import Attempt
 
 
@@ -24,6 +24,9 @@ def recompute_run(run_dir: Path) -> dict:
                 in_table.add(a.id)
     summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
     summary.update(compute_metrics(attempts, in_table, t0=0.0))  # CSV times are already relative to T0
+    summary.update(split_brain_metrics(attempts, in_table, 0.0, summary.get("primary_switched_s")))
+    if "max_primaries" in summary:  # renamed field
+        summary["metrics_max_primaries"] = summary.pop("max_primaries")
     (run_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2),
                                           encoding="utf-8")
     return summary

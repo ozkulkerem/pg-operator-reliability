@@ -2,8 +2,12 @@
 
 Flow of one run:
   preflight (cluster healthy?) -> prepare_table -> warmup (writer running) ->
-  inject_fault (T0) -> failover_watch (until healthy again: T2) ->
-  post_fault_writes -> verify (RPO) -> save
+  inject_fault (T0) -> failover_watch (until the run is over: T2) ->
+  post_fault_writes -> verify (RPO, split-brain check) -> save
+
+"Over" means: the cluster is healthy again and
+  - for faults that remove the primary (pod kill/delete): a new primary is in charge;
+  - for faults with a duration (network partition): the fault has ended.
 
 The engine reports progress through an `emit(kind, **payload)` callback so that the
 CLI can print it and the API can stream it to the browser. Measurement itself never
@@ -18,15 +22,14 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable
 
+from .faults import FAULT_KEYS, cleanup_leftovers, make_fault
+from .observability import max_primaries
 from .targets.cnpg import CnpgTarget
-from .verifier import compute_metrics, table_ids
+from .verifier import compute_metrics, split_brain_metrics, table_ids
 from .writer import Writer
 
 TARGETS = {"cnpg": CnpgTarget}
-FAULTS = {
-    "primary-pod-kill": {"hard": True},              # grace period 0, forced (crash-like)
-    "primary-pod-delete-graceful": {"hard": False},  # normal delete (maintenance-like)
-}
+FAULTS = FAULT_KEYS
 STAGES = ["preflight", "prepare_table", "warmup", "inject_fault", "failover_watch",
           "post_fault_writes", "verify", "save"]
 
@@ -46,7 +49,8 @@ class ExperimentConfig:
     warmup_s: float = 10
     post_fault_s: float = 5
     rest_s: float = 20
-    watch_timeout_s: float = 300
+    fault_duration_s: float = 60     # only for faults that heal by themselves (partition)
+    watch_timeout_s: float = 300     # extra time allowed after the fault (duration is added)
     group: str = "ui"
     extra: dict = field(default_factory=dict)
 
@@ -83,12 +87,15 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
              emit: Emit = _noop, cancel: threading.Event | None = None,
              on_attempt=None) -> dict:
     run_dir.mkdir(parents=True, exist_ok=True)
+    fault = make_fault(cfg.fault, cfg.fault_duration_s)
 
     def stage(name):
         _check(cancel)
         emit("stage", run=run_no, stage=name)
 
     stage("preflight")
+    if fault.uses_chaos_mesh:
+        cleanup_leftovers(target.namespace)
     wait_healthy(target, cancel=cancel)
     before = target.status()
     old_primary = before.primary
@@ -101,6 +108,7 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
     stage("warmup")
     writer = Writer(conninfo, interval=cfg.interval_s, on_attempt=on_attempt)
     run_start = time.perf_counter()
+    run_start_unix = time.time()
     writer.start()
     emit("writer_started", run=run_no, perf=run_start)
     events: list[dict] = []
@@ -110,9 +118,9 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
         stage("inject_fault")
         wall_clock = datetime.now().astimezone().isoformat(timespec="milliseconds")
         t0 = time.perf_counter()
-        target.kill_primary(old_primary, hard=FAULTS[cfg.fault]["hard"])
+        fault.inject(target, old_primary)
         returned = time.perf_counter() - t0
-        events.append({"t_s": 0.0, "event": "fault_injected", "detail": old_primary})
+        events.append({"t_s": 0.0, "event": "fault_injected", "detail": f"{cfg.fault} {old_primary}"})
         events.append({"t_s": round(returned, 3), "event": "fault_command_returned", "detail": ""})
         emit("fault_injected", run=run_no, perf=t0, t_run_s=round(t0 - run_start, 3),
              pod=old_primary, fault=cfg.fault)
@@ -121,8 +129,10 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
         full_recovery = None
         primary_switched = None
         target_selected = None
+        fault_healed = None
         previous = None
-        while time.perf_counter() - t0 < cfg.watch_timeout_s:
+        limit = cfg.watch_timeout_s + (fault.duration_s or 0)
+        while time.perf_counter() - t0 < limit:
             _check(cancel)
             try:
                 s = target.status()
@@ -147,7 +157,12 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
             if primary_switched is None and s.primary and s.primary != old_primary:
                 primary_switched = now
                 emit("milestone", run=run_no, name="primary_switched", t_s=now, detail=s.primary)
-            if s.healthy and s.primary != old_primary:
+            if fault.duration_s and fault_healed is None and now >= fault.duration_s:
+                fault_healed = now
+                events.append({"t_s": now, "event": "fault_healed", "detail": cfg.fault})
+                emit("milestone", run=run_no, name="fault_healed", t_s=now, detail=cfg.fault)
+            over = (fault_healed is not None) if fault.duration_s else (s.primary != old_primary)
+            if s.healthy and over:
                 full_recovery = now
                 emit("milestone", run=run_no, name="cluster_healthy", t_s=now, detail=s.primary)
                 break
@@ -158,11 +173,19 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
     finally:
         writer.stop()
         writer.join(timeout=30)
+        try:
+            fault.cleanup(target)
+        except Exception as e:  # noqa: BLE001 - never hide the original error
+            events.append({"t_s": None, "event": "cleanup_failed", "detail": str(e)[:200]})
 
     stage("verify")
     ids = table_ids(conninfo)
     metrics = compute_metrics(writer.attempts, ids, t0)
+    metrics.update(split_brain_metrics(writer.attempts, ids, t0, primary_switched))
     after = target.status()
+    # Seen by Prometheus only; it is blind while an instance refuses new connections
+    # (smart shutdown), so the writer-based split_brain_writes is the reliable measure.
+    primaries = max_primaries(target.cluster, run_start_unix, time.time())
 
     stage("save")
     result = {
@@ -170,11 +193,14 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
         "timestamp": wall_clock,
         "target": target.name,
         "fault": cfg.fault,
+        "fault_duration_s": fault.duration_s,
         "old_primary": old_primary,
         "new_primary": after.primary,
         "target_selected_s": target_selected,
         "primary_switched_s": primary_switched,
+        "fault_healed_s": fault_healed,
         "full_recovery_s": full_recovery,
+        "metrics_max_primaries": primaries,
         **metrics,
     }
     with open(run_dir / "attempts.csv", "w", newline="", encoding="utf-8") as f:
