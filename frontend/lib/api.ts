@@ -149,8 +149,15 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+export interface ComponentCheck {
+  key: string;
+  ok: boolean;
+  detail: string;
+}
+
 export const api = {
   cluster: () => request<ClusterInfo>("/api/cluster"),
+  components: () => request<{ api: { ok: boolean; busy: boolean }; components: ComponentCheck[] }>("/api/components"),
   experiments: () => request<ExperimentListItem[]>("/api/experiments"),
   experiment: (id: string) => request<ExperimentDetail>(`/api/experiments/${id}`),
   savedEvents: (id: string) => request<StreamEvent[]>(`/api/experiments/${id}/events`),

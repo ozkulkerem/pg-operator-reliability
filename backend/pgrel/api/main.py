@@ -22,6 +22,7 @@ from ..experiment import FAULTS, TARGETS, ExperimentConfig
 from ..interpretation import interpret
 from ..paths import RESULTS_DIR
 from ..summary import medians
+from .components import check_all
 from .runner import TICK_S, experiment_dir, experiment_id, manager
 
 GRAFANA_URL = "http://127.0.0.1:13000"
@@ -100,6 +101,12 @@ def cluster():
         "links": {"grafana": GRAFANA_URL, "prometheus": PROMETHEUS_URL,
                   "dashboard_uid": GRAFANA_DASHBOARD_UID},
     }
+
+
+@app.get("/api/components")
+def components():
+    """Up/down state of every layer, for the guide page."""
+    return {"api": {"ok": True, "busy": manager.busy()}, "components": check_all()}
 
 
 @app.get("/api/options")

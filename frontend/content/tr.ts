@@ -33,6 +33,7 @@ export const NAV = {
   home: "Kontrol paneli",
   experiments: "Deneyler",
   method: "Amaç ve yöntem",
+  guide: "Rehber ve durum",
   grafana: "Grafana",
   brand: "pgrel · PostgreSQL operatör güvenilirliği",
 };
@@ -266,4 +267,123 @@ export const UI = {
     outage: "Medyan kesinti",
     lost: "Kayıp yazma",
   },
+};
+
+// ---------------------------------------------------------------- guide page
+export type Progress = "done" | "partial" | "todo" | "next";
+
+export const PROGRESS: Record<Progress, { label: string; icon: string; color: string }> = {
+  done: { label: "Tamam", icon: "✓", color: "var(--good)" },
+  partial: { label: "Kısmen", icon: "◐", color: "var(--warning)" },
+  next: { label: "Sıradaki", icon: "→", color: "var(--accent)" },
+  todo: { label: "Yapılmadı", icon: "○", color: "var(--ink-2)" },
+};
+
+export const GUIDE = {
+  title: "Rehber ve durum",
+  intro:
+    "Sistem üst üste binen katmanlardan oluşur; her katman altındakine muhtaçtır. Docker binanın zemini, Kind binanın kendisi, CNPG ve PostgreSQL içerideki mutfak ve müdür, API deneyi yöneten hakem, arayüz hakemin kumandası, Grafana duvardaki ekrandır.",
+  liveTitle: "Şu an ne çalışıyor?",
+  liveHelp: "Her 5 saniyede bir API üzerinden kontrol edilir. API kapalıysa bu kutu da güncellenemez.",
+  apiDown: "API'ye ulaşılamadı. deploy\\start.ps1 ile API ve arayüzü başlat.",
+  apiOutdated: "API çalışıyor ama eski kodla (bu kontrolü tanımıyor). API penceresinde Ctrl+C yapıp yeniden başlat.",
+  components: {
+    api: { label: "API (FastAPI, :8000)", layer: 4 },
+    kind: { label: "Kind kümesi (4 node)", layer: 1 },
+    operator: { label: "CNPG operatörü", layer: 2 },
+    postgres: { label: "PostgreSQL kümesi (1 primary + 2 standby)", layer: 2 },
+    prometheus: { label: "Prometheus (:19090)", layer: 3 },
+    prometheus_api_scrape: { label: "Prometheus → API metrikleri", layer: 3 },
+    grafana: { label: "Grafana (:13000)", layer: 3 },
+  } as Record<string, { label: string; layer: number }>,
+  layers: [
+    { n: 5, name: "Arayüz (Next.js)", role: "Gördüğün ekran", by: "start.ps1" },
+    { n: 4, name: "API (FastAPI) + deney motoru", role: "Düğmeye basınca ölçümü yapar", by: "start.ps1" },
+    { n: 3, name: "Prometheus + Grafana", role: "Canlı grafikler (kümenin içinde)", by: "setup.ps1" },
+    { n: 2, name: "CNPG + PostgreSQL (3 sunucu)", role: "Ölçtüğümüz şey", by: "setup.ps1" },
+    { n: 1, name: "Kind kümesi (4 node)", role: "Bilgisayardaki küçük Kubernetes", by: "setup.ps1" },
+    { n: 0, name: "Docker Desktop", role: "Hepsinin zemini", by: "Sen açarsın" },
+  ],
+  scripts: [
+    {
+      name: "deploy\\setup.ps1",
+      when: "İlk kurulumda ya da küme silindiyse. Her gün çalıştırılmaz; tekrar çalıştırmak zarar vermez (var olanı atlar).",
+      steps: [
+        ["kind ile pgrel kümesi: 1 yönetici + 3 işçi node", "Her PostgreSQL sunucusu ayrı makinede olsun; biri çökünce diğerleri ayakta kalsın."],
+        ["CNPG operatörü", "Failover'ı yapan 'müdür'. O olmadan yeni primary seçilmez."],
+        ["PostgreSQL kümesi: 1 primary + 2 standby", "Ölçtüğümüz şeyin kendisi. Bilgisayardan 127.0.0.1:15432 ile ulaşılır."],
+        ["Prometheus + Grafana", "Canlı grafikler için."],
+        ["Kümenin hazır olmasını bekler", "Hazır olmadan deney başlarsa sonuç anlamsız olur."],
+        ["Python ortamı (.venv) ve paketleri", "Ölçüm motoru ve API bunlarla çalışır."],
+        ["Arayüz paketleri (npm install)", "Next.js'in çalışması için."],
+      ],
+    },
+    {
+      name: "deploy\\start.ps1",
+      when: "Paneli kullanmak istediğin her sefer. İki yeni pencere açar; kapatmak için pencerelerde Ctrl+C. Küme çalışmaya devam eder.",
+      steps: [
+        ["API: uvicorn pgrel.api.main:app --host 0.0.0.0 --port 8000", "Deneyi çalıştırır: yazıcı, arıza, ölçüm, results/ dosyaları ve canlı olay akışı. 0.0.0.0 dinler, çünkü kümedeki Prometheus metrikleri host.docker.internal:8000'den çeker."],
+        ["Arayüz: npx next dev --hostname 127.0.0.1 --port 3000", "Düğmeler, canlı grafik, sonuç ve yorum ekranı: http://127.0.0.1:3000"],
+      ],
+    },
+    {
+      name: "deploy\\teardown.ps1",
+      when: "Belleği tamamen boşaltmak ya da sıfırdan kurmak için.",
+      steps: [["Kümeyi PostgreSQL verisiyle birlikte siler", "results/ klasörüne dokunmaz. Tekrar kurmak için setup.ps1."]],
+    },
+    {
+      name: "python -m pgrel.cli (backend klasöründen)",
+      when: "Panelsiz deney: arayüz kapalıyken ya da bellek azken.",
+      steps: [["..\\.venv\\Scripts\\python -m pgrel.cli --fault primary-pod-kill --repetitions 3 --group deneme", "Aynı deney motorunu çalıştırır, sonuçları results/deneme/ altına yazar."]],
+    },
+  ],
+  impact: {
+    title: "Hangisi kapalıysa ne olur?",
+    rows: [
+      ["Docker Desktop", "Hiçbir şey çalışmaz.", "no"],
+      ["Kind kümesi / PostgreSQL", "Panelde 'Kümeye ulaşılamadı' yazar, düğme pasif olur.", "no"],
+      ["API", "Arayüz veri alamaz, deney başlatamaz.", "cli"],
+      ["Arayüz", "Ekran yok.", "cli"],
+      ["Prometheus / Grafana", "Gömülü grafikler boş kalır.", "yes"],
+    ] as [string, string, "yes" | "no" | "cli"][],
+    note: "Kritik zincir: Docker → Kind → CNPG → PostgreSQL → deney motoru. Grafana bu zincirde değil, yalnızca seyir ekranı. Tezdeki sayılar her zaman motorun yazdığı dosyalardan gelir.",
+  },
+  daily: {
+    title: "Günlük kullanım",
+    steps: [
+      "Docker Desktop'ı aç ve tamamen açılmasını bekle.",
+      "Kümeyi kontrol et: kubectl get nodes → 4 node 'Ready' olmalı. Değilse: deploy\\teardown.ps1, sonra deploy\\setup.ps1.",
+      "powershell -File deploy\\start.ps1 → tarayıcıda http://127.0.0.1:3000",
+      "İşin bitince iki pencereyi kapat (bellek). Uzun süre çalışmayacaksan deploy\\teardown.ps1.",
+    ],
+  },
+  roadmapTitle: "Geliştirme aşamaları",
+  roadmapHelp: "Her örnek bir öncekinin üstüne eklenir. Ayrıntı: docs/IMPLEMENTATION-PLAN.md",
+  roadmap: [
+    { n: "1", title: "CNPG + primary pod öldürme", detail: "Kind, CNPG, yazıcı, doğrulayıcı, deney motoru. 3 sert + 3 nazik koşu; lease ve smart shutdown bulguları.", status: "done" },
+    { n: "Panel", title: "Deney paneli", detail: "Next.js + FastAPI + Prometheus/Grafana; canlı takip, sonuç, otomatik yorum, not. Adlar İngilizce.", status: "done" },
+    { n: "4", title: "Chaos Mesh ile arıza", detail: "Pod öldürmeyi Chaos Mesh ile yapmak; sonra node kapatma ve ağ ayrımı (split-brain testi). Hocanın 'panelden saldırı' isteği. Önerilen sıra: öne alındı.", status: "next" },
+    { n: "2", title: "Percona Operator for PostgreSQL", detail: "Aynı deneyler ikinci operatörle (Patroni). Yeni hedef adaptörü: targets/percona.py.", status: "todo" },
+    { n: "3", title: "Elle yönetim", detail: "Resmî postgres imajıyla StatefulSet + elle failover betiği + insan tepki süresi.", status: "todo" },
+    { n: "5", title: "Yedekleme ve geri yükleme", detail: "Kümede nesne depolama, yedek/PITR, geri dönüş süresi ve veri doğruluğu.", status: "todo" },
+    { n: "6", title: "Küçük sürüm yükseltme (rolling update)", detail: "Yükseltme sırasında RTO/RPO; yükseltme sırasında arıza.", status: "todo" },
+    { n: "7", title: "Toplu koşu ve istatistik", detail: "10 tekrarlı otomatik koşu; p99 gecikme, standart sapma, güven aralığı.", status: "todo" },
+    { n: "8", title: "Tam deney kampanyası", detail: "Bütün senaryo matrisi × en az 10 tekrar → tezin bulgular tabloları.", status: "todo" },
+  ] as { n: string; title: string; detail: string; status: Progress }[],
+  formsTitle: "Formlarla karşılaştırma (YÖK ve SABİS, 2026-12-07)",
+  formsHelp: "Formlar tezin tamamını 'yapılacak' olarak anlatır; çelişen bir şey yok. Tablo, hangi kısmın şimdiden yapıldığını gösterir.",
+  forms: [
+    { item: "Tez dili Türkçe; CNPG; Kind; 1 primary + 2 standby", status: "done", note: "Birebir aynı" },
+    { item: "Python istemci, her yazma benzersiz kimlikle; kaybolan onaylı işlem = RPO; arızadan ilk başarılı yazmaya = RTO", status: "done", note: "Bu tanımlarla ölçülüyor" },
+    { item: "Grafana tabanlı panel", status: "done", note: "Grafana panelleri sayfaya gömülü" },
+    { item: "Hata alan istek sayısı", status: "done", note: "Ölçülüyor" },
+    { item: "İç mimari analizi, akış diyagramları", status: "partial", note: "Lease ve smart shutdown bulguları var; diyagram yok" },
+    { item: "Gecikme değerleri", status: "partial", note: "Her yazmanın süresi kaydediliyor; p99 henüz hesaplanmıyor" },
+    { item: "Arızalar Chaos Mesh ile: pod öldürme, düğüm kapatma, ağ ayrımı", status: "next", note: "Pod öldürme kubectl ile yapıldı; Chaos Mesh kurulmadı" },
+    { item: "Percona Operator for PostgreSQL", status: "todo", note: "Sırada" },
+    { item: "Operatörsüz elle yönetimle kıyas", status: "todo", note: "" },
+    { item: "Yedekleme ve geri yükleme; küçük sürüm yükseltme", status: "todo", note: "Şimdilik yalnız failover" },
+    { item: "Her senaryo en az 10 tekrar", status: "todo", note: "Şimdilik 3" },
+    { item: "Ortalama, medyan, standart sapma, güven aralığı", status: "partial", note: "Şimdilik medyan, en az, en çok" },
+  ] as { item: string; status: Progress; note: string }[],
 };
