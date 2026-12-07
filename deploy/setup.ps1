@@ -10,6 +10,15 @@ function Invoke-Checked([scriptblock]$block, [string]$what) {
     if ($LASTEXITCODE -ne 0) { throw "failed: $what" }
 }
 
+# A terminal opened before kind was installed does not see the updated user PATH.
+if (-not (Get-Command kind -ErrorAction SilentlyContinue)) {
+    $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+    $env:Path = "$env:Path;$userPath"
+    if (-not (Get-Command kind -ErrorAction SilentlyContinue)) {
+        throw "kind not found. Install kind v0.33.0 and add its folder to PATH (here: D:\Araclar\bin)."
+    }
+}
+
 Write-Host "1/7 kind cluster (pgrel)"
 $clusters = kind get clusters
 if ($clusters -notcontains "pgrel") {
