@@ -15,6 +15,7 @@ REPLICATION_DOC = "https://www.postgresql.org/docs/18/warm-standby.html#SYNCHRON
 CNPG_REPLICATION_DOC = ("https://github.com/cloudnative-pg/cloudnative-pg/blob/release-1.30/docs/src/"
                         "replication.md#required-data-durability")
 PATRONI_HA_SOURCE = "https://github.com/patroni/patroni/blob/v4.1.5/patroni/ha.py"
+PATRONI_REPLICATION_DOC = "https://github.com/patroni/patroni/blob/v4.1.5/docs/replication_modes.rst"
 PATRONI_CONFIG_DOC = "https://github.com/patroni/patroni/blob/v4.1.5/docs/dynamic_configuration.rst"
 DEFAULT_LEASE_DURATION_S = 15
 DEFAULT_SMART_SHUTDOWN_TIMEOUT_S = 180
@@ -123,17 +124,6 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
                          + ")."),
                 "source": INSTANCE_MANAGER_DOC,
             })
-        if settings.get("synchronous") and all((r.get("rpo_lost_count") or 0) == 0 for r in runs):
-            notes.append({
-                "level": "info",
-                "title": "Senkron replikasyon veriyi korudu.",
-                "text": ("Commit, en az bir standby'a ulaşmadan onaylanmadı (dataDurability: required). Ayrımda "
-                         "standby'lara ulaşılamadığı için eski primary hiçbir yazmayı onaylamadı; 'kaydedildi' denip kaybolan "
-                         "yazma yok (RPO = 0). Bedeli: yazmalar bekledi ya da hata aldı (kesinti penceresi "
-                         + ", ".join(f"koşu {r['run']}: {_s(r['outage_window_s'])} s" for r in runs if r.get("outage_window_s") is not None)
-                         + "). Doküman bunu 'veri güvenliğini erişilebilirliğin önüne koyar' diye tanımlar."),
-                "source": CNPG_REPLICATION_DOC,
-            })
         before = [r for r in runs if (r.get("lost_before_switch") or 0) > 0]
         if before:
             notes.append({
@@ -168,6 +158,19 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
                      "kesinti penceresinden değil 'en uzun commit boşluğu'ndan okunmalı ("
                      + ", ".join(f"koşu {r['run']}: {_s(r['max_commit_gap_s'])} s" for r in hung if r.get("max_commit_gap_s") is not None)
                      + "). Uygulamalarda sorgu zaman aşımı kullanmanın önemini gösterir."),
+        })
+
+    if fault in ("chaos-partition-full", "node-freeze") and settings.get("synchronous")             and all((r.get("rpo_lost_count") or 0) == 0 for r in runs):
+        notes.append({
+            "level": "info",
+            "title": "Senkron replikasyon veriyi korudu.",
+            "text": ("Commit, en az bir standby'a ulaşmadan onaylanmadı ("
+                     + ("CNPG dataDurability: required" if target == "cnpg" else "Patroni synchronous_mode_strict")
+                     + "). Standby'lara ulaşılamadığı için eski primary hiçbir yazmayı onaylamadı; 'kaydedildi' denip kaybolan "
+                     "yazma yok (RPO = 0). Bedeli: yazmalar bekledi ya da hata aldı (en uzun commit boşluğu "
+                     + ", ".join(f"koşu {r['run']}: {_s(r['max_commit_gap_s'])} s" for r in runs if r.get("max_commit_gap_s") is not None)
+                     + ")."),
+            "source": CNPG_REPLICATION_DOC if target == "cnpg" else PATRONI_REPLICATION_DOC,
         })
 
     lost = [r for r in runs if (r.get("rpo_lost_count") or 0) > 0]

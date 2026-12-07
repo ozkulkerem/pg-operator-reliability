@@ -52,6 +52,7 @@ class ExperimentConfig:
     rest_s: float = 20
     fault_duration_s: float = 60     # only for faults that heal by themselves (partition)
     smart_shutdown_timeout_s: int | None = None  # None = keep the cluster's value; restored afterwards
+    client_timeout_s: float | None = None  # None = naive client (waits as long as the driver does)
     sync_replicas: int | None = None  # None = keep; 0 = asynchronous; N = quorum ("any") of N standbys, required durability
     watch_timeout_s: float = 300     # extra time allowed after the fault (duration is added)
     group: str = "ui"
@@ -86,6 +87,23 @@ def wait_healthy(target, timeout: float = 600, cancel=None) -> None:
     raise TimeoutError("Cluster did not become healthy in time")
 
 
+def wait_setting(target, key: str, ok, timeout: float = 120, cancel=None) -> None:
+    """Waits until the live setting (as the HA layer sees it) satisfies `ok`.
+
+    Changing the CR is not enough: e.g. Percona's operator copies Patroni settings into the
+    DCS a few seconds later. Experiments must not start before the setting is in effect.
+    """
+    deadline = time.perf_counter() + timeout
+    while time.perf_counter() < deadline:
+        try:
+            if ok(target.settings().get(key)):
+                return
+        except Exception:  # noqa: BLE001
+            pass
+        _wait(cancel, 2)
+    raise TimeoutError(f"setting {key} did not take effect in time")
+
+
 def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
              emit: Emit = _noop, cancel: threading.Event | None = None,
              on_attempt=None) -> dict:
@@ -109,7 +127,8 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
     Writer.prepare_table(conninfo)
 
     stage("warmup")
-    writer = Writer(conninfo, interval=cfg.interval_s, on_attempt=on_attempt)
+    writer = Writer(conninfo, interval=cfg.interval_s, on_attempt=on_attempt,
+                    client_timeout=cfg.client_timeout_s)
     run_start = time.perf_counter()
     run_start_unix = time.time()
     writer.start()
@@ -247,6 +266,7 @@ def run_experiment(cfg: ExperimentConfig, exp_dir: Path, emit: Emit = _noop,
             target.set_synchronous(wanted)
             restore.append(("synchronous", lambda v=before_sync: target.set_synchronous(v), before_sync))
             emit("cluster_setting", name="synchronous", value=wanted, previous=before_sync)
+            wait_setting(target, "synchronous", lambda v: bool(v) == bool(wanted), cancel=cancel)
             wait_healthy(target, cancel=cancel)
     try:
         return _run_all(target, cfg, exp_dir, emit, cancel, on_attempt)

@@ -178,6 +178,12 @@ export const METRICS: { key: string; label: string; definition: string; why: str
     why: "Kayıp değildir, ama uygulama yeniden denerse aynı kaydı iki kez yazma riski doğurur.",
   },
   {
+    key: "longest_attempt_s",
+    label: "En uzun tek deneme",
+    definition: "Tek bir yazma isteğinin (bağlanma dahil) sürdüğü en uzun süre.",
+    why: "İsteklerin askıda kalıp kalmadığını gösterir. Donmuş bir sunucuya giden istek, istemci zaman aşımı yoksa arıza bitene kadar bekleyebilir.",
+  },
+  {
     key: "split_brain_writes",
     label: "Çift primary yazması (split-brain)",
     definition: "Yeni primary devreye girdikten sonra eski primary'nin kabul ettiği ('kaydedildi' dediği) ama sonunda kaybolan yazmalar.",
@@ -301,7 +307,9 @@ export const UI = {
     faultDuration: "Arıza süresi (s)",
     faultDurationHelp: "Ağ ayrımı ya da node dondurma bu süre sonunda kendiliğinden kaldırılır.",
     replication: "Replikasyon",
-    replicationHelp: "Senkron: commit en az 1 standby onaylamadan tamamlanmaz (dataDurability: required). Deney bitince eski ayar geri yüklenir.",
+    replicationHelp: "Senkron: commit en az 1 standby onaylamadan tamamlanmaz (CNPG: dataDurability required; Percona/Patroni: quorum + synchronous_mode_strict). Deney bitince eski ayar geri yüklenir.",
+    clientTimeout: "İstemci zaman aşımı (s, isteğe bağlı)",
+    clientTimeoutHelp: "Boş = yazıcı sürücü ne kadar beklerse bekler (zaman aşımı olmayan uygulama). Sayı = yazıcı bir yazmayı bu kadar saniye sonra bırakıp yeni bağlantıyla dener.",
     replicationKeep: "Kümenin ayarı (şu an asenkron)",
     replicationAsync: "Asenkron",
     replicationSync1: "Senkron (1 standby)",

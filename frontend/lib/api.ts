@@ -50,6 +50,7 @@ export interface ExperimentConfig {
   fault_duration_s?: number;
   smart_shutdown_timeout_s?: number | null;
   sync_replicas?: number | null;
+  client_timeout_s?: number | null;
   group?: string;
 }
 

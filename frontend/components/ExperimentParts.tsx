@@ -63,6 +63,7 @@ const COLUMNS: { key: keyof RunResult; label: string; kind: "s" | "n" }[] = [
   { key: "rto_write_s", label: "RTO (yazma)", kind: "s" },
   { key: "outage_window_s", label: "Kesinti penceresi", kind: "s" },
   { key: "max_commit_gap_s", label: "En uzun commit boşluğu", kind: "s" },
+  { key: "longest_attempt_s", label: "En uzun tek deneme", kind: "s" },
   { key: "target_selected_s", label: "Aday seçildi", kind: "s" },
   { key: "primary_switched_s", label: "Primary değişti", kind: "s" },
   { key: "full_recovery_s", label: "Tam toparlanma", kind: "s" },

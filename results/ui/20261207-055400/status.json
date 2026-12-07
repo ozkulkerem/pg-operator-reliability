@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "error": null,
+  "finished_at": "2026-12-07T05:54:19+03:00",
+  "config": {
+    "target": "percona",
+    "fault": "primary-pod-kill",
+    "repetitions": 1,
+    "interval_s": 0.05,
+    "warmup_s": 10.0,
+    "post_fault_s": 5.0,
+    "rest_s": 20.0,
+    "fault_duration_s": 60.0,
+    "smart_shutdown_timeout_s": null,
+    "sync_replicas": null,
+    "watch_timeout_s": 300,
+    "group": "ui",
+    "extra": {}
+  }
+}

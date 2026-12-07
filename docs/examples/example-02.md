@@ -64,11 +64,41 @@
 ### Gözlem 4 — Komşu ayrımında iki operatör de aynı
 API'ye ulaşabilen primary görevde kaldı, failover olmadı, kayıp yok.
 
+### Gözlem 5 — İstemci zaman aşımı (yeni parametre)
+**Ne?** `client_timeout_s`: yazıcı bir yazmayı en fazla bu kadar saniye bekler; süre dolarsa denemeyi "zaman aşımı" hatası sayar, bağlantıyı bırakır ve yeni bağlantıyla dener (`--client-timeout`, panelde "İstemci zaman aşımı"). Boş bırakılınca eskisi gibi zaman aşımı olmayan bir uygulama gibi davranır.
+- **Neden böyle uygulandı?** Donmuş sunucuya giden istek cevap beklerken sunucu tarafı zaman aşımı (`statement_timeout`) işe yaramaz. Windows'ta libpq'nun TCP zaman aşımı yok. Soketi kapatma denemesi de bekleyen isteği kesmedi (test: istek ancak 10 s sonra, sunucu cevap verince düştü). Bu yüzden her yazma bir yardımcı thread'de çalışıyor ve süre dolunca bırakılıyor. Bırakılan istek sonradan commit olursa doğrulayıcı onu "belirsiz yazma" olarak raporluyor.
+
+**Sonuç (Percona, node dondurma 60 s, zaman aşımı 2 s, 1 koşu):**
+
+| | Zaman aşımı yok | Zaman aşımı 2 s |
+|---|---|---|
+| Yeni primary devrede | 29,9 s | 32,2 s |
+| Uygulamanın en uzun commit boşluğu | 60,3 s | **32,2 s** |
+| En uzun tek deneme | 60,2 s | 2,0 s |
+| Kayıp / belirsiz yazma | 0 / 0 | 0 / 0 |
+
+Zaman aşımıyla uygulama, yeni primary gelir gelmez yeniden yazabildi. Uygulamanın gördüğü kesinti hem operatöre hem **istemci ayarına** bağlı; tezde ikisi ayrı raporlanmalı.
+
+### Gözlem 6 — Percona'da senkron replikasyon (Patroni)
+**Ayar:** `spec.patroni.dynamicConfiguration`: `synchronous_mode: quorum`, `synchronous_node_count: 1`, `synchronous_mode_strict: true`. Patroni dokümanına göre `synchronous_mode` tek başına, uygun standby yokken primary'nin yazmaya **devam etmesine** izin verir; `synchronous_mode_strict` ise senkron standby gelene kadar yazmaları durdurur ([Patroni replication_modes.rst](https://github.com/patroni/patroni/blob/v4.1.5/docs/replication_modes.rst), 2026-12-07). CNPG'deki `dataDurability: required`'ın karşılığı strict mod; CNPG'de `ANY 1` kullandığımız için Patroni'de de `quorum` seçildi. PostgreSQL'de iki operatörde de aynı satır görüldü: `synchronous_standby_names = ANY 1 (...)`. Pod'lar yeniden başlamadı. Ayar deney sonunda kapatıldı.
+- **Gecikme bulgusu:** CR değişikliği Patroni'nin kaydına birkaç saniye sonra geçiyor. Deney motoru artık ayar etkin olana kadar bekliyor; bu koşuda ayar başlangıçta zaten etkindi (kayıt: `quorum, strict`).
+
+**Tam ağ ayrımı (90 s), senkron, 1'er koşu:**
+
+| | CNPG (senkron × smart 180) | Percona (senkron, strict) |
+|---|---|---|
+| Yeni primary devrede | 210,7 s | **33,8 s** |
+| Uygulamanın en uzun commit boşluğu | 215,8 s | **33,1 s** |
+| Kaybolan onaylı yazma | 0 | 0 |
+
+- İki operatörde de senkron replikasyon veri kaybını önledi.
+- Percona'da kesinti CNPG'nin varsayılan smart shutdown'ındaki gibi uzamadı. CNPG'de eski primary ayrım bitince kirayı geri alıp 180 s tutmuştu (Örnek 4, Gözlem 6). CNPG'de smart shutdown 0 iken kesinti 110,8 s'ydi.
+
 ---
 
 ## 4. Açık sorular ve sonraki adımlar
 1. **10'ar tekrar:** özellikle tam ayrım (CNPG 4061 ↔ Percona 398) ve node dondurma.
-2. **İstemci zaman aşımı:** donmuş node'da uygulamanın gerçekten ne kadar beklediği, zaman aşımına bağlı.
-3. Percona'da senkron replikasyon (Patroni `synchronous_mode`) ve smart shutdown benzeri ayarlar; adil karşılaştırma için CNPG'deki 2×2 tablonun karşılığı.
+2. ✅ İstemci zaman aşımı eklendi (Gözlem 5).
+3. ✅ Percona'da senkron replikasyon (Gözlem 6). Kalan: Percona'nın asenkron × senkron karşılaştırması tekrarlarla.
 4. Tam ayrımda eski Percona primary'sinin indirme anını günlükten doğrulamak (pod yeniden oluşmadan önce günlüğü kaydetmek).
 5. Prometheus'ta Percona PostgreSQL metrikleri yok (PMM kapalı); Grafana'nın rol panelleri yalnız CNPG için dolu.

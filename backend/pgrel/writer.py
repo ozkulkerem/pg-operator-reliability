@@ -23,7 +23,8 @@ class Attempt:
 
 
 class Writer(threading.Thread):
-    def __init__(self, conninfo: dict, interval: float = 0.05, on_attempt=None):
+    def __init__(self, conninfo: dict, interval: float = 0.05, on_attempt=None,
+                 client_timeout: float | None = None):
         super().__init__(daemon=True)
         self.conninfo = dict(
             conninfo,
@@ -34,6 +35,9 @@ class Writer(threading.Thread):
         )
         self.interval = interval
         self.on_attempt = on_attempt            # optional callback(Attempt), used for live metrics
+        # None: wait as long as the driver waits (a naive client). A number: give up on a write
+        # after that many seconds, like an application with a query timeout.
+        self.client_timeout = client_timeout
         self.attempts: list[Attempt] = []
         self._stop_event = threading.Event()
         self._conn = None
@@ -48,6 +52,36 @@ class Writer(threading.Thread):
     def stop(self) -> None:
         self._stop_event.set()
 
+    def _write(self, row_id: int) -> None:
+        if self._conn is None or self._conn.closed:
+            self._conn = psycopg.connect(**self.conninfo, autocommit=True)
+        self._conn.execute(f"INSERT INTO {TABLE} (id) VALUES (%s)", (row_id,))
+
+    def _write_with_timeout(self, row_id: int) -> None:
+        """Runs the write in a helper thread and gives up after client_timeout seconds.
+
+        A hanging socket cannot be interrupted reliably on Windows, so the helper thread and
+        its connection are abandoned on timeout (the attempt is recorded as failed). If the
+        abandoned INSERT commits later, the verifier reports it as an ambiguous write.
+        """
+        outcome: dict = {}
+        done = threading.Event()
+
+        def work():
+            try:
+                self._write(row_id)
+            except Exception as e:  # noqa: BLE001
+                outcome["error"] = e
+            finally:
+                done.set()
+
+        threading.Thread(target=work, daemon=True).start()
+        if not done.wait(self.client_timeout):
+            self._conn = None  # abandon; the helper thread still holds it
+            raise TimeoutError(f"client timeout after {self.client_timeout} s")
+        if "error" in outcome:
+            raise outcome["error"]
+
     def run(self) -> None:
         next_id = 0
         next_tick = time.perf_counter()
@@ -55,9 +89,10 @@ class Writer(threading.Thread):
             next_id += 1
             start = time.perf_counter()
             try:
-                if self._conn is None or self._conn.closed:
-                    self._conn = psycopg.connect(**self.conninfo, autocommit=True)
-                self._conn.execute(f"INSERT INTO {TABLE} (id) VALUES (%s)", (next_id,))
+                if self.client_timeout is None:
+                    self._write(next_id)
+                else:
+                    self._write_with_timeout(next_id)
                 attempt = Attempt(next_id, start, time.perf_counter(), True)
             except Exception as e:  # noqa: BLE001 - every error type is recorded
                 text = str(e).strip()

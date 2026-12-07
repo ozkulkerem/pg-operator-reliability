@@ -159,6 +159,7 @@ class StartRequest(BaseModel):
     fault_duration_s: float = Field(60, ge=10, le=600)
     smart_shutdown_timeout_s: int | None = Field(None, ge=0, le=1800)
     sync_replicas: int | None = Field(None, ge=0, le=2)
+    client_timeout_s: float | None = Field(None, ge=0.5, le=60)
 
 
 @app.post("/api/experiments", status_code=201)
@@ -168,8 +169,8 @@ def start(req: StartRequest):
     active = active_target()
     if req.target != active:
         raise HTTPException(409, f"Target '{req.target}' is not active (active: {active}). Activate it first.")
-    if req.target != "cnpg" and (req.smart_shutdown_timeout_s is not None or req.sync_replicas is not None):
-        raise HTTPException(422, "smartShutdownTimeout and synchronous replication switches are CNPG-only for now")
+    if req.target != "cnpg" and req.smart_shutdown_timeout_s is not None:
+        raise HTTPException(422, "smartShutdownTimeout is a CNPG setting")
     cfg = ExperimentConfig(**req.model_dump(), group="ui")
     try:
         session = manager.start(cfg)

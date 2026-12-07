@@ -104,7 +104,9 @@ class PerconaTarget:
             out["lease_duration_s"] = cfg.get("ttl")          # Patroni leader key TTL
             out["loop_wait_s"] = cfg.get("loop_wait")
             out["retry_timeout_s"] = cfg.get("retry_timeout")
-            out["synchronous"] = cfg.get("synchronous_mode")
+            mode = cfg.get("synchronous_mode")
+            out["synchronous"] = ({k: cfg.get(k) for k in self.SYNC_KEYS}
+                                  if mode not in (None, "off", False) else None)
             out["lease_holder"] = self._leader()
         except Exception:  # noqa: BLE001
             pass
@@ -133,8 +135,27 @@ class PerconaTarget:
     def set_smart_shutdown_timeout(self, seconds: int) -> None:
         raise NotImplementedError("smartShutdownTimeout is a CloudNativePG setting")
 
-    def synchronous(self):
-        return self.settings().get("synchronous")
+    SYNC_KEYS = ("synchronous_mode", "synchronous_node_count", "synchronous_mode_strict")
 
-    def set_synchronous(self, stanza) -> None:
-        raise NotImplementedError("synchronous replication switch is not implemented for Percona yet")
+    def synchronous(self) -> dict | None:
+        """Synchronous settings in the CR's Patroni dynamic configuration (None = asynchronous)."""
+        c = kubectl_json("-n", self.namespace, "get", "perconapgcluster", self.cluster)
+        dyn = (c["spec"].get("patroni") or {}).get("dynamicConfiguration") or {}
+        sync = {k: dyn[k] for k in self.SYNC_KEYS if k in dyn}
+        return sync if sync.get("synchronous_mode") not in (None, "off", False) else None
+
+    def set_synchronous(self, stanza: dict | None) -> None:
+        """Maps the CNPG-style stanza onto Patroni (patroni/docs/replication_modes.rst, v4.1.5):
+        method "any" -> synchronous_mode "quorum", "first" -> "on"; number -> synchronous_node_count;
+        synchronous_mode_strict true blocks writes without a synchronous standby, like CNPG's
+        dataDurability "required". None -> synchronous_mode "off"."""
+        if stanza is None:
+            dyn = {"synchronous_mode": "off", "synchronous_mode_strict": False}
+        elif "synchronous_mode" in stanza:          # restoring a previously read Patroni value
+            dyn = dict(stanza)
+        else:
+            dyn = {"synchronous_mode": "quorum" if stanza.get("method", "any") == "any" else "on",
+                   "synchronous_node_count": int(stanza.get("number", 1)),
+                   "synchronous_mode_strict": True}
+        body = json.dumps({"spec": {"patroni": {"dynamicConfiguration": dyn}}})
+        kubectl("-n", self.namespace, "patch", "perconapgcluster", self.cluster, "--type", "merge", "-p", body)
