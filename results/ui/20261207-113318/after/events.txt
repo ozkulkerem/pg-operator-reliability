@@ -1,0 +1,106 @@
+﻿LAST SEEN   TYPE      REASON                 OBJECT                                  MESSAGE
+118m        Normal    Updated                networkchaos/pgrel-partition-replicas   Successfully update records of resource
+118m        Normal    FinalizerInited        networkchaos/pgrel-partition-operator   Finalizer has been inited
+118m        Normal    Updated                networkchaos/pgrel-partition-operator   Successfully update finalizer of resource
+118m        Normal    Started                networkchaos/pgrel-partition-operator   Experiment has started
+118m        Normal    Updated                networkchaos/pgrel-partition-operator   Successfully update desiredPhase of resource
+118m        Normal    Updated                networkchaos/pgrel-partition-operator   Successfully update records of resource
+118m        Normal    FinalizerInited        networkchaos/pgrel-partition-replicas   Finalizer has been inited
+118m        Normal    Updated                networkchaos/pgrel-partition-replicas   Successfully update finalizer of resource
+118m        Normal    Started                networkchaos/pgrel-partition-replicas   Experiment has started
+118m        Normal    Updated                networkchaos/pgrel-partition-replicas   Successfully update desiredPhase of resource
+118m        Normal    Updated                networkchaos/pgrel-partition-replicas   Successfully update records of resource
+118m        Normal    Applied                networkchaos/pgrel-partition-replicas   Successfully apply chaos for cnpg-exp/pg-exp-2
+118m        Normal    Updated                podnetworkchaos/pg-exp-2                Successfully update ObservedGeneration and FailedMessage of resource
+118m        Normal    Updated                podnetworkchaos/pg-exp-1                Successfully update ObservedGeneration and FailedMessage of resource
+118m        Normal    Applied                networkchaos/pgrel-partition-replicas   Successfully apply chaos for cnpg-exp/pg-exp-3
+118m        Normal    Updated                networkchaos/pgrel-partition-replicas   Successfully update records of resource
+118m        Normal    Applied                networkchaos/pgrel-partition-operator   Successfully apply chaos for cnpg-system/cnpg-controller-manager-5596dc6d7-4fssn
+118m        Normal    Updated                networkchaos/pgrel-partition-operator   Successfully update records of resource
+118m        Normal    Applied                networkchaos/pgrel-partition-operator   Successfully apply chaos for cnpg-exp/pg-exp-2
+118m        Normal    Updated                networkchaos/pgrel-partition-operator   Successfully update records of resource
+118m        Normal    Applied                networkchaos/pgrel-partition-replicas   Successfully apply chaos for cnpg-exp/pg-exp-1
+118m        Normal    Updated                networkchaos/pgrel-partition-replicas   Successfully update records of resource
+118m        Normal    Updated                podnetworkchaos/pg-exp-3                Successfully update ObservedGeneration and FailedMessage of resource
+118m        Normal    Updated                podnetworkchaos/pg-exp-2                Successfully update ObservedGeneration and FailedMessage of resource
+117m        Normal    Updated                podnetworkchaos/pg-exp-2                Successfully update ObservedGeneration and FailedMessage of resource
+117m        Normal    Updated                networkchaos/pgrel-partition-operator   Successfully update records of resource
+117m        Normal    Updated                podnetworkchaos/pg-exp-1                Successfully update ObservedGeneration and FailedMessage of resource
+117m        Normal    Updated                networkchaos/pgrel-partition-replicas   Successfully update desiredPhase of resource
+117m        Normal    Updated                networkchaos/pgrel-partition-replicas   Successfully update records of resource
+117m        Normal    Recovered              networkchaos/pgrel-partition-replicas   Successfully recover chaos for cnpg-exp/pg-exp-1
+117m        Normal    Updated                networkchaos/pgrel-partition-replicas   Successfully update records of resource
+117m        Normal    Recovered              networkchaos/pgrel-partition-replicas   Successfully recover chaos for cnpg-exp/pg-exp-3
+117m        Normal    Updated                networkchaos/pgrel-partition-replicas   Successfully update records of resource
+117m        Normal    Updated                networkchaos/pgrel-partition-replicas   Successfully update records of resource
+117m        Normal    Recovered              networkchaos/pgrel-partition-replicas   Successfully recover chaos for cnpg-exp/pg-exp-2
+117m        Normal    Updated                networkchaos/pgrel-partition-operator   Successfully update records of resource
+117m        Normal    Recovered              networkchaos/pgrel-partition-operator   Successfully recover chaos for cnpg-exp/pg-exp-2
+117m        Normal    Updated                networkchaos/pgrel-partition-operator   Successfully update records of resource
+117m        Normal    Recovered              networkchaos/pgrel-partition-operator   Successfully recover chaos for cnpg-system/cnpg-controller-manager-5596dc6d7-4fssn
+117m        Normal    Updated                podnetworkchaos/pg-exp-2                Successfully update ObservedGeneration and FailedMessage of resource
+117m        Normal    Updated                networkchaos/pgrel-partition-operator   Successfully update desiredPhase of resource
+117m        Normal    TimeUp                 networkchaos/pgrel-partition-operator   Time up according to the duration
+117m        Normal    TimeUp                 networkchaos/pgrel-partition-replicas   Time up according to the duration
+117m        Normal    Updated                podnetworkchaos/pg-exp-3                Successfully update ObservedGeneration and FailedMessage of resource
+117m        Normal    FinalizerInited        networkchaos/pgrel-partition-operator   Finalizer has been removed
+117m        Normal    Updated                networkchaos/pgrel-partition-operator   Successfully update finalizer of resource
+117m        Normal    FinalizerInited        networkchaos/pgrel-partition-replicas   Finalizer has been removed
+117m        Normal    Updated                networkchaos/pgrel-partition-replicas   Successfully update finalizer of resource
+114m        Warning   NodeNotReady           pod/pg-exp-2                            Node is not ready
+114m        Normal    FailingOver            cluster/pg-exp                          Current primary isn't healthy, initiating a failover from pg-exp-2
+114m        Normal    FailoverTarget         cluster/pg-exp                          Failing over from pg-exp-2 to pg-exp-1
+113m        Normal    Started                pod/pg-exp-2                            Container started
+113m        Normal    Created                pod/pg-exp-2                            Container created
+113m        Normal    Pulled                 pod/pg-exp-2                            Container image "ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie" already present on machine and can be accessed by the pod
+113m        Warning   Unhealthy              pod/pg-exp-2                            Startup probe failed: HTTP probe failed with statuscode: 500
+113m        Normal    TaintManagerEviction   pod/pg-exp-2                            Cancelling deletion of Pod cnpg-exp/pg-exp-2
+112m        Warning   Unhealthy              pod/pg-exp-2                            Readiness probe failed: HTTP probe failed with statuscode: 500
+69m         Normal    SandboxChanged         pod/pg-exp-1                            Pod sandbox changed, it will be killed and re-created.
+69m         Normal    SandboxChanged         pod/pg-exp-3                            Pod sandbox changed, it will be killed and re-created.
+69m         Normal    SandboxChanged         pod/pg-exp-2                            Pod sandbox changed, it will be killed and re-created.
+69m         Normal    Created                pod/pg-exp-1                            Container created
+69m         Normal    Started                pod/pg-exp-1                            Container started
+69m         Normal    Pulled                 pod/pg-exp-2                            Container image "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2" already present on machine and can be accessed by the pod
+69m         Normal    Created                pod/pg-exp-2                            Container created
+69m         Normal    Created                pod/pg-exp-3                            Container created
+69m         Normal    Pulled                 pod/pg-exp-3                            Container image "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2" already present on machine and can be accessed by the pod
+69m         Normal    Pulled                 pod/pg-exp-1                            Container image "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2" already present on machine and can be accessed by the pod
+69m         Normal    Started                pod/pg-exp-2                            Container started
+69m         Normal    Started                pod/pg-exp-3                            Container started
+69m         Normal    Pulled                 pod/pg-exp-2                            Container image "ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie" already present on machine and can be accessed by the pod
+69m         Normal    Created                pod/pg-exp-1                            Container created
+69m         Normal    Pulled                 pod/pg-exp-1                            Container image "ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie" already present on machine and can be accessed by the pod
+69m         Normal    Started                pod/pg-exp-1                            Container started
+69m         Normal    Created                pod/pg-exp-2                            Container created
+69m         Normal    Started                pod/pg-exp-2                            Container started
+69m         Warning   Unhealthy              pod/pg-exp-2                            Startup probe failed: Get "https://10.244.2.3:8000/startupz": dial tcp 10.244.2.3:8000: connect: connection refused
+68m         Warning   Unhealthy              pod/pg-exp-3                            Startup probe failed: Get "https://10.244.3.3:8000/startupz": dial tcp 10.244.3.3:8000: connect: connection refused
+68m         Normal    Pulled                 pod/pg-exp-3                            Container image "ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie" already present on machine and can be accessed by the pod
+68m         Normal    Created                pod/pg-exp-3                            Container created
+68m         Normal    Started                pod/pg-exp-3                            Container started
+68m         Warning   BackOff                pod/pg-exp-3                            Back-off restarting failed container postgres in pod pg-exp-3_cnpg-exp(c9bfd045-03d5-4888-9225-ba35145d9c89)
+67m         Normal    Started                pod/pg-exp-3                            Container started
+67m         Normal    Pulled                 pod/pg-exp-3                            Container image "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2" already present on machine and can be accessed by the pod
+67m         Normal    Created                pod/pg-exp-3                            Container created
+67m         Normal    SandboxChanged         pod/pg-exp-3                            Pod sandbox changed, it will be killed and re-created.
+67m         Normal    Started                pod/pg-exp-1                            Container started
+67m         Normal    Created                pod/pg-exp-2                            Container created
+67m         Normal    Pulled                 pod/pg-exp-2                            Container image "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2" already present on machine and can be accessed by the pod
+67m         Normal    Started                pod/pg-exp-2                            Container started
+67m         Normal    SandboxChanged         pod/pg-exp-2                            Pod sandbox changed, it will be killed and re-created.
+67m         Normal    Created                pod/pg-exp-1                            Container created
+67m         Normal    Pulled                 pod/pg-exp-1                            Container image "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2" already present on machine and can be accessed by the pod
+67m         Normal    SandboxChanged         pod/pg-exp-1                            Pod sandbox changed, it will be killed and re-created.
+67m         Normal    Pulled                 pod/pg-exp-1                            Container image "ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie" already present on machine and can be accessed by the pod
+67m         Normal    Created                pod/pg-exp-2                            Container created
+67m         Normal    Pulled                 pod/pg-exp-2                            Container image "ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie" already present on machine and can be accessed by the pod
+67m         Normal    Started                pod/pg-exp-2                            Container started
+67m         Normal    Started                pod/pg-exp-1                            Container started
+67m         Normal    Created                pod/pg-exp-1                            Container created
+66m         Warning   Unhealthy              pod/pg-exp-3                            Startup probe failed: Get "https://10.244.3.2:8000/startupz": dial tcp 10.244.3.2:8000: connect: connection refused
+61m         Warning   Unhealthy              pod/pg-exp-3                            Readiness probe failed: HTTP probe failed with statuscode: 500
+5m53s       Normal    Created                pod/pg-exp-3                            Container created
+5m53s       Normal    Started                pod/pg-exp-3                            Container started
+69s         Warning   BackOff                pod/pg-exp-3                            Back-off restarting failed container postgres in pod pg-exp-3_cnpg-exp(c9bfd045-03d5-4888-9225-ba35145d9c89)
+44s         Normal    Pulled                 pod/pg-exp-3                            Container image "ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie" already present on machine and can be accessed by the pod

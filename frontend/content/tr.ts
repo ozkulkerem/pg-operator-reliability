@@ -476,6 +476,14 @@ export const GUIDE = {
       steps: [["Kümeyi PostgreSQL verisiyle birlikte siler", "results/ klasörüne dokunmaz. Tekrar kurmak için setup.ps1."]],
     },
     {
+      name: "deploy\\rebuild-replica.ps1",
+      when: "Rehberde PostgreSQL 'Kapalı' görünüyor ve bir CNPG standby'ı sürekli yeniden başlıyorsa (ör. 'requested timeline N is not a child of this server's history'). Yalnız CNPG.",
+      steps: [
+        ["powershell -File deploy\\rebuild-replica.ps1", "Sunucuları ve primary'yi listeler; hiçbir şey silmez."],
+        ["powershell -File deploy\\rebuild-replica.ps1 -Instance pg-exp-3", "Onay ister; o standby'ın diskini (PVC) ve pod'unu siler. Operatör onu primary'den sıfırdan kopyalar; betik 3/3 hazır olana kadar bekler. Primary'ye dokunmaz (reddeder)."],
+      ],
+    },
+    {
       name: "python -m pgrel.cli (backend klasöründen)",
       when: "Panelsiz deney: arayüz kapalıyken ya da bellek azken.",
       steps: [["..\\.venv\\Scripts\\python -m pgrel.cli --fault primary-pod-kill --repetitions 3 --group deneme", "Aynı deney motorunu çalıştırır, sonuçları results/deneme/ altına yazar."]],
@@ -499,6 +507,7 @@ export const GUIDE = {
       "Docker Desktop'ı aç ve tamamen açılmasını bekle.",
       "Kümeyi kontrol et: kubectl get nodes → 4 node 'Ready' olmalı. Değilse: deploy\\teardown.ps1, sonra deploy\\setup.ps1.",
       "powershell -File deploy\\start.ps1 → tarayıcıda http://127.0.0.1:3000",
+      "Rehberde PostgreSQL 'Kapalı' ise: kubectl -n cnpg-exp get pods → sürekli yeniden başlayan bir standby varsa deploy\\rebuild-replica.ps1.",
       "İşin bitince iki pencereyi kapat (bellek). Uzun süre çalışmayacaksan deploy\\teardown.ps1.",
     ],
   },

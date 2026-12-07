@@ -1,0 +1,4 @@
+﻿NAME       READY   STATUS             RESTARTS       AGE     IP           NODE            NOMINATED NODE   READINESS GATES
+pg-exp-1   1/1     Running            2 (67m ago)    178m    10.244.1.3   pgrel-worker    <none>           <none>
+pg-exp-2   1/1     Running            22 (67m ago)   5h37m   10.244.2.2   pgrel-worker3   <none>           <none>
+pg-exp-3   0/1     CrashLoopBackOff   12 (42s ago)   5h48m   10.244.3.2   pgrel-worker2   <none>           <none>
