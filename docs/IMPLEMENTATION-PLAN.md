@@ -59,9 +59,10 @@ Tek komutla çalışan bir **deney makinesi** kuruyoruz: *"Şu yönetim şeklind
 | Ad | Tanım | Nasıl ölçülür |
 |---|---|---|
 | **T0** | Arızanın verildiği an | Arıza komutu çalışmadan hemen önce (bilgisayar saati) |
-| **T1** | Arızadan sonra ilk başarılı yazma | Yazıcı kaydından |
+| **T1** | Arızadan sonraki **ilk hatadan** sonra ilk başarılı yazma (hiç hata yoksa T1 = T0) | Yazıcı kaydından |
 | **RTO (yazma)** | T1 − T0 | |
-| **Kesinti penceresi** | Arızadan önceki son başarılı yazma ile T1 arası | Yazıcı kaydından |
+| **Kesinti penceresi** | İlk hatadan önceki son başarılı yazma ile T1 arası | Yazıcı kaydından |
+| **En uzun commit boşluğu** | T0'dan önceki son başarılı yazmadan itibaren, art arda iki başarılı yazma arasındaki en uzun süre. Hata vermeden **asılı kalan** yazmaları da yakalar (örn. donmuş node) | Yazıcı kaydından |
 | **T2** | Küme tamamen sağlıklı (3 sunucu hazır) | Durum izleyici (hedef adaptörü sorar) |
 | **Tam toparlanma** | T2 − T0 | |
 | **RPO (adet)** | Onaylanmış (`COMMIT` başarılı dönmüş) ama tabloda bulunmayan kayıt sayısı | Doğrulayıcı, deney sonunda |
@@ -113,7 +114,8 @@ Her örnek bir öncekinin üstüne eklenir; hiçbiri baştan yazılmaz. Her örn
 | 5 | Yedek + geri yükleme | Kümede nesne depolama, yedek/PITR işlemi, geri yükleme doğrulaması; `analiz/` ilk grafikler | Yedekten dönüş süresi + veri doğruluğu | Yedekleme satırları |
 | 6 | Minor rolling update | İşlem katmanı: sürüm yükseltme, "yükseltme sırasında arıza" | Yükseltme süresince RTO/RPO | Rolling update satırları |
 | 7 | Panel + otomatik koşu | Panel (Grafana + küçük web arayüzü), 10 tekrarlı toplu koşu, Prometheus/Grafana | Panelden deney başlatılıyor | Hocanın panel isteği |
-| 8 | Tam deney kampanyası | Bütün matris × ≥10 tekrar, istatistik ve grafikler | Tezin "Bulgular" tabloları | Hepsi |
+| 8 | Tam deney kampanyası | Bütün matris × ≥10 tekrar, istatistik ve grafikler; **sıfırdan** (campaign-01 ön testti) | Tezin "Bulgular" tabloları | Hepsi |
+| 9 | Karşılaştırma sayfası (en sonda) | Panelde kampanya seçilince her senaryo için CNPG–Percona(–elle) ölçüt tablosu (ortalama, %95 GA, medyan), aynı zaman ekseninde üst üste yazma grafikleri, koşu koşu nokta grafiği (yayılım, aykırı koşu) | Bir failover senaryosunun iki operatörde yan yana görülmesi | Hocanın panel isteği |
 | ⏩ | Zaman kalırsa | Major upgrade, operatör pod'unun ölmesi, ölçekleme | | ⏩ satırlar |
 
 ---
