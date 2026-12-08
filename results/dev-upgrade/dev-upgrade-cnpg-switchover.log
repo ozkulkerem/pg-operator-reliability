@@ -1,0 +1,28 @@
+[01:02:13] run 1: rest
+[01:02:18] run 1: reset
+[01:03:31] run 1: preflight
+[01:03:31] run 1: prepare_table
+[01:03:31] run 1: warmup
+[01:03:41] run 1: inject_fault
+[01:03:41] run 1: failover_watch
+[01:03:41]   progress at 0.221 s (pg-exp-1:18.6-system-trixie pg-exp-2:18.6-system-trixie pg-exp-3:18.6-system-trixie)
+[01:03:42]   progress at 0.873 s (pg-exp-1:18.6-system-trixie pg-exp-2:18.6-system-trixie pg-exp-3:18.6-system-trixie(not-ready)(terminating))
+[01:03:42]   progress at 1.396 s (pg-exp-1:18.6-system-trixie pg-exp-2:18.6-system-trixie pg-exp-3:18.7-system-trixie(not-ready))
+[01:03:54]   progress at 12.538 s (pg-exp-1:18.6-system-trixie pg-exp-2:18.6-system-trixie(terminating) pg-exp-3:18.7-system-trixie)
+[01:03:54]   progress at 13.016 s (pg-exp-1:18.6-system-trixie pg-exp-2:18.6-system-trixie(not-ready)(terminating) pg-exp-3:18.7-system-trixie)
+[01:03:55]   progress at 13.514 s (pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie(not-ready) pg-exp-3:18.7-system-trixie)
+[01:04:06]   progress at 24.622 s (pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie)
+[01:04:06]   target_primary_selected at 24.622 s (pg-exp-3)
+[01:04:07]   progress at 25.602 s (pg-exp-1:18.6-system-trixie(not-ready) pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie)
+[01:04:09]   primary_switched at 27.53 s (pg-exp-3)
+[01:04:19]   progress at 37.691 s (pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie)
+[01:04:19]   progress at 38.197 s (pg-exp-1:18.6-system-trixie(terminating) pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie)
+[01:04:21]   progress at 40.114 s (pg-exp-1:18.6-system-trixie(not-ready)(terminating) pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie)
+[01:04:22]   progress at 40.61 s (pg-exp-1:18.7-system-trixie(not-ready) pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie)
+[01:04:33]   progress at 51.717 s (pg-exp-1:18.7-system-trixie pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie)
+[01:04:33]   cluster_healthy at 51.717 s (pg-exp-3)
+[01:04:33] run 1: post_fault_writes
+[01:04:38] run 1: verify
+[01:04:38] run 1: save
+[01:04:38]   RTO(write)=28.718 s  T2=51.717 s  RPO lost=0  pg-exp-1->pg-exp-3
+Results: D:\Thesis\pg-operator-reliability\results\dev-upgrade\20261209-010213

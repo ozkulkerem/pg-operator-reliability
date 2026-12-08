@@ -1,0 +1,25 @@
+t_s,event,detail
+0.0,fault_injected,minor-upgrade pg-exp-instance1-7tb7-0
+0.103,fault_command_returned,
+0.368,status,primary=pg-exp-instance1-7tb7-0 target=pg-exp-instance1-7tb7-0 ready=3/3 phase=ready
+0.368,progress,pg-exp-instance1-7bks-0:18.6.1-4 pg-exp-instance1-7tb7-0:18.6.1-4 pg-exp-instance1-p85n-0:18.6.1-4
+1.976,progress,pg-exp-instance1-7bks-0:18.6.1-4(terminating) pg-exp-instance1-7tb7-0:18.6.1-4 pg-exp-instance1-p85n-0:18.6.1-4
+2.765,status,primary=pg-exp-instance1-7tb7-0 target=pg-exp-instance1-7tb7-0 ready=3/3 phase=initializing
+3.463,progress,pg-exp-instance1-7bks-0:18.6.1-4(not-ready)(terminating) pg-exp-instance1-7tb7-0:18.6.1-4 pg-exp-instance1-p85n-0:18.6.1-4
+4.158,progress,pg-exp-instance1-7bks-0:18.7.1-2(not-ready) pg-exp-instance1-7tb7-0:18.6.1-4 pg-exp-instance1-p85n-0:18.6.1-4
+4.876,status,primary=pg-exp-instance1-7tb7-0 target=pg-exp-instance1-7tb7-0 ready=2/3 phase=initializing
+10.967,progress,pg-exp-instance1-7bks-0:18.7.1-2 pg-exp-instance1-7tb7-0:18.6.1-4 pg-exp-instance1-p85n-0:18.6.1-4
+11.679,progress,pg-exp-instance1-7bks-0:18.7.1-2 pg-exp-instance1-7tb7-0:18.6.1-4 pg-exp-instance1-p85n-0:18.6.1-4(terminating)
+12.375,status,primary=pg-exp-instance1-7tb7-0 target=pg-exp-instance1-7tb7-0 ready=3/3 phase=initializing
+13.065,progress,pg-exp-instance1-7bks-0:18.7.1-2 pg-exp-instance1-7tb7-0:18.6.1-4 pg-exp-instance1-p85n-0:18.6.1-4(not-ready)(terminating)
+13.819,progress,pg-exp-instance1-7bks-0:18.7.1-2 pg-exp-instance1-7tb7-0:18.6.1-4 pg-exp-instance1-p85n-0:18.7.1-2(not-ready)
+14.529,status,primary=pg-exp-instance1-7tb7-0 target=pg-exp-instance1-7tb7-0 ready=2/3 phase=initializing
+20.052,progress,pg-exp-instance1-7bks-0:18.7.1-2 pg-exp-instance1-7tb7-0:18.6.1-4 pg-exp-instance1-p85n-0:18.7.1-2
+22.123,status,primary=pg-exp-instance1-p85n-0 target=pg-exp-instance1-p85n-0 ready=2/3 phase=initializing
+23.509,status,primary=pg-exp-instance1-p85n-0 target=pg-exp-instance1-p85n-0 ready=3/3 phase=initializing
+23.509,progress,pg-exp-instance1-7bks-0:18.7.1-2 pg-exp-instance1-7tb7-0:18.6.1-4(terminating) pg-exp-instance1-p85n-0:18.7.1-2
+24.193,progress,pg-exp-instance1-7bks-0:18.7.1-2 pg-exp-instance1-7tb7-0:18.6.1-4(not-ready)(terminating) pg-exp-instance1-p85n-0:18.7.1-2
+24.897,progress,pg-exp-instance1-7bks-0:18.7.1-2 pg-exp-instance1-7tb7-0:18.7.1-2(not-ready) pg-exp-instance1-p85n-0:18.7.1-2
+25.657,status,primary=pg-exp-instance1-p85n-0 target=pg-exp-instance1-p85n-0 ready=2/3 phase=initializing
+31.779,progress,pg-exp-instance1-7bks-0:18.7.1-2 pg-exp-instance1-7tb7-0:18.7.1-2 pg-exp-instance1-p85n-0:18.7.1-2
+33.149,status,primary=pg-exp-instance1-p85n-0 target=pg-exp-instance1-p85n-0 ready=3/3 phase=ready

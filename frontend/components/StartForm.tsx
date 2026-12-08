@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { api, experimentHref, type ClusterInfo, type FaultKey } from "@/lib/api";
-import { FAULTS, PARTITION_FAULTS, TARGETS, UI } from "@/content/tr";
+import { CNPG_ONLY_FAULTS, FAULTS, PARTITION_FAULTS, TARGETS, UI, UPGRADE_FAULTS } from "@/content/tr";
 import MeasurementDiagram from "@/components/MeasurementDiagram";
 
 const T = UI.startForm;
@@ -26,14 +26,18 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
   const [syncReplicas, setSyncReplicas] = useState("");
   const [clientTimeout, setClientTimeout] = useState("");
   const isPartition = PARTITION_FAULTS.includes(fault);
+  const isUpgrade = UPGRADE_FAULTS.includes(fault);
+  const faultAllowed = target === "cnpg" || !CNPG_ONLY_FAULTS.includes(fault);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const busy = cluster?.busy ?? false;
   // Rough estimate from Example 1 (hard kill ~31 s, graceful ~195 s until healthy) — a guide only.
   // Rough guide from Examples 1 and 4: kill ~31 s, graceful ~195 s, full partition ~220 s to healthy.
+  // Upgrade: guess before the first measurement (cluster rebuild + rolling update of 3 pods).
   const perRun = warmup + postFault + 10 + (
-    fault === "primary-pod-delete-graceful" ? 200
+    isUpgrade ? 360
+      : fault === "primary-pod-delete-graceful" ? 200
       : fault === "chaos-partition-full" ? Math.max(faultDuration, 225)
       : isPartition ? faultDuration + 5
       : 35);
@@ -53,8 +57,8 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
         post_fault_s: postFault,
         rest_s: rest,
         fault_duration_s: faultDuration,
-        smart_shutdown_timeout_s: target !== "cnpg" || smartShutdown === "" ? null : Number(smartShutdown),
-        sync_replicas: syncReplicas === "" ? null : Number(syncReplicas),
+        smart_shutdown_timeout_s: isUpgrade || target !== "cnpg" || smartShutdown === "" ? null : Number(smartShutdown),
+        sync_replicas: isUpgrade || syncReplicas === "" ? null : Number(syncReplicas),
         client_timeout_s: clientTimeout === "" ? null : Number(clientTimeout),
       });
       router.push(experimentHref(id));
@@ -96,17 +100,21 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
         <fieldset>
           <legend className="text-sm font-medium">{T.fault}</legend>
           <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {(Object.keys(FAULTS) as FaultKey[]).map((key) => (
+            {(Object.keys(FAULTS) as FaultKey[]).map((key) => {
+              const disabled = target !== "cnpg" && CNPG_ONLY_FAULTS.includes(key);
+              return (
               <label
                 key={key}
-                className="cursor-pointer rounded-lg border p-3 text-sm"
+                className={`rounded-lg border p-3 text-sm ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}
                 style={{ borderColor: fault === key ? "var(--accent)" : "var(--border)" }}
               >
-                <input type="radio" name="fault" value={key} checked={fault === key} onChange={() => setFault(key)} className="mr-2" />
+                <input type="radio" name="fault" value={key} checked={fault === key} disabled={disabled} onChange={() => setFault(key)} className="mr-2" />
                 <span className="font-medium">{FAULTS[key].label}</span>
+                {disabled && <span className="ml-1 text-xs text-ink-2">({T.cnpgOnlyFault})</span>}
                 <span className="mt-1 block text-xs text-ink-2">{FAULTS[key].description}</span>
               </label>
-            ))}
+              );
+            })}
           </div>
         </fieldset>
 
@@ -134,22 +142,22 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
           <Field label={T.clientTimeout} help={T.clientTimeoutHelp}>
             <input className="input" type="number" min={0.5} max={60} step={0.5} placeholder="—" value={clientTimeout} onChange={(e) => setClientTimeout(e.target.value)} />
           </Field>
-          <Field label={T.replication} help={T.replicationHelp}>
-            <select className="input" value={syncReplicas} onChange={(e) => setSyncReplicas(e.target.value)}>
+          <Field label={T.replication} help={isUpgrade ? T.upgradeNoSettings : T.replicationHelp}>
+            <select className="input" value={syncReplicas} disabled={isUpgrade} onChange={(e) => setSyncReplicas(e.target.value)}>
               <option value="">{T.replicationKeep}</option>
               <option value="0">{T.replicationAsync}</option>
               <option value="1">{T.replicationSync1}</option>
             </select>
           </Field>
-          <Field label={T.smartShutdown} help={target === "cnpg" ? T.smartShutdownHelp : T.cnpgOnly}>
-            <input className="input" type="number" min={0} max={1800} placeholder="180" value={smartShutdown} disabled={target !== "cnpg"} onChange={(e) => setSmartShutdown(e.target.value)} />
+          <Field label={T.smartShutdown} help={isUpgrade ? T.upgradeNoSettings : target === "cnpg" ? T.smartShutdownHelp : T.cnpgOnly}>
+            <input className="input" type="number" min={0} max={1800} placeholder="180" value={smartShutdown} disabled={isUpgrade || target !== "cnpg"} onChange={(e) => setSmartShutdown(e.target.value)} />
           </Field>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
           <button
             type="submit"
-            disabled={busy || submitting || !cluster?.status || !targetActive || switching}
+            disabled={busy || submitting || !cluster?.status || !targetActive || switching || !faultAllowed}
             className="rounded-lg px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-40"
             style={{ background: "var(--accent)" }}
           >

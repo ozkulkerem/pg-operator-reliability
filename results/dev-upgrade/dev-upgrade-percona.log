@@ -1,0 +1,27 @@
+[01:07:45] run 1: rest
+[01:07:50] run 1: reset
+[01:10:01] run 1: preflight
+[01:10:01] run 1: prepare_table
+[01:10:02] run 1: warmup
+[01:10:12] run 1: inject_fault
+[01:10:12] run 1: failover_watch
+[01:10:12]   progress at 0.392 s (pg-exp-instance1-fqt9-0:18.6.1-4 pg-exp-instance1-l95b-0:18.6.1-4 pg-exp-instance1-xsl8-0:18.6.1-4)
+[01:10:14]   progress at 1.97 s (pg-exp-instance1-fqt9-0:18.6.1-4(terminating) pg-exp-instance1-l95b-0:18.6.1-4 pg-exp-instance1-xsl8-0:18.6.1-4)
+[01:10:15]   progress at 3.406 s (pg-exp-instance1-fqt9-0:18.6.1-4(not-ready)(terminating) pg-exp-instance1-l95b-0:18.6.1-4 pg-exp-instance1-xsl8-0:18.6.1-4)
+[01:10:16]   progress at 4.091 s (pg-exp-instance1-fqt9-0:18.7.1-2(not-ready) pg-exp-instance1-l95b-0:18.6.1-4 pg-exp-instance1-xsl8-0:18.6.1-4)
+[01:10:23]   progress at 11.28 s (pg-exp-instance1-fqt9-0:18.7.1-2 pg-exp-instance1-l95b-0:18.6.1-4 pg-exp-instance1-xsl8-0:18.6.1-4)
+[01:10:24]   progress at 12.117 s (pg-exp-instance1-fqt9-0:18.7.1-2 pg-exp-instance1-l95b-0:18.6.1-4 pg-exp-instance1-xsl8-0:18.6.1-4(terminating))
+[01:10:25]   progress at 12.955 s (pg-exp-instance1-fqt9-0:18.7.1-2 pg-exp-instance1-l95b-0:18.6.1-4 pg-exp-instance1-xsl8-0:18.6.1-4(not-ready)(terminating))
+[01:10:26]   progress at 13.805 s (pg-exp-instance1-fqt9-0:18.7.1-2 pg-exp-instance1-l95b-0:18.6.1-4 pg-exp-instance1-xsl8-0:18.7.1-2(not-ready))
+[01:10:32]   progress at 20.284 s (pg-exp-instance1-fqt9-0:18.7.1-2 pg-exp-instance1-l95b-0:18.6.1-4 pg-exp-instance1-xsl8-0:18.7.1-2)
+[01:10:35]   target_primary_selected at 22.961 s (pg-exp-instance1-fqt9-0)
+[01:10:35]   primary_switched at 22.961 s (pg-exp-instance1-fqt9-0)
+[01:10:36]   progress at 24.319 s (pg-exp-instance1-fqt9-0:18.7.1-2 pg-exp-instance1-l95b-0:18.6.1-4(terminating) pg-exp-instance1-xsl8-0:18.7.1-2)
+[01:10:37]   progress at 25.719 s (pg-exp-instance1-fqt9-0:18.7.1-2 pg-exp-instance1-l95b-0:18.7.1-2(not-ready) pg-exp-instance1-xsl8-0:18.7.1-2)
+[01:10:44]   progress at 32.456 s (pg-exp-instance1-fqt9-0:18.7.1-2 pg-exp-instance1-l95b-0:18.7.1-2 pg-exp-instance1-xsl8-0:18.7.1-2)
+[01:10:46]   cluster_healthy at 33.832 s (pg-exp-instance1-fqt9-0)
+[01:10:46] run 1: post_fault_writes
+[01:10:51] run 1: verify
+[01:10:51] run 1: save
+[01:10:51]   RTO(write)=23.782 s  T2=33.832 s  RPO lost=0  pg-exp-instance1-l95b-0->pg-exp-instance1-fqt9-0
+Results: D:\Thesis\pg-operator-reliability\results\dev-upgrade\20261209-010745

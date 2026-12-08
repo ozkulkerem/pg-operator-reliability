@@ -35,6 +35,18 @@ class PerconaStatus(ClusterStatus):
 
 class PerconaTarget:
     name = "percona"
+    # Cluster lifecycle (see pgrel.lifecycle). 18.7.1-2 is the image certified for operator 3.1.1
+    # (docs 3.1.1/images.md, 2026-12-09); 18.6.1-4 exists in the registry but is not certified for
+    # 3.1.1 ("Other versions may also work but have not been tested", release notes 3.1.1).
+    cr_kind = "perconapgcluster"
+    cr_kind_full = "PerconaPGCluster"
+    manifest = "deploy/percona/cluster.yaml"
+    image_field = "image"
+    pod_selector = f"postgres-operator.crunchydata.com/cluster=pg-exp,{DATA_LABELS}"
+    pvc_selector = "postgres-operator.crunchydata.com/cluster=pg-exp"
+    container = "database"
+    upgrade_images = ("docker.io/percona/percona-distribution-postgresql:18.6.1-4",
+                      "docker.io/percona/percona-distribution-postgresql:18.7.1-2")
 
     def __init__(self, cluster: str = "pg-exp", namespace: str = "percona-exp",
                  host: str = "127.0.0.1", port: int = 15432):

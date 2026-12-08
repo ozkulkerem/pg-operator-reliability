@@ -12,7 +12,9 @@ export type FaultKey =
   | "chaos-pod-kill"
   | "chaos-partition-peers"
   | "chaos-partition-full"
-  | "node-freeze";
+  | "node-freeze"
+  | "minor-upgrade"
+  | "minor-upgrade-switchover";
 
 export interface ClusterStatus {
   primary: string;

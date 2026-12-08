@@ -150,7 +150,8 @@ def options():
 class StartRequest(BaseModel):
     target: Literal["cnpg", "percona"] = "cnpg"
     fault: Literal["primary-pod-kill", "primary-pod-delete-graceful", "chaos-pod-kill",
-                   "chaos-partition-peers", "chaos-partition-full", "node-freeze"] = "primary-pod-kill"
+                   "chaos-partition-peers", "chaos-partition-full", "node-freeze",
+                   "minor-upgrade", "minor-upgrade-switchover"] = "primary-pod-kill"
     repetitions: int = Field(3, ge=1, le=20)
     interval_s: float = Field(0.05, ge=0.01, le=1)
     warmup_s: float = Field(10, ge=3, le=120)
@@ -171,6 +172,12 @@ def start(req: StartRequest):
         raise HTTPException(409, f"Target '{req.target}' is not active (active: {active}). Activate it first.")
     if req.target != "cnpg" and req.smart_shutdown_timeout_s is not None:
         raise HTTPException(422, "smartShutdownTimeout is a CNPG setting")
+    if req.fault.startswith("minor-upgrade"):
+        if req.fault == "minor-upgrade-switchover" and req.target != "cnpg":
+            raise HTTPException(422, "primaryUpdateMethod is a CNPG setting")
+        if req.smart_shutdown_timeout_s is not None or req.sync_replicas is not None:
+            raise HTTPException(422, "The upgrade rebuilds the cluster before every run: "
+                                     "smartShutdownTimeout / synchronous are not supported")
     cfg = ExperimentConfig(**req.model_dump(), group="ui")
     try:
         session = manager.start(cfg)

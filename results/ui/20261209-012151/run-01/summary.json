@@ -1,0 +1,33 @@
+{
+  "run": 1,
+  "timestamp": "2026-12-09T01:24:35.667+03:00",
+  "target": "percona",
+  "fault": "minor-upgrade",
+  "fault_duration_s": null,
+  "old_primary": "pg-exp-instance1-7tb7-0",
+  "new_primary": "pg-exp-instance1-p85n-0",
+  "target_selected_s": 22.123,
+  "primary_switched_s": 22.123,
+  "fault_healed_s": null,
+  "full_recovery_s": 33.149,
+  "metrics_max_primaries": null,
+  "attempt_count": 967,
+  "max_commit_gap_s": 1.319,
+  "longest_attempt_s": 0.069,
+  "confirmed_writes": 942,
+  "failed_writes": 25,
+  "first_error_s": 20.818,
+  "rto_write_s": 22.091,
+  "outage_window_s": 1.319,
+  "rpo_lost_count": 0,
+  "rpo_lost_span_s": 0.0,
+  "lost_ids": [],
+  "ambiguous_writes": 0,
+  "error_types": {
+    "AdminShutdown": 1,
+    "OperationalError": 24
+  },
+  "lost_before_switch": 0,
+  "split_brain_writes": 0,
+  "split_brain_window_s": 0.0
+}

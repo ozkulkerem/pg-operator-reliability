@@ -79,8 +79,22 @@ export const FAULTS: Record<string, { label: string; short: string; description:
     description:
       "Primary'nin çalıştığı Kind node'u (bir Docker konteyneri) belirtilen süre boyunca dondurulur (docker pause). Node'daki her şey bir anda cevap vermez: donmuş ya da ağı kopmuş bir makine gibi. Chaos Mesh'in Kubernetes modunda node kapatma olmadığı için Docker ile yapılır.",
   },
+  "minor-upgrade": {
+    label: "İşlem: küçük sürüm yükseltme (18.6 → 18.7)",
+    short: "Sürüm yükseltme",
+    description:
+      "Arıza değil, bakım işlemi. Her koşudan önce küme PostgreSQL 18.6 ile sıfırdan kurulur; T0'da imaj 18.7'ye çevrilir. Operatör sunucuları teker teker yeniler: önce standby'lar, en son primary. Primary'yi operatörün varsayılan yöntemiyle günceller: CNPG'de 'restart', Percona'da her zaman switchover (Patroni). Bitiş (T2): üç sunucu da 18.7'de ve hazır.",
+  },
+  "minor-upgrade-switchover": {
+    label: "İşlem: sürüm yükseltme, primary switchover ile (yalnız CNPG)",
+    short: "Sürüm yükseltme (switchover)",
+    description:
+      "Aynı yükseltme, ama CNPG'de primaryUpdateMethod: switchover. Primary yeniden başlatılmaz; önce en güncel standby primary yapılır, sonra eski primary kapatılır. Percona zaten böyle çalıştığı için bu seçenek iki operatörü aynı yöntemle karşılaştırır.",
+  },
 };
 export const PARTITION_FAULTS = ["chaos-partition-peers", "chaos-partition-full", "node-freeze"];
+export const UPGRADE_FAULTS = ["minor-upgrade", "minor-upgrade-switchover"];
+export const CNPG_ONLY_FAULTS = ["minor-upgrade-switchover"];
 
 export const TARGETS: Record<string, { label: string; description: string }> = {
   cnpg: {
@@ -94,6 +108,7 @@ export const TARGETS: Record<string, { label: string; description: string }> = {
 };
 
 export const STAGES: Record<string, { label: string; description: string }> = {
+  reset: { label: "Sıfırlama", description: "Yalnız işlemlerde (sürüm yükseltme): küme ve diskleri silinir, eski sürümle sıfırdan kurulur. Her koşu aynı başlangıç durumundan başlar." },
   preflight: { label: "Ön kontrol", description: "Küme sağlıklı mı? 3 sunucu hazır ve primary belli olana kadar beklenir." },
   prepare_table: { label: "Tablo hazırlığı", description: "Ölçüm tablosu (write_probe) sıfırdan oluşturulur." },
   warmup: { label: "Isınma", description: "Yazıcı arızadan önce bir süre normal yazar; bu, kesintiyi karşılaştıracağımız normal durumdur." },
@@ -366,6 +381,8 @@ export const UI = {
     notActive: "Bu hedef şu an etkin değil. Aynı anda tek PostgreSQL kümesi çalışır (bellek); etkinleştirince diğeri durdurulur ve verisi korunur (~1 dk).",
     activate: "Bu hedefi etkinleştir",
     switching: "Hedef değiştiriliyor…",
+    upgradeNoSettings: "Sürüm yükseltmede küme her koşudan önce kurulum dosyasıyla sıfırdan kurulduğu için bu ayar kullanılmaz.",
+    cnpgOnlyFault: "Yalnız CNPG",
     cnpgOnly: "Bu, CNPG'ye özgü bir ayar (Cluster nesnesindeki smartShutdownTimeout). Percona'da PostgreSQL'i Patroni kapatır; bu panel Patroni'nin kapanış davranışını değiştirmiyor, o yüzden alan kapalı.",
     estimate: "Tahmini süre",
   },
@@ -520,7 +537,7 @@ export const GUIDE = {
     { n: "2", title: "Percona Operator for PostgreSQL", detail: "Percona v3.1.1 (Patroni 4.1.5) kuruldu; hedefler arası geçiş (aynı anda tek küme). 1'er koşu: pod öldürmede yeni primary 2,3 s (CNPG ~19,7 s; Patroni kilidi bırakıyor), node dondurmada 29,9 s (CNPG 67 s), tam ayrımda 398 kayıp ve 0 çift primary yazması (CNPG 4061 / 2619). Kalan: 10'ar tekrar, Patroni senkron modu.", status: "partial" },
     { n: "3", title: "Elle yönetim", detail: "Resmî postgres imajıyla StatefulSet + elle failover betiği + insan tepki süresi.", status: "todo" },
     { n: "5", title: "Yedekleme ve geri yükleme", detail: "Kümede nesne depolama, yedek/PITR, geri dönüş süresi ve veri doğruluğu.", status: "todo" },
-    { n: "6", title: "Küçük sürüm yükseltme (rolling update)", detail: "Yükseltme sırasında RTO/RPO; yükseltme sırasında arıza.", status: "todo" },
+    { n: "6", title: "Küçük sürüm yükseltme (rolling update)", detail: "18.6 → 18.7 yükseltmesi panelde ve CLI'da hazır; ilk deneme koşuları yapıldı. Kalan: 10'ar koşu (asıl kampanyada) ve yükseltme sırasında arıza.", status: "partial" },
     { n: "7", title: "Toplu koşu ve istatistik (ön test bitti)", detail: "Kampanya aracı ve istatistik (ortalama, standart sapma, %95 güven aralığı) hazır. campaign-01 (10 senaryo × 10 koşu) ön test sayıldı; protokol düzeltildi (ilk koşudan önce de dinlenme). Asıl kampanya tüm işlemler eklenince sıfırdan koşulacak. Rapor: docs/campaign-01.md", status: "partial" },
     { n: "8", title: "Tam deney kampanyası", detail: "Bütün senaryo matrisi × en az 10 tekrar → tezin bulgular tabloları.", status: "todo" },
   ] as { n: string; title: string; detail: string; status: Progress }[],
@@ -534,9 +551,9 @@ export const GUIDE = {
     { item: "İç mimari analizi, akış diyagramları", status: "partial", note: "Lease ve smart shutdown bulguları var; diyagram yok" },
     { item: "Gecikme değerleri", status: "partial", note: "Her yazmanın süresi kaydediliyor; p99 henüz hesaplanmıyor" },
     { item: "Arızalar Chaos Mesh ile: pod öldürme, düğüm kapatma, ağ ayrımı", status: "done", note: "Pod öldürme ve ağ ayrımı Chaos Mesh ile; düğüm arızası Docker ile (Chaos Mesh'in Kubernetes modunda yok). Ön testte (campaign-01) 10'ar koşu" },
-    { item: "Percona Operator for PostgreSQL", status: "partial", note: "Kuruldu; ön testte CNPG ile aynı 5 senaryo, 10'ar koşu. Yedek ve sürüm yükseltme yok" },
+    { item: "Percona Operator for PostgreSQL", status: "partial", note: "Kuruldu; ön testte CNPG ile aynı 5 senaryo, 10'ar koşu. Sürüm yükseltme hazır; yedek yok" },
     { item: "Operatörsüz elle yönetimle kıyas", status: "todo", note: "" },
-    { item: "Yedekleme ve geri yükleme; küçük sürüm yükseltme", status: "todo", note: "Şimdilik yalnız failover" },
+    { item: "Yedekleme ve geri yükleme; küçük sürüm yükseltme", status: "partial", note: "Küçük sürüm yükseltme hazır (2026-12-09); yedekleme sırada" },
     { item: "Kullanıcı panelinden Chaos Mesh ile saldırı (hocanın isteği)", status: "done", note: "Panelde Chaos Mesh arızaları seçilebiliyor" },
     { item: "Her senaryo en az 10 tekrar", status: "partial", note: "Ön testte 10 senaryo × 10 koşu; asıl kampanya sıfırdan koşulacak" },
     { item: "Ortalama, medyan, standart sapma, güven aralığı", status: "done", note: "Ortalama ± sd, %95 güven aralığı (Student t), medyan, en az–en çok" },

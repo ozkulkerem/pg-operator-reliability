@@ -118,6 +118,43 @@ Her örnek bir öncekinin üstüne eklenir; hiçbiri baştan yazılmaz. Her örn
 | 9 | Karşılaştırma sayfası (en sonda) | Panelde kampanya seçilince her senaryo için CNPG–Percona(–elle) ölçüt tablosu (ortalama, %95 GA, medyan), aynı zaman ekseninde üst üste yazma grafikleri, koşu koşu nokta grafiği (yayılım, aykırı koşu) | Bir failover senaryosunun iki operatörde yan yana görülmesi | Hocanın panel isteği |
 | ⏩ | Zaman kalırsa | Major upgrade, operatör pod'unun ölmesi, ölçekleme | | ⏩ satırlar |
 
+### 5.1 Örnek 6 tasarımı: minor rolling update (2026-12-09)
+
+**Kararlar (Kerem, 2026-12-09):**
+- Yükseltme iki operatörde de **18.6 → 18.7**.
+  - CNPG: `ghcr.io/cloudnative-pg/postgresql:18.6-system-trixie` → `18.7-system-trixie`.
+  - Percona: `percona-distribution-postgresql:18.6.1-4` → `18.7.1-2`.
+- CNPG'de primary iki yöntemle ölçülür: `restart` (varsayılan) ve `switchover`.
+- Her koşudan önce küme eski sürümle **sıfırdan kurulur**.
+
+**Kaynaklarda doğrulananlar (2026-12-09):**
+- **CNPG 1.30** ([rolling_update.md](https://github.com/cloudnative-pg/cloudnative-pg/blob/release-1.30/docs/src/rolling_update.md)):
+  - Yükseltmeyi `imageName` değişikliği başlatır.
+  - Replikalar teker teker, en yüksek seri numaralıdan başlayarak güncellenir. Doküman: "The primary is always the last node to be upgraded."
+  - Pod'lar aynı PVC ile yeni imajla yeniden oluşturulur; veri yeniden kopyalanmaz.
+  - `primaryUpdateMethod`: `restart` (varsayılan) ya da `switchover`. `switchover`, en güncel replikayı primary yapıp eski primary'yi kapatır.
+  - `primaryUpdateStrategy`: varsayılan `unsupervised`.
+- **Percona 3.1.1** ([update-db-minor](https://docs.percona.com/percona-operator-for-postgresql/3.1.1/update-db-minor.html), [instance.go v3.1.1](https://github.com/percona/percona-postgresql-operator/blob/v3.1.1/internal/controller/postgrescluster/instance.go)):
+  - Yükseltmeyi `spec.image` değişikliği başlatır. Doküman: "replicas first and the primary last".
+  - Kodda görülen: birden çok sunucu varken primary'nin pod'u silinmeden önce Patroni ile switchover yapılıyor (`ChangePrimaryAndWait`).
+  - Aynı anda en fazla 1 sunucu kullanılamaz (`maxUnavailable = 1`).
+- **Sertifikalı imaj:** Percona 3.1.1 için sertifikalı PG 18 imajı yalnız `18.7.1-2` ([images](https://docs.percona.com/percona-operator-for-postgresql/3.1.1/images.html)). `18.6.1-4` registry'de var ama bu operatör sürümüyle test edilmemiş; bu bir **sınırlama** olarak yazılır.
+
+**Gözlemle cevaplanan soru** (deneme koşusu, 2026-12-09, `results/dev-upgrade/20261209-005639`):
+- **Soru:** CNPG'de `restart` yöntemi seçiliyken imaj değişince primary'ye ne olur? Doküman bunu açıkça söylemiyordu.
+- **Gözlem:** Switchover yapılmıyor. Operatör durumu "Primary instance is being restarted without a switchover" oldu ve primary aynı kaldı.
+- **Yan bulgu:** Primary pod'unun kapanması ~180 s sürdü (smartShutdownTimeout varsayılanı 180 s). Yazıcının açık bağlantısı bu sürede yazmaya devam etti.
+
+**Ölçüm** (kod: `faults.MinorUpgrade`, `lifecycle.py`):
+- **reset:** Küme ve diskleri silinir, kurulum dosyası eski imajla uygulanır (CNPG `switchover` senaryosunda ayrıca `primaryUpdateMethod`). Sağlıklı olması ve 3 sunucunun da eski imajda olması beklenir.
+- **T0:** İmajı yeni sürüme çeviren `kubectl patch` komutu.
+- **T2:** Küme sağlıklı, 3 sunucu da yeni imajda ve hazır.
+- **Diğer ölçütler** (RTO, en uzun commit boşluğu, RPO, belirsiz yazma) failover deneyleriyle aynı yazıcı ve doğrulayıcıdan gelir.
+- `events.csv`'de `progress` olayları hangi pod'un ne zaman yeni imaja geçtiğini gösterir.
+- **İmaj indirme:** İki sürümün imajları üç worker'a önceden çekildi. İndirme süresi ölçüme karışmaz.
+- **Deney sonunda:** Kurulum dosyası yeniden uygulanır; küme yeni sürümde ve deneye özel alanlar olmadan kalır.
+- **Kapsam dışı:** smartShutdownTimeout ve senkron replikasyon ayarları bu işlemde kullanılmaz (küme her koşuda sıfırdan kurulur). "Yükseltme sırasında arıza" sonraya bırakıldı.
+
 ---
 
 ## 6. Sabitlenen sürümler (Örnek 1)

@@ -35,12 +35,29 @@ class Fault:
     key = ""
     duration_s: float | None = None
     uses_chaos_mesh = False
+    recreates_cluster = False   # True: the cluster is rebuilt before every run (operations)
+    watch_extra_s = 0           # added to the watch timeout
+
+    def before_run(self, target, emit, cancel) -> None:
+        """Brings the cluster into the starting state of a run (default: nothing to do)."""
 
     def inject(self, target, primary: str) -> None:
         raise NotImplementedError
 
+    def is_over(self, target, status, old_primary: str, fault_healed) -> bool:
+        """True when the run is over (T2), given a fresh cluster status."""
+        over = (fault_healed is not None) if self.duration_s else (status.primary != old_primary)
+        return status.healthy and over
+
+    def progress(self, target) -> str | None:
+        """Optional extra state logged to events.csv whenever it changes."""
+        return None
+
     def cleanup(self, target) -> None:
         pass
+
+    def after_experiment(self, target) -> None:
+        """Called once when the whole experiment ends (also after a failure or a cancel)."""
 
 
 class KubectlPodDelete(Fault):
@@ -175,6 +192,62 @@ class DockerNodeFreeze(Fault):
         self._unfreeze()
 
 
+class MinorUpgrade(Fault):
+    """Operation, not a failure: minor PostgreSQL upgrade by changing the image (18.6 -> 18.7).
+
+    Before every run the cluster is deleted and created again on the old image, so each run
+    starts from the same state. T0 is the patch that changes the image; the operator then
+    replaces the instances one at a time, replicas first and the primary last:
+      - CNPG: spec.imageName; the primary is handled by spec.primaryUpdateMethod
+        ("restart", the default, or "switchover") (docs release-1.30 rolling_update.md, 2026-12-09)
+      - Percona: spec.image; the primary is always switched over by Patroni before its pod is
+        deleted (docs 3.1.1 update-db-minor.md; instance.go rolloutInstance at v3.1.1, 2026-12-09)
+    The run is over (T2) when the cluster is healthy and every instance runs the new image.
+    """
+    recreates_cluster = True
+    watch_extra_s = 600
+
+    def __init__(self, method: str | None):
+        assert method in (None, "switchover")
+        self.method = method
+        self.key = "minor-upgrade" if method is None else f"minor-upgrade-{method}"
+
+    def _check_target(self, target) -> None:
+        if self.method is not None and target.name != "cnpg":
+            raise ValueError("primaryUpdateMethod is a CloudNativePG setting")
+
+    def before_run(self, target, emit, cancel) -> None:
+        from .lifecycle import recreate
+        self._check_target(target)
+        old, _ = target.upgrade_images
+        extra = {"primaryUpdateMethod": self.method} if self.method else None
+        recreate(target, old, extra, cancel=cancel,
+                 log=lambda msg: emit("reset", detail=msg))
+
+    def inject(self, target, primary: str) -> None:
+        from .lifecycle import set_image
+        set_image(target, target.upgrade_images[1])
+
+    def is_over(self, target, status, old_primary: str, fault_healed) -> bool:
+        from .lifecycle import instance_pods
+        if not status.healthy:
+            return False
+        new = target.upgrade_images[1]
+        pods = [p for p in instance_pods(target) if not p["terminating"]]
+        return len(pods) == status.desired and all(p["image"] == new and p["ready"] for p in pods)
+
+    def progress(self, target) -> str | None:
+        from .lifecycle import instance_pods
+        return " ".join(f"{p['name']}:{p['image'].rsplit(':', 1)[-1]}"
+                        f"{'' if p['ready'] else '(not-ready)'}{'(terminating)' if p['terminating'] else ''}"
+                        for p in instance_pods(target))
+
+    def after_experiment(self, target) -> None:
+        # Back to the deploy file: same image as the upgrade target, experiment-only fields removed.
+        from .lifecycle import apply_base
+        apply_base(target)
+
+
 FAULT_KEYS = [
     "primary-pod-kill",
     "primary-pod-delete-graceful",
@@ -182,6 +255,8 @@ FAULT_KEYS = [
     "chaos-partition-peers",
     "chaos-partition-full",
     "node-freeze",
+    "minor-upgrade",
+    "minor-upgrade-switchover",
 ]
 
 
@@ -198,6 +273,10 @@ def make_fault(key: str, duration_s: float = 60) -> Fault:
         return ChaosPartition("full", duration_s)
     if key == "node-freeze":
         return DockerNodeFreeze(duration_s)
+    if key == "minor-upgrade":
+        return MinorUpgrade(None)
+    if key == "minor-upgrade-switchover":
+        return MinorUpgrade("switchover")
     raise ValueError(f"unknown fault: {key}")
 
 

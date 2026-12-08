@@ -37,6 +37,16 @@ class ClusterStatus:
 
 class CnpgTarget:
     name = "cnpg"
+    # Cluster lifecycle (see pgrel.lifecycle). Images checked in the registry on 2026-12-09.
+    cr_kind = "cluster"
+    cr_kind_full = "Cluster"
+    manifest = "deploy/cnpg/cluster.yaml"
+    image_field = "imageName"
+    pod_selector = "cnpg.io/cluster=pg-exp,cnpg.io/podRole=instance"
+    pvc_selector = "cnpg.io/cluster=pg-exp"
+    container = "postgres"
+    upgrade_images = ("ghcr.io/cloudnative-pg/postgresql:18.6-system-trixie",
+                      "ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie")
 
     def __init__(self, cluster: str = "pg-exp", namespace: str = "cnpg-exp",
                  host: str = "127.0.0.1", port: int = 15432):

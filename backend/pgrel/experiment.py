@@ -7,7 +7,9 @@ Flow of one run:
 
 "Over" means: the cluster is healthy again and
   - for faults that remove the primary (pod kill/delete): a new primary is in charge;
-  - for faults with a duration (network partition): the fault has ended.
+  - for faults with a duration (network partition): the fault has ended;
+  - for operations (minor upgrade): every instance runs the new image (Fault.is_over).
+Operations rebuild the cluster before every run ("reset" stage, Fault.before_run).
 
 The engine reports progress through an `emit(kind, **payload)` callback so that the
 CLI can print it and the API can stream it to the browser. Measurement itself never
@@ -31,7 +33,7 @@ from .writer import Writer
 
 TARGETS = {"cnpg": CnpgTarget, "percona": PerconaTarget}
 FAULTS = FAULT_KEYS
-STAGES = ["preflight", "prepare_table", "warmup", "inject_fault", "failover_watch",
+STAGES = ["reset", "preflight", "prepare_table", "warmup", "inject_fault", "failover_watch",
           "post_fault_writes", "verify", "save"]
 
 Emit = Callable[..., None]
@@ -114,6 +116,10 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
         _check(cancel)
         emit("stage", run=run_no, stage=name)
 
+    if fault.recreates_cluster:
+        stage("reset")
+        fault.before_run(target, emit, cancel)
+
     stage("preflight")
     if fault.uses_chaos_mesh:
         cleanup_leftovers(target.namespace)
@@ -153,7 +159,8 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
         target_selected = None
         fault_healed = None
         previous = None
-        limit = cfg.watch_timeout_s + (fault.duration_s or 0)
+        last_progress = None
+        limit = cfg.watch_timeout_s + (fault.duration_s or 0) + fault.watch_extra_s
         while time.perf_counter() - t0 < limit:
             _check(cancel)
             try:
@@ -171,6 +178,14 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
                                          f"ready={s.ready}/{s.desired} phase={s.phase}"})
                 emit("cluster", run=run_no, t_s=now, status=s.to_dict())
                 previous = key
+            try:
+                prog = fault.progress(target)
+            except Exception:  # noqa: BLE001 - progress is informative only
+                prog = None
+            if prog is not None and prog != last_progress:
+                events.append({"t_s": now, "event": "progress", "detail": prog})
+                emit("milestone", run=run_no, name="progress", t_s=now, detail=prog)
+                last_progress = prog
             if (target_selected is None and s.target_primary
                     and s.target_primary not in (old_primary, "pending", "multiple")):
                 target_selected = now
@@ -183,8 +198,11 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
                 fault_healed = now
                 events.append({"t_s": now, "event": "fault_healed", "detail": cfg.fault})
                 emit("milestone", run=run_no, name="fault_healed", t_s=now, detail=cfg.fault)
-            over = (fault_healed is not None) if fault.duration_s else (s.primary != old_primary)
-            if s.healthy and over:
+            try:
+                over = fault.is_over(target, s, old_primary, fault_healed)
+            except Exception:  # noqa: BLE001 - e.g. the API server briefly not answering
+                over = False
+            if over:
                 full_recovery = now
                 emit("milestone", run=run_no, name="cluster_healthy", t_s=now, detail=s.primary)
                 break
@@ -250,6 +268,10 @@ def run_experiment(cfg: ExperimentConfig, exp_dir: Path, emit: Emit = _noop,
                    cancel: threading.Event | None = None, on_attempt=None) -> list[dict]:
 
     target = TARGETS[cfg.target]()
+    fault = make_fault(cfg.fault, cfg.fault_duration_s)
+    if fault.recreates_cluster and (cfg.smart_shutdown_timeout_s is not None or cfg.sync_replicas is not None):
+        # The cluster is rebuilt from the deploy file before every run, which would undo them.
+        raise ValueError(f"{cfg.fault} rebuilds the cluster: smartShutdownTimeout / synchronous are not supported")
     exp_dir.mkdir(parents=True, exist_ok=True)
     # Cluster settings changed for this experiment only; each is restored afterwards.
     restore: list[tuple[str, Callable[[], None], object]] = []
@@ -271,6 +293,12 @@ def run_experiment(cfg: ExperimentConfig, exp_dir: Path, emit: Emit = _noop,
     try:
         return _run_all(target, cfg, exp_dir, emit, cancel, on_attempt)
     finally:
+        if fault.recreates_cluster:
+            try:
+                fault.after_experiment(target)
+                emit("cluster_setting", name="deploy_file", value="re-applied", restored=True)
+            except Exception as e:  # noqa: BLE001 - never hide the original error
+                emit("cluster_setting", name="deploy_file", value=f"re-apply failed: {e}", restored=False)
         for name, undo, value in reversed(restore):
             undo()
             emit("cluster_setting", name=name, value=value, restored=True)
@@ -279,12 +307,24 @@ def run_experiment(cfg: ExperimentConfig, exp_dir: Path, emit: Emit = _noop,
 def _run_all(target, cfg, exp_dir, emit, cancel, on_attempt) -> list[dict]:
     from .summary import write_summary
 
+    recreates = make_fault(cfg.fault, cfg.fault_duration_s).recreates_cluster
+    try:
+        versions, settings = target.versions(), target.settings()
+    except Exception as e:  # noqa: BLE001
+        if not recreates:
+            raise
+        # The cluster may be missing (an earlier run was interrupted); the reset rebuilds it.
+        versions, settings = {"unavailable": str(e)[:200]}, {}
     meta = {
         "config": asdict(cfg),
         "started_at": datetime.now().astimezone().isoformat(timespec="seconds"),
-        "versions": target.versions(),
-        "settings": target.settings(),
+        "versions": versions,
+        "settings": settings,
     }
+    if recreates:
+        # versions.postgres_image is whatever ran before the experiment; every run starts
+        # on from_image and ends on to_image.
+        meta["upgrade"] = {"from_image": target.upgrade_images[0], "to_image": target.upgrade_images[1]}
     (exp_dir / "config.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2),
                                          encoding="utf-8")
     emit("experiment_started", config=asdict(cfg), versions=meta["versions"],
