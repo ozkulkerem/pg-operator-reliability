@@ -1,6 +1,6 @@
 # pg-operator-reliability
 
-Yüksek lisans tezi deney düzeneği. **PostgreSQL Kubernetes operatörlerinin** (CloudNativePG, ileride Percona) ve operatörsüz elle yönetimin yedekleme, yük devretme (failover) ve sürüm yükseltme sırasındaki güvenilirliğini **RTO** ve **RPO** üzerinden ölçer. Deneyler bir web panelinden başlatılır ve aşama aşama canlı izlenir. Grafana panelleri sayfaya gömülüdür.
+Yüksek lisans tezi deney düzeneği. **PostgreSQL Kubernetes operatörlerinin** (CloudNativePG ve Percona) ve operatörsüz elle yönetimin yedekleme, yük devretme (failover) ve sürüm yükseltme sırasındaki güvenilirliğini **RTO** ve **RPO** üzerinden ölçer. Deneyler bir web panelinden başlatılır ve aşama aşama canlı izlenir. Grafana panelleri sayfaya gömülüdür.
 
 - Büyük resim ve yol haritası: [docs/IMPLEMENTATION-PLAN.md](docs/IMPLEMENTATION-PLAN.md)
 - Panel planı: [docs/UI-PLAN.md](docs/UI-PLAN.md)
@@ -15,7 +15,8 @@ Yüksek lisans tezi deney düzeneği. **PostgreSQL Kubernetes operatörlerinin**
 | Panel | Next.js arayüz + FastAPI + Prometheus/Grafana | ✅ |
 | 4 | Chaos Mesh: pod öldürme, ağ ayrımı (komşu / tam) | 🟡 ilk koşular, [rapor](docs/examples/example-04.md) |
 | 2 | Percona Operator for PostgreSQL v3.1.1 (Patroni) | 🟡 ilk koşular, [rapor](docs/examples/example-02.md) |
-| 3, 5-8 | Elle yönetim, yedek, rolling update, toplu koşu, tam kampanya | ⏳ |
+| 3, 5, 6 | Elle yönetim, yedek ve geri yükleme, küçük sürüm yükseltme (deneme koşuları: `results/dev-*`) | ✅ |
+| 8, 9 | Tam kampanya, karşılaştırma sayfası | ⏳ |
 
 ## Mimari
 ```

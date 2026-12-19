@@ -174,20 +174,32 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
         })
 
     if target == "manual" and any(r.get("runbook_action") for r in runs):
-        none = [r for r in runs if r.get("runbook_action") == "none"]
-        done = [r for r in runs if r.get("runbook_action") == "failover"]
-        if none:
+        def which(action):
+            return [r for r in runs if r.get("runbook_action") == action]
+
+        def names(rs):
+            return "Koşu " + ", ".join(str(r["run"]) for r in rs)
+        if which("no-alarm"):
+            rs = which("no-alarm")
             notes.append({
-                "level": "info", "title": "Failover gerekmedi.",
-                "text": ("Koşu " + ", ".join(str(r["run"]) for r in none) + ": insan tepki süresi dolduğunda "
-                         "primary yeniden cevap veriyordu, bu yüzden runbook kimseyi promote etmedi."),
+                "level": "info", "title": "Alarm hiç çalmadı.",
+                "text": (f"{names(rs)}: yazmalar, fark etme süresi ({_s(rs[0]['detection_s'])} s) dolacak kadar "
+                         "kesintisiz başarısız olmadı. Kimse müdahale etmedi."),
             })
+        if which("recovered-before-action"):
+            notes.append({
+                "level": "info", "title": "Alarm çaldı, müdahale gerekmedi.",
+                "text": (f"{names(which('recovered-before-action'))}: nöbetçi işe başladığında yazmalar yeniden "
+                         "çalışıyordu; kimse promote edilmedi."),
+            })
+        done = [r for r in which("failover") if r.get("runbook_script_s") is not None]
         if done:
             notes.append({
-                "level": "info", "title": "Failover'ı runbook yaptı.",
-                "text": ("Koşu " + ", ".join(
-                    f"{r['run']}: {_s(r['human_reaction_s'])} s tepki + {_s(r['runbook_script_s'])} s betik"
-                    for r in done if r.get("runbook_script_s") is not None) + " (promote bitene kadar)."),
+                "level": "info", "title": "Failover'ı nöbetçi (runbook) yaptı.",
+                "text": "; ".join(
+                    f"koşu {r['run']}: alarm {_s(r['outage_detected_s'])} s'de, müdahaleye başlama "
+                    f"{_s(r['reaction_s'])} s, betik {_s(r['runbook_script_s'])} s (promote bitene kadar)"
+                    for r in done) + ".",
             })
 
     lost = [r for r in runs if (r.get("rpo_lost_count") or 0) > 0]

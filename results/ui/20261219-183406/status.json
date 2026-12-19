@@ -1,0 +1,26 @@
+{
+  "status": "done",
+  "error": null,
+  "finished_at": "2026-12-19T18:36:05+03:00",
+  "config": {
+    "target": "manual",
+    "fault": "node-freeze",
+    "repetitions": 1,
+    "interval_s": 0.05,
+    "warmup_s": 10.0,
+    "post_fault_s": 5.0,
+    "rest_s": 20.0,
+    "fault_duration_s": 60.0,
+    "smart_shutdown_timeout_s": null,
+    "client_timeout_s": 2.0,
+    "sync_replicas": null,
+    "watch_timeout_s": 300,
+    "dataset_mb": 200,
+    "pitr_after_s": 20.0,
+    "immediate_checkpoint": false,
+    "detection_s": 10.0,
+    "reaction_s": 5.0,
+    "group": "ui",
+    "extra": {}
+  }
+}

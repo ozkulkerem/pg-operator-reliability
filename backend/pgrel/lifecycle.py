@@ -98,6 +98,9 @@ def create_cluster(target, image: str | None = None, extra_spec: dict | None = N
     objects = manifest_objects(target)
     for obj in objects:
         if obj["kind"].lower() == target.cr_kind_full.lower():
+            if hasattr(target, "customize"):     # manual: the fields sit deeper in a StatefulSet
+                target.customize(obj, image, extra_spec or {})
+                continue
             if image:
                 obj["spec"][target.image_field] = image
             obj["spec"].update(extra_spec or {})

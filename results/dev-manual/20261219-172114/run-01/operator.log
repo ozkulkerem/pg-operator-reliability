@@ -1,0 +1,66 @@
+=== pg-exp-0
+2026-12-19 14:21:08.298 UTC [32] FATAL:  could not receive data from WAL stream: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+2026-12-19 14:21:08.298 UTC [22] LOG:  invalid record length at 0/40E2CA8: expected at least 24, got 0
+2026-12-19 14:21:08.307 UTC [97] LOG:  started streaming WAL from primary at 0/4000000 on timeline 2
+2026-12-19 14:21:15.280 UTC [1] LOG:  received SIGHUP, reloading configuration files
+2026-12-19 14:21:15.280 UTC [1] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 ("pg-exp-0", "pg-exp-1", "pg-exp-2")"
+2026-12-19 14:22:37.609 UTC [97] FATAL:  terminating walreceiver due to timeout
+2026-12-19 14:22:37.609 UTC [22] LOG:  invalid record length at 0/4102D90: expected at least 24, got 0
+2026-12-19 14:22:42.591 UTC [22] LOG:  received promote request
+2026-12-19 14:22:42.591 UTC [224] FATAL:  terminating walreceiver process due to administrator command
+2026-12-19 14:22:42.591 UTC [22] LOG:  waiting for WAL to become available at 0/4102DA8
+2026-12-19 14:22:42.591 UTC [22] LOG:  redo done at 0/4102D68 system usage: CPU: user: 0.03 s, system: 0.03 s, elapsed: 193.16 s
+2026-12-19 14:22:42.591 UTC [22] LOG:  last completed transaction was at log time 2026-12-19 14:21:37.599964+00
+2026-12-19 14:22:42.602 UTC [22] LOG:  selected new timeline ID: 3
+2026-12-19 14:22:42.671 UTC [22] LOG:  archive recovery complete
+2026-12-19 14:22:42.685 UTC [20] LOG:  checkpoint starting: force
+2026-12-19 14:22:42.687 UTC [1] LOG:  database system is ready to accept connections
+2026-12-19 14:22:44.451 UTC [20] LOG:  checkpoint complete: wrote 88 buffers (0.5%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.642 s, sync=0.052 s, total=1.767 s; sync files=69, longest=0.010 s, average=0.001 s; distance=33803 kB, estimate=33803 kB; lsn=0/5000060, redo lsn=0/4102DC8
+2026-12-19 14:22:44.451 UTC [20] LOG:  checkpoint starting: immediate force wait
+2026-12-19 14:22:44.484 UTC [20] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.003 s, total=0.034 s; sync files=1, longest=0.003 s, average=0.003 s; distance=15348 kB, estimate=31957 kB; lsn=0/5000130, redo lsn=0/50000D8
+2026-12-19 14:22:44.522 UTC [262] LOG:  standby "pg-exp-2" is now a candidate for quorum synchronous standby
+2026-12-19 14:22:44.522 UTC [262] STATEMENT:  START_REPLICATION SLOT "pg_basebackup_262" 0/5000000 TIMELINE 3
+2026-12-19 14:22:46.349 UTC [266] LOG:  standby "pg-exp-2" is now a candidate for quorum synchronous standby
+2026-12-19 14:22:46.349 UTC [266] STATEMENT:  START_REPLICATION 0/6000000 TIMELINE 3
+2026-12-19 14:24:53.013 UTC [679] LOG:  standby "pg-exp-1" is now a candidate for quorum synchronous standby
+2026-12-19 14:24:53.013 UTC [679] STATEMENT:  START_REPLICATION 0/4000000 TIMELINE 3
+
+=== pg-exp-1
+2026-12-19 14:21:08.297 UTC [23] FATAL:  could not receive data from WAL stream: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+2026-12-19 14:21:08.297 UTC [22] LOG:  invalid record length at 0/40E2CA8: expected at least 24, got 0
+2026-12-19 14:21:08.306 UTC [88] LOG:  started streaming WAL from primary at 0/4000000 on timeline 2
+2026-12-19 14:21:15.569 UTC [1] LOG:  received SIGHUP, reloading configuration files
+2026-12-19 14:21:15.570 UTC [1] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 ("pg-exp-0", "pg-exp-1", "pg-exp-2")"
+2026-12-19 14:22:37.613 UTC [88] FATAL:  terminating walreceiver due to timeout
+2026-12-19 14:22:37.613 UTC [22] LOG:  invalid record length at 0/4102D90: expected at least 24, got 0
+2026-12-19 14:24:32.662 UTC [20] LOG:  restartpoint starting: time
+2026-12-19 14:24:40.970 UTC [20] LOG:  restartpoint complete: wrote 82 buffers (0.5%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=8.237 s, sync=0.050 s, total=8.308 s; sync files=65, longest=0.006 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/4046798, redo lsn=0/403F160
+2026-12-19 14:24:40.970 UTC [20] LOG:  recovery restart point at 0/403F160
+2026-12-19 14:24:40.970 UTC [20] DETAIL:  Last completed transaction was at log time 2026-12-19 14:21:37.599964+00.
+2026-12-19 14:24:52.817 UTC [208] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.91.189), port 5432 failed: Connection timed out
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-19 14:24:52.827 UTC [422] LOG:  fetching timeline history file for timeline 3 from primary server
+2026-12-19 14:24:52.839 UTC [422] LOG:  started streaming WAL from primary at 0/4000000 on timeline 2
+2026-12-19 14:24:52.841 UTC [422] LOG:  replication terminated by primary server
+2026-12-19 14:24:52.841 UTC [422] DETAIL:  End of WAL reached on timeline 2 at 0/4102D90.
+2026-12-19 14:24:52.841 UTC [22] LOG:  new target timeline is 3
+2026-12-19 14:24:52.841 UTC [422] LOG:  restarted WAL streaming at 0/4000000 on timeline 3
+
+=== pg-exp-2
+RECLONE marker found: removing the old data
+2026-12-19 14:22:45.527 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-19 14:22:45.527 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-19 14:22:45.527 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-19 14:22:45.539 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-19 14:22:45.552 UTC [37] LOG:  database system was interrupted; last known up at 2026-12-19 14:22:44 UTC
+2026-12-19 14:22:46.315 UTC [37] LOG:  starting backup recovery with redo LSN 0/50000D8, checkpoint LSN 0/5000130, on timeline ID 3
+2026-12-19 14:22:46.315 UTC [37] LOG:  entering standby mode
+2026-12-19 14:22:46.327 UTC [37] LOG:  redo starts at 0/50000D8
+2026-12-19 14:22:46.334 UTC [37] LOG:  completed backup recovery with redo LSN 0/50000D8 and end LSN 0/5001820
+2026-12-19 14:22:46.334 UTC [37] LOG:  consistent recovery state reached at 0/5001820
+2026-12-19 14:22:46.334 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-19 14:22:46.349 UTC [38] LOG:  started streaming WAL from primary at 0/6000000 on timeline 3

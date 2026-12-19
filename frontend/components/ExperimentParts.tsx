@@ -115,9 +115,11 @@ export function ResultsTable({ runs, selected, onSelect }: { runs: RunResult[]; 
 
 /* Operation-specific values (backup/restore, pgrel/backup_ops.py extra_metrics). Shown only for
    the columns that at least one run has. */
-const OPERATION_COLUMNS: { key: string; label: string; kind: "s" | "n" | "ms" | "bytes" | "bool" | "text" }[] = [
-  { key: "human_reaction_s", label: "İnsan tepki süresi", kind: "s" },
-  { key: "runbook_action", label: "Runbook kararı", kind: "text" },
+const OPERATION_COLUMNS: { key: string; label: string; kind: "s" | "n" | "ms" | "bytes" | "bool" | "text" | "action" }[] = [
+  { key: "detection_s", label: "Fark etme süresi (ayar)", kind: "s" },
+  { key: "reaction_s", label: "Müdahaleye başlama (ayar)", kind: "s" },
+  { key: "outage_detected_s", label: "Alarm anı (T0'dan)", kind: "s" },
+  { key: "runbook_action", label: "Nöbetçi ne yaptı", kind: "action" },
   { key: "runbook_script_s", label: "Betik süresi (promote'a kadar)", kind: "s" },
   { key: "backup_duration_s", label: "Yedek süresi", kind: "s" },
   { key: "backup_size_bytes", label: "Yedek boyutu", kind: "bytes" },
@@ -133,11 +135,16 @@ const OPERATION_COLUMNS: { key: string; label: string; kind: "s" | "n" | "ms" | 
   { key: "pitr_present_after_target", label: "Hedeften sonra olup gelen", kind: "n" },
 ];
 
+const RUNBOOK_ACTIONS: Record<string, string> = {
+  "no-alarm": "alarm çalmadı", "recovered-before-action": "müdahale gerekmedi", failover: "failover",
+};
+
 function operationValue(v: unknown, kind: string): string {
   if (v === null || v === undefined) return "—";
   if (kind === "s") return seconds(v as number, 2);
   if (kind === "ms") return `${(v as number).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} ms`;
   if (kind === "bytes") return `${((v as number) / 1024 / 1024).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} MB`;
+  if (kind === "action") return RUNBOOK_ACTIONS[v as string] ?? String(v);
   if (kind === "bool") return v ? "evet" : "hayır";
   if (kind === "n") return count(v as number);
   return String(v);

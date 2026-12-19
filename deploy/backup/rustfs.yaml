@@ -203,7 +203,7 @@ spec:
           args:
             - |
               set -e
-              for b in cnpg-backups percona-backups; do
+              for b in cnpg-backups percona-backups manual-backups; do
                 aws --endpoint-url "$ENDPOINT" s3api head-bucket --bucket "$b" 2>/dev/null || aws --endpoint-url "$ENDPOINT" s3 mb "s3://$b"
               done
               aws --endpoint-url "$ENDPOINT" s3 ls

@@ -1,0 +1,38 @@
+=== pg-exp-0
+RECLONE marker found: removing the old data
+2026-12-19 15:35:50.744 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-19 15:35:50.744 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-19 15:35:50.744 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-19 15:35:50.758 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-19 15:35:50.772 UTC [37] LOG:  database system was interrupted; last known up at 2026-12-19 15:35:49 UTC
+2026-12-19 15:35:51.666 UTC [37] LOG:  starting backup recovery with redo LSN 0/A0000B0, checkpoint LSN 0/A0021F0, on timeline ID 4
+2026-12-19 15:35:51.666 UTC [37] LOG:  entering standby mode
+2026-12-19 15:35:51.679 UTC [37] LOG:  redo starts at 0/A0000B0
+2026-12-19 15:35:51.685 UTC [37] LOG:  completed backup recovery with redo LSN 0/A0000B0 and end LSN 0/A0024A0
+2026-12-19 15:35:51.685 UTC [37] LOG:  consistent recovery state reached at 0/A0024A0
+2026-12-19 15:35:51.685 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-19 15:35:51.700 UTC [38] LOG:  started streaming WAL from primary at 0/B000000 on timeline 4
+
+=== pg-exp-1
+2026-12-19 15:34:57.930 UTC [28] LOG:  received promote request
+2026-12-19 15:34:57.930 UTC [32] FATAL:  terminating walreceiver process due to administrator command
+2026-12-19 15:34:57.931 UTC [28] LOG:  invalid record length at 0/905BF00: expected at least 24, got 0
+2026-12-19 15:34:57.931 UTC [28] LOG:  redo done at 0/905BED8 system usage: CPU: user: 0.00 s, system: 0.01 s, elapsed: 90.52 s
+2026-12-19 15:34:57.931 UTC [28] LOG:  last completed transaction was at log time 2026-12-19 15:34:38.039817+00
+2026-12-19 15:34:57.943 UTC [28] LOG:  selected new timeline ID: 4
+2026-12-19 15:34:58.017 UTC [28] LOG:  archive recovery complete
+2026-12-19 15:34:58.031 UTC [26] LOG:  checkpoint starting: force
+2026-12-19 15:34:58.032 UTC [1] LOG:  database system is ready to accept connections
+2026-12-19 15:35:02.119 UTC [26] LOG:  checkpoint complete: wrote 40 buffers (0.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.022 s, sync=0.038 s, total=4.089 s; sync files=39, longest=0.006 s, average=0.001 s; distance=16751 kB, estimate=16751 kB; lsn=0/9060AF0, redo lsn=0/905BF38
+2026-12-19 15:35:49.211 UTC [26] LOG:  checkpoint starting: immediate force wait
+2026-12-19 15:35:49.422 UTC [26] LOG:  checkpoint complete: wrote 16 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.051 s, sync=0.025 s, total=0.212 s; sync files=6, longest=0.013 s, average=0.005 s; distance=16016 kB, estimate=16678 kB; lsn=0/A0021F0, redo lsn=0/A0000B0
+
+=== pg-exp-2
+2026-12-19 15:34:58.168 UTC [32] FATAL:  terminating walreceiver process due to administrator command
+2026-12-19 15:34:58.168 UTC [22] LOG:  invalid record length at 0/905BF00: expected at least 24, got 0
+2026-12-19 15:34:58.177 UTC [104] LOG:  fetching timeline history file for timeline 4 from primary server
+2026-12-19 15:34:58.197 UTC [104] LOG:  started streaming WAL from primary at 0/9000000 on timeline 3
+2026-12-19 15:34:58.199 UTC [104] LOG:  replication terminated by primary server
+2026-12-19 15:34:58.199 UTC [104] DETAIL:  End of WAL reached on timeline 3 at 0/905BF00.
+2026-12-19 15:34:58.199 UTC [22] LOG:  new target timeline is 4
+2026-12-19 15:34:58.199 UTC [104] LOG:  restarted WAL streaming at 0/9000000 on timeline 4

@@ -1,0 +1,79 @@
+=== pg-exp-0
+2026-12-19 14:19:29.404 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-19 14:19:29.405 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-19 14:19:29.405 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-19 14:19:29.409 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-19 14:19:29.417 UTC [22] LOG:  database system was shut down in recovery at 2026-12-19 14:19:27 UTC
+2026-12-19 14:19:29.417 UTC [22] LOG:  entering standby mode
+2026-12-19 14:19:29.421 UTC [22] LOG:  redo starts at 0/20000F8
+2026-12-19 14:19:29.423 UTC [22] LOG:  consistent recovery state reached at 0/403C128
+2026-12-19 14:19:29.423 UTC [22] LOG:  invalid record length at 0/403C128: expected at least 24, got 0
+2026-12-19 14:19:29.423 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-19 14:19:29.435 UTC [23] LOG:  started streaming WAL from primary at 0/4000000 on timeline 1
+2026-12-19 14:19:31.034 UTC [23] LOG:  replication terminated by primary server
+2026-12-19 14:19:31.034 UTC [23] DETAIL:  End of WAL reached on timeline 1 at 0/403F128.
+2026-12-19 14:19:31.034 UTC [23] FATAL:  could not send end-of-streaming message to primary: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+	invalid socket
+	no COPY in progress
+2026-12-19 14:19:31.034 UTC [22] LOG:  invalid record length at 0/403F128: expected at least 24, got 0
+2026-12-19 14:19:31.044 UTC [32] LOG:  started streaming WAL from primary at 0/4000000 on timeline 1
+2026-12-19 14:19:31.655 UTC [32] LOG:  replication terminated by primary server
+2026-12-19 14:19:31.655 UTC [32] DETAIL:  End of WAL reached on timeline 1 at 0/403F128.
+2026-12-19 14:19:31.655 UTC [32] LOG:  fetching timeline history file for timeline 2 from primary server
+2026-12-19 14:19:31.667 UTC [22] LOG:  new target timeline is 2
+2026-12-19 14:19:31.667 UTC [32] LOG:  restarted WAL streaming at 0/4000000 on timeline 2
+2026-12-19 14:21:08.298 UTC [32] FATAL:  could not receive data from WAL stream: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+2026-12-19 14:21:08.298 UTC [22] LOG:  invalid record length at 0/40E2CA8: expected at least 24, got 0
+2026-12-19 14:21:08.307 UTC [97] LOG:  started streaming WAL from primary at 0/4000000 on timeline 2
+
+=== pg-exp-1
+2026-12-19 14:19:32.052 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-19 14:19:32.052 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-19 14:19:32.052 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-19 14:19:32.057 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-19 14:19:32.067 UTC [22] LOG:  database system was shut down at 2026-12-19 14:19:31 UTC
+2026-12-19 14:19:32.068 UTC [22] LOG:  entering standby mode
+2026-12-19 14:19:32.075 UTC [22] LOG:  consistent recovery state reached at 0/403F128
+2026-12-19 14:19:32.075 UTC [22] LOG:  invalid record length at 0/403F128: expected at least 24, got 0
+2026-12-19 14:19:32.075 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-19 14:19:32.091 UTC [23] LOG:  fetching timeline history file for timeline 2 from primary server
+2026-12-19 14:19:32.096 UTC [23] LOG:  started streaming WAL from primary at 0/4000000 on timeline 1
+2026-12-19 14:19:32.096 UTC [23] LOG:  replication terminated by primary server
+2026-12-19 14:19:32.096 UTC [23] DETAIL:  End of WAL reached on timeline 1 at 0/403F128.
+2026-12-19 14:19:32.097 UTC [22] LOG:  new target timeline is 2
+2026-12-19 14:19:32.097 UTC [23] LOG:  restarted WAL streaming at 0/4000000 on timeline 2
+2026-12-19 14:19:32.153 UTC [22] LOG:  redo starts at 0/403F128
+2026-12-19 14:21:08.297 UTC [23] FATAL:  could not receive data from WAL stream: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+2026-12-19 14:21:08.297 UTC [22] LOG:  invalid record length at 0/40E2CA8: expected at least 24, got 0
+2026-12-19 14:21:08.306 UTC [88] LOG:  started streaming WAL from primary at 0/4000000 on timeline 2
+
+=== pg-exp-2
+2026-12-19 14:19:31.034 UTC [24] LOG:  replication terminated by primary server
+2026-12-19 14:19:31.034 UTC [24] DETAIL:  End of WAL reached on timeline 1 at 0/403F128.
+2026-12-19 14:19:31.034 UTC [24] FATAL:  could not send end-of-streaming message to primary: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+	invalid socket
+	no COPY in progress
+2026-12-19 14:19:31.034 UTC [22] LOG:  invalid record length at 0/403F128: expected at least 24, got 0
+2026-12-19 14:19:31.044 UTC [39] LOG:  started streaming WAL from primary at 0/4000000 on timeline 1
+2026-12-19 14:19:31.619 UTC [22] LOG:  received promote request
+2026-12-19 14:19:31.619 UTC [39] FATAL:  terminating walreceiver process due to administrator command
+2026-12-19 14:19:31.619 UTC [22] LOG:  waiting for WAL to become available at 0/403F140
+2026-12-19 14:19:31.620 UTC [22] LOG:  redo done at 0/403F0B0 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 4.87 s
+2026-12-19 14:19:31.620 UTC [22] LOG:  last completed transaction was at log time 2026-12-19 14:19:30.967918+00
+2026-12-19 14:19:31.624 UTC [22] LOG:  selected new timeline ID: 2
+2026-12-19 14:19:31.651 UTC [22] LOG:  archive recovery complete
+2026-12-19 14:19:31.655 UTC [20] LOG:  checkpoint starting: force
+2026-12-19 14:19:31.656 UTC [1] LOG:  database system is ready to accept connections
+2026-12-19 14:19:36.517 UTC [20] LOG:  checkpoint complete: wrote 48 buffers (0.3%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.817 s, sync=0.029 s, total=4.863 s; sync files=44, longest=0.003 s, average=0.001 s; distance=33020 kB, estimate=33020 kB; lsn=0/4046798, redo lsn=0/403F160
+2026-12-19 14:21:08.295 UTC [67] LOG:  terminating walsender process due to replication timeout
+2026-12-19 14:21:08.295 UTC [67] STATEMENT:  START_REPLICATION 0/4000000 TIMELINE 2
+2026-12-19 14:21:08.296 UTC [40] LOG:  terminating walsender process due to replication timeout
+2026-12-19 14:21:08.296 UTC [40] STATEMENT:  START_REPLICATION 0/4000000 TIMELINE 2

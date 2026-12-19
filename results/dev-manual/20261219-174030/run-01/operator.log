@@ -1,0 +1,364 @@
+=== pg-exp-0
+restoring base backup pgrel-20261219-174040-base
+2026-12-19 14:45:47.232 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-19 14:45:47.232 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-19 14:45:47.232 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-19 14:45:47.245 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-19 14:45:47.259 UTC [72] LOG:  database system was interrupted; last known up at 2026-12-19 14:44:27 UTC
+2026-12-19 14:45:48.289 UTC [72] LOG:  starting backup recovery with redo LSN 0/9000028, checkpoint LSN 0/15000060, on timeline ID 1
+2026-12-19 14:45:48.491 UTC [72] LOG:  restored log file "000000010000000000000015" from archive
+2026-12-19 14:45:48.625 UTC [72] LOG:  restored log file "000000010000000000000009" from archive
+2026-12-19 14:45:48.666 UTC [72] LOG:  starting archive recovery
+2026-12-19 14:45:48.684 UTC [72] LOG:  redo starts at 0/9000028
+2026-12-19 14:45:48.826 UTC [72] LOG:  restored log file "00000001000000000000000A" from archive
+2026-12-19 14:45:48.994 UTC [72] LOG:  restored log file "00000001000000000000000B" from archive
+2026-12-19 14:45:49.190 UTC [72] LOG:  restored log file "00000001000000000000000C" from archive
+2026-12-19 14:45:49.369 UTC [72] LOG:  restored log file "00000001000000000000000D" from archive
+2026-12-19 14:45:49.552 UTC [72] LOG:  restored log file "00000001000000000000000E" from archive
+2026-12-19 14:45:49.728 UTC [72] LOG:  restored log file "00000001000000000000000F" from archive
+2026-12-19 14:45:49.905 UTC [72] LOG:  restored log file "000000010000000000000010" from archive
+2026-12-19 14:45:50.099 UTC [72] LOG:  restored log file "000000010000000000000011" from archive
+2026-12-19 14:45:50.281 UTC [72] LOG:  restored log file "000000010000000000000012" from archive
+2026-12-19 14:45:50.481 UTC [72] LOG:  restored log file "000000010000000000000013" from archive
+2026-12-19 14:45:50.657 UTC [72] LOG:  restored log file "000000010000000000000014" from archive
+2026-12-19 14:45:50.785 UTC [72] LOG:  restored log file "000000010000000000000015" from archive
+2026-12-19 14:45:50.965 UTC [72] LOG:  restored log file "000000010000000000000016" from archive
+2026-12-19 14:45:51.054 UTC [72] LOG:  completed backup recovery with redo LSN 0/9000028 and end LSN 0/15000100
+2026-12-19 14:45:51.054 UTC [72] LOG:  consistent recovery state reached at 0/15000100
+2026-12-19 14:45:51.054 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-19 14:45:51.103 UTC [72] LOG:  redo done at 0/16000060 system usage: CPU: user: 0.02 s, system: 0.08 s, elapsed: 2.41 s
+2026-12-19 14:45:51.103 UTC [72] LOG:  last completed transaction was at log time 2026-12-19 14:41:46.868427+00
+2026-12-19 14:45:51.193 UTC [72] LOG:  restored log file "000000010000000000000016" from archive
+2026-12-19 14:45:51.286 UTC [72] LOG:  selected new timeline ID: 2
+2026-12-19 14:45:51.410 UTC [72] LOG:  archive recovery complete
+2026-12-19 14:45:51.415 UTC [70] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-19 14:45:51.578 UTC [70] LOG:  checkpoint complete: wrote 6619 buffers (40.4%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.117 s, sync=0.027 s, total=0.168 s; sync files=22, longest=0.011 s, average=0.002 s; distance=229376 kB, estimate=229376 kB; lsn=0/17000028, redo lsn=0/17000028
+2026-12-19 14:45:51.586 UTC [1] LOG:  database system is ready to accept connections
+2026-12-19 14:45:56.470 UTC [70] LOG:  checkpoint starting: immediate force wait
+2026-12-19 14:45:56.543 UTC [70] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.074 s; sync files=0, longest=0.000 s, average=0.000 s; distance=16384 kB, estimate=208076 kB; lsn=0/18000080, redo lsn=0/18000028
+2026-12-19 14:45:57.075 UTC [70] LOG:  checkpoint starting: immediate force wait
+2026-12-19 14:45:57.189 UTC [70] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.114 s; sync files=0, longest=0.000 s, average=0.000 s; distance=16384 kB, estimate=188907 kB; lsn=0/19000080, redo lsn=0/19000028
+2026-12-19 14:46:04.819 UTC [559] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:04.819 UTC [559] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:04.864 UTC [560] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:04.864 UTC [560] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:04.914 UTC [561] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:04.914 UTC [561] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:04.972 UTC [563] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:04.972 UTC [563] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.034 UTC [564] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.034 UTC [564] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.060 UTC [565] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.060 UTC [565] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.127 UTC [566] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.127 UTC [566] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.174 UTC [567] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.174 UTC [567] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.211 UTC [568] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.211 UTC [568] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.260 UTC [569] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.260 UTC [569] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.312 UTC [570] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.312 UTC [570] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.362 UTC [571] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.362 UTC [571] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.434 UTC [572] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.434 UTC [572] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.461 UTC [573] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.461 UTC [573] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.525 UTC [575] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.525 UTC [575] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.561 UTC [576] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.561 UTC [576] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.610 UTC [577] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.610 UTC [577] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.679 UTC [578] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.679 UTC [578] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.726 UTC [579] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.726 UTC [579] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.760 UTC [580] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.760 UTC [580] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.811 UTC [581] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.811 UTC [581] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.865 UTC [582] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.865 UTC [582] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.910 UTC [583] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.910 UTC [583] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:05.960 UTC [584] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:05.960 UTC [584] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.011 UTC [585] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.011 UTC [585] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.059 UTC [587] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.059 UTC [587] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.125 UTC [588] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.125 UTC [588] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.173 UTC [589] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.173 UTC [589] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.210 UTC [596] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.210 UTC [596] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.260 UTC [598] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.260 UTC [598] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.310 UTC [599] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.310 UTC [599] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.374 UTC [600] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.374 UTC [600] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.421 UTC [601] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.421 UTC [601] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.482 UTC [602] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.482 UTC [602] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.527 UTC [603] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.527 UTC [603] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.563 UTC [604] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.563 UTC [604] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.634 UTC [605] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.634 UTC [605] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.660 UTC [607] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.660 UTC [607] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.710 UTC [608] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.710 UTC [608] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.762 UTC [609] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.762 UTC [609] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.810 UTC [610] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.810 UTC [610] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.861 UTC [611] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.861 UTC [611] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.925 UTC [612] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.925 UTC [612] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:06.961 UTC [613] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:06.961 UTC [613] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.010 UTC [614] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.010 UTC [614] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.079 UTC [615] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.079 UTC [615] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.111 UTC [616] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.111 UTC [616] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.165 UTC [617] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.165 UTC [617] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.211 UTC [619] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.211 UTC [619] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.278 UTC [620] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.278 UTC [620] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.311 UTC [621] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.311 UTC [621] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.361 UTC [622] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.361 UTC [622] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.433 UTC [623] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.433 UTC [623] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.462 UTC [624] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.462 UTC [624] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.524 UTC [625] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.524 UTC [625] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.560 UTC [626] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.560 UTC [626] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.610 UTC [627] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.610 UTC [627] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.679 UTC [628] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.679 UTC [628] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.726 UTC [629] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.726 UTC [629] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.761 UTC [630] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.761 UTC [630] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.810 UTC [631] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.810 UTC [631] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.861 UTC [632] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.861 UTC [632] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.926 UTC [633] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.926 UTC [633] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:07.961 UTC [634] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:07.961 UTC [634] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.034 UTC [635] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.034 UTC [635] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.079 UTC [636] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.079 UTC [636] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.126 UTC [637] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.126 UTC [637] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.161 UTC [638] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.161 UTC [638] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.211 UTC [639] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.211 UTC [639] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.261 UTC [640] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.261 UTC [640] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.311 UTC [641] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.311 UTC [641] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.361 UTC [642] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.361 UTC [642] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.431 UTC [643] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.431 UTC [643] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.461 UTC [644] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.461 UTC [644] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.521 UTC [645] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.521 UTC [645] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.561 UTC [646] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.561 UTC [646] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.610 UTC [647] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.610 UTC [647] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.661 UTC [648] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.661 UTC [648] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.720 UTC [649] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.720 UTC [649] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.761 UTC [650] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.761 UTC [650] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.813 UTC [651] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.813 UTC [651] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.862 UTC [652] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.862 UTC [652] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.920 UTC [653] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.920 UTC [653] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:08.961 UTC [654] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:08.961 UTC [654] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.011 UTC [655] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.011 UTC [655] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.061 UTC [656] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.061 UTC [656] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.134 UTC [657] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.134 UTC [657] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.161 UTC [658] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.161 UTC [658] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.226 UTC [659] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.226 UTC [659] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.274 UTC [660] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.274 UTC [660] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.320 UTC [661] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.320 UTC [661] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.361 UTC [662] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.361 UTC [662] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.428 UTC [663] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.428 UTC [663] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.474 UTC [664] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.474 UTC [664] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.511 UTC [665] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.511 UTC [665] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.581 UTC [666] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.581 UTC [666] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.628 UTC [667] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.628 UTC [667] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.662 UTC [668] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.662 UTC [668] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.710 UTC [669] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.710 UTC [669] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.760 UTC [670] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.760 UTC [670] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.810 UTC [671] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.810 UTC [671] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.877 UTC [672] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.877 UTC [672] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.924 UTC [673] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.924 UTC [673] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:09.960 UTC [674] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:09.960 UTC [674] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.011 UTC [675] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.011 UTC [675] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.061 UTC [676] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.061 UTC [676] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.125 UTC [677] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.125 UTC [677] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.159 UTC [678] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.159 UTC [678] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.233 UTC [679] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.233 UTC [679] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.260 UTC [680] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.260 UTC [680] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.310 UTC [681] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.310 UTC [681] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.361 UTC [682] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.361 UTC [682] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.419 UTC [683] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.419 UTC [683] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.460 UTC [684] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.460 UTC [684] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.530 UTC [685] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.530 UTC [685] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.574 UTC [686] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.574 UTC [686] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.610 UTC [687] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.610 UTC [687] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.660 UTC [688] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.660 UTC [688] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.710 UTC [689] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.710 UTC [689] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.761 UTC [690] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.761 UTC [690] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.821 UTC [691] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.821 UTC [691] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.861 UTC [692] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.861 UTC [692] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.930 UTC [693] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.930 UTC [693] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:10.960 UTC [694] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:10.960 UTC [694] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.023 UTC [695] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.023 UTC [695] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.060 UTC [696] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.060 UTC [696] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.133 UTC [697] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.133 UTC [697] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.160 UTC [698] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.160 UTC [698] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.225 UTC [699] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.225 UTC [699] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.270 UTC [700] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.270 UTC [700] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.332 UTC [701] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.332 UTC [701] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.377 UTC [702] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.377 UTC [702] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.424 UTC [703] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.424 UTC [703] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.460 UTC [704] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.460 UTC [704] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.534 UTC [705] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.534 UTC [705] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.579 UTC [706] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.579 UTC [706] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.610 UTC [707] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.610 UTC [707] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.671 UTC [708] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.671 UTC [708] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.733 UTC [709] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.733 UTC [709] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.761 UTC [710] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.761 UTC [710] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.826 UTC [711] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.826 UTC [711] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.860 UTC [712] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.860 UTC [712] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.919 UTC [713] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.919 UTC [713] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:11.981 UTC [714] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:11.981 UTC [714] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:12.028 UTC [715] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:12.028 UTC [715] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:12.073 UTC [716] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:12.073 UTC [716] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:12.110 UTC [717] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:12.110 UTC [717] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+2026-12-19 14:46:12.181 UTC [718] ERROR:  relation "write_probe" does not exist at character 13
+2026-12-19 14:46:12.181 UTC [718] STATEMENT:  INSERT INTO write_probe (id) VALUES ($1)
+
+=== pg-exp-1
+2026-12-19 14:45:58.410 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-19 14:45:58.410 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-19 14:45:58.410 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-19 14:45:58.417 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-19 14:45:58.426 UTC [75] LOG:  database system was interrupted; last known up at 2026-12-19 14:45:56 UTC
+2026-12-19 14:45:59.668 UTC [75] LOG:  starting backup recovery with redo LSN 0/18000028, checkpoint LSN 0/18000080, on timeline ID 2
+2026-12-19 14:45:59.668 UTC [75] LOG:  entering standby mode
+2026-12-19 14:45:59.677 UTC [75] LOG:  redo starts at 0/18000028
+2026-12-19 14:45:59.680 UTC [75] LOG:  completed backup recovery with redo LSN 0/18000028 and end LSN 0/18000120
+2026-12-19 14:45:59.680 UTC [75] LOG:  consistent recovery state reached at 0/18000120
+2026-12-19 14:45:59.680 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-19 14:45:59.694 UTC [76] LOG:  started streaming WAL from primary at 0/19000000 on timeline 2
+
+=== pg-exp-2
+2026-12-19 14:45:58.767 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-19 14:45:58.767 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-19 14:45:58.767 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-19 14:45:58.773 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-19 14:45:58.781 UTC [75] LOG:  database system was interrupted; last known up at 2026-12-19 14:45:57 UTC
+2026-12-19 14:45:59.906 UTC [75] LOG:  starting backup recovery with redo LSN 0/19000028, checkpoint LSN 0/19000080, on timeline ID 2
+2026-12-19 14:45:59.906 UTC [75] LOG:  entering standby mode
+2026-12-19 14:45:59.911 UTC [75] LOG:  redo starts at 0/19000028
+2026-12-19 14:45:59.913 UTC [75] LOG:  completed backup recovery with redo LSN 0/19000028 and end LSN 0/19000120
+2026-12-19 14:45:59.913 UTC [75] LOG:  consistent recovery state reached at 0/19000120
+2026-12-19 14:45:59.913 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-19 14:45:59.923 UTC [76] LOG:  started streaming WAL from primary at 0/1A000000 on timeline 2

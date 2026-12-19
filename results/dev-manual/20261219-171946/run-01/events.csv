@@ -1,0 +1,6 @@
+t_s,event,detail
+0.0,fault_injected,chaos-partition-full pg-exp-2
+0.531,fault_command_returned,
+0.824,status,primary=pg-exp-2 target=pg-exp-2 ready=3/3 phase=healthy
+60.546,fault_healed,chaos-partition-full
+60.871,runbook_finished,no-alarm

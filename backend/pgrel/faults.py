@@ -12,6 +12,7 @@ Field names checked against the Chaos Mesh v2.8.9 CRDs and docs (2026-12-07).
 import json
 import subprocess
 import threading
+import time
 
 from .kube import kubectl, kubectl_json
 
@@ -231,28 +232,43 @@ class MinorUpgrade(Fault):
 
     def __init__(self, method: str | None):
         assert method in (None, "switchover")
+        self.script = None   # manual target only
         self.method = method
         self.key = "minor-upgrade" if method is None else f"minor-upgrade-{method}"
 
     def _check_target(self, target) -> None:
-        if self.method is not None and target.name != "cnpg":
-            raise ValueError("primaryUpdateMethod is a CloudNativePG setting")
+        if self.method is not None and target.name == "percona":
+            raise ValueError("Percona always switches over; use minor-upgrade")
 
     def before_run(self, target, emit, cancel) -> None:
         from .lifecycle import recreate
         self._check_target(target)
         old, _ = target.upgrade_images
-        extra = {"primaryUpdateMethod": self.method} if self.method else None
+        extra = {"primaryUpdateMethod": self.method} if self.method and target.name == "cnpg" else None
         recreate(target, old, extra, cancel=cancel,
                  log=lambda msg: emit("reset", detail=msg))
 
     def inject(self, target, primary: str) -> None:
         from .lifecycle import set_image
-        set_image(target, target.upgrade_images[1])
+        if hasattr(target, "upgrade_runbook"):   # manual target: a script replaces the pods
+            self.script = target.upgrade_runbook(target.upgrade_images[1], self.method)
+            self.script.start(time.perf_counter(), primary)
+        else:
+            set_image(target, target.upgrade_images[1])
+
+    def failure(self) -> Exception | None:
+        return self.script.error if self.script else None
+
+    def timeline(self, t0: float) -> list[dict]:
+        return self.script.timeline() if self.script else []
+
+    def cleanup(self, target) -> None:
+        if self.script:
+            self.script.stop()
 
     def is_over(self, target, status, old_primary: str, fault_healed) -> bool:
         from .lifecycle import instance_pods
-        if not status.healthy:
+        if not status.healthy or (self.script and not self.script.finished):
             return False
         new = target.upgrade_images[1]
         pods = [p for p in instance_pods(target) if not p["terminating"]]

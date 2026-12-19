@@ -210,27 +210,51 @@ Her örnek bir öncekinin üstüne eklenir; hiçbiri baştan yazılmaz. Her örn
 
 ### 5.3 Örnek 3 tasarımı: elle yönetim (2026-12-19)
 
-**Tanım:** PostgreSQL Kubernetes'te çalışır, operatör yoktur. Kubernetes pod'ları ayakta tutar; PostgreSQL'e özel işleri insan yapar. Ölçüm modeli (Kerem, 2026-10-29): RTO = insan tepki süresi + betik süresi.
+**Tanım:** PostgreSQL Kubernetes'te çalışır, operatör yoktur. Kubernetes pod'ları ayakta tutar; PostgreSQL'e özel işleri insan yapar.
+
+**Ölçüm modeli (Kerem, 2026-10-29 ve 2026-12-19):** Kesinti = fark etme + müdahaleye başlama + betik.
+
+**Kararlar (Kerem, 2026-12-19):**
+- **Fark etme süresi:** Veritabanı bu süre boyunca kesintisiz yazma kabul etmezse alarm çalar. Daha önce kendiliğinden dönerse alarm çalmaz.
+- **Çökme ölçütü:** Yazma denemesi. Bağlantı açık ama yazma takılıysa da arıza sayılır.
+- **Müdahaleye başlama süresi:** Ayrı bir değerdir. İkisi de panelden ayarlanır.
+- **Kampanya profilleri:** hızlı ekip 30 + 30 s, yavaş ekip 60 + 240 s. Bu değerler varsayımdır, bir kaynaktan gelmez.
+- **Sürüm yükseltme:** iki yöntem; primary'yi yerinde yeniden başlatmak ve önce başka sunucuya geçmek.
+- **WAL arşivi:** `archive_command`, operatörlerle aynı RustFS deposu, `archive_timeout` 60 s.
+- **Node dondurma:** kampanyada üç hedefte de 10 dakika.
 
 **Kaynaklarda doğrulananlar (2026-12-19):**
 - PostgreSQL arızayı kendisi fark etmez: "PostgreSQL does not provide the system software required to identify a failure on the primary and notify the standby database server" ([warm-standby-failover](https://www.postgresql.org/docs/18/warm-standby-failover.html)).
 - Failover'dan sonra standby yeniden oluşturulmalı: "a standby server must be recreated" (aynı sayfa).
 - StatefulSet pod'lara kalıcı kimlik verir: "maintains a sticky identity for each of those Pods" ([statefulset.md](https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/workloads/controllers/statefulset.md)).
+- `archive_timeout`: "settings of a minute or so are usually reasonable" ([runtime-config-wal](https://www.postgresql.org/docs/18/runtime-config-wal.html)).
+- `recovery_target_action`: "The default is pause" (aynı sayfa). Bu yüzden PITR'da `promote` açıkça verilir.
+- `pg_basebackup --checkpoint`: "fast (immediate) or spread (the default)" ([app-pgbasebackup](https://www.postgresql.org/docs/18/app-pgbasebackup.html)).
+- PostgreSQL düzgün kapanırken son WAL dosyasını tamamlayıp arşivler ([xlog.c, ShutdownXLOG](https://github.com/postgres/postgres/blob/REL_18_STABLE/src/backend/access/transam/xlog.c): "If archiving is enabled, rotate the last XLOG file so that all the remaining records are archived").
 
 **Kurulum** (`deploy/manual/cluster.yaml`, `targets/manual.py`):
 - Resmî `postgres:18.7-trixie`; 3 sunucu, node başına bir tane; kaynak, disk ve sağlık kontrolü süreleri operatörlerdekiyle aynı.
 - Primary'nin kim olduğu iki yerde yazılıdır: ConfigMap `pg-exp-topology` ve Service `pg-exp-primary`. İkisini yalnız runbook değiştirir.
 - Parolalar ilk etkinleştirmede üretilir, depoda yoktur.
+- Senkron replikasyon: `synchronous_standby_names = 'ANY 1 (...)'`, üç sunucuda da yazılır.
 
-**Runbook** (`runbook.py`): Motor tepki süresi kadar gerçekten bekler, sonra:
-1. Primary yazma kabul ediyor mu? Ediyorsa dokunma.
-2. Etmiyorsa en çok WAL almış standby'ı seç.
-3. Service'i ona çevir, sonra promote et. Böylece yeni bağlantılar eski primary'ye gidemez.
-4. Diğer standby'ı yeni primary'ye bağla; eski primary geri gelince yeniden kopyala.
+**Failover** (`runbook.Runbook`):
+1. Gözcü saniyede bir küçük bir yazma dener (zaman aşımı 2 s). Fark etme süresi dolarsa alarm.
+2. Müdahaleye başlama süresi kadar beklenir, yazma yeniden denenir. Çalışıyorsa dokunulmaz.
+3. En çok WAL almış standby seçilir. Service önce ona çevrilir, sonra promote edilir; böylece yeni bağlantılar eski primary'ye gidemez.
+4. Diğer standby yeni primary'ye bağlanır; eski primary geri gelince yeniden kopyalanır.
 
-Bekleme sonradan eklenen bir sayı değildir, çünkü bu sürede Kubernetes pod'u geri getirebilir ve failover gereksizleşir.
+Beklemeler sonradan eklenen sayılar değildir, çünkü bu sürede Kubernetes pod'u geri getirebilir.
 
-**Sırada:** sürüm yükseltme, yedekleme/geri yükleme ve senkron replikasyon. Deneme bulguları: `results/dev-manual/NOTES.md`.
+**Sürüm yükseltme** (`runbook.UpgradeRunbook`): Standby'lar teker teker, en son primary. Planlı iş olduğu için fark etme ve müdahale süresi uygulanmaz.
+
+**Yedekleme** (`targets/manual.py`, `start.sh`):
+- `pg_basebackup` primary'den alınır; dosyaları depoya `rclone` 1.76.1 taşır (PostgreSQL imajında S3 istemcisi yok).
+- Yedek ancak bittiğini gösteren `.done` dosyası varsa kullanılır.
+- `rclone`, olmayan dosya için de 0 döndürdüğünden (denendi) geri yükleme komutu dosyanın varlığını ayrıca denetler.
+- Geri yüklemeyi operatörlerde de insan başlattığı için burada da fark etme ve müdahale süresi uygulanmaz; üç hedefte de T0'da başlar.
+
+Deneme bulguları: `results/dev-manual/NOTES.md`.
 
 ---
 

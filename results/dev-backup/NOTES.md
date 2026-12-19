@@ -135,3 +135,7 @@ Kodun çalıştığını görmek için yapılan denemeler. **Tezde kullanılmaz.
   - İki operatörde de ~270 s'nin neredeyse tamamı, yedeğin başında checkpoint'in beklenmesi.
   - CNPG'de hızlı yedek de standby'dan (`pg-exp-2`) alındı. "Yedek sırasında" gecikme örneği 3,8 s'lik kısa bir pencereden geliyor.
   - Önceki "açık soru" (yazıcı yokken yedeğin neden 4–8 s sürdüğü) hâlâ açık.
+- **Percona zorla silmede neden kayıpsız (2026-12-19, kaynak kod):** PostgreSQL düzgün kapanırken son WAL dosyasını kendisi tamamlayıp arşivliyor: "If archiving is enabled, rotate the last XLOG file so that all the remaining records are archived" ([xlog.c, REL_18_STABLE](https://github.com/postgres/postgres/blob/REL_18_STABLE/src/backend/access/transam/xlog.c)). Zorla silmede tanınan kısa süre buna yetmiş.
+  - CNPG'de neden olmadığı hâlâ açık soru.
+- **Yazıcı yokken yedek neden 4–8 s sürdü (2026-12-19, açıklama bulundu):** Yayılmış checkpoint her sayfadan sonra en fazla 100 ms bekliyor; yazılacak sayfa azsa birkaç saniyede biter. Kaynak ve ölçüm: `results/dev-manual/NOTES.md`. CNPG/Percona'nın o koşularındaki sayfa sayısı ayrıca kontrol edilmedi.
+- **Uyarı (2026-12-19):** Ani çökmedeki kayıp sayıları çökme anına ve 60 s'lik ısınmaya bağlı; CNPG'nin 300 s'lik aralığı bu koşularda görülemez. Ayrıntı: `results/dev-manual/NOTES.md`, "Yöntem sorunu".

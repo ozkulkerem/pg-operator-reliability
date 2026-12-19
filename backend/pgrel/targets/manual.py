@@ -7,6 +7,8 @@ ConfigMap pg-exp-topology and in the selector of the Service pg-exp-primary (Nod
 import base64
 import json
 import secrets
+import threading
+import time
 from dataclasses import asdict, dataclass
 
 import psycopg
@@ -97,8 +99,30 @@ class ManualTarget:
         return ManualStatus(pointed, pointed, ready, desired, phase)
 
     def settings(self) -> dict:
-        return {"smart_shutdown_timeout_s": None, "synchronous": None,
+        return {"smart_shutdown_timeout_s": None, "synchronous": self.synchronous(),
                 "lease_duration_s": None, "lease_holder": None}
+
+    def synchronous(self) -> dict | None:
+        """synchronous_standby_names of the primary (None = asynchronous)."""
+        try:
+            with psycopg.connect(**self.admin_conninfo(), autocommit=True) as c:
+                value = c.execute("SHOW synchronous_standby_names").fetchone()[0]
+        except psycopg.Error:
+            return None
+        return {"standby_names": value} if value else None
+
+    def set_synchronous(self, stanza: dict | None) -> None:
+        """Quorum of `number` standbys, as on the operators. Written on all three instances, so it
+        still holds after a failover (ALTER SYSTEM works on a standby; tried 2026-12-19)."""
+        value = ""
+        if stanza:
+            names = ", ".join(f'"{self.cluster}-{i}"' for i in range(3))
+            value = stanza.get("standby_names") or f"ANY {stanza.get('number', 1)} ({names})"
+        for i in range(3):
+            pod = f"{self.cluster}-{i}"
+            # Two calls: ALTER SYSTEM cannot run inside the transaction of a multi-statement -c.
+            self.pod_sql(pod, f"ALTER SYSTEM SET synchronous_standby_names = '{value}'")
+            self.pod_sql(pod, "SELECT pg_reload_conf()")
 
     def versions(self) -> dict:
         sts = kubectl_json("-n", self.namespace, "get", "statefulset", self.cluster)
@@ -137,15 +161,124 @@ class ManualTarget:
     def operator_selector(self) -> dict | None:
         return None
 
-    def set_synchronous(self, stanza) -> None:
-        raise NotImplementedError("synchronous replication is not implemented for the manual target yet")
-
-    def synchronous(self) -> dict | None:
-        return None
-
-    def runbook(self, reaction_s: float):
+    def runbook(self, detection_s: float, reaction_s: float, fault_duration_s: float | None):
         from ..runbook import Runbook
-        return Runbook(self, reaction_s)
+        return Runbook(self, detection_s, reaction_s, fault_duration_s)
+
+    def upgrade_runbook(self, image: str, method: str | None):
+        from ..runbook import UpgradeRunbook
+        return UpgradeRunbook(self, image, method)
+
+    # ---- lifecycle (pgrel.lifecycle) --------------------------------------
+    def set_image(self, image: str) -> None:
+        kubectl("-n", self.namespace, "set", "image", f"statefulset/{self.cluster}", f"{self.container}={image}")
+
+    def customize(self, obj: dict, image: str | None, extra: dict) -> None:
+        """image and extra (see backup_setup) sit in the pod template of the StatefulSet."""
+        spec = obj["spec"]["template"]["spec"]
+        c = spec["containers"][0]
+        if image:
+            c["image"] = image
+        if not extra:
+            return
+        c["env"] = c["env"] + extra["env"]
+        # rclone (one static binary) is the S3 client; the PostgreSQL image has none.
+        spec["initContainers"] = [{
+            "name": "rclone", "image": self.RCLONE_IMAGE, "command": ["cp", "/usr/local/bin/rclone", "/tools/rclone"],
+            "volumeMounts": [{"name": "tools", "mountPath": "/tools"}]}]
+        spec["volumes"] += [{"name": "tools", "emptyDir": {}},
+                            {"name": "store-ca", "secret": {"secretName": "backup-store-ca"}}]
+        c["volumeMounts"] += [{"name": "tools", "mountPath": "/tools"},
+                              {"name": "store-ca", "mountPath": "/store-ca", "readOnly": True}]
+
+    # ---- backup and restore -----------------------------------------------
+    # pg_basebackup + archive_command, as in postgresql.org/docs/18/continuous-archiving.html; files
+    # go to the same RustFS store as the operators' backups. start.sh does the archiving and the
+    # recovery (ARCHIVE_PATH, RESTORE_PATH, RESTORE_TARGET).
+    RCLONE_IMAGE = "docker.io/rclone/rclone:1.76.1"
+    _checkpoint = "spread"          # pg_basebackup's default
+    _backups: dict = {}
+
+    def _store_secrets(self) -> list[dict]:
+        out = []
+        for src, name, keys in (("rustfs-credentials", "rustfs-credentials", ("ACCESS_KEY_ID", "ACCESS_SECRET_KEY")),
+                                ("rustfs-tls", "backup-store-ca", ("ca.crt",))):
+            data = kubectl_json("-n", "backup-store", "get", "secret", src)["data"]
+            out.append({"apiVersion": "v1", "kind": "Secret",
+                        "metadata": {"name": name, "namespace": self.namespace},
+                        "data": {k: data[k] for k in keys}})
+        return out
+
+    @staticmethod
+    def _store_env() -> list[dict]:
+        plain = {"RCLONE_CONFIG": "/dev/null", "RCLONE_CA_CERT": "/store-ca/ca.crt",
+                 "RCLONE_CONFIG_STORE_TYPE": "s3", "RCLONE_CONFIG_STORE_PROVIDER": "Other",
+                 "RCLONE_CONFIG_STORE_ENDPOINT": "https://rustfs.backup-store.svc:9000",
+                 "RCLONE_CONFIG_STORE_REGION": "us-east-1", "RCLONE_CONFIG_STORE_FORCE_PATH_STYLE": "true",
+                 "RCLONE_CONFIG_STORE_NO_CHECK_BUCKET": "true"}
+        keys = {"RCLONE_CONFIG_STORE_ACCESS_KEY_ID": "ACCESS_KEY_ID",
+                "RCLONE_CONFIG_STORE_SECRET_ACCESS_KEY": "ACCESS_SECRET_KEY"}
+        return ([{"name": k, "value": v} for k, v in plain.items()]
+                + [{"name": k, "valueFrom": {"secretKeyRef": {"name": "rustfs-credentials", "key": v}}}
+                   for k, v in keys.items()])
+
+    def backup_setup(self, tag: str, immediate_checkpoint: bool = False) -> tuple[list[dict], dict]:
+        self._checkpoint = "fast" if immediate_checkpoint else "spread"
+        return self._store_secrets(), {"env": self._store_env() + [
+            {"name": "ARCHIVE_PATH", "value": f"store:manual-backups/{tag}"}]}
+
+    def restore_setup(self, tag: str, target_time: str | None) -> tuple[list[dict], dict]:
+        objects, extra = self.backup_setup(f"{tag}-restored")
+        extra["env"].append({"name": "RESTORE_PATH", "value": f"store:manual-backups/{tag}"})
+        if target_time:
+            extra["env"].append({"name": "RESTORE_TARGET", "value": target_time})
+        return objects, extra
+
+    def wait_initial_backup(self, cancel=None, timeout: float = 120) -> None:
+        """No backup is taken by itself; waits until a first WAL segment has been archived."""
+        primary = self.service_pod()
+        self.pod_sql(primary, "SELECT pg_create_restore_point('archive-check')")
+        self.pod_sql(primary, "SELECT pg_switch_wal()")
+        deadline = time.perf_counter() + timeout
+        while time.perf_counter() < deadline:
+            if int(self.pod_sql(primary, "SELECT archived_count FROM pg_stat_archiver")) > 0:
+                return
+            if cancel is not None and cancel.wait(1):
+                from ..experiment import Cancelled
+                raise Cancelled()
+            elif cancel is None:
+                time.sleep(1)
+        raise TimeoutError("WAL archiving did not start in time")
+
+    def start_backup(self, name: str, tag: str) -> None:
+        """pg_basebackup on the primary, streamed as a compressed tar to the store. The .done marker
+        is written last; the restore only uses backups that have it (a broken stream would still
+        leave a truncated object behind)."""
+        pod = self.service_pod()
+        path = f"store:manual-backups/{tag}/base/{name}"
+        state = {"phase": "running", "done": None, "instance": pod, "size_bytes": None, "error": None,
+                 "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "stopped": None}
+        self._backups = {**self._backups, name: state}
+        script = (f"set -euo pipefail; pg_basebackup -U postgres -D - -Ft -X fetch -c {self._checkpoint} -l {name}"
+                  f" | gzip -1 | /tools/rclone rcat {path}.tar.gz; echo ok | /tools/rclone rcat {path}.done; "
+                  f"/tools/rclone size {path}.tar.gz --json")
+
+        def work():
+            try:
+                out = kubectl("-n", self.namespace, "exec", pod, "-c", self.container, "--", "bash", "-c", script,
+                              timeout=1500)
+                state["size_bytes"] = json.loads(out.strip().splitlines()[-1])["bytes"]
+                state["stopped"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                state.update(phase="completed", done=True)
+            except Exception as e:  # noqa: BLE001 - reported through backup_state
+                state.update(phase="failed", error=str(e)[-300:], done=False)
+        threading.Thread(target=work, daemon=True).start()
+
+    def backup_state(self, name: str) -> dict:
+        return dict(self._backups[name])
+
+    def cleanup_backup_objects(self) -> None:
+        """Nothing in the cluster to remove; the files stay in the store under the run's tag."""
 
     # ---- activation (pgrel.switch) ----------------------------------------
     def _exists(self, kind: str, name: str) -> bool:

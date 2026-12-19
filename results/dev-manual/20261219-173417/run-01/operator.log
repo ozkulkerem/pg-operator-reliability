@@ -1,0 +1,69 @@
+=== pg-exp-0
+restoring base backup pgrel-20261219-173427-base
+2026-12-19 14:39:30.817 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-19 14:39:30.818 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-19 14:39:30.818 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-19 14:39:30.829 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-19 14:39:30.844 UTC [69] LOG:  database system was interrupted; last known up at 2026-12-19 14:38:11 UTC
+2026-12-19 14:39:31.708 UTC [69] LOG:  starting backup recovery with redo LSN 0/A000028, checkpoint LSN 0/16000060, on timeline ID 1
+2026-12-19 14:39:31.804 UTC [69] LOG:  restored log file "000000010000000000000016" from archive
+2026-12-19 14:39:31.921 UTC [69] LOG:  restored log file "00000001000000000000000A" from archive
+2026-12-19 14:39:31.961 UTC [69] LOG:  starting archive recovery
+2026-12-19 14:39:31.979 UTC [69] LOG:  redo starts at 0/A000028
+2026-12-19 14:39:32.095 UTC [69] LOG:  restored log file "00000001000000000000000B" from archive
+2026-12-19 14:39:32.267 UTC [69] LOG:  restored log file "00000001000000000000000C" from archive
+2026-12-19 14:39:32.433 UTC [69] LOG:  restored log file "00000001000000000000000D" from archive
+2026-12-19 14:39:32.547 UTC [69] LOG:  restored log file "00000001000000000000000E" from archive
+2026-12-19 14:39:32.654 UTC [69] LOG:  restored log file "00000001000000000000000F" from archive
+2026-12-19 14:39:32.755 UTC [69] LOG:  restored log file "000000010000000000000010" from archive
+2026-12-19 14:39:32.859 UTC [69] LOG:  restored log file "000000010000000000000011" from archive
+2026-12-19 14:39:32.962 UTC [69] LOG:  restored log file "000000010000000000000012" from archive
+2026-12-19 14:39:33.064 UTC [69] LOG:  restored log file "000000010000000000000013" from archive
+2026-12-19 14:39:33.168 UTC [69] LOG:  restored log file "000000010000000000000014" from archive
+2026-12-19 14:39:33.279 UTC [69] LOG:  restored log file "000000010000000000000015" from archive
+2026-12-19 14:39:33.380 UTC [69] LOG:  restored log file "000000010000000000000016" from archive
+2026-12-19 14:39:33.481 UTC [69] LOG:  restored log file "000000010000000000000017" from archive
+2026-12-19 14:39:33.580 UTC [69] LOG:  restored log file "000000010000000000000018" from archive
+2026-12-19 14:39:33.592 UTC [69] LOG:  completed backup recovery with redo LSN 0/A000028 and end LSN 0/16000100
+2026-12-19 14:39:33.592 UTC [69] LOG:  consistent recovery state reached at 0/16000100
+2026-12-19 14:39:33.592 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-19 14:39:33.692 UTC [69] LOG:  redo done at 0/18062B30 system usage: CPU: user: 0.02 s, system: 0.08 s, elapsed: 1.71 s
+2026-12-19 14:39:33.693 UTC [69] LOG:  last completed transaction was at log time 2026-12-19 14:39:17.259764+00
+2026-12-19 14:39:33.782 UTC [69] LOG:  restored log file "000000010000000000000018" from archive
+2026-12-19 14:39:33.847 UTC [69] LOG:  selected new timeline ID: 2
+2026-12-19 14:39:33.921 UTC [69] LOG:  archive recovery complete
+2026-12-19 14:39:33.923 UTC [67] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-19 14:39:34.004 UTC [67] LOG:  checkpoint complete: wrote 6673 buffers (40.7%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.038 s, sync=0.036 s, total=0.084 s; sync files=58, longest=0.003 s, average=0.001 s; distance=245760 kB, estimate=245760 kB; lsn=0/19000028, redo lsn=0/19000028
+2026-12-19 14:39:34.009 UTC [1] LOG:  database system is ready to accept connections
+2026-12-19 14:39:40.335 UTC [67] LOG:  checkpoint starting: immediate force wait
+2026-12-19 14:39:40.371 UTC [67] LOG:  checkpoint complete: wrote 12 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.007 s, total=0.036 s; sync files=9, longest=0.002 s, average=0.001 s; distance=16384 kB, estimate=222822 kB; lsn=0/1A000080, redo lsn=0/1A000028
+2026-12-19 14:39:40.955 UTC [67] LOG:  checkpoint starting: immediate force wait
+2026-12-19 14:39:40.993 UTC [67] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.016 s, sync=0.006 s, total=0.038 s; sync files=3, longest=0.003 s, average=0.002 s; distance=32768 kB, estimate=203816 kB; lsn=0/1C0018C8, redo lsn=0/1C000028
+
+=== pg-exp-1
+2026-12-19 14:39:41.545 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-19 14:39:41.545 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-19 14:39:41.545 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-19 14:39:41.550 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-19 14:39:41.559 UTC [78] LOG:  database system was interrupted; last known up at 2026-12-19 14:39:40 UTC
+2026-12-19 14:39:42.798 UTC [78] LOG:  starting backup recovery with redo LSN 0/1A000028, checkpoint LSN 0/1A000080, on timeline ID 2
+2026-12-19 14:39:42.798 UTC [78] LOG:  entering standby mode
+2026-12-19 14:39:42.805 UTC [78] LOG:  redo starts at 0/1A000028
+2026-12-19 14:39:42.809 UTC [78] LOG:  completed backup recovery with redo LSN 0/1A000028 and end LSN 0/1A0017C8
+2026-12-19 14:39:42.809 UTC [78] LOG:  consistent recovery state reached at 0/1A0017C8
+2026-12-19 14:39:42.809 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-19 14:39:42.821 UTC [79] LOG:  started streaming WAL from primary at 0/1B000000 on timeline 2
+
+=== pg-exp-2
+2026-12-19 14:39:42.463 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-19 14:39:42.464 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-19 14:39:42.464 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-19 14:39:42.472 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-19 14:39:42.480 UTC [75] LOG:  database system was interrupted; last known up at 2026-12-19 14:39:40 UTC
+2026-12-19 14:39:43.401 UTC [75] LOG:  starting backup recovery with redo LSN 0/1C000028, checkpoint LSN 0/1C0018C8, on timeline ID 2
+2026-12-19 14:39:43.401 UTC [75] LOG:  entering standby mode
+2026-12-19 14:39:43.405 UTC [75] LOG:  redo starts at 0/1C000028
+2026-12-19 14:39:43.407 UTC [75] LOG:  completed backup recovery with redo LSN 0/1C000028 and end LSN 0/1C001B78
+2026-12-19 14:39:43.407 UTC [75] LOG:  consistent recovery state reached at 0/1C001B78
+2026-12-19 14:39:43.407 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-19 14:39:43.418 UTC [76] LOG:  started streaming WAL from primary at 0/1D000000 on timeline 2

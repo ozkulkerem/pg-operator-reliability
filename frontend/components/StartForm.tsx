@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { api, experimentHref, type ClusterInfo, type FaultKey } from "@/lib/api";
-import { MANUAL_MISSING_FAULTS, BACKUP_FAULTS, CNPG_ONLY_FAULTS, FAULTS, PARTITION_FAULTS, TARGETS, UI, UPGRADE_FAULTS } from "@/content/tr";
+import { BACKUP_FAULTS, FAULTS, NOT_FOR_PERCONA_FAULTS, PARTITION_FAULTS, TARGETS, UI, UPGRADE_FAULTS } from "@/content/tr";
 import MeasurementDiagram from "@/components/MeasurementDiagram";
 
 const T = UI.startForm;
@@ -27,14 +27,14 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
   const [clientTimeout, setClientTimeout] = useState("");
   const [datasetMb, setDatasetMb] = useState(200);
   const [pitrAfter, setPitrAfter] = useState(20);
-  const [humanReaction, setHumanReaction] = useState(60);
+  const [detection, setDetection] = useState(30);
+  const [reaction, setReaction] = useState(30);
   const isPartition = PARTITION_FAULTS.includes(fault);
   const isBackup = BACKUP_FAULTS.includes(fault);
   // operations that rebuild the cluster before every run: no cluster settings
   const isUpgrade = UPGRADE_FAULTS.includes(fault) || isBackup;
   const isManual = target === "manual";
-  const allowed = (key: string) => (target === "cnpg" || !CNPG_ONLY_FAULTS.includes(key))
-    && !(isManual && MANUAL_MISSING_FAULTS.includes(key));
+  const allowed = (key: string) => target !== "percona" || !NOT_FOR_PERCONA_FAULTS.includes(key);
   const faultAllowed = allowed(fault);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +45,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
   // Upgrade: guess before the first measurement (cluster rebuild + rolling update of 3 pods).
   // Backup (dev trials 2026-12-09, 50 MB): reset ~3 min, base backup ~4.5 min, backup ~4.5 min,
   // restore 60-100 s.
-  const perRun = warmup + postFault + 10 + (isManual ? humanReaction : 0) + (
+  const perRun = warmup + postFault + 10 + (isManual && !isUpgrade ? detection + reaction : 0) + (
     fault === "backup-under-load" ? 460
       : fault === "restore-pitr" ? 560 + pitrAfter
       : isBackup ? 560
@@ -71,11 +71,12 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
         rest_s: rest,
         fault_duration_s: faultDuration,
         smart_shutdown_timeout_s: isUpgrade || target !== "cnpg" || smartShutdown === "" ? null : Number(smartShutdown),
-        sync_replicas: isUpgrade || isManual || syncReplicas === "" ? null : Number(syncReplicas),
+        sync_replicas: isUpgrade || syncReplicas === "" ? null : Number(syncReplicas),
         client_timeout_s: clientTimeout === "" ? null : Number(clientTimeout),
         dataset_mb: datasetMb,
         pitr_after_s: pitrAfter,
-        human_reaction_s: humanReaction,
+        detection_s: detection,
+        reaction_s: reaction,
       });
       router.push(experimentHref(id));
     } catch (err) {
@@ -126,7 +127,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
               >
                 <input type="radio" name="fault" value={key} checked={fault === key} disabled={disabled} onChange={() => setFault(key)} className="mr-2" />
                 <span className="font-medium">{FAULTS[key].label}</span>
-                {disabled && <span className="ml-1 text-xs text-ink-2">({CNPG_ONLY_FAULTS.includes(key) ? T.cnpgOnlyFault : T.manualMissing})</span>}
+                {disabled && <span className="ml-1 text-xs text-ink-2">({T.notForPercona})</span>}
                 <span className="mt-1 block text-xs text-ink-2">{FAULTS[key].description}</span>
               </label>
               );
@@ -156,9 +157,23 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
             </Field>
           )}
           {isManual && (
-            <Field label={T.humanReaction} help={T.humanReactionHelp}>
-              <input className="input" type="number" min={0} max={3600} value={humanReaction} onChange={(e) => setHumanReaction(Number(e.target.value))} />
-            </Field>
+            <>
+              <Field label={T.detection} help={isUpgrade ? T.plannedNoHuman : T.detectionHelp}>
+                <input className="input" type="number" min={0} max={3600} value={detection} disabled={isUpgrade} onChange={(e) => setDetection(Number(e.target.value))} />
+              </Field>
+              <Field label={T.reaction} help={isUpgrade ? T.plannedNoHuman : T.reactionHelp}>
+                <input className="input" type="number" min={0} max={3600} value={reaction} disabled={isUpgrade} onChange={(e) => setReaction(Number(e.target.value))} />
+              </Field>
+              {!isUpgrade && (
+                <div className="text-sm">
+                  <span className="font-medium">{T.teamProfiles}</span>
+                  <div className="mt-1 flex flex-wrap gap-2">
+                    <button type="button" className="rounded-lg border border-[var(--border)] px-3 py-2" onClick={() => { setDetection(30); setReaction(30); }}>{T.teamFast}</button>
+                    <button type="button" className="rounded-lg border border-[var(--border)] px-3 py-2" onClick={() => { setDetection(60); setReaction(240); }}>{T.teamSlow}</button>
+                  </div>
+                </div>
+              )}
+            </>
           )}
           {isBackup && (
             <Field label={T.datasetMb} help={T.datasetMbHelp}>
@@ -173,8 +188,8 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
           <Field label={T.clientTimeout} help={T.clientTimeoutHelp}>
             <input className="input" type="number" min={0.5} max={60} step={0.5} placeholder="—" value={clientTimeout} onChange={(e) => setClientTimeout(e.target.value)} />
           </Field>
-          <Field label={T.replication} help={isUpgrade ? T.upgradeNoSettings : isManual ? T.manualMissing : T.replicationHelp}>
-            <select className="input" value={syncReplicas} disabled={isUpgrade || isManual} onChange={(e) => setSyncReplicas(e.target.value)}>
+          <Field label={T.replication} help={isUpgrade ? T.upgradeNoSettings : T.replicationHelp}>
+            <select className="input" value={syncReplicas} disabled={isUpgrade} onChange={(e) => setSyncReplicas(e.target.value)}>
               <option value="">{T.replicationKeep}</option>
               <option value="0">{T.replicationAsync}</option>
               <option value="1">{T.replicationSync1}</option>

@@ -61,7 +61,8 @@ class ExperimentConfig:
     dataset_mb: int = 200            # backup operations: data loaded before each run
     pitr_after_s: float = 20         # restore-pitr: writes after the target time before the WAL switch
     immediate_checkpoint: bool = False  # backups start with an immediate checkpoint (default: spread)
-    human_reaction_s: float = 60     # manual target: the runbook starts this long after T0
+    detection_s: float = 30          # manual target: writes must fail this long before the alarm
+    reaction_s: float = 30           # manual target: from the alarm until the person starts
     group: str = "ui"
     extra: dict = field(default_factory=dict)
 
@@ -152,12 +153,15 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
         _wait(cancel, cfg.warmup_s)
         fault.before_inject(target, target.conninfo, emit, cancel)
 
+        if hasattr(target, "runbook") and not fault.recreates_cluster:
+            # no operator: a watchdog and the person on call
+            runbook = target.runbook(cfg.detection_s, cfg.reaction_s, fault.duration_s)
+
         stage("inject_fault")
         wall_clock = datetime.now().astimezone().isoformat(timespec="milliseconds")
         t0 = time.perf_counter()
         fault.inject(target, old_primary)
-        if hasattr(target, "runbook") and not fault.recreates_cluster:
-            runbook = target.runbook(cfg.human_reaction_s)   # no operator: the person on call
+        if runbook is not None:
             runbook.start(t0, old_primary)
         returned = time.perf_counter() - t0
         events.append({"t_s": 0.0, "event": "fault_injected", "detail": f"{cfg.fault} {old_primary}"})
@@ -173,15 +177,21 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
         previous = None
         last_progress = None
         last_unavailable = None
+        shown_marks = 0
         healthy_since = None   # start of the current healthy stretch (manual target)
         limit = (cfg.watch_timeout_s + (fault.duration_s or 0) + fault.watch_extra_s
-                 + (cfg.human_reaction_s if runbook else 0))
+                 + (cfg.detection_s + cfg.reaction_s if runbook else 0))
         while time.perf_counter() - t0 < limit:
             _check(cancel)
             if fault.failure() is not None:
                 raise OperationFailed(f"{cfg.fault}: {fault.failure()}")
             if runbook is not None and runbook.error is not None:
                 raise OperationFailed(f"runbook: {runbook.error}")
+            if runbook is not None:
+                for p, name, detail in runbook.marks[shown_marks:]:
+                    shown_marks += 1
+                    if name in ("outage_detected", "runbook_started", "runbook_promoted"):
+                        emit("milestone", run=run_no, name=name, t_s=round(p - t0, 3), detail=detail)
             # progress first: it must show even while the cluster status cannot be read
             try:
                 prog = fault.progress(target)

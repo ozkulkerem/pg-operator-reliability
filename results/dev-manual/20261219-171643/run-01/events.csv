@@ -1,0 +1,9 @@
+t_s,event,detail
+0.0,fault_injected,primary-pod-kill pg-exp-1
+0.114,fault_command_returned,
+0.114,watchdog_down,
+0.395,status,primary= target=pg-exp-1 ready=2/3 phase=primary does not answer
+3.15,watchdog_up,
+3.537,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=0 standbys streaming
+5.791,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=healthy
+8.176,runbook_finished,no-alarm

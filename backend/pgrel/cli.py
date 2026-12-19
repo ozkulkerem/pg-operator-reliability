@@ -47,8 +47,10 @@ def main(argv=None) -> int:
     p.add_argument("--immediate-checkpoint", action="store_true",
                    help="backup operations: start backups with an immediate checkpoint "
                         "(CNPG immediateCheckpoint, pgBackRest start-fast)")
-    p.add_argument("--human-reaction", type=float, default=60,
-                   help="manual target: seconds from T0 until the person on call starts the runbook")
+    p.add_argument("--detection", type=float, default=30,
+                   help="manual target: seconds of uninterrupted failed writes before the alarm")
+    p.add_argument("--reaction", type=float, default=30,
+                   help="manual target: seconds from the alarm until the person starts the runbook")
     a = p.parse_args(argv)
 
     cfg = ExperimentConfig(target=a.target, fault=a.fault, repetitions=a.repetitions,
@@ -58,7 +60,7 @@ def main(argv=None) -> int:
                            sync_replicas=a.sync_replicas, client_timeout_s=a.client_timeout, group=a.group,
                            dataset_mb=a.dataset_mb, pitr_after_s=a.pitr_after,
                            immediate_checkpoint=a.immediate_checkpoint,
-                           human_reaction_s=a.human_reaction)
+                           detection_s=a.detection, reaction_s=a.reaction)
     exp_dir = RESULTS_DIR / a.group / datetime.now().strftime("%Y%m%d-%H%M%S")
     run_experiment(cfg, exp_dir, emit=print_event)
     print(f"Results: {exp_dir}")

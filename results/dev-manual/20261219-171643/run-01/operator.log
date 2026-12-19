@@ -1,0 +1,39 @@
+=== pg-exp-0
+2026-12-19 14:17:04.775 UTC [100] LOG:  replication terminated by primary server
+2026-12-19 14:17:04.775 UTC [100] DETAIL:  End of WAL reached on timeline 6 at 0/E0D6DC0.
+2026-12-19 14:17:04.775 UTC [100] FATAL:  could not send end-of-streaming message to primary: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+	invalid socket
+	no COPY in progress
+2026-12-19 14:17:04.776 UTC [35] LOG:  invalid record length at 0/E0D6DC0: expected at least 24, got 0
+2026-12-19 14:17:04.783 UTC [1951] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.91.189), port 5432 failed: FATAL:  the database system is shutting down
+2026-12-19 14:17:04.783 UTC [35] LOG:  waiting for WAL to become available at 0/E0D6DD8
+2026-12-19 14:17:09.784 UTC [1966] LOG:  started streaming WAL from primary at 0/E000000 on timeline 6
+2026-12-19 14:17:14.914 UTC [33] LOG:  restartpoint starting: time
+
+=== pg-exp-1
+2026-12-19 14:17:05.332 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-19 14:17:05.332 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-19 14:17:05.332 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-19 14:17:05.349 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-19 14:17:05.368 UTC [22] LOG:  database system was shut down at 2026-12-19 14:17:04 UTC
+2026-12-19 14:17:05.369 UTC [23] FATAL:  the database system is starting up
+2026-12-19 14:17:05.377 UTC [1] LOG:  database system is ready to accept connections
+
+=== pg-exp-2
+2026-12-19 14:17:04.775 UTC [996] LOG:  replication terminated by primary server
+2026-12-19 14:17:04.775 UTC [996] DETAIL:  End of WAL reached on timeline 6 at 0/E0D6DC0.
+2026-12-19 14:17:04.775 UTC [996] FATAL:  could not send end-of-streaming message to primary: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+	invalid socket
+	no COPY in progress
+2026-12-19 14:17:04.776 UTC [55] LOG:  invalid record length at 0/E0D6DC0: expected at least 24, got 0
+2026-12-19 14:17:04.783 UTC [2859] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.91.189), port 5432 failed: FATAL:  the database system is shutting down
+2026-12-19 14:17:04.784 UTC [55] LOG:  waiting for WAL to become available at 0/E0D6DD8
+2026-12-19 14:17:06.383 UTC [53] LOG:  restartpoint starting: time
+2026-12-19 14:17:09.786 UTC [2860] LOG:  started streaming WAL from primary at 0/E000000 on timeline 6
+2026-12-19 14:17:13.406 UTC [53] LOG:  restartpoint complete: wrote 69 buffers (0.4%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=6.941 s, sync=0.057 s, total=7.023 s; sync files=64, longest=0.006 s, average=0.001 s; distance=362 kB, estimate=81181 kB; lsn=0/E0D6D48, redo lsn=0/E0D6D48
+2026-12-19 14:17:13.406 UTC [53] LOG:  recovery restart point at 0/E0D6D48
+2026-12-19 14:17:13.406 UTC [53] DETAIL:  Last completed transaction was at log time 2026-12-19 14:17:13.365575+00.

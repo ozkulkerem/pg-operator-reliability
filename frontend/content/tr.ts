@@ -86,7 +86,7 @@ export const FAULTS: Record<string, { label: string; short: string; description:
       "Arıza değil, bakım işlemi. Her koşudan önce küme PostgreSQL 18.6 ile sıfırdan kurulur; T0'da imaj 18.7'ye çevrilir. Operatör sunucuları teker teker yeniler: önce standby'lar, en son primary. Primary'yi operatörün varsayılan yöntemiyle günceller: CNPG'de 'restart', Percona'da her zaman switchover (Patroni). Bitiş (T2): üç sunucu da 18.7'de ve hazır.",
   },
   "minor-upgrade-switchover": {
-    label: "İşlem: sürüm yükseltme, primary switchover ile (yalnız CNPG)",
+    label: "İşlem: sürüm yükseltme, primary switchover ile (CNPG, elle)",
     short: "Sürüm yükseltme (switchover)",
     description:
       "Aynı yükseltme, ama CNPG'de primaryUpdateMethod: switchover. Primary yeniden başlatılmaz; önce en güncel standby primary yapılır, sonra eski primary kapatılır. Percona zaten böyle çalıştığı için bu seçenek iki operatörü aynı yöntemle karşılaştırır.",
@@ -119,9 +119,8 @@ export const FAULTS: Record<string, { label: string; short: string; description:
 export const PARTITION_FAULTS = ["chaos-partition-peers", "chaos-partition-full", "node-freeze"];
 export const UPGRADE_FAULTS = ["minor-upgrade", "minor-upgrade-switchover"];
 export const BACKUP_FAULTS = ["backup-under-load", "restore-latest", "restore-latest-crash", "restore-pitr"];
-// Not implemented for the manual target yet.
-export const MANUAL_MISSING_FAULTS = [...UPGRADE_FAULTS, ...BACKUP_FAULTS];
-export const CNPG_ONLY_FAULTS = ["minor-upgrade-switchover"];
+// Percona always switches the primary over, so it has no separate scenario for it.
+export const NOT_FOR_PERCONA_FAULTS = ["minor-upgrade-switchover"];
 
 export const TARGETS: Record<string, { label: string; description: string }> = {
   cnpg: {
@@ -134,7 +133,7 @@ export const TARGETS: Record<string, { label: string; description: string }> = {
   },
   manual: {
     label: "Elle yönetim (operatörsüz)",
-    description: "Resmî postgres imajıyla sade bir StatefulSet. Kubernetes yalnız pod'ları ayakta tutar. Primary cevap vermezse yeni primary'yi seçmek insanın işidir; burada nöbetçinin adımlarını bir runbook betiği, tepki süresi kadar bekledikten sonra yapar.",
+    description: "Resmî postgres imajıyla sade bir StatefulSet. Kubernetes yalnız pod'ları ayakta tutar. Primary cevap vermezse yeni primary'yi seçmek insanın işidir; burada bir gözcü arızayı fark eder, nöbetçinin adımlarını da bir runbook betiği yapar.",
   },
 };
 
@@ -198,7 +197,10 @@ export const MILESTONES: Record<string, string> = {
   target_primary_selected: "Operatör yeni primary adayını seçti",
   primary_switched: "Yeni primary devrede",
   cluster_healthy: "Küme yeniden sağlıklı (T2)",
-  fault_healed: "Ağ ayrımı bitti",
+  fault_healed: "Arıza bitti",
+  outage_detected: "Alarm: hata fark edildi",
+  runbook_started: "Nöbetçi müdahaleye başladı",
+  runbook_promoted: "Yeni primary promote edildi",
 };
 
 export const STATUS: Record<string, { label: string; icon: string }> = {
@@ -415,14 +417,19 @@ export const UI = {
     activate: "Bu hedefi etkinleştir",
     switching: "Hedef değiştiriliyor…",
     upgradeNoSettings: "Bu işlemde küme her koşudan önce kurulum dosyasıyla sıfırdan kurulduğu için bu ayar kullanılmaz.",
-manualMissing: "Elle yönetimde henüz yok",
-    humanReaction: "İnsan tepki süresi (s)",
-    humanReactionHelp: "Arızadan sonra nöbetçinin fark edip işe başlamasına kadar geçen süre. Motor bu kadar gerçekten bekler; bu arada Kubernetes pod'u geri getirmiş olabilir.",
+detection: "Hata fark etme süresi (s)",
+    detectionHelp: "Veritabanı bu kadar süre kesintisiz yazma kabul etmezse alarm çalar (gözcü saniyede bir dener). Daha önce kendiliğinden dönerse alarm çalmaz.",
+    reaction: "Müdahaleye başlama süresi (s)",
+    reactionHelp: "Alarmdan sonra nöbetçinin işe başlamasına kadar geçen süre. Başlamadan önce bir kez daha yazmayı dener; çalışıyorsa dokunmaz.",
+    teamProfiles: "Hazır değerler",
+    teamFast: "Hızlı ekip (30 + 30 s)",
+    teamSlow: "Yavaş ekip (60 + 240 s)",
+    plannedNoHuman: "Bu işlemi insan zaten kendisi başlatıyor: fark etme ve müdahale süresi uygulanmaz, betik T0'da başlar.",
     datasetMb: "Yüklenecek veri (MB)",
     datasetMbHelp: "Sıfırlamada yüklenen rastgele veri. Yedeğin ve geri yüklemenin büyüklüğünü belirler.",
     pitrAfter: "Hedeften sonra yazma (s)",
     pitrAfterHelp: "PITR hedef anından sonra yazıcının yazmaya devam ettiği süre. Bu yazmalar geri yüklemede gelmemeli.",
-    cnpgOnlyFault: "Yalnız CNPG",
+    notForPercona: "Percona bunu zaten varsayılan olarak yapar",
     cnpgOnly: "Bu, CNPG'ye özgü bir ayar (Cluster nesnesindeki smartShutdownTimeout). Percona'da PostgreSQL'i Patroni kapatır; bu panel Patroni'nin kapanış davranışını değiştirmiyor, o yüzden alan kapalı.",
     estimate: "Tahmini süre",
   },
