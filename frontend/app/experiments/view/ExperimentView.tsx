@@ -9,7 +9,7 @@ import { dateTime, seconds, shortImage } from "@/lib/format";
 import { FAULTS, STAGES, STATUS, TARGETS, UI } from "@/content/tr";
 import WriteChart from "@/components/WriteChart";
 import {
-  ClusterTimeline, CommentBox, GrafanaPanels, Interpretation, MedianTiles, MetricGlossary, ResultsTable, StageStepper,
+  ClusterTimeline, CommentBox, GrafanaPanels, Interpretation, MedianTiles, MetricGlossary, OperationTable, ResultsTable, StageStepper,
 } from "@/components/ExperimentParts";
 
 const T = UI.experiment;
@@ -187,6 +187,7 @@ function ExperimentBody({ id }: { id: string }) {
               <MedianTiles medians={d.medians} />
             </div>
             <ResultsTable runs={d.runs} selected={runNo} onSelect={setSelectedRun} />
+            <OperationTable runs={d.runs} />
           </>
         )}
       </section>

@@ -1,0 +1,35 @@
+# Barman Cloud Plugin v0.16.0: credentials and the ObjectStore the CNPG cluster archives to.
+# Fields as in https://cloudnative-pg.io/plugin-barman-cloud/docs/usage/ (checked 2026-12-09).
+# The experiments create their own ObjectStore per run (unique destinationPath) so that every run
+# starts with an empty archive; this one is for manual tests (path manual/).
+# Test keys for the local kind cluster only (same values as deploy/backup/rustfs.yaml).
+apiVersion: v1
+kind: Secret
+metadata:
+  name: rustfs-credentials
+  namespace: cnpg-exp
+stringData:
+  ACCESS_KEY_ID: 2a5bb7d8dc00d1ddcbe3
+  ACCESS_SECRET_KEY: 0b5c4d8c75927583463661da22357e0f5056cdda
+---
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: rustfs-manual
+  namespace: cnpg-exp
+spec:
+  configuration:
+    destinationPath: s3://cnpg-backups/manual/
+    endpointURL: https://rustfs.backup-store.svc:9000
+    endpointCA:          # local CA of deploy/backup/rustfs.yaml, copied by setup.ps1
+      name: backup-store-ca
+      key: ca.crt
+    s3Credentials:
+      accessKeyId:
+        name: rustfs-credentials
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: rustfs-credentials
+        key: ACCESS_SECRET_KEY
+    wal:
+      compression: gzip

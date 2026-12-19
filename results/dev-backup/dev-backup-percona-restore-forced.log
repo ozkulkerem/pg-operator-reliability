@@ -1,0 +1,9 @@
+[04:18:41] run 1: rest
+[04:18:46] run 1: reset
+[04:18:46]   reset: deleting perconapgcluster/pg-exp
+[04:18:46]   reset: resource and pods gone
+[04:18:46]   reset: volumes deleted
+[04:18:47]   reset: leftover secrets deleted
+[04:18:47]   reset: creating pg-exp
+[04:20:51]   reset: waiting until WAL archiving works
+[04:21:19]   reset: loading 50 MB of data

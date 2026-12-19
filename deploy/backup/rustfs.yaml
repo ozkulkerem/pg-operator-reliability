@@ -1,0 +1,213 @@
+# RustFS 1.0.7: S3-compatible object store for the backup experiments (one instance, one volume).
+# Chosen 2026-12-09 (Kerem): MinIO community edition was archived on 2026-04-25 and ships no
+# images; RustFS (Apache 2.0) is listed among the stores tested by the Barman Cloud Plugin
+# (https://cloudnative-pg.io/plugin-barman-cloud/docs/object_stores/, checked 2026-12-09).
+# Settings checked in the RustFS 1.0.7 source (Dockerfile, docker-compose.yml, 2026-12-09):
+#   RUSTFS_ACCESS_KEY / RUSTFS_SECRET_KEY, RUSTFS_VOLUMES, RUSTFS_ADDRESS; user 10001; port 9000.
+# Runs on the control-plane node, away from the PostgreSQL workers (node faults must not take the
+# backup store down).
+# The keys below are test values for this local kind cluster only (generated 2026-12-09).
+# TLS: pgBackRest encrypts S3 connections and documents no plain-HTTP option
+# (https://pgbackrest.org/configuration.html, checked 2026-12-09), so RustFS serves HTTPS with a
+# certificate from a local CA made by cert-manager (cert-manager must be installed first).
+# RustFS reads rustfs_cert.pem / rustfs_key.pem from RUSTFS_TLS_PATH
+# (crates/config/src/constants/app.rs, 1.0.7).
+# Endpoint inside the cluster: https://rustfs.backup-store.svc:9000 (CA: secret rustfs-tls, key ca.crt)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: backup-store
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: selfsigned
+  namespace: backup-store
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: backup-store-ca
+  namespace: backup-store
+spec:
+  isCA: true
+  commonName: pgrel-backup-store-ca
+  secretName: backup-store-ca
+  duration: 87600h
+  issuerRef: {name: selfsigned, kind: Issuer}
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: backup-store-ca
+  namespace: backup-store
+spec:
+  ca:
+    secretName: backup-store-ca
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: rustfs-tls
+  namespace: backup-store
+spec:
+  secretName: rustfs-tls
+  duration: 87600h
+  dnsNames:
+    - rustfs
+    - rustfs.backup-store
+    - rustfs.backup-store.svc
+    - rustfs.backup-store.svc.cluster.local
+  issuerRef: {name: backup-store-ca, kind: Issuer}
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: rustfs-credentials
+  namespace: backup-store
+stringData:
+  ACCESS_KEY_ID: 2a5bb7d8dc00d1ddcbe3
+  ACCESS_SECRET_KEY: 0b5c4d8c75927583463661da22357e0f5056cdda
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: rustfs-data
+  namespace: backup-store
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 20Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rustfs
+  namespace: backup-store
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: rustfs
+  template:
+    metadata:
+      labels:
+        app: rustfs
+    spec:
+      nodeSelector:
+        node-role.kubernetes.io/control-plane: ""
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          effect: NoSchedule
+      securityContext:
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: rustfs
+          image: docker.io/rustfs/rustfs:1.0.7
+          env:
+            - name: RUSTFS_VOLUMES
+              value: /data
+            - name: RUSTFS_ADDRESS
+              value: 0.0.0.0:9000
+            - name: RUSTFS_CONSOLE_ENABLE
+              value: "false"
+            - name: RUSTFS_TLS_PATH
+              value: /opt/tls
+            - name: RUSTFS_ACCESS_KEY
+              valueFrom:
+                secretKeyRef: {name: rustfs-credentials, key: ACCESS_KEY_ID}
+            - name: RUSTFS_SECRET_KEY
+              valueFrom:
+                secretKeyRef: {name: rustfs-credentials, key: ACCESS_SECRET_KEY}
+          ports:
+            - containerPort: 9000
+              name: s3
+          readinessProbe:
+            tcpSocket:
+              port: 9000
+            periodSeconds: 5
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "1Gi"
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: tls
+              mountPath: /opt/tls
+              readOnly: true
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: rustfs-data
+        - name: tls
+          secret:
+            secretName: rustfs-tls
+            items:
+              - {key: tls.crt, path: rustfs_cert.pem}
+              - {key: tls.key, path: rustfs_key.pem}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rustfs
+  namespace: backup-store
+spec:
+  selector:
+    app: rustfs
+  ports:
+    - name: s3
+      port: 9000
+      targetPort: 9000
+---
+# Creates the two buckets (idempotent) over HTTPS, checking the certificate against the local CA.
+# Barman Cloud >= 3.16 no longer creates buckets (CNPG docs appendixes/backup_barmanobjectstore.md,
+# checked 2026-12-09) and pgBackRest needs the bucket to exist (user guide), so they are made here.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: create-buckets
+  namespace: backup-store
+spec:
+  backoffLimit: 10
+  ttlSecondsAfterFinished: 600
+  template:
+    spec:
+      restartPolicy: OnFailure
+      nodeSelector:
+        node-role.kubernetes.io/control-plane: ""
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          effect: NoSchedule
+      containers:
+        - name: aws
+          image: docker.io/amazon/aws-cli:2.43.5
+          env:
+            - {name: AWS_ACCESS_KEY_ID, valueFrom: {secretKeyRef: {name: rustfs-credentials, key: ACCESS_KEY_ID}}}
+            - {name: AWS_SECRET_ACCESS_KEY, valueFrom: {secretKeyRef: {name: rustfs-credentials, key: ACCESS_SECRET_KEY}}}
+            - {name: AWS_DEFAULT_REGION, value: us-east-1}
+            - {name: AWS_CA_BUNDLE, value: /tls/ca.crt}
+            - {name: ENDPOINT, value: "https://rustfs.backup-store.svc:9000"}
+          volumeMounts:
+            - {name: tls, mountPath: /tls, readOnly: true}
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              set -e
+              for b in cnpg-backups percona-backups; do
+                aws --endpoint-url "$ENDPOINT" s3api head-bucket --bucket "$b" 2>/dev/null || aws --endpoint-url "$ENDPOINT" s3 mb "s3://$b"
+              done
+              aws --endpoint-url "$ENDPOINT" s3 ls
+      volumes:
+        - name: tls
+          secret:
+            secretName: rustfs-tls

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { api, experimentHref, type ClusterInfo, type FaultKey } from "@/lib/api";
-import { CNPG_ONLY_FAULTS, FAULTS, PARTITION_FAULTS, TARGETS, UI, UPGRADE_FAULTS } from "@/content/tr";
+import { BACKUP_FAULTS, CNPG_ONLY_FAULTS, FAULTS, PARTITION_FAULTS, TARGETS, UI, UPGRADE_FAULTS } from "@/content/tr";
 import MeasurementDiagram from "@/components/MeasurementDiagram";
 
 const T = UI.startForm;
@@ -25,8 +25,12 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
   const [smartShutdown, setSmartShutdown] = useState("");
   const [syncReplicas, setSyncReplicas] = useState("");
   const [clientTimeout, setClientTimeout] = useState("");
+  const [datasetMb, setDatasetMb] = useState(200);
+  const [pitrAfter, setPitrAfter] = useState(20);
   const isPartition = PARTITION_FAULTS.includes(fault);
-  const isUpgrade = UPGRADE_FAULTS.includes(fault);
+  const isBackup = BACKUP_FAULTS.includes(fault);
+  // operations that rebuild the cluster before every run: no cluster settings
+  const isUpgrade = UPGRADE_FAULTS.includes(fault) || isBackup;
   const faultAllowed = target === "cnpg" || !CNPG_ONLY_FAULTS.includes(fault);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -35,8 +39,13 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
   // Rough estimate from Example 1 (hard kill ~31 s, graceful ~195 s until healthy) — a guide only.
   // Rough guide from Examples 1 and 4: kill ~31 s, graceful ~195 s, full partition ~220 s to healthy.
   // Upgrade: guess before the first measurement (cluster rebuild + rolling update of 3 pods).
+  // Backup (dev trials 2026-12-09, 50 MB): reset ~3 min, base backup ~4.5 min, backup ~4.5 min,
+  // restore 60-100 s.
   const perRun = warmup + postFault + 10 + (
-    isUpgrade ? 360
+    fault === "backup-under-load" ? 460
+      : fault === "restore-pitr" ? 560 + pitrAfter
+      : isBackup ? 560
+      : isUpgrade ? 360
       : fault === "primary-pod-delete-graceful" ? 200
       : fault === "chaos-partition-full" ? Math.max(faultDuration, 225)
       : isPartition ? faultDuration + 5
@@ -60,6 +69,8 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
         smart_shutdown_timeout_s: isUpgrade || target !== "cnpg" || smartShutdown === "" ? null : Number(smartShutdown),
         sync_replicas: isUpgrade || syncReplicas === "" ? null : Number(syncReplicas),
         client_timeout_s: clientTimeout === "" ? null : Number(clientTimeout),
+        dataset_mb: datasetMb,
+        pitr_after_s: pitrAfter,
       });
       router.push(experimentHref(id));
     } catch (err) {
@@ -137,6 +148,16 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
           {isPartition && (
             <Field label={T.faultDuration} help={T.faultDurationHelp}>
               <input className="input" type="number" min={10} max={600} value={faultDuration} onChange={(e) => setFaultDuration(Number(e.target.value))} />
+            </Field>
+          )}
+          {isBackup && (
+            <Field label={T.datasetMb} help={T.datasetMbHelp}>
+              <input className="input" type="number" min={1} max={2000} value={datasetMb} onChange={(e) => setDatasetMb(Number(e.target.value))} />
+            </Field>
+          )}
+          {fault === "restore-pitr" && (
+            <Field label={T.pitrAfter} help={T.pitrAfterHelp}>
+              <input className="input" type="number" min={5} max={300} value={pitrAfter} onChange={(e) => setPitrAfter(Number(e.target.value))} />
             </Field>
           )}
           <Field label={T.clientTimeout} help={T.clientTimeoutHelp}>

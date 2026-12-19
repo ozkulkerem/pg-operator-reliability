@@ -1,0 +1,42 @@
+[02:36:20] run 1: rest
+[02:36:25] run 1: reset
+[02:36:25]   reset: deleting cluster/pg-exp
+[02:36:33]   reset: creating pg-exp
+[02:37:38]   reset: waiting until WAL archiving works
+[02:37:38]   reset: loading 50 MB of data
+[02:37:40]   reset: taking the base backup
+[02:42:15]   reset: archive path tag: 20261209-023625
+[02:42:15] run 1: preflight
+[02:42:15] run 1: prepare_table
+[02:42:15] run 1: warmup
+[02:43:15] run 1: inject_fault
+[02:43:15] run 1: failover_watch
+[02:46:27]   progress at 191.348 s (restore:created)
+[02:48:02]   cluster_healthy at 287.088 s (pg-exp-1)
+[02:48:02] run 1: post_fault_writes
+[02:48:07] run 1: verify
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Thesis\pg-operator-reliability\backend\pgrel\cli.py", line 62, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "D:\Thesis\pg-operator-reliability\backend\pgrel\cli.py", line 56, in main
+    run_experiment(cfg, exp_dir, emit=print_event)
+  File "D:\Thesis\pg-operator-reliability\backend\pgrel\experiment.py", line 310, in run_experiment
+    return _run_all(target, cfg, exp_dir, emit, cancel, on_attempt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Thesis\pg-operator-reliability\backend\pgrel\experiment.py", line 355, in _run_all
+    results.append(run_once(target, cfg, i, exp_dir / f"run-{i:02d}", emit, cancel, on_attempt))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Thesis\pg-operator-reliability\backend\pgrel\experiment.py", line 235, in run_once
+    ids = table_ids(conninfo)
+          ^^^^^^^^^^^^^^^^^^^
+  File "D:\Thesis\pg-operator-reliability\backend\pgrel\verifier.py", line 10, in table_ids
+    return {r[0] for r in c.execute(f"SELECT id FROM {TABLE}")}
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Thesis\pg-operator-reliability\.venv\Lib\site-packages\psycopg\connection.py", line 304, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UndefinedTable: relation "write_probe" does not exist
+LINE 1: SELECT id FROM write_probe
+                       ^

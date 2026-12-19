@@ -1,0 +1,21 @@
+[03:38:52] run 1: rest
+[03:38:57] run 1: reset
+[03:38:57]   reset: deleting perconapgcluster/pg-exp
+[03:39:08]   reset: creating pg-exp
+[03:41:10]   reset: waiting until WAL archiving works
+[03:41:28]   reset: loading 50 MB of data
+[03:41:31]   reset: archive path tag: 20261209-033857
+[03:41:31] run 1: preflight
+[03:41:31] run 1: prepare_table
+[03:41:31] run 1: warmup
+[03:41:41] run 1: inject_fault
+[03:41:41] run 1: failover_watch
+[03:41:42]   progress at 0.416 s (backup:Starting)
+[03:41:47]   progress at 5.639 s (backup:Running)
+[03:46:03]   progress at 261.572 s (backup:Succeeded)
+[03:46:03]   cluster_healthy at 261.572 s (pg-exp-instance1-2lk9-0)
+[03:46:03] run 1: post_fault_writes
+[03:46:08] run 1: verify
+[03:46:08] run 1: save
+[03:46:08]   RTO(write)=0.0 s  T2=261.572 s  RPO lost=0  pg-exp-instance1-2lk9-0->pg-exp-instance1-2lk9-0
+Results: D:\Thesis\pg-operator-reliability\results\dev-backup\20261209-033851

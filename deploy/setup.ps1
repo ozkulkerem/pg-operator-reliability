@@ -57,6 +57,9 @@ Invoke-Checked { kubectl apply --server-side -f deploy\percona\bundle-3.1.1.yaml
 Invoke-Checked { kubectl -n percona-exp patch deployment percona-postgresql-operator --patch-file deploy\percona\operator-placement.yaml } "percona operator placement"
 Invoke-Checked { kubectl -n percona-exp rollout status deployment/percona-postgresql-operator --timeout=300s } "percona operator rollout"
 
+Write-Host "4d/7 Backup stack: cert-manager, RustFS, Barman Cloud Plugin, credentials"
+Invoke-Checked { powershell -ExecutionPolicy Bypass -File deploy\backup\setup-backup.ps1 } "backup stack"
+
 Write-Host "5/7 waiting for the PostgreSQL cluster"
 Invoke-Checked { kubectl -n cnpg-exp wait cluster/pg-exp --for=condition=Ready --timeout=900s } "cluster ready"
 

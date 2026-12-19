@@ -1,0 +1,15 @@
+stopping cnpg
+starting percona
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Thesis\pg-operator-reliability\backend\pgrel\switch.py", line 105, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "D:\Thesis\pg-operator-reliability\backend\pgrel\switch.py", line 100, in main
+    activate(args[0])
+  File "D:\Thesis\pg-operator-reliability\backend\pgrel\switch.py", line 91, in activate
+    wait_healthy(TARGETS[name](), timeout=900)
+  File "D:\Thesis\pg-operator-reliability\backend\pgrel\experiment.py", line 91, in wait_healthy
+    raise TimeoutError("Cluster did not become healthy in time")
+TimeoutError: Cluster did not become healthy in time

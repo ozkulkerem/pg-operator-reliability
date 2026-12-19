@@ -23,16 +23,22 @@ class Attempt:
 
 
 class Writer(threading.Thread):
+    OPTIONS = dict(
+        connect_timeout=2,
+        target_session_attrs="read-write",   # accept only the primary
+        application_name="pgrel-writer",
+        keepalives=1, keepalives_idle=1, keepalives_interval=1,  # safety net for dead peers
+    )
+
     def __init__(self, conninfo: dict, interval: float = 0.05, on_attempt=None,
-                 client_timeout: float | None = None):
+                 client_timeout: float | None = None, conninfo_provider=None):
         super().__init__(daemon=True)
-        self.conninfo = dict(
-            conninfo,
-            connect_timeout=2,
-            target_session_attrs="read-write",   # accept only the primary
-            application_name="pgrel-writer",
-            keepalives=1, keepalives_idle=1, keepalives_interval=1,  # safety net for dead peers
-        )
+        self.conninfo = dict(conninfo, **self.OPTIONS)
+        # Optional callable returning fresh connection details. Used after a restore, where the
+        # new cluster has new credentials: after a failed attempt they are re-read (at most every
+        # 2 s), like an application that reloads its database secret.
+        self.conninfo_provider = conninfo_provider
+        self._last_refresh = 0.0
         self.interval = interval
         self.on_attempt = on_attempt            # optional callback(Attempt), used for live metrics
         # None: wait as long as the driver waits (a naive client). A number: give up on a write
@@ -82,6 +88,15 @@ class Writer(threading.Thread):
         if "error" in outcome:
             raise outcome["error"]
 
+    def _refresh_conninfo(self) -> None:
+        if self.conninfo_provider is None or time.perf_counter() - self._last_refresh < 2:
+            return
+        self._last_refresh = time.perf_counter()
+        try:
+            self.conninfo = dict(self.conninfo_provider(), **self.OPTIONS)
+        except Exception:  # noqa: BLE001 - e.g. the secret does not exist yet
+            pass
+
     def run(self) -> None:
         next_id = 0
         next_tick = time.perf_counter()
@@ -105,6 +120,7 @@ class Writer(threading.Thread):
                 except Exception:  # noqa: BLE001
                     pass
                 self._conn = None
+                self._refresh_conninfo()
             self.attempts.append(attempt)
             if self.on_attempt is not None:
                 try:

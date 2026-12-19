@@ -1,0 +1,2 @@
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,max_commit_gap_s,longest_attempt_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-18T11:07:43.356+03:00,restore-pitr,pg-exp-1,pg-exp-1,1.106,48.063,47.005,47.005,2.023,,,,91.061,2625,47,462,23.052,462,0,0.0,1,0

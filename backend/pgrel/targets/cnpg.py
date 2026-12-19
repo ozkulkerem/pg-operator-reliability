@@ -146,3 +146,92 @@ class CnpgTarget:
         except Exception:  # noqa: BLE001 - Chaos Mesh is optional for kubectl faults
             pass
         return out
+
+    # ---- backup and restore (Barman Cloud Plugin v0.16.0; see deploy/backup/) ------------------
+    # Docs checked 2026-12-09: plugin usage https://cloudnative-pg.io/plugin-barman-cloud/docs/usage/,
+    # recovery release-1.30 docs/src/recovery.md ("recovery is not performed in-place").
+    PLUGIN = "barman-cloud.cloudnative-pg.io"
+    BACKUP_LABEL = "pgrel.io/backup-run"
+
+    def _object_store(self, tag: str) -> dict:
+        return {
+            "apiVersion": "barmancloud.cnpg.io/v1", "kind": "ObjectStore",
+            "metadata": {"name": f"pgrel-{tag}", "namespace": self.namespace,
+                         "labels": {self.BACKUP_LABEL: tag}},
+            "spec": {"configuration": {
+                "destinationPath": f"s3://cnpg-backups/{tag}/",
+                "endpointURL": "https://rustfs.backup-store.svc:9000",
+                "endpointCA": {"name": "backup-store-ca", "key": "ca.crt"},
+                "s3Credentials": {
+                    "accessKeyId": {"name": "rustfs-credentials", "key": "ACCESS_KEY_ID"},
+                    "secretAccessKey": {"name": "rustfs-credentials", "key": "ACCESS_SECRET_KEY"}},
+                "wal": {"compression": "gzip"}}},
+        }
+
+    def backup_setup(self, tag: str, immediate_checkpoint: bool = False) -> tuple[list[dict], dict]:
+        """(extra objects, extra spec) for a cluster that archives WAL to s3://cnpg-backups/<tag>/.
+        immediate_checkpoint: ObjectStore data.immediateCheckpoint ("false by default": the
+        initial checkpoint is spread by checkpoint_completion_target; plugin v0.16.0 CRD)."""
+        store = self._object_store(tag)
+        if immediate_checkpoint:
+            store["spec"]["configuration"]["data"] = {"immediateCheckpoint": True}
+        return ([store],
+                {"plugins": [{"name": self.PLUGIN, "isWALArchiver": True,
+                              "parameters": {"barmanObjectName": f"pgrel-{tag}"}}]})
+
+    def restore_setup(self, tag: str, target_time: str | None) -> tuple[list[dict], dict]:
+        """(extra objects, extra spec) for a new cluster recovered from s3://cnpg-backups/<tag>/.
+        target_time None: replay all archived WAL.
+        The recovered cluster archives its own WAL to <tag>-restored (never into the repository it
+        restores from), like a restored production cluster would. Without it the operator restarted
+        the new primary right after recovery to drop the plugin volume ("element plugins has been
+        removed", operator log of trial 20261218-104625), which took the 180 s smart shutdown while
+        the writer was connected."""
+        recovery: dict = {"source": "origin"}
+        if target_time:
+            recovery["recoveryTarget"] = {"targetTime": target_time}
+        archive_objects, archive_spec = self.backup_setup(f"{tag}-restored")
+        archive_objects[0]["metadata"]["labels"][self.BACKUP_LABEL] = tag   # cleaned up with the run
+        return ([self._object_store(tag)] + archive_objects,
+                {**archive_spec,
+                 "bootstrap": {"recovery": recovery},
+                 "externalClusters": [{"name": "origin", "plugin": {
+                     "name": self.PLUGIN,
+                     "parameters": {"barmanObjectName": f"pgrel-{tag}", "serverName": self.cluster}}}]})
+
+    def start_backup(self, name: str, tag: str) -> None:
+        kubectl("apply", "-f", "-", stdin=json.dumps({
+            "apiVersion": "postgresql.cnpg.io/v1", "kind": "Backup",
+            "metadata": {"name": name, "namespace": self.namespace, "labels": {self.BACKUP_LABEL: tag}},
+            "spec": {"cluster": {"name": self.cluster}, "method": "plugin",
+                     "pluginConfiguration": {"name": self.PLUGIN}}}))
+
+    def backup_state(self, name: str) -> dict:
+        """done: True/False/None (None = still running); timestamps as reported by the operator."""
+        b = kubectl_json("-n", self.namespace, "get", "backup", name).get("status", {})
+        phase = b.get("phase", "")
+        return {"phase": phase, "done": True if phase == "completed" else (False if phase == "failed" else None),
+                "started": b.get("startedAt"), "stopped": b.get("stoppedAt"),
+                "instance": b.get("instanceID", {}).get("podName"), "error": b.get("error")}
+
+    def wait_initial_backup(self, cancel=None, timeout: float = 300) -> None:
+        """CNPG takes no backup on its own; waits until the cluster reports that continuous WAL
+        archiving works (condition ContinuousArchiving)."""
+        import time as _t
+        deadline = _t.perf_counter() + timeout
+        while _t.perf_counter() < deadline:
+            c = kubectl_json("-n", self.namespace, "get", "cluster", self.cluster)
+            cond = {x["type"]: x["status"] for x in c.get("status", {}).get("conditions", [])}
+            if cond.get("ContinuousArchiving") == "True":
+                return
+            if cancel is not None and cancel.wait(3):
+                from ..experiment import Cancelled
+                raise Cancelled()
+            elif cancel is None:
+                _t.sleep(3)
+        raise TimeoutError("continuous archiving did not start in time")
+
+    def cleanup_backup_objects(self) -> None:
+        for kind in ("backup", "objectstore"):
+            kubectl("-n", self.namespace, "delete", kind, "-l", self.BACKUP_LABEL,
+                    "--ignore-not-found", "--wait=false")

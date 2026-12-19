@@ -17,6 +17,8 @@ def print_event(kind, **p):
         print(f"[{now}] run {p['run']}: {p['stage']}", flush=True)
     elif kind == "milestone":
         print(f"[{now}]   {p['name']} at {p['t_s']} s ({p['detail']})", flush=True)
+    elif kind == "reset":
+        print(f"[{now}]   reset: {p['detail']}", flush=True)
     elif kind == "run_result":
         r = p["result"]
         print(f"[{now}]   RTO(write)={r['rto_write_s']} s  T2={r['full_recovery_s']} s  "
@@ -40,13 +42,20 @@ def main(argv=None) -> int:
                    help="writer gives up on a write after this many seconds (default: no timeout)")
     p.add_argument("--sync-replicas", type=int, default=None,
                    help="0 = asynchronous, N = synchronous quorum of N standbys (restored afterwards)")
+    p.add_argument("--dataset-mb", type=int, default=200, help="backup operations: data loaded before each run")
+    p.add_argument("--pitr-after", type=float, default=20, help="restore-pitr: writes after the target time (s)")
+    p.add_argument("--immediate-checkpoint", action="store_true",
+                   help="backup operations: start backups with an immediate checkpoint "
+                        "(CNPG immediateCheckpoint, pgBackRest start-fast)")
     a = p.parse_args(argv)
 
     cfg = ExperimentConfig(target=a.target, fault=a.fault, repetitions=a.repetitions,
                            interval_s=a.interval, warmup_s=a.warmup, post_fault_s=a.post_fault,
                            rest_s=a.rest, fault_duration_s=a.fault_duration,
                            smart_shutdown_timeout_s=a.smart_shutdown_timeout,
-                           sync_replicas=a.sync_replicas, client_timeout_s=a.client_timeout, group=a.group)
+                           sync_replicas=a.sync_replicas, client_timeout_s=a.client_timeout, group=a.group,
+                           dataset_mb=a.dataset_mb, pitr_after_s=a.pitr_after,
+                           immediate_checkpoint=a.immediate_checkpoint)
     exp_dir = RESULTS_DIR / a.group / datetime.now().strftime("%Y%m%d-%H%M%S")
     run_experiment(cfg, exp_dir, emit=print_event)
     print(f"Results: {exp_dir}")

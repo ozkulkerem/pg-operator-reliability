@@ -1,0 +1,21 @@
+[02:59:23] run 1: rest
+[02:59:28] run 1: reset
+[02:59:28]   reset: deleting cluster/pg-exp
+[02:59:37]   reset: creating pg-exp
+[03:00:42]   reset: waiting until WAL archiving works
+[03:00:42]   reset: loading 50 MB of data
+[03:00:44]   reset: taking the base backup
+[03:05:18]   reset: archive path tag: 20261209-025928
+[03:05:18] run 1: preflight
+[03:05:18] run 1: prepare_table
+[03:05:18] run 1: warmup
+[03:06:18] run 1: inject_fault
+[03:06:18] run 1: failover_watch
+[03:06:18]   progress at 0.088 s (restore:deleting)
+[03:06:20]   progress at 1.661 s (restore:created)
+[03:07:56]   cluster_healthy at 97.47 s (pg-exp-1)
+[03:07:56] run 1: post_fault_writes
+[03:08:01] run 1: verify
+[03:08:01] run 1: save
+[03:08:01]   RTO(write)=None s  T2=97.47 s  RPO lost=1221  pg-exp-1->pg-exp-1
+Results: D:\Thesis\pg-operator-reliability\results\dev-backup\20261209-025923

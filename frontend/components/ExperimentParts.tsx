@@ -105,6 +105,64 @@ export function ResultsTable({ runs, selected, onSelect }: { runs: RunResult[]; 
   );
 }
 
+/* Operation-specific values (backup/restore, pgrel/backup_ops.py extra_metrics). Shown only for
+   the columns that at least one run has. */
+const OPERATION_COLUMNS: { key: string; label: string; kind: "s" | "n" | "ms" | "bytes" | "bool" | "text" }[] = [
+  { key: "backup_duration_s", label: "Yedek süresi", kind: "s" },
+  { key: "backup_size_bytes", label: "Yedek boyutu", kind: "bytes" },
+  { key: "backup_instance", label: "Yedeği alan sunucu", kind: "text" },
+  { key: "latency_before_p99_ms", label: "Gecikme p99 (önce)", kind: "ms" },
+  { key: "latency_during_p99_ms", label: "Gecikme p99 (yedek sırasında)", kind: "ms" },
+  { key: "latency_during_max_ms", label: "En uzun gecikme (yedek sırasında)", kind: "ms" },
+  { key: "delete_duration_s", label: "Silme süresi", kind: "s" },
+  { key: "restore_duration_s", label: "Geri yükleme süresi", kind: "s" },
+  { key: "probe_table_restored", label: "Ölçüm tablosu geri geldi", kind: "bool" },
+  { key: "pitr_target_time", label: "PITR hedefi", kind: "text" },
+  { key: "pitr_missing_before_target", label: "Hedeften önce olup gelmeyen", kind: "n" },
+  { key: "pitr_present_after_target", label: "Hedeften sonra olup gelen", kind: "n" },
+];
+
+function operationValue(v: unknown, kind: string): string {
+  if (v === null || v === undefined) return "—";
+  if (kind === "s") return seconds(v as number, 2);
+  if (kind === "ms") return `${(v as number).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} ms`;
+  if (kind === "bytes") return `${((v as number) / 1024 / 1024).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} MB`;
+  if (kind === "bool") return v ? "evet" : "hayır";
+  if (kind === "n") return count(v as number);
+  return String(v);
+}
+
+export function OperationTable({ runs }: { runs: RunResult[] }) {
+  const rows = runs as unknown as Record<string, unknown>[];
+  const cols = OPERATION_COLUMNS.filter((c) => rows.some((r) => r[c.key] !== undefined));
+  if (cols.length === 0) return null;
+  return (
+    <div className="overflow-x-auto">
+      <h3 className="mb-2 text-xs text-ink-2">{T.operationValues}</h3>
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="border-b border-[var(--border)] text-left text-xs text-ink-2">
+            <th className="py-2 pr-3 font-medium">Tekrar</th>
+            {cols.map((c) => <th key={c.key} className="py-2 pr-3 text-right font-medium">{c.label}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={String(r.run)} className="border-b border-[var(--border)] last:border-0">
+              <td className="py-2 pr-3">{String(r.run)}</td>
+              {cols.map((c) => (
+                <td key={c.key} className={`py-2 pr-3 text-right ${c.kind === "text" ? "font-mono text-[13px]" : "num"}`}>
+                  {operationValue(r[c.key], c.kind)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function MedianTiles({ medians }: { medians: Record<string, Stat | null> }) {
   const tiles: { key: string; label: string; unit: "s" | "n" }[] = [
     { key: "rto_write_s", label: "RTO (yazma)", unit: "s" },

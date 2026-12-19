@@ -31,18 +31,39 @@ def _chaos(kind: str, name: str, namespace: str, spec: dict) -> dict:
     }
 
 
+class OperationFailed(RuntimeError):
+    """An operation (backup, restore) failed; ends the run with an error instead of waiting."""
+
+
 class Fault:
     key = ""
     duration_s: float | None = None
     uses_chaos_mesh = False
     recreates_cluster = False   # True: the cluster is rebuilt before every run (operations)
     watch_extra_s = 0           # added to the watch timeout
+    refresh_credentials = False  # True: the writer re-reads credentials after failures (restore)
 
     def before_run(self, target, emit, cancel) -> None:
         """Brings the cluster into the starting state of a run (default: nothing to do)."""
 
+    def before_inject(self, target, conninfo_provider, emit, cancel) -> None:
+        """Runs after the warm-up, with the writer still running (default: nothing)."""
+
     def inject(self, target, primary: str) -> None:
         raise NotImplementedError
+
+    def extra_metrics(self, attempts, ids, t0, full_recovery_s) -> dict:
+        """Operation-specific metrics added to the run result."""
+        return {}
+
+    def failure(self) -> Exception | None:
+        """An error raised in the background by the operation (checked on every watch poll,
+        also while the cluster cannot be read)."""
+        return None
+
+    def timeline(self, t0: float) -> list[dict]:
+        """Operation-specific events for events.csv (t_s relative to T0)."""
+        return []
 
     def is_over(self, target, status, old_primary: str, fault_healed) -> bool:
         """True when the run is over (T2), given a fresh cluster status."""
@@ -257,10 +278,14 @@ FAULT_KEYS = [
     "node-freeze",
     "minor-upgrade",
     "minor-upgrade-switchover",
+    "backup-under-load",
+    "restore-latest",
+    "restore-latest-crash",
+    "restore-pitr",
 ]
 
 
-def make_fault(key: str, duration_s: float = 60) -> Fault:
+def make_fault(key: str, duration_s: float = 60, cfg=None) -> Fault:
     if key == "primary-pod-kill":
         return KubectlPodDelete(hard=True)
     if key == "primary-pod-delete-graceful":
@@ -277,6 +302,13 @@ def make_fault(key: str, duration_s: float = 60) -> Fault:
         return MinorUpgrade(None)
     if key == "minor-upgrade-switchover":
         return MinorUpgrade("switchover")
+    if key in ("backup-under-load", "restore-latest", "restore-latest-crash", "restore-pitr"):
+        from . import backup_ops
+        cls = {"backup-under-load": backup_ops.BackupUnderLoad,
+               "restore-latest": backup_ops.RestoreLatest,
+               "restore-latest-crash": backup_ops.RestoreLatestCrash,
+               "restore-pitr": backup_ops.RestorePitr}[key]
+        return cls(cfg)
     raise ValueError(f"unknown fault: {key}")
 
 

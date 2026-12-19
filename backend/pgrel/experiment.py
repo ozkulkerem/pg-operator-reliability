@@ -24,7 +24,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable
 
-from .faults import FAULT_KEYS, cleanup_leftovers, make_fault
+from .faults import FAULT_KEYS, OperationFailed, cleanup_leftovers, make_fault
 from .observability import max_primaries
 from .targets.cnpg import CnpgTarget
 from .targets.percona import PerconaTarget
@@ -57,6 +57,9 @@ class ExperimentConfig:
     client_timeout_s: float | None = None  # None = naive client (waits as long as the driver does)
     sync_replicas: int | None = None  # None = keep; 0 = asynchronous; N = quorum ("any") of N standbys, required durability
     watch_timeout_s: float = 300     # extra time allowed after the fault (duration is added)
+    dataset_mb: int = 200            # backup operations: data loaded before each run
+    pitr_after_s: float = 20         # restore-pitr: writes after the target time before the WAL switch
+    immediate_checkpoint: bool = False  # backups start with an immediate checkpoint (default: spread)
     group: str = "ui"
     extra: dict = field(default_factory=dict)
 
@@ -110,7 +113,7 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
              emit: Emit = _noop, cancel: threading.Event | None = None,
              on_attempt=None) -> dict:
     run_dir.mkdir(parents=True, exist_ok=True)
-    fault = make_fault(cfg.fault, cfg.fault_duration_s)
+    fault = make_fault(cfg.fault, cfg.fault_duration_s, cfg)
 
     def stage(name):
         _check(cancel)
@@ -134,7 +137,8 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
 
     stage("warmup")
     writer = Writer(conninfo, interval=cfg.interval_s, on_attempt=on_attempt,
-                    client_timeout=cfg.client_timeout_s)
+                    client_timeout=cfg.client_timeout_s,
+                    conninfo_provider=target.conninfo if fault.refresh_credentials else None)
     run_start = time.perf_counter()
     run_start_unix = time.time()
     writer.start()
@@ -142,6 +146,7 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
     events: list[dict] = []
     try:
         _wait(cancel, cfg.warmup_s)
+        fault.before_inject(target, target.conninfo, emit, cancel)
 
         stage("inject_fault")
         wall_clock = datetime.now().astimezone().isoformat(timespec="milliseconds")
@@ -160,16 +165,33 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
         fault_healed = None
         previous = None
         last_progress = None
+        last_unavailable = None
         limit = cfg.watch_timeout_s + (fault.duration_s or 0) + fault.watch_extra_s
         while time.perf_counter() - t0 < limit:
             _check(cancel)
+            if fault.failure() is not None:
+                raise OperationFailed(f"{cfg.fault}: {fault.failure()}")
+            # progress first: it must show even while the cluster status cannot be read
+            try:
+                prog = fault.progress(target)
+            except Exception:  # noqa: BLE001 - progress is informative only
+                prog = None
+            if prog is not None and prog != last_progress:
+                now = round(time.perf_counter() - t0, 3)
+                events.append({"t_s": now, "event": "progress", "detail": prog})
+                emit("milestone", run=run_no, name="progress", t_s=now, detail=prog)
+                last_progress = prog
             try:
                 s = target.status()
             except Exception as e:  # noqa: BLE001
-                events.append({"t_s": round(time.perf_counter() - t0, 3),
-                               "event": "status_unavailable", "detail": str(e)[:120]})
+                detail = str(e)[:120]
+                if detail != last_unavailable:   # log each different reason once, not every poll
+                    events.append({"t_s": round(time.perf_counter() - t0, 3),
+                                   "event": "status_unavailable", "detail": detail})
+                    last_unavailable = detail
                 time.sleep(0.3)
                 continue
+            last_unavailable = None
             now = round(time.perf_counter() - t0, 3)
             key = (s.primary, s.target_primary, s.ready, s.phase)
             if key != previous:
@@ -178,14 +200,6 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
                                          f"ready={s.ready}/{s.desired} phase={s.phase}"})
                 emit("cluster", run=run_no, t_s=now, status=s.to_dict())
                 previous = key
-            try:
-                prog = fault.progress(target)
-            except Exception:  # noqa: BLE001 - progress is informative only
-                prog = None
-            if prog is not None and prog != last_progress:
-                events.append({"t_s": now, "event": "progress", "detail": prog})
-                emit("milestone", run=run_no, name="progress", t_s=now, detail=prog)
-                last_progress = prog
             if (target_selected is None and s.target_primary
                     and s.target_primary not in (old_primary, "pending", "multiple")):
                 target_selected = now
@@ -200,6 +214,8 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
                 emit("milestone", run=run_no, name="fault_healed", t_s=now, detail=cfg.fault)
             try:
                 over = fault.is_over(target, s, old_primary, fault_healed)
+            except OperationFailed:
+                raise
             except Exception:  # noqa: BLE001 - e.g. the API server briefly not answering
                 over = False
             if over:
@@ -219,8 +235,13 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
             events.append({"t_s": None, "event": "cleanup_failed", "detail": str(e)[:200]})
 
     stage("verify")
+    if fault.refresh_credentials:
+        conninfo = target.conninfo()   # the recovered cluster has new credentials
     ids = table_ids(conninfo)
     metrics = compute_metrics(writer.attempts, ids, t0)
+    metrics.update(fault.extra_metrics(writer.attempts, ids, t0, full_recovery))
+    events.extend(fault.timeline(t0))
+    events.sort(key=lambda e: (e["t_s"] is None, e["t_s"] or 0))
     metrics.update(split_brain_metrics(writer.attempts, ids, t0, primary_switched))
     after = target.status()
     # Seen by Prometheus only; it is blind while an instance refuses new connections
@@ -268,7 +289,7 @@ def run_experiment(cfg: ExperimentConfig, exp_dir: Path, emit: Emit = _noop,
                    cancel: threading.Event | None = None, on_attempt=None) -> list[dict]:
 
     target = TARGETS[cfg.target]()
-    fault = make_fault(cfg.fault, cfg.fault_duration_s)
+    fault = make_fault(cfg.fault, cfg.fault_duration_s, cfg)
     if fault.recreates_cluster and (cfg.smart_shutdown_timeout_s is not None or cfg.sync_replicas is not None):
         # The cluster is rebuilt from the deploy file before every run, which would undo them.
         raise ValueError(f"{cfg.fault} rebuilds the cluster: smartShutdownTimeout / synchronous are not supported")
@@ -307,7 +328,7 @@ def run_experiment(cfg: ExperimentConfig, exp_dir: Path, emit: Emit = _noop,
 def _run_all(target, cfg, exp_dir, emit, cancel, on_attempt) -> list[dict]:
     from .summary import write_summary
 
-    recreates = make_fault(cfg.fault, cfg.fault_duration_s).recreates_cluster
+    recreates = make_fault(cfg.fault, cfg.fault_duration_s, cfg).recreates_cluster
     try:
         versions, settings = target.versions(), target.settings()
     except Exception as e:  # noqa: BLE001

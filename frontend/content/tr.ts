@@ -91,9 +91,34 @@ export const FAULTS: Record<string, { label: string; short: string; description:
     description:
       "Aynı yükseltme, ama CNPG'de primaryUpdateMethod: switchover. Primary yeniden başlatılmaz; önce en güncel standby primary yapılır, sonra eski primary kapatılır. Percona zaten böyle çalıştığı için bu seçenek iki operatörü aynı yöntemle karşılaştırır.",
   },
+  "backup-under-load": {
+    label: "İşlem: yük altında tam yedek",
+    short: "Yük altında yedek",
+    description:
+      "Arıza değil, bakım işlemi. Her koşudan önce küme sıfırdan kurulur, WAL arşivi RustFS'te boş bir klasöre yönlendirilir ve veri yüklenir. T0'da yazıcı çalışırken tam yedek istenir (CNPG: Barman Cloud Plugin, Percona: pgBackRest). Bitiş: yedek tamamlandı. Ölçülen: yedek süresi ve yedeğin yazma gecikmesine etkisi.",
+  },
+  "restore-latest": {
+    label: "Felaket: küme silinir, yedekten kurulur (zorla silme)",
+    short: "Geri yükleme (zorla silme)",
+    description:
+      "Kümenin tamamı, pod'ları zorla (--grace-period=0 --force) ve diskleriyle birlikte silinir; sonra yedekten ve arşivlenmiş WAL'dan yeni bir küme kurulur. Kazayla silinen bir kümeye benzer. Zorla silmede bile pod'lara kısa bir kapanma süresi tanınır; operatör bu sürede son WAL'ı arşivleyebilir. Kayıp = arşive yetişmemiş yazmalar.",
+  },
+  "restore-latest-crash": {
+    label: "Felaket: ani çökme, yedekten kurulur",
+    short: "Geri yükleme (ani çökme)",
+    description:
+      "Aynı felaket, ama silmeden önce her sunucudaki PostgreSQL süreçleri aynı anda dondurulur (kill -STOP). Elektrik kesintisi gibi: kimse son WAL'ı arşivleyemez. Kayıp, son arşivlemeden sonraki yazmalardır; üst sınırı arşivleme aralığıdır (archive_timeout).",
+  },
+  "restore-pitr": {
+    label: "İşlem: belirli bir ana geri dönme (PITR)",
+    short: "PITR",
+    description:
+      "Sunucu saatinden bir hedef an alınır, yazıcı bir süre daha yazar, WAL arşive gönderilir; sonra küme silinip yedekten tam o ana kadar geri kurulur. Hatalı bir işlemin (yanlışlıkla silinen tablo gibi) öncesine dönmeye benzer. Kontrol: hedeften önce onaylanan her yazma geri gelmeli, hedeften sonra başlayan hiçbiri gelmemeli.",
+  },
 };
 export const PARTITION_FAULTS = ["chaos-partition-peers", "chaos-partition-full", "node-freeze"];
 export const UPGRADE_FAULTS = ["minor-upgrade", "minor-upgrade-switchover"];
+export const BACKUP_FAULTS = ["backup-under-load", "restore-latest", "restore-latest-crash", "restore-pitr"];
 export const CNPG_ONLY_FAULTS = ["minor-upgrade-switchover"];
 
 export const TARGETS: Record<string, { label: string; description: string }> = {
@@ -108,7 +133,7 @@ export const TARGETS: Record<string, { label: string; description: string }> = {
 };
 
 export const STAGES: Record<string, { label: string; description: string }> = {
-  reset: { label: "Sıfırlama", description: "Yalnız işlemlerde (sürüm yükseltme): küme ve diskleri silinir, eski sürümle sıfırdan kurulur. Her koşu aynı başlangıç durumundan başlar." },
+  reset: { label: "Sıfırlama", description: "Yalnız işlemlerde: küme ve diskleri silinir, sıfırdan kurulur (sürüm yükseltmede eski sürümle; yedeklemede boş bir arşiv klasörü, veri yükleme ve gerekiyorsa temel yedekle). Her koşu aynı başlangıç durumundan başlar." },
   preflight: { label: "Ön kontrol", description: "Küme sağlıklı mı? 3 sunucu hazır ve primary belli olana kadar beklenir." },
   prepare_table: { label: "Tablo hazırlığı", description: "Ölçüm tablosu (write_probe) sıfırdan oluşturulur." },
   warmup: { label: "Isınma", description: "Yazıcı arızadan önce bir süre normal yazar; bu, kesintiyi karşılaştıracağımız normal durumdur." },
@@ -381,7 +406,11 @@ export const UI = {
     notActive: "Bu hedef şu an etkin değil. Aynı anda tek PostgreSQL kümesi çalışır (bellek); etkinleştirince diğeri durdurulur ve verisi korunur (~1 dk).",
     activate: "Bu hedefi etkinleştir",
     switching: "Hedef değiştiriliyor…",
-    upgradeNoSettings: "Sürüm yükseltmede küme her koşudan önce kurulum dosyasıyla sıfırdan kurulduğu için bu ayar kullanılmaz.",
+    upgradeNoSettings: "Bu işlemde küme her koşudan önce kurulum dosyasıyla sıfırdan kurulduğu için bu ayar kullanılmaz.",
+    datasetMb: "Yüklenecek veri (MB)",
+    datasetMbHelp: "Sıfırlamada yüklenen rastgele veri. Yedeğin ve geri yüklemenin büyüklüğünü belirler.",
+    pitrAfter: "Hedeften sonra yazma (s)",
+    pitrAfterHelp: "PITR hedef anından sonra yazıcının yazmaya devam ettiği süre. Bu yazmalar geri yüklemede gelmemeli.",
     cnpgOnlyFault: "Yalnız CNPG",
     cnpgOnly: "Bu, CNPG'ye özgü bir ayar (Cluster nesnesindeki smartShutdownTimeout). Percona'da PostgreSQL'i Patroni kapatır; bu panel Patroni'nin kapanış davranışını değiştirmiyor, o yüzden alan kapalı.",
     estimate: "Tahmini süre",
@@ -396,6 +425,7 @@ export const UI = {
     timeline: "Küme olay çizelgesi",
     results: "Sonuçlar",
     medians: "Medyan (en az – en çok)",
+    operationValues: "İşleme özgü ölçümler (yedek, geri yükleme, PITR)",
     interpretation: "Otomatik ön yorum",
     interpretationHelp: "Kurallara dayalı ve yalnız doğrulanmış operatör davranışlarına dayanır. Kural tutmazsa açıklama uydurulmaz.",
     noInterpretation: "Otomatik açıklama yok.",

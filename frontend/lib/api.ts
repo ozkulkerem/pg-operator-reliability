@@ -14,7 +14,11 @@ export type FaultKey =
   | "chaos-partition-full"
   | "node-freeze"
   | "minor-upgrade"
-  | "minor-upgrade-switchover";
+  | "minor-upgrade-switchover"
+  | "backup-under-load"
+  | "restore-latest"
+  | "restore-latest-crash"
+  | "restore-pitr";
 
 export interface ClusterStatus {
   primary: string;
@@ -53,6 +57,8 @@ export interface ExperimentConfig {
   smart_shutdown_timeout_s?: number | null;
   sync_replicas?: number | null;
   client_timeout_s?: number | null;
+  dataset_mb?: number;
+  pitr_after_s?: number;
   group?: string;
 }
 

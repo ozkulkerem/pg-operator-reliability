@@ -155,6 +155,59 @@ Her örnek bir öncekinin üstüne eklenir; hiçbiri baştan yazılmaz. Her örn
 - **Deney sonunda:** Kurulum dosyası yeniden uygulanır; küme yeni sürümde ve deneye özel alanlar olmadan kalır.
 - **Kapsam dışı:** smartShutdownTimeout ve senkron replikasyon ayarları bu işlemde kullanılmaz (küme her koşuda sıfırdan kurulur). "Yükseltme sırasında arıza" sonraya bırakıldı.
 
+### 5.2 Örnek 5 tasarımı: yedekleme ve geri yükleme (2026-12-09)
+
+**Kararlar (Kerem, 2026-12-09):**
+- Nesne deposu **RustFS** (kümede, HTTPS, cert-manager ile yerel CA).
+- CNPG yedeği **Barman Cloud Plugin** ile (v0.16.0).
+- Geri yükleme iki operatörde de **yeni bir kümeye** yapılır.
+- Dört işlem ölçülür:
+  - yük altında yedek,
+  - en son ana geri yükleme, iki felaket biçimiyle (zorla silme, ani çökme),
+  - PITR.
+- Felakette pod'lar zorla silinir. Ani çökme senaryosu ayrıca ölçülür.
+
+**Kaynaklarda doğrulananlar (2026-12-09):**
+- **CNPG 1.30:**
+  - Geri yükleme yerinde yapılmaz, her zaman yeni küme kurulur ([recovery.md](https://github.com/cloudnative-pg/cloudnative-pg/blob/release-1.30/docs/src/recovery.md)).
+  - `archive_timeout` varsayılanı 300 s ([postgresql_conf.md](https://github.com/cloudnative-pg/cloudnative-pg/blob/release-1.30/docs/src/postgresql_conf.md)).
+  - Yedek varsayılan olarak bir standby'dan alınır (`prefer-standby`, [backup.md](https://github.com/cloudnative-pg/cloudnative-pg/blob/release-1.30/docs/src/backup.md)).
+  - Ağaç içi `barmanObjectStore` kullanımdan kalkıyor; bu yüzden plugin seçildi.
+- **Percona 3.1.1:**
+  - Yeni kümeye geri yükleme `dataSource.pgbackrest` ile yapılır ([backups-clone](https://docs.percona.com/percona-operator-for-postgresql/3.1.1/backups-clone.html)).
+  - `archive_timeout` 60 s.
+- **Kubernetes:** Zorla silinen pod'lara bile "a small grace period before being force killed" tanınır ([pod-termination.md](https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/workloads/pods/pod-termination.md)).
+
+**Ölçüm** (kod: `backup_ops.py`, `lifecycle.py`; hedef adaptörlerinde `backup_setup`, `restore_setup`):
+- **reset (her koşu):**
+  - Küme sıfırdan kurulur.
+  - WAL arşivi RustFS'te koşuya özel boş bir klasöre yönlendirilir.
+  - `dataset_mb` kadar rastgele veri yüklenir.
+  - Geri yükleme işlemlerinde tam bir temel yedek alınır.
+  - Yazıcının tablosu bundan sonra oluşturulur; satırları ancak arşivlenmiş WAL'dan geri gelebilir.
+- **backup-under-load:**
+  - T0'da yazıcı çalışırken tam yedek istenir; T2 yedeğin bitişidir.
+  - Ölçülen: yedek süresi, boyutu, yedeği alan sunucu, yedek öncesi ve sırasındaki yazma gecikmesi.
+- **restore-latest:**
+  - T0'da küme pod'ları zorla, diskleriyle birlikte silinir.
+  - Ardından yedekten ve bütün arşivlenmiş WAL'dan yeni küme kurulur.
+  - T2: yeni küme sağlıklı (3/3).
+  - Kayıp: onaylı olup geri gelmeyen yazmalar.
+- **restore-latest-crash:**
+  - Aynı akış, ama silmeden önce her sunucudaki PostgreSQL süreçleri aynı anda dondurulur (`kill -STOP -1`).
+  - `kill -9` kullanılmadı: instance manager ya da Patroni öldürülen postmaster'ı yeniden başlatır.
+- **restore-pitr:**
+  - Hedef an sunucu saatinden alınır. Yazıcı `pitr_after_s` saniye daha yazar, WAL değiştirilip arşivlenir.
+  - Küme silinir ve hedef ana geri kurulur.
+  - Kontrol: hedeften önce onaylanan her yazma gelmeli, hedeften sonra başlayan hiçbiri gelmemeli.
+- **Deney sonunda:** Koşuya ait yedek nesneleri silinir, küme kurulum dosyasıyla yeniden kurulur.
+- **Kurulum:** `deploy/backup/setup-backup.ps1` (setup.ps1 adım 4d).
+  - Sırayla: cert-manager, RustFS ve bucket'lar, plugin, iki ad alanının kimlik bilgisi ve CA Secret'ları.
+  - Hepsi control-plane node'unda çalışır.
+- **Ortam farkı:** cert-manager kurulunca Percona küme sertifikalarını onunla üretir. Ön test (campaign-01) bu bileşen yokken koşulmuştu.
+
+**Ön deneme bulguları:** `results/dev-backup/NOTES.md`.
+
 ---
 
 ## 6. Sabitlenen sürümler (Örnek 1)

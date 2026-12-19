@@ -5,9 +5,20 @@ from .writer import TABLE, Attempt
 
 
 def table_ids(conninfo: dict) -> set[int]:
+    """Ids in the probe table. A missing table counts as empty (after a restore the table itself
+    can be lost, e.g. when the WAL that created it was never archived)."""
     with psycopg.connect(**conninfo, autocommit=True, connect_timeout=5,
                          target_session_attrs="read-write") as c:
+        exists = c.execute("SELECT to_regclass(%s) IS NOT NULL", (TABLE,)).fetchone()[0]
+        if not exists:
+            return set()
         return {r[0] for r in c.execute(f"SELECT id FROM {TABLE}")}
+
+
+def table_exists(conninfo: dict) -> bool:
+    with psycopg.connect(**conninfo, autocommit=True, connect_timeout=5,
+                         target_session_attrs="read-write") as c:
+        return c.execute("SELECT to_regclass(%s) IS NOT NULL", (TABLE,)).fetchone()[0]
 
 
 def compute_metrics(attempts: list[Attempt], in_table: set[int], t0: float) -> dict:

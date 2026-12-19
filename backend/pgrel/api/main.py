@@ -151,7 +151,9 @@ class StartRequest(BaseModel):
     target: Literal["cnpg", "percona"] = "cnpg"
     fault: Literal["primary-pod-kill", "primary-pod-delete-graceful", "chaos-pod-kill",
                    "chaos-partition-peers", "chaos-partition-full", "node-freeze",
-                   "minor-upgrade", "minor-upgrade-switchover"] = "primary-pod-kill"
+                   "minor-upgrade", "minor-upgrade-switchover",
+                   "backup-under-load", "restore-latest", "restore-latest-crash",
+                   "restore-pitr"] = "primary-pod-kill"
     repetitions: int = Field(3, ge=1, le=20)
     interval_s: float = Field(0.05, ge=0.01, le=1)
     warmup_s: float = Field(10, ge=3, le=120)
@@ -161,6 +163,9 @@ class StartRequest(BaseModel):
     smart_shutdown_timeout_s: int | None = Field(None, ge=0, le=1800)
     sync_replicas: int | None = Field(None, ge=0, le=2)
     client_timeout_s: float | None = Field(None, ge=0.5, le=60)
+    dataset_mb: int = Field(200, ge=1, le=2000)          # backup operations: data loaded at reset
+    pitr_after_s: float = Field(20, ge=5, le=300)       # restore-pitr: writes after the target
+    immediate_checkpoint: bool = False                  # backups: immediate initial checkpoint
 
 
 @app.post("/api/experiments", status_code=201)
@@ -172,11 +177,11 @@ def start(req: StartRequest):
         raise HTTPException(409, f"Target '{req.target}' is not active (active: {active}). Activate it first.")
     if req.target != "cnpg" and req.smart_shutdown_timeout_s is not None:
         raise HTTPException(422, "smartShutdownTimeout is a CNPG setting")
-    if req.fault.startswith("minor-upgrade"):
-        if req.fault == "minor-upgrade-switchover" and req.target != "cnpg":
-            raise HTTPException(422, "primaryUpdateMethod is a CNPG setting")
+    if req.fault == "minor-upgrade-switchover" and req.target != "cnpg":
+        raise HTTPException(422, "primaryUpdateMethod is a CNPG setting")
+    if req.fault.startswith(("minor-upgrade", "backup-", "restore-")):
         if req.smart_shutdown_timeout_s is not None or req.sync_replicas is not None:
-            raise HTTPException(422, "The upgrade rebuilds the cluster before every run: "
+            raise HTTPException(422, "This operation rebuilds the cluster before every run: "
                                      "smartShutdownTimeout / synchronous are not supported")
     cfg = ExperimentConfig(**req.model_dump(), group="ui")
     try:
