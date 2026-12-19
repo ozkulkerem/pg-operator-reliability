@@ -4,15 +4,19 @@ import { useState } from "react";
 import { api, type ExperimentDetail, type Note, type RunResult, type Stat } from "@/lib/api";
 import type { ClusterEvent, RunState } from "@/lib/useExperiment";
 import { count, dateTime, seconds } from "@/lib/format";
-import { METRICS, STAGE_ORDER, STAGES, UI } from "@/content/tr";
+import { BACKUP_FAULTS, METRICS, STAGE_ORDER, STAGES, UI, UPGRADE_FAULTS } from "@/content/tr";
 
 const T = UI.experiment;
 
 /* ------------------------------------------------------------ stages */
-export function StageStepper({ run }: { run: RunState | undefined }) {
+export function StageStepper({ run, fault }: { run: RunState | undefined; fault: string }) {
+  // Operations rebuild the cluster before every run; that stage takes minutes, so it is shown.
+  const hasReset = UPGRADE_FAULTS.includes(fault) || BACKUP_FAULTS.includes(fault);
+  const order = hasReset ? ["reset", ...STAGE_ORDER] : STAGE_ORDER;
   return (
-    <ol className="grid gap-2 sm:grid-cols-4 lg:grid-cols-8">
-      {STAGE_ORDER.map((key, i) => {
+    <>
+    <ol className={`grid gap-2 sm:grid-cols-4 ${hasReset ? "lg:grid-cols-9" : "lg:grid-cols-8"}`}>
+      {order.map((key, i) => {
         const done = run?.result != null || (run?.completedStages.includes(key) ?? false);
         const active = run?.result == null && run?.stage === key;
         const state = active ? "active" : done ? "done" : "todo";
@@ -33,6 +37,10 @@ export function StageStepper({ run }: { run: RunState | undefined }) {
         );
       })}
     </ol>
+    {run?.stage === "reset" && run.resetDetail && (
+      <p className="mt-2 text-xs text-ink-2">{T.resetNow}: <span className="font-mono">{run.resetDetail}</span></p>
+    )}
+    </>
   );
 }
 
@@ -108,6 +116,9 @@ export function ResultsTable({ runs, selected, onSelect }: { runs: RunResult[]; 
 /* Operation-specific values (backup/restore, pgrel/backup_ops.py extra_metrics). Shown only for
    the columns that at least one run has. */
 const OPERATION_COLUMNS: { key: string; label: string; kind: "s" | "n" | "ms" | "bytes" | "bool" | "text" }[] = [
+  { key: "human_reaction_s", label: "İnsan tepki süresi", kind: "s" },
+  { key: "runbook_action", label: "Runbook kararı", kind: "text" },
+  { key: "runbook_script_s", label: "Betik süresi (promote'a kadar)", kind: "s" },
   { key: "backup_duration_s", label: "Yedek süresi", kind: "s" },
   { key: "backup_size_bytes", label: "Yedek boyutu", kind: "bytes" },
   { key: "backup_instance", label: "Yedeği alan sunucu", kind: "text" },

@@ -1,0 +1,141 @@
+# Manual management (Example 3): PostgreSQL on Kubernetes without an operator.
+# The official image in a plain StatefulSet. Kubernetes only keeps the pods running; everything
+# PostgreSQL-specific (promotion, moving the Service, re-creating a standby) is done by the runbook
+# in backend/pgrel/runbook.py, which plays the part of the person on call.
+#
+# Kept comparable with the operators' clusters (deploy/cnpg, deploy/percona):
+# - PostgreSQL 18.7, 3 instances, one per worker node, same storage and resources;
+# - readiness/liveness timing as in the operators' pods (period 10 s, timeout 5 s, 3 failures);
+#   updateStrategy OnDelete and grace period 30 s as in Percona's StatefulSets (read 2026-12-19);
+# - wal_keep_size 512MB as in the CNPG cluster (read 2026-12-19); the rest are image defaults.
+#
+# Which pod is the primary is written in two places, both changed only by the runbook and therefore
+# NOT in this file (re-applying it must never undo a failover), see pgrel/targets/manual.py:
+#   ConfigMap pg-exp-topology (key primary) and the selector of Service pg-exp-primary.
+# The passwords (Secret pg-exp-auth) are generated at the first activation.
+# PGDATA: /var/lib/postgresql/18/docker is the image's default for 18 (docker-library docs, 2026-12-19).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: manual-exp
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pg-exp
+  namespace: manual-exp
+spec:
+  clusterIP: None
+  selector: {app: pg-exp}
+  ports: [{name: postgres, port: 5432}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pg-exp-scripts
+  namespace: manual-exp
+data:
+  start.sh: |
+    #!/bin/bash
+    # Empty volume: the primary runs initdb, every other pod copies the primary (pg_basebackup).
+    # Existing data: start it as it is. There is no protection against an old primary coming back
+    # as a second primary; the Service no longer points at it and the runbook has to re-clone it.
+    set -euo pipefail
+    base=/var/lib/postgresql
+    if [ -f "$base/RECLONE" ] && [ "$HOSTNAME" != "$PRIMARY" ]; then
+      echo "RECLONE marker found: removing the old data"
+      rm -rf "$PGDATA" "$base/RECLONE"
+    fi
+    if [ ! -s "$PGDATA/PG_VERSION" ]; then
+      mkdir -p "$(dirname "$PGDATA")"
+      new="$PGDATA.new"
+      if [ "$HOSTNAME" = "$PRIMARY" ]; then
+        rm -rf "$new"
+        initdb -D "$new" -U postgres --pwfile=<(echo "$POSTGRES_PASSWORD") \
+          --auth-local=trust --auth-host=scram-sha-256 --data-checksums
+        echo "host all all all scram-sha-256" >> "$new/pg_hba.conf"
+        echo "host replication replicator all scram-sha-256" >> "$new/pg_hba.conf"
+        pg_ctl -D "$new" -w -o "-c listen_addresses=''" start
+        psql -v ON_ERROR_STOP=1 -U postgres -v app="$APP_PASSWORD" -v repl="$REPLICATION_PASSWORD" <<'SQL'
+    CREATE ROLE app LOGIN PASSWORD :'app';
+    CREATE DATABASE app OWNER app;
+    CREATE ROLE replicator LOGIN REPLICATION PASSWORD :'repl';
+    SQL
+        pg_ctl -D "$new" -w -m fast stop
+      else
+        export PGPASSWORD="$REPLICATION_PASSWORD"
+        until rm -rf "$new" && pg_basebackup -D "$new" -R -X stream -c fast \
+            -d "host=pg-exp-primary user=replicator application_name=$HOSTNAME connect_timeout=5"; do
+          echo "primary not reachable yet"; sleep 2
+        done
+        unset PGPASSWORD
+      fi
+      mv "$new" "$PGDATA"
+    fi
+    exec postgres -D "$PGDATA" -c "listen_addresses=*" -c wal_keep_size=512MB
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: pg-exp
+  namespace: manual-exp
+spec:
+  serviceName: pg-exp
+  replicas: 3
+  podManagementPolicy: Parallel
+  updateStrategy: {type: OnDelete}
+  selector:
+    matchLabels: {app: pg-exp}
+  template:
+    metadata:
+      labels: {app: pg-exp}
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext: {runAsUser: 999, runAsGroup: 999, fsGroup: 999}
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels: {app: pg-exp}
+              topologyKey: kubernetes.io/hostname
+      containers:
+        - name: postgres
+          image: docker.io/library/postgres:18.7-trixie
+          command: ["/bin/bash", "/scripts/start.sh"]
+          env:
+            - {name: PGDATA, value: /var/lib/postgresql/18/docker}
+            - name: PRIMARY
+              valueFrom: {configMapKeyRef: {name: pg-exp-topology, key: primary}}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: pg-exp-auth, key: postgres}}
+            - name: REPLICATION_PASSWORD
+              valueFrom: {secretKeyRef: {name: pg-exp-auth, key: replicator}}
+            - name: APP_PASSWORD
+              valueFrom: {secretKeyRef: {name: pg-exp-auth, key: app}}
+          ports: [{name: postgres, containerPort: 5432}]
+          readinessProbe:
+            exec: {command: ["pg_isready", "-U", "postgres"]}
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            exec: {command: ["pg_isready", "-U", "postgres"]}
+            # the first start copies the whole primary; do not restart the pod meanwhile
+            initialDelaySeconds: 120
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests: {memory: "512Mi", cpu: "250m"}
+            limits: {memory: "1Gi"}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql}
+            - {name: scripts, mountPath: /scripts}
+      volumes:
+        - name: scripts
+          configMap: {name: pg-exp-scripts}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 1Gi}}

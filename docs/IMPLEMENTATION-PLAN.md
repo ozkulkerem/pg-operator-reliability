@@ -208,6 +208,30 @@ Her örnek bir öncekinin üstüne eklenir; hiçbiri baştan yazılmaz. Her örn
 
 **Ön deneme bulguları:** `results/dev-backup/NOTES.md`.
 
+### 5.3 Örnek 3 tasarımı: elle yönetim (2026-12-19)
+
+**Tanım:** PostgreSQL Kubernetes'te çalışır, operatör yoktur. Kubernetes pod'ları ayakta tutar; PostgreSQL'e özel işleri insan yapar. Ölçüm modeli (Kerem, 2026-10-29): RTO = insan tepki süresi + betik süresi.
+
+**Kaynaklarda doğrulananlar (2026-12-19):**
+- PostgreSQL arızayı kendisi fark etmez: "PostgreSQL does not provide the system software required to identify a failure on the primary and notify the standby database server" ([warm-standby-failover](https://www.postgresql.org/docs/18/warm-standby-failover.html)).
+- Failover'dan sonra standby yeniden oluşturulmalı: "a standby server must be recreated" (aynı sayfa).
+- StatefulSet pod'lara kalıcı kimlik verir: "maintains a sticky identity for each of those Pods" ([statefulset.md](https://github.com/kubernetes/website/blob/main/content/en/docs/concepts/workloads/controllers/statefulset.md)).
+
+**Kurulum** (`deploy/manual/cluster.yaml`, `targets/manual.py`):
+- Resmî `postgres:18.7-trixie`; 3 sunucu, node başına bir tane; kaynak, disk ve sağlık kontrolü süreleri operatörlerdekiyle aynı.
+- Primary'nin kim olduğu iki yerde yazılıdır: ConfigMap `pg-exp-topology` ve Service `pg-exp-primary`. İkisini yalnız runbook değiştirir.
+- Parolalar ilk etkinleştirmede üretilir, depoda yoktur.
+
+**Runbook** (`runbook.py`): Motor tepki süresi kadar gerçekten bekler, sonra:
+1. Primary yazma kabul ediyor mu? Ediyorsa dokunma.
+2. Etmiyorsa en çok WAL almış standby'ı seç.
+3. Service'i ona çevir, sonra promote et. Böylece yeni bağlantılar eski primary'ye gidemez.
+4. Diğer standby'ı yeni primary'ye bağla; eski primary geri gelince yeniden kopyala.
+
+Bekleme sonradan eklenen bir sayı değildir, çünkü bu sürede Kubernetes pod'u geri getirebilir ve failover gereksizleşir.
+
+**Sırada:** sürüm yükseltme, yedekleme/geri yükleme ve senkron replikasyon. Deneme bulguları: `results/dev-manual/NOTES.md`.
+
 ---
 
 ## 6. Sabitlenen sürümler (Örnek 1)

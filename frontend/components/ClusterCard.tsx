@@ -56,6 +56,8 @@ export default function ClusterCard({ info, error }: { info: ClusterInfo | null;
           {info?.target === "cnpg" ? (
             <Item label={T.smartShutdown}
               value={info?.settings?.smart_shutdown_timeout_s != null ? `${info.settings.smart_shutdown_timeout_s} s` : "—"} />
+          ) : info?.target === "manual" ? (
+            <Item label={T.failoverBy} value={T.failoverByHuman} />
           ) : (
             <Item label="Patroni" value={info?.versions?.patroni_version ?? "—"} />
           )}

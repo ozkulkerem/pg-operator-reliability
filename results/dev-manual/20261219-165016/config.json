@@ -1,0 +1,34 @@
+{
+  "config": {
+    "target": "manual",
+    "fault": "primary-pod-kill",
+    "repetitions": 1,
+    "interval_s": 0.05,
+    "warmup_s": 10.0,
+    "post_fault_s": 5,
+    "rest_s": 10.0,
+    "fault_duration_s": 60,
+    "smart_shutdown_timeout_s": null,
+    "client_timeout_s": 2.0,
+    "sync_replicas": null,
+    "watch_timeout_s": 300,
+    "dataset_mb": 200,
+    "pitr_after_s": 20,
+    "immediate_checkpoint": false,
+    "human_reaction_s": 0.0,
+    "group": "dev-manual",
+    "extra": {}
+  },
+  "started_at": "2026-12-19T16:50:16+03:00",
+  "versions": {
+    "operator_image": "none (StatefulSet + runbook)",
+    "postgres_image": "docker.io/library/postgres:18.7-trixie",
+    "chaos_mesh_image": "cr.chaos-mesh.dev/chaos-mesh/chaos-mesh:v2.8.9"
+  },
+  "settings": {
+    "smart_shutdown_timeout_s": null,
+    "synchronous": null,
+    "lease_duration_s": null,
+    "lease_holder": null
+  }
+}

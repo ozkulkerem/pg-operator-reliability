@@ -27,11 +27,12 @@ from typing import Callable
 from .faults import FAULT_KEYS, OperationFailed, cleanup_leftovers, make_fault
 from .observability import max_primaries
 from .targets.cnpg import CnpgTarget
+from .targets.manual import ManualTarget
 from .targets.percona import PerconaTarget
 from .verifier import compute_metrics, split_brain_metrics, table_ids
 from .writer import Writer
 
-TARGETS = {"cnpg": CnpgTarget, "percona": PerconaTarget}
+TARGETS = {"cnpg": CnpgTarget, "percona": PerconaTarget, "manual": ManualTarget}
 FAULTS = FAULT_KEYS
 STAGES = ["reset", "preflight", "prepare_table", "warmup", "inject_fault", "failover_watch",
           "post_fault_writes", "verify", "save"]
@@ -60,6 +61,7 @@ class ExperimentConfig:
     dataset_mb: int = 200            # backup operations: data loaded before each run
     pitr_after_s: float = 20         # restore-pitr: writes after the target time before the WAL switch
     immediate_checkpoint: bool = False  # backups start with an immediate checkpoint (default: spread)
+    human_reaction_s: float = 60     # manual target: the runbook starts this long after T0
     group: str = "ui"
     extra: dict = field(default_factory=dict)
 
@@ -121,7 +123,8 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
 
     if fault.recreates_cluster:
         stage("reset")
-        fault.before_run(target, emit, cancel)
+        # events carry the run number, so the panel can show the reset steps of this run
+        fault.before_run(target, lambda kind, **kw: emit(kind, **{"run": run_no, **kw}), cancel)
 
     stage("preflight")
     if fault.uses_chaos_mesh:
@@ -144,6 +147,7 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
     writer.start()
     emit("writer_started", run=run_no, perf=run_start)
     events: list[dict] = []
+    runbook = None
     try:
         _wait(cancel, cfg.warmup_s)
         fault.before_inject(target, target.conninfo, emit, cancel)
@@ -152,6 +156,9 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
         wall_clock = datetime.now().astimezone().isoformat(timespec="milliseconds")
         t0 = time.perf_counter()
         fault.inject(target, old_primary)
+        if hasattr(target, "runbook") and not fault.recreates_cluster:
+            runbook = target.runbook(cfg.human_reaction_s)   # no operator: the person on call
+            runbook.start(t0, old_primary)
         returned = time.perf_counter() - t0
         events.append({"t_s": 0.0, "event": "fault_injected", "detail": f"{cfg.fault} {old_primary}"})
         events.append({"t_s": round(returned, 3), "event": "fault_command_returned", "detail": ""})
@@ -166,11 +173,15 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
         previous = None
         last_progress = None
         last_unavailable = None
-        limit = cfg.watch_timeout_s + (fault.duration_s or 0) + fault.watch_extra_s
+        healthy_since = None   # start of the current healthy stretch (manual target)
+        limit = (cfg.watch_timeout_s + (fault.duration_s or 0) + fault.watch_extra_s
+                 + (cfg.human_reaction_s if runbook else 0))
         while time.perf_counter() - t0 < limit:
             _check(cancel)
             if fault.failure() is not None:
                 raise OperationFailed(f"{cfg.fault}: {fault.failure()}")
+            if runbook is not None and runbook.error is not None:
+                raise OperationFailed(f"runbook: {runbook.error}")
             # progress first: it must show even while the cluster status cannot be read
             try:
                 prog = fault.progress(target)
@@ -194,6 +205,7 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
             last_unavailable = None
             now = round(time.perf_counter() - t0, 3)
             key = (s.primary, s.target_primary, s.ready, s.phase)
+            healthy_since = (healthy_since if healthy_since is not None else now) if s.healthy else None
             if key != previous:
                 events.append({"t_s": now, "event": "status",
                                "detail": f"primary={s.primary} target={s.target_primary} "
@@ -213,14 +225,21 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
                 events.append({"t_s": now, "event": "fault_healed", "detail": cfg.fault})
                 emit("milestone", run=run_no, name="fault_healed", t_s=now, detail=cfg.fault)
             try:
-                over = fault.is_over(target, s, old_primary, fault_healed)
+                if runbook is not None:
+                    # The primary may stay the same pod (restarted by the StatefulSet), so the run is
+                    # over when the person is done and all instances are back.
+                    over = runbook.finished and s.healthy and (fault_healed is not None or not fault.duration_s)
+                else:
+                    over = fault.is_over(target, s, old_primary, fault_healed)
             except OperationFailed:
                 raise
             except Exception:  # noqa: BLE001 - e.g. the API server briefly not answering
                 over = False
             if over:
-                full_recovery = now
-                emit("milestone", run=run_no, name="cluster_healthy", t_s=now, detail=s.primary)
+                # With a runbook the run goes on until the person is done; the cluster may have been
+                # healthy long before that (pod restarted by the StatefulSet).
+                full_recovery = max(healthy_since, fault_healed or 0) if runbook is not None else now
+                emit("milestone", run=run_no, name="cluster_healthy", t_s=full_recovery, detail=s.primary)
                 break
             time.sleep(0.3)
 
@@ -229,6 +248,8 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
     finally:
         writer.stop()
         writer.join(timeout=30)
+        if runbook is not None:
+            runbook.stop()
         try:
             fault.cleanup(target)
         except Exception as e:  # noqa: BLE001 - never hide the original error
@@ -241,6 +262,9 @@ def run_once(target, cfg: ExperimentConfig, run_no: int, run_dir: Path,
     metrics = compute_metrics(writer.attempts, ids, t0)
     metrics.update(fault.extra_metrics(writer.attempts, ids, t0, full_recovery))
     events.extend(fault.timeline(t0))
+    if runbook is not None:
+        metrics.update(runbook.metrics())
+        events.extend(runbook.timeline())
     events.sort(key=lambda e: (e["t_s"] is None, e["t_s"] or 0))
     metrics.update(split_brain_metrics(writer.attempts, ids, t0, primary_switched))
     after = target.status()

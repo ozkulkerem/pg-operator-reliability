@@ -1,0 +1,18 @@
+t_s,event,detail
+0.0,fault_injected,primary-pod-kill pg-exp-1
+0.105,runbook_started,reaction time 0 s
+0.106,fault_command_returned,
+0.109,runbook_check_failed,"connection failed: connection to server at ""127.0.0.1"", port 15432 failed: FATAL:  the database system is shutting down"
+0.113,runbook_check_failed,"connection failed: connection to server at ""127.0.0.1"", port 15432 failed: FATAL:  the database system is shutting down"
+0.399,runbook_candidate,"pg-exp-0 (pg-exp-0=168006624, pg-exp-2=168006624)"
+0.805,runbook_service_moved,pg-exp-0
+1.043,runbook_promoted,pg-exp-0
+1.174,runbook_standby_reconnected,pg-exp-2
+1.287,runbook_old_primary_back,pg-exp-1
+1.374,runbook_reclone_started,pg-exp-1
+1.374,runbook_finished,failover
+2.357,status,primary= target=pg-exp-1 ready=2/3 phase=primary does not answer
+2.918,status,primary=pg-exp-0 target=pg-exp-0 ready=2/3 phase=0 standbys streaming
+5.732,status,primary=pg-exp-0 target=pg-exp-0 ready=2/3 phase=1 standbys streaming
+6.307,status,primary=pg-exp-0 target=pg-exp-0 ready=2/3 phase=2 standbys streaming
+14.781,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=healthy

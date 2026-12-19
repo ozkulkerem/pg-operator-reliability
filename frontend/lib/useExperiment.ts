@@ -18,6 +18,7 @@ export interface RunState {
   run: number;
   stage: string | null;
   completedStages: string[];
+  resetDetail: string | null; // last step of the reset stage (operations only)
   faultOffset: number | null; // seconds from writer start to T0
   ticks: Tick[]; // live ticks, relative to T0 (estimated before the fault)
   milestones: Milestone[];
@@ -39,6 +40,7 @@ export interface ExperimentState {
 const KINDS = [
   "experiment_started",
   "stage",
+  "reset",
   "cluster",
   "writer_started",
   "fault_injected",
@@ -49,7 +51,7 @@ const KINDS = [
 ];
 
 function emptyRun(run: number): RunState {
-  return { run, stage: null, completedStages: [], faultOffset: null, ticks: [], milestones: [], clusterEvents: [], result: null };
+  return { run, stage: null, completedStages: [], resetDetail: null, faultOffset: null, ticks: [], milestones: [], clusterEvents: [], result: null };
 }
 
 function applyEvent(runs: Record<number, RunState>, e: StreamEvent, warmup: number): Record<number, RunState> {
@@ -62,6 +64,9 @@ function applyEvent(runs: Record<number, RunState>, e: StreamEvent, warmup: numb
         r.completedStages = [...r.completedStages, r.stage];
       }
       r.stage = e.stage ?? null;
+      break;
+    case "reset":
+      r.resetDetail = e.detail ?? null;
       break;
     case "fault_injected":
       r.faultOffset = e.t_run_s ?? null;

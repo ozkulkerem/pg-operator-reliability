@@ -119,6 +119,8 @@ export const FAULTS: Record<string, { label: string; short: string; description:
 export const PARTITION_FAULTS = ["chaos-partition-peers", "chaos-partition-full", "node-freeze"];
 export const UPGRADE_FAULTS = ["minor-upgrade", "minor-upgrade-switchover"];
 export const BACKUP_FAULTS = ["backup-under-load", "restore-latest", "restore-latest-crash", "restore-pitr"];
+// Not implemented for the manual target yet.
+export const MANUAL_MISSING_FAULTS = [...UPGRADE_FAULTS, ...BACKUP_FAULTS];
 export const CNPG_ONLY_FAULTS = ["minor-upgrade-switchover"];
 
 export const TARGETS: Record<string, { label: string; description: string }> = {
@@ -129,6 +131,10 @@ export const TARGETS: Record<string, { label: string; description: string }> = {
   percona: {
     label: "Percona Operator for PostgreSQL",
     description: "Percona'nın PostgreSQL operatörü. Failover'ı Patroni yapar; lider anahtarını Kubernetes API'de (bir Endpoints nesnesinde) tutar.",
+  },
+  manual: {
+    label: "Elle yönetim (operatörsüz)",
+    description: "Resmî postgres imajıyla sade bir StatefulSet. Kubernetes yalnız pod'ları ayakta tutar. Primary cevap vermezse yeni primary'yi seçmek insanın işidir; burada nöbetçinin adımlarını bir runbook betiği, tepki süresi kadar bekledikten sonra yapar.",
   },
 };
 
@@ -368,6 +374,8 @@ export const UI = {
     healthy: "Sağlıklı",
     unhealthy: "Sağlıklı değil",
     lease: "Primary lease süresi",
+    failoverBy: "Failover",
+    failoverByHuman: "İnsan (runbook)",
     patroniTtl: "Patroni lider anahtarı (ttl)",
     activeTarget: "Etkin hedef",
     smartShutdown: "Smart shutdown süresi",
@@ -407,6 +415,9 @@ export const UI = {
     activate: "Bu hedefi etkinleştir",
     switching: "Hedef değiştiriliyor…",
     upgradeNoSettings: "Bu işlemde küme her koşudan önce kurulum dosyasıyla sıfırdan kurulduğu için bu ayar kullanılmaz.",
+manualMissing: "Elle yönetimde henüz yok",
+    humanReaction: "İnsan tepki süresi (s)",
+    humanReactionHelp: "Arızadan sonra nöbetçinin fark edip işe başlamasına kadar geçen süre. Motor bu kadar gerçekten bekler; bu arada Kubernetes pod'u geri getirmiş olabilir.",
     datasetMb: "Yüklenecek veri (MB)",
     datasetMbHelp: "Sıfırlamada yüklenen rastgele veri. Yedeğin ve geri yüklemenin büyüklüğünü belirler.",
     pitrAfter: "Hedeften sonra yazma (s)",
@@ -425,7 +436,8 @@ export const UI = {
     timeline: "Küme olay çizelgesi",
     results: "Sonuçlar",
     medians: "Medyan (en az – en çok)",
-    operationValues: "İşleme özgü ölçümler (yedek, geri yükleme, PITR)",
+    resetNow: "Şu an",
+    operationValues: "İşleme özgü ölçümler (yedek, geri yükleme, PITR, runbook)",
     interpretation: "Otomatik ön yorum",
     interpretationHelp: "Kurallara dayalı ve yalnız doğrulanmış operatör davranışlarına dayanır. Kural tutmazsa açıklama uydurulmaz.",
     noInterpretation: "Otomatik açıklama yok.",

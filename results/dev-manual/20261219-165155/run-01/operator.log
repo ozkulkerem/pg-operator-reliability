@@ -1,0 +1,38 @@
+=== pg-exp-0
+RECLONE marker found: removing the old data
+2026-12-19 13:53:28.888 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-19 13:53:28.889 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-19 13:53:28.889 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-19 13:53:28.895 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-19 13:53:28.903 UTC [35] LOG:  database system was interrupted; last known up at 2026-12-19 13:53:27 UTC
+2026-12-19 13:53:29.655 UTC [35] LOG:  starting backup recovery with redo LSN 0/D0000D8, checkpoint LSN 0/D002C70, on timeline ID 6
+2026-12-19 13:53:29.655 UTC [35] LOG:  entering standby mode
+2026-12-19 13:53:29.661 UTC [35] LOG:  redo starts at 0/D0000D8
+2026-12-19 13:53:29.663 UTC [35] LOG:  completed backup recovery with redo LSN 0/D0000D8 and end LSN 0/D002F20
+2026-12-19 13:53:29.663 UTC [35] LOG:  consistent recovery state reached at 0/D002F20
+2026-12-19 13:53:29.663 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-19 13:53:29.674 UTC [36] LOG:  started streaming WAL from primary at 0/E000000 on timeline 6
+
+=== pg-exp-1
+2026-12-19 13:52:51.245 UTC [36] LOG:  received promote request
+2026-12-19 13:52:51.245 UTC [67] FATAL:  terminating walreceiver process due to administrator command
+2026-12-19 13:52:51.245 UTC [36] LOG:  invalid record length at 0/C08AB48: expected at least 24, got 0
+2026-12-19 13:52:51.245 UTC [36] LOG:  redo done at 0/C08AB20 system usage: CPU: user: 0.06 s, system: 0.03 s, elapsed: 127.65 s
+2026-12-19 13:52:51.245 UTC [36] LOG:  last completed transaction was at log time 2026-12-19 13:52:16.616671+00
+2026-12-19 13:52:51.257 UTC [36] LOG:  selected new timeline ID: 6
+2026-12-19 13:52:51.325 UTC [36] LOG:  archive recovery complete
+2026-12-19 13:52:51.339 UTC [34] LOG:  checkpoint starting: force
+2026-12-19 13:52:51.341 UTC [1] LOG:  database system is ready to accept connections
+2026-12-19 13:52:55.123 UTC [34] LOG:  checkpoint complete: wrote 37 buffers (0.2%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.722 s, sync=0.038 s, total=3.784 s; sync files=39, longest=0.006 s, average=0.001 s; distance=16938 kB, estimate=16938 kB; lsn=0/C093270, redo lsn=0/C08AB80
+2026-12-19 13:53:27.617 UTC [34] LOG:  checkpoint starting: immediate force wait
+2026-12-19 13:53:27.760 UTC [34] LOG:  checkpoint complete: wrote 17 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.017 s, sync=0.018 s, total=0.144 s; sync files=10, longest=0.006 s, average=0.002 s; distance=15829 kB, estimate=16827 kB; lsn=0/D002C70, redo lsn=0/D0000D8
+
+=== pg-exp-2
+2026-12-19 13:52:51.481 UTC [670] FATAL:  terminating walreceiver process due to administrator command
+2026-12-19 13:52:51.481 UTC [55] LOG:  invalid record length at 0/C08AB48: expected at least 24, got 0
+2026-12-19 13:52:51.491 UTC [798] LOG:  fetching timeline history file for timeline 6 from primary server
+2026-12-19 13:52:51.504 UTC [798] LOG:  started streaming WAL from primary at 0/C000000 on timeline 5
+2026-12-19 13:52:51.505 UTC [798] LOG:  replication terminated by primary server
+2026-12-19 13:52:51.505 UTC [798] DETAIL:  End of WAL reached on timeline 5 at 0/C08AB48.
+2026-12-19 13:52:51.505 UTC [55] LOG:  new target timeline is 6
+2026-12-19 13:52:51.506 UTC [798] LOG:  restarted WAL streaming at 0/C000000 on timeline 6

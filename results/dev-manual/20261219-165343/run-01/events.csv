@@ -1,0 +1,8 @@
+t_s,event,detail
+0.0,fault_injected,chaos-partition-full pg-exp-1
+0.562,fault_command_returned,
+0.83,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=healthy
+30.003,runbook_started,reaction time 30 s
+30.015,runbook_no_failover,the primary answers through the Service
+30.015,runbook_finished,none
+60.121,fault_healed,chaos-partition-full

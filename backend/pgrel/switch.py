@@ -7,6 +7,8 @@ Only one PostgreSQL cluster runs at a time (memory) and only one can own NodePor
   - Percona off: expose.type ClusterIP (frees the port), pause: true (docs: "gracefully stops
                  the cluster, scaling workloads to zero")
   - Percona on:  pause: false, re-apply deploy/percona/cluster.yaml (NodePort 30432)
+  - Manual off:  delete the NodePort service, scale the StatefulSet to 0 (PVCs kept)
+  - Manual on:   re-create the service for the recorded primary, re-apply deploy/manual/cluster.yaml
 
 Usage (from backend/):  python -m pgrel.switch percona     |   python -m pgrel.switch status
 """
@@ -19,7 +21,7 @@ from .kube import kubectl, kubectl_json
 from .paths import REPO_ROOT
 
 NODE_PORT = 30432
-NAMESPACES = {"cnpg": "cnpg-exp", "percona": "percona-exp"}
+NAMESPACES = {"cnpg": "cnpg-exp", "percona": "percona-exp", "manual": "manual-exp"}
 
 
 def active_target() -> str | None:
@@ -58,8 +60,8 @@ def _percona_on() -> None:
             "-p", json.dumps({"spec": {"pause": False}}))
 
 
-OFF = {"cnpg": _cnpg_off, "percona": _percona_off}
-ON = {"cnpg": _cnpg_on, "percona": _percona_on}
+OFF = {"cnpg": _cnpg_off, "percona": _percona_off, "manual": lambda: TARGETS["manual"]().deactivate()}
+ON = {"cnpg": _cnpg_on, "percona": _percona_on, "manual": lambda: TARGETS["manual"]().activate()}
 
 
 def _wait_port_free(timeout: float = 120) -> None:

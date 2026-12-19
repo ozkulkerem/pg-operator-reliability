@@ -1,0 +1,417 @@
+{"seq": 1, "ts": 1797687231.74614, "kind": "experiment_started", "config": {"target": "cnpg", "fault": "restore-pitr", "repetitions": 1, "interval_s": 0.05, "warmup_s": 10.0, "post_fault_s": 5.0, "rest_s": 20.0, "fault_duration_s": 60.0, "smart_shutdown_timeout_s": null, "client_timeout_s": null, "sync_replicas": null, "watch_timeout_s": 300, "dataset_mb": 50, "pitr_after_s": 20.0, "immediate_checkpoint": false, "group": "ui", "extra": {}}, "versions": {"operator_image": "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2", "postgres_image": "ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie", "chaos_mesh_image": "cr.chaos-mesh.dev/chaos-mesh/chaos-mesh:v2.8.9"}, "settings": {"smart_shutdown_timeout_s": 180, "synchronous": null, "lease_duration_s": 15, "lease_holder": "pg-exp-1"}}
+{"seq": 2, "ts": 1797687231.74614, "kind": "stage", "run": 1, "stage": "rest"}
+{"seq": 3, "ts": 1797687251.7607503, "kind": "stage", "run": 1, "stage": "reset"}
+{"seq": 4, "ts": 1797687251.9369786, "kind": "reset", "detail": "deleting cluster/pg-exp"}
+{"seq": 5, "ts": 1797687259.4109776, "kind": "reset", "detail": "resource and pods gone"}
+{"seq": 6, "ts": 1797687259.4930365, "kind": "reset", "detail": "volumes deleted"}
+{"seq": 7, "ts": 1797687259.6982467, "kind": "reset", "detail": "creating pg-exp"}
+{"seq": 8, "ts": 1797687325.4386482, "kind": "reset", "detail": "waiting until WAL archiving works"}
+{"seq": 9, "ts": 1797687325.5293412, "kind": "reset", "detail": "loading 50 MB of data"}
+{"seq": 10, "ts": 1797687327.3868852, "kind": "reset", "detail": "taking the base backup"}
+{"seq": 11, "ts": 1797687601.3705282, "kind": "reset", "detail": "archive path tag: 20261219-163411"}
+{"seq": 12, "ts": 1797687601.3705282, "kind": "stage", "run": 1, "stage": "preflight"}
+{"seq": 13, "ts": 1797687601.5786972, "kind": "cluster", "run": 1, "t_s": null, "status": {"primary": "pg-exp-1", "target_primary": "pg-exp-1", "ready": 3, "desired": 3, "phase": "Cluster in healthy state", "healthy": true}}
+{"seq": 14, "ts": 1797687601.5786972, "kind": "stage", "run": 1, "stage": "prepare_table"}
+{"seq": 15, "ts": 1797687601.7168133, "kind": "stage", "run": 1, "stage": "warmup"}
+{"seq": 16, "ts": 1797687601.7184064, "kind": "writer_started", "run": 1}
+{"seq": 17, "ts": 1797687601.97052, "kind": "write_tick", "run": 1, "t_run_s": 0.0, "ok": 5, "fail": 0, "max_latency_ms": 21.8}
+{"seq": 18, "ts": 1797687602.219949, "kind": "write_tick", "run": 1, "t_run_s": 0.25, "ok": 5, "fail": 0, "max_latency_ms": 2.8}
+{"seq": 19, "ts": 1797687602.470011, "kind": "write_tick", "run": 1, "t_run_s": 0.5, "ok": 5, "fail": 0, "max_latency_ms": 2.7}
+{"seq": 20, "ts": 1797687602.719665, "kind": "write_tick", "run": 1, "t_run_s": 0.75, "ok": 5, "fail": 0, "max_latency_ms": 2.3}
+{"seq": 21, "ts": 1797687602.9701328, "kind": "write_tick", "run": 1, "t_run_s": 1.0, "ok": 5, "fail": 0, "max_latency_ms": 2.2}
+{"seq": 22, "ts": 1797687603.2199097, "kind": "write_tick", "run": 1, "t_run_s": 1.25, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 23, "ts": 1797687603.4699018, "kind": "write_tick", "run": 1, "t_run_s": 1.5, "ok": 5, "fail": 0, "max_latency_ms": 2.3}
+{"seq": 24, "ts": 1797687603.7199652, "kind": "write_tick", "run": 1, "t_run_s": 1.75, "ok": 5, "fail": 0, "max_latency_ms": 5.1}
+{"seq": 25, "ts": 1797687603.971167, "kind": "write_tick", "run": 1, "t_run_s": 2.0, "ok": 5, "fail": 0, "max_latency_ms": 3.3}
+{"seq": 26, "ts": 1797687604.2192495, "kind": "write_tick", "run": 1, "t_run_s": 2.25, "ok": 5, "fail": 0, "max_latency_ms": 3.6}
+{"seq": 27, "ts": 1797687604.4712465, "kind": "write_tick", "run": 1, "t_run_s": 2.5, "ok": 5, "fail": 0, "max_latency_ms": 3.3}
+{"seq": 28, "ts": 1797687604.7188103, "kind": "write_tick", "run": 1, "t_run_s": 2.75, "ok": 5, "fail": 0, "max_latency_ms": 3.3}
+{"seq": 29, "ts": 1797687604.9698803, "kind": "write_tick", "run": 1, "t_run_s": 3.0, "ok": 5, "fail": 0, "max_latency_ms": 2.3}
+{"seq": 30, "ts": 1797687605.2192361, "kind": "write_tick", "run": 1, "t_run_s": 3.25, "ok": 5, "fail": 0, "max_latency_ms": 2.3}
+{"seq": 31, "ts": 1797687605.469927, "kind": "write_tick", "run": 1, "t_run_s": 3.5, "ok": 5, "fail": 0, "max_latency_ms": 2.0}
+{"seq": 32, "ts": 1797687605.719272, "kind": "write_tick", "run": 1, "t_run_s": 3.75, "ok": 5, "fail": 0, "max_latency_ms": 2.3}
+{"seq": 33, "ts": 1797687605.9699852, "kind": "write_tick", "run": 1, "t_run_s": 4.0, "ok": 5, "fail": 0, "max_latency_ms": 2.2}
+{"seq": 34, "ts": 1797687606.2199817, "kind": "write_tick", "run": 1, "t_run_s": 4.25, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 35, "ts": 1797687606.4694262, "kind": "write_tick", "run": 1, "t_run_s": 4.5, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 36, "ts": 1797687606.7198458, "kind": "write_tick", "run": 1, "t_run_s": 4.75, "ok": 5, "fail": 0, "max_latency_ms": 2.3}
+{"seq": 37, "ts": 1797687606.9698987, "kind": "write_tick", "run": 1, "t_run_s": 5.0, "ok": 5, "fail": 0, "max_latency_ms": 2.2}
+{"seq": 38, "ts": 1797687607.2195747, "kind": "write_tick", "run": 1, "t_run_s": 5.25, "ok": 5, "fail": 0, "max_latency_ms": 2.3}
+{"seq": 39, "ts": 1797687607.4693162, "kind": "write_tick", "run": 1, "t_run_s": 5.5, "ok": 5, "fail": 0, "max_latency_ms": 2.0}
+{"seq": 40, "ts": 1797687607.7197838, "kind": "write_tick", "run": 1, "t_run_s": 5.75, "ok": 5, "fail": 0, "max_latency_ms": 2.1}
+{"seq": 41, "ts": 1797687607.9698446, "kind": "write_tick", "run": 1, "t_run_s": 6.0, "ok": 5, "fail": 0, "max_latency_ms": 2.2}
+{"seq": 42, "ts": 1797687608.2197795, "kind": "write_tick", "run": 1, "t_run_s": 6.25, "ok": 5, "fail": 0, "max_latency_ms": 2.2}
+{"seq": 43, "ts": 1797687608.469656, "kind": "write_tick", "run": 1, "t_run_s": 6.5, "ok": 5, "fail": 0, "max_latency_ms": 2.3}
+{"seq": 44, "ts": 1797687608.7197464, "kind": "write_tick", "run": 1, "t_run_s": 6.75, "ok": 5, "fail": 0, "max_latency_ms": 2.1}
+{"seq": 45, "ts": 1797687608.969871, "kind": "write_tick", "run": 1, "t_run_s": 7.0, "ok": 5, "fail": 0, "max_latency_ms": 6.3}
+{"seq": 46, "ts": 1797687609.2198308, "kind": "write_tick", "run": 1, "t_run_s": 7.25, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 47, "ts": 1797687609.4692757, "kind": "write_tick", "run": 1, "t_run_s": 7.5, "ok": 5, "fail": 0, "max_latency_ms": 2.1}
+{"seq": 48, "ts": 1797687609.720733, "kind": "write_tick", "run": 1, "t_run_s": 7.75, "ok": 5, "fail": 0, "max_latency_ms": 2.0}
+{"seq": 49, "ts": 1797687609.9706118, "kind": "write_tick", "run": 1, "t_run_s": 8.0, "ok": 5, "fail": 0, "max_latency_ms": 3.1}
+{"seq": 50, "ts": 1797687610.220182, "kind": "write_tick", "run": 1, "t_run_s": 8.25, "ok": 5, "fail": 0, "max_latency_ms": 2.7}
+{"seq": 51, "ts": 1797687610.4704728, "kind": "write_tick", "run": 1, "t_run_s": 8.5, "ok": 5, "fail": 0, "max_latency_ms": 3.7}
+{"seq": 52, "ts": 1797687610.7192967, "kind": "write_tick", "run": 1, "t_run_s": 8.75, "ok": 5, "fail": 0, "max_latency_ms": 2.9}
+{"seq": 53, "ts": 1797687610.97019, "kind": "write_tick", "run": 1, "t_run_s": 9.0, "ok": 5, "fail": 0, "max_latency_ms": 2.1}
+{"seq": 54, "ts": 1797687611.219941, "kind": "write_tick", "run": 1, "t_run_s": 9.25, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 55, "ts": 1797687611.46943, "kind": "write_tick", "run": 1, "t_run_s": 9.5, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 56, "ts": 1797687611.7200215, "kind": "write_tick", "run": 1, "t_run_s": 9.75, "ok": 5, "fail": 0, "max_latency_ms": 2.3}
+{"seq": 57, "ts": 1797687611.8423574, "kind": "milestone", "name": "pitr_target", "t_s": null, "detail": "2026-12-19 13:40:11.819915+00"}
+{"seq": 58, "ts": 1797687611.9700441, "kind": "write_tick", "run": 1, "t_run_s": 10.0, "ok": 5, "fail": 0, "max_latency_ms": 5.3}
+{"seq": 59, "ts": 1797687612.2198966, "kind": "write_tick", "run": 1, "t_run_s": 10.25, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 60, "ts": 1797687612.4692626, "kind": "write_tick", "run": 1, "t_run_s": 10.5, "ok": 5, "fail": 0, "max_latency_ms": 2.3}
+{"seq": 61, "ts": 1797687612.7201335, "kind": "write_tick", "run": 1, "t_run_s": 10.75, "ok": 5, "fail": 0, "max_latency_ms": 2.1}
+{"seq": 62, "ts": 1797687612.9696448, "kind": "write_tick", "run": 1, "t_run_s": 11.0, "ok": 5, "fail": 0, "max_latency_ms": 2.3}
+{"seq": 63, "ts": 1797687613.2206228, "kind": "write_tick", "run": 1, "t_run_s": 11.25, "ok": 5, "fail": 0, "max_latency_ms": 2.9}
+{"seq": 64, "ts": 1797687613.4702034, "kind": "write_tick", "run": 1, "t_run_s": 11.5, "ok": 5, "fail": 0, "max_latency_ms": 3.1}
+{"seq": 65, "ts": 1797687613.7197263, "kind": "write_tick", "run": 1, "t_run_s": 11.75, "ok": 5, "fail": 0, "max_latency_ms": 2.4}
+{"seq": 66, "ts": 1797687613.9694326, "kind": "write_tick", "run": 1, "t_run_s": 12.0, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 67, "ts": 1797687614.2208297, "kind": "write_tick", "run": 1, "t_run_s": 12.25, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 68, "ts": 1797687614.4693334, "kind": "write_tick", "run": 1, "t_run_s": 12.5, "ok": 5, "fail": 0, "max_latency_ms": 2.8}
+{"seq": 69, "ts": 1797687614.7202265, "kind": "write_tick", "run": 1, "t_run_s": 12.75, "ok": 5, "fail": 0, "max_latency_ms": 2.2}
+{"seq": 70, "ts": 1797687614.9690835, "kind": "write_tick", "run": 1, "t_run_s": 13.0, "ok": 5, "fail": 0, "max_latency_ms": 2.4}
+{"seq": 71, "ts": 1797687615.2201245, "kind": "write_tick", "run": 1, "t_run_s": 13.25, "ok": 5, "fail": 0, "max_latency_ms": 3.3}
+{"seq": 72, "ts": 1797687615.469913, "kind": "write_tick", "run": 1, "t_run_s": 13.5, "ok": 5, "fail": 0, "max_latency_ms": 6.5}
+{"seq": 73, "ts": 1797687615.719766, "kind": "write_tick", "run": 1, "t_run_s": 13.75, "ok": 5, "fail": 0, "max_latency_ms": 2.6}
+{"seq": 74, "ts": 1797687615.9692812, "kind": "write_tick", "run": 1, "t_run_s": 14.0, "ok": 5, "fail": 0, "max_latency_ms": 2.7}
+{"seq": 75, "ts": 1797687616.219794, "kind": "write_tick", "run": 1, "t_run_s": 14.25, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 76, "ts": 1797687616.4701736, "kind": "write_tick", "run": 1, "t_run_s": 14.5, "ok": 5, "fail": 0, "max_latency_ms": 3.6}
+{"seq": 77, "ts": 1797687616.7205975, "kind": "write_tick", "run": 1, "t_run_s": 14.75, "ok": 5, "fail": 0, "max_latency_ms": 3.8}
+{"seq": 78, "ts": 1797687616.9694996, "kind": "write_tick", "run": 1, "t_run_s": 15.0, "ok": 5, "fail": 0, "max_latency_ms": 2.9}
+{"seq": 79, "ts": 1797687617.2207642, "kind": "write_tick", "run": 1, "t_run_s": 15.25, "ok": 5, "fail": 0, "max_latency_ms": 2.6}
+{"seq": 80, "ts": 1797687617.4692364, "kind": "write_tick", "run": 1, "t_run_s": 15.5, "ok": 5, "fail": 0, "max_latency_ms": 3.1}
+{"seq": 81, "ts": 1797687617.7203732, "kind": "write_tick", "run": 1, "t_run_s": 15.75, "ok": 5, "fail": 0, "max_latency_ms": 4.4}
+{"seq": 82, "ts": 1797687617.9871833, "kind": "write_tick", "run": 1, "t_run_s": 16.0, "ok": 5, "fail": 0, "max_latency_ms": 2.7}
+{"seq": 83, "ts": 1797687618.220628, "kind": "write_tick", "run": 1, "t_run_s": 16.25, "ok": 5, "fail": 0, "max_latency_ms": 19.3}
+{"seq": 84, "ts": 1797687618.4701183, "kind": "write_tick", "run": 1, "t_run_s": 16.5, "ok": 5, "fail": 0, "max_latency_ms": 3.0}
+{"seq": 85, "ts": 1797687618.7192607, "kind": "write_tick", "run": 1, "t_run_s": 16.75, "ok": 5, "fail": 0, "max_latency_ms": 2.6}
+{"seq": 86, "ts": 1797687618.9698381, "kind": "write_tick", "run": 1, "t_run_s": 17.0, "ok": 5, "fail": 0, "max_latency_ms": 3.1}
+{"seq": 87, "ts": 1797687619.2202997, "kind": "write_tick", "run": 1, "t_run_s": 17.25, "ok": 5, "fail": 0, "max_latency_ms": 3.0}
+{"seq": 88, "ts": 1797687619.4696307, "kind": "write_tick", "run": 1, "t_run_s": 17.5, "ok": 5, "fail": 0, "max_latency_ms": 2.4}
+{"seq": 89, "ts": 1797687619.719286, "kind": "write_tick", "run": 1, "t_run_s": 17.75, "ok": 5, "fail": 0, "max_latency_ms": 2.3}
+{"seq": 90, "ts": 1797687619.9703414, "kind": "write_tick", "run": 1, "t_run_s": 18.0, "ok": 5, "fail": 0, "max_latency_ms": 11.6}
+{"seq": 91, "ts": 1797687620.2221043, "kind": "write_tick", "run": 1, "t_run_s": 18.25, "ok": 5, "fail": 0, "max_latency_ms": 3.9}
+{"seq": 92, "ts": 1797687620.470855, "kind": "write_tick", "run": 1, "t_run_s": 18.5, "ok": 5, "fail": 0, "max_latency_ms": 4.1}
+{"seq": 93, "ts": 1797687620.7210793, "kind": "write_tick", "run": 1, "t_run_s": 18.75, "ok": 5, "fail": 0, "max_latency_ms": 3.9}
+{"seq": 94, "ts": 1797687620.9696813, "kind": "write_tick", "run": 1, "t_run_s": 19.0, "ok": 5, "fail": 0, "max_latency_ms": 4.6}
+{"seq": 95, "ts": 1797687621.2208521, "kind": "write_tick", "run": 1, "t_run_s": 19.25, "ok": 5, "fail": 0, "max_latency_ms": 3.8}
+{"seq": 96, "ts": 1797687621.4701858, "kind": "write_tick", "run": 1, "t_run_s": 19.5, "ok": 5, "fail": 0, "max_latency_ms": 3.1}
+{"seq": 97, "ts": 1797687621.719922, "kind": "write_tick", "run": 1, "t_run_s": 19.75, "ok": 5, "fail": 0, "max_latency_ms": 3.7}
+{"seq": 98, "ts": 1797687621.9696136, "kind": "write_tick", "run": 1, "t_run_s": 20.0, "ok": 5, "fail": 0, "max_latency_ms": 2.6}
+{"seq": 99, "ts": 1797687622.2201915, "kind": "write_tick", "run": 1, "t_run_s": 20.25, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 100, "ts": 1797687622.4697871, "kind": "write_tick", "run": 1, "t_run_s": 20.5, "ok": 5, "fail": 0, "max_latency_ms": 2.6}
+{"seq": 101, "ts": 1797687622.7199185, "kind": "write_tick", "run": 1, "t_run_s": 20.75, "ok": 5, "fail": 0, "max_latency_ms": 2.8}
+{"seq": 102, "ts": 1797687622.970212, "kind": "write_tick", "run": 1, "t_run_s": 21.0, "ok": 5, "fail": 0, "max_latency_ms": 2.7}
+{"seq": 103, "ts": 1797687623.2201295, "kind": "write_tick", "run": 1, "t_run_s": 21.25, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 104, "ts": 1797687623.470499, "kind": "write_tick", "run": 1, "t_run_s": 21.5, "ok": 5, "fail": 0, "max_latency_ms": 2.6}
+{"seq": 105, "ts": 1797687623.7198334, "kind": "write_tick", "run": 1, "t_run_s": 21.75, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 106, "ts": 1797687623.9703276, "kind": "write_tick", "run": 1, "t_run_s": 22.0, "ok": 5, "fail": 0, "max_latency_ms": 2.7}
+{"seq": 107, "ts": 1797687624.2198126, "kind": "write_tick", "run": 1, "t_run_s": 22.25, "ok": 5, "fail": 0, "max_latency_ms": 3.0}
+{"seq": 108, "ts": 1797687624.4698868, "kind": "write_tick", "run": 1, "t_run_s": 22.5, "ok": 5, "fail": 0, "max_latency_ms": 2.9}
+{"seq": 109, "ts": 1797687624.7202969, "kind": "write_tick", "run": 1, "t_run_s": 22.75, "ok": 5, "fail": 0, "max_latency_ms": 2.6}
+{"seq": 110, "ts": 1797687624.9700348, "kind": "write_tick", "run": 1, "t_run_s": 23.0, "ok": 5, "fail": 0, "max_latency_ms": 3.2}
+{"seq": 111, "ts": 1797687625.2207127, "kind": "write_tick", "run": 1, "t_run_s": 23.25, "ok": 5, "fail": 0, "max_latency_ms": 2.6}
+{"seq": 112, "ts": 1797687625.4692805, "kind": "write_tick", "run": 1, "t_run_s": 23.5, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 113, "ts": 1797687625.720284, "kind": "write_tick", "run": 1, "t_run_s": 23.75, "ok": 5, "fail": 0, "max_latency_ms": 2.8}
+{"seq": 114, "ts": 1797687625.9699192, "kind": "write_tick", "run": 1, "t_run_s": 24.0, "ok": 5, "fail": 0, "max_latency_ms": 4.0}
+{"seq": 115, "ts": 1797687626.2199097, "kind": "write_tick", "run": 1, "t_run_s": 24.25, "ok": 5, "fail": 0, "max_latency_ms": 3.3}
+{"seq": 116, "ts": 1797687626.4707904, "kind": "write_tick", "run": 1, "t_run_s": 24.5, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 117, "ts": 1797687626.7187886, "kind": "write_tick", "run": 1, "t_run_s": 24.75, "ok": 5, "fail": 0, "max_latency_ms": 2.9}
+{"seq": 118, "ts": 1797687626.970156, "kind": "write_tick", "run": 1, "t_run_s": 25.0, "ok": 5, "fail": 0, "max_latency_ms": 3.4}
+{"seq": 119, "ts": 1797687627.2202454, "kind": "write_tick", "run": 1, "t_run_s": 25.25, "ok": 5, "fail": 0, "max_latency_ms": 2.8}
+{"seq": 120, "ts": 1797687627.4713027, "kind": "write_tick", "run": 1, "t_run_s": 25.5, "ok": 5, "fail": 0, "max_latency_ms": 3.6}
+{"seq": 121, "ts": 1797687627.7194777, "kind": "write_tick", "run": 1, "t_run_s": 25.75, "ok": 5, "fail": 0, "max_latency_ms": 3.8}
+{"seq": 122, "ts": 1797687627.970085, "kind": "write_tick", "run": 1, "t_run_s": 26.0, "ok": 5, "fail": 0, "max_latency_ms": 3.0}
+{"seq": 123, "ts": 1797687628.2195938, "kind": "write_tick", "run": 1, "t_run_s": 26.25, "ok": 5, "fail": 0, "max_latency_ms": 2.8}
+{"seq": 124, "ts": 1797687628.4713826, "kind": "write_tick", "run": 1, "t_run_s": 26.5, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 125, "ts": 1797687628.7200215, "kind": "write_tick", "run": 1, "t_run_s": 26.75, "ok": 5, "fail": 0, "max_latency_ms": 3.6}
+{"seq": 126, "ts": 1797687628.9695523, "kind": "write_tick", "run": 1, "t_run_s": 27.0, "ok": 5, "fail": 0, "max_latency_ms": 2.8}
+{"seq": 127, "ts": 1797687629.2198312, "kind": "write_tick", "run": 1, "t_run_s": 27.25, "ok": 5, "fail": 0, "max_latency_ms": 2.9}
+{"seq": 128, "ts": 1797687629.4702313, "kind": "write_tick", "run": 1, "t_run_s": 27.5, "ok": 5, "fail": 0, "max_latency_ms": 2.3}
+{"seq": 129, "ts": 1797687629.7200842, "kind": "write_tick", "run": 1, "t_run_s": 27.75, "ok": 5, "fail": 0, "max_latency_ms": 2.7}
+{"seq": 130, "ts": 1797687629.969602, "kind": "write_tick", "run": 1, "t_run_s": 28.0, "ok": 5, "fail": 0, "max_latency_ms": 2.9}
+{"seq": 131, "ts": 1797687630.2203195, "kind": "write_tick", "run": 1, "t_run_s": 28.25, "ok": 5, "fail": 0, "max_latency_ms": 2.6}
+{"seq": 132, "ts": 1797687630.4699106, "kind": "write_tick", "run": 1, "t_run_s": 28.5, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 133, "ts": 1797687630.720301, "kind": "write_tick", "run": 1, "t_run_s": 28.75, "ok": 5, "fail": 0, "max_latency_ms": 2.6}
+{"seq": 134, "ts": 1797687630.9695346, "kind": "write_tick", "run": 1, "t_run_s": 29.0, "ok": 5, "fail": 0, "max_latency_ms": 2.6}
+{"seq": 135, "ts": 1797687631.220402, "kind": "write_tick", "run": 1, "t_run_s": 29.25, "ok": 5, "fail": 0, "max_latency_ms": 2.3}
+{"seq": 136, "ts": 1797687631.470484, "kind": "write_tick", "run": 1, "t_run_s": 29.5, "ok": 5, "fail": 0, "max_latency_ms": 2.9}
+{"seq": 137, "ts": 1797687631.7207644, "kind": "write_tick", "run": 1, "t_run_s": 29.75, "ok": 5, "fail": 0, "max_latency_ms": 2.9}
+{"seq": 138, "ts": 1797687631.9698203, "kind": "write_tick", "run": 1, "t_run_s": 30.0, "ok": 5, "fail": 0, "max_latency_ms": 3.2}
+{"seq": 139, "ts": 1797687632.2201393, "kind": "write_tick", "run": 1, "t_run_s": 30.25, "ok": 5, "fail": 0, "max_latency_ms": 2.3}
+{"seq": 140, "ts": 1797687632.4692774, "kind": "write_tick", "run": 1, "t_run_s": 30.5, "ok": 5, "fail": 0, "max_latency_ms": 33.1}
+{"seq": 141, "ts": 1797687632.7206297, "kind": "write_tick", "run": 1, "t_run_s": 30.75, "ok": 5, "fail": 0, "max_latency_ms": 2.9}
+{"seq": 142, "ts": 1797687632.9698868, "kind": "write_tick", "run": 1, "t_run_s": 31.0, "ok": 5, "fail": 0, "max_latency_ms": 2.9}
+{"seq": 143, "ts": 1797687633.219771, "kind": "write_tick", "run": 1, "t_run_s": 31.25, "ok": 5, "fail": 0, "max_latency_ms": 2.8}
+{"seq": 144, "ts": 1797687633.4700916, "kind": "write_tick", "run": 1, "t_run_s": 31.5, "ok": 5, "fail": 0, "max_latency_ms": 2.4}
+{"seq": 145, "ts": 1797687633.7201095, "kind": "write_tick", "run": 1, "t_run_s": 31.75, "ok": 5, "fail": 0, "max_latency_ms": 2.5}
+{"seq": 146, "ts": 1797687633.8875718, "kind": "stage", "run": 1, "stage": "inject_fault"}
+{"seq": 147, "ts": 1797687633.8880944, "kind": "fault_injected", "run": 1, "t_run_s": 32.171, "pod": "pg-exp-1", "fault": "restore-pitr"}
+{"seq": 148, "ts": 1797687633.8880944, "kind": "stage", "run": 1, "stage": "failover_watch"}
+{"seq": 149, "ts": 1797687633.8880944, "kind": "milestone", "run": 1, "name": "progress", "t_s": 0.0, "detail": "restore:deleting"}
+{"seq": 150, "ts": 1797687633.96962, "kind": "write_tick", "run": 1, "t_run_s": 32.0, "ok": 5, "fail": 0, "max_latency_ms": 2.7}
+{"seq": 151, "ts": 1797687633.9811182, "kind": "cluster", "run": 1, "t_s": 0.093, "status": {"primary": "pg-exp-1", "target_primary": "pg-exp-1", "ready": 3, "desired": 3, "phase": "Cluster in healthy state", "healthy": true}}
+{"seq": 152, "ts": 1797687634.2204142, "kind": "write_tick", "run": 1, "t_run_s": 32.25, "ok": 5, "fail": 0, "max_latency_ms": 4.0}
+{"seq": 153, "ts": 1797687634.4993577, "kind": "write_tick", "run": 1, "t_run_s": 32.5, "ok": 4, "fail": 0, "max_latency_ms": 12.9}
+{"seq": 154, "ts": 1797687634.753654, "kind": "write_tick", "run": 1, "t_run_s": 32.75, "ok": 6, "fail": 0, "max_latency_ms": 81.6}
+{"seq": 155, "ts": 1797687634.9693387, "kind": "write_tick", "run": 1, "t_run_s": 33.0, "ok": 4, "fail": 0, "max_latency_ms": 11.3}
+{"seq": 156, "ts": 1797687635.4140573, "kind": "write_tick", "run": 1, "t_run_s": 33.25, "ok": 6, "fail": 0, "max_latency_ms": 19.4}
+{"seq": 157, "ts": 1797687635.5168161, "kind": "write_tick", "run": 1, "t_run_s": 33.5, "ok": 0, "fail": 3, "max_latency_ms": 59.2}
+{"seq": 158, "ts": 1797687635.7903523, "kind": "write_tick", "run": 1, "t_run_s": 33.75, "ok": 0, "fail": 5, "max_latency_ms": 18.0}
+{"seq": 159, "ts": 1797687636.0160842, "kind": "write_tick", "run": 1, "t_run_s": 34.0, "ok": 0, "fail": 5, "max_latency_ms": 25.6}
+{"seq": 160, "ts": 1797687636.2663748, "kind": "write_tick", "run": 1, "t_run_s": 34.25, "ok": 0, "fail": 5, "max_latency_ms": 2.3}
+{"seq": 161, "ts": 1797687636.5158796, "kind": "write_tick", "run": 1, "t_run_s": 34.5, "ok": 0, "fail": 5, "max_latency_ms": 2.7}
+{"seq": 162, "ts": 1797687636.6311142, "kind": "milestone", "run": 1, "name": "progress", "t_s": 2.743, "detail": "restore:created"}
+{"seq": 163, "ts": 1797687636.7180507, "kind": "cluster", "run": 1, "t_s": 2.83, "status": {"primary": "", "target_primary": "", "ready": 0, "desired": 3, "phase": "", "healthy": false}}
+{"seq": 164, "ts": 1797687636.7656808, "kind": "write_tick", "run": 1, "t_run_s": 34.75, "ok": 0, "fail": 5, "max_latency_ms": 22.1}
+{"seq": 165, "ts": 1797687637.0159569, "kind": "write_tick", "run": 1, "t_run_s": 35.0, "ok": 0, "fail": 5, "max_latency_ms": 2.1}
+{"seq": 166, "ts": 1797687637.240131, "kind": "write_tick", "run": 1, "t_run_s": 35.25, "ok": 0, "fail": 4, "max_latency_ms": 1.9}
+{"seq": 167, "ts": 1797687637.4820654, "kind": "cluster", "run": 1, "t_s": 3.594, "status": {"primary": "", "target_primary": "pg-exp-1", "ready": 0, "desired": 3, "phase": "Setting up primary", "healthy": false}}
+{"seq": 168, "ts": 1797687637.4990106, "kind": "write_tick", "run": 1, "t_run_s": 35.5, "ok": 0, "fail": 5, "max_latency_ms": 25.6}
+{"seq": 169, "ts": 1797687637.7176092, "kind": "write_tick", "run": 1, "t_run_s": 35.75, "ok": 0, "fail": 4, "max_latency_ms": 15.4}
+{"seq": 170, "ts": 1797687638.823292, "kind": "write_tick", "run": 1, "t_run_s": 36.0, "ok": 0, "fail": 2, "max_latency_ms": 20.5}
+{"seq": 171, "ts": 1797687639.9257576, "kind": "write_tick", "run": 1, "t_run_s": 37.0, "ok": 0, "fail": 1, "max_latency_ms": 1026.3}
+{"seq": 172, "ts": 1797687640.9352589, "kind": "write_tick", "run": 1, "t_run_s": 38.0, "ok": 0, "fail": 1, "max_latency_ms": 1024.0}
+{"seq": 173, "ts": 1797687642.046532, "kind": "write_tick", "run": 1, "t_run_s": 39.0, "ok": 0, "fail": 1, "max_latency_ms": 1009.2}
+{"seq": 174, "ts": 1797687643.0792904, "kind": "write_tick", "run": 1, "t_run_s": 40.0, "ok": 0, "fail": 1, "max_latency_ms": 1028.0}
+{"seq": 175, "ts": 1797687644.212253, "kind": "write_tick", "run": 1, "t_run_s": 41.25, "ok": 0, "fail": 1, "max_latency_ms": 1032.5}
+{"seq": 176, "ts": 1797687645.2263768, "kind": "write_tick", "run": 1, "t_run_s": 42.25, "ok": 0, "fail": 1, "max_latency_ms": 1023.8}
+{"seq": 177, "ts": 1797687646.3325155, "kind": "write_tick", "run": 1, "t_run_s": 43.5, "ok": 0, "fail": 1, "max_latency_ms": 1014.5}
+{"seq": 178, "ts": 1797687647.3989801, "kind": "write_tick", "run": 1, "t_run_s": 44.5, "ok": 0, "fail": 2, "max_latency_ms": 1020.2}
+{"seq": 179, "ts": 1797687648.5074797, "kind": "write_tick", "run": 1, "t_run_s": 45.5, "ok": 0, "fail": 1, "max_latency_ms": 1016.0}
+{"seq": 180, "ts": 1797687649.5107944, "kind": "write_tick", "run": 1, "t_run_s": 46.5, "ok": 0, "fail": 1, "max_latency_ms": 1023.7}
+{"seq": 181, "ts": 1797687650.6191192, "kind": "write_tick", "run": 1, "t_run_s": 47.75, "ok": 0, "fail": 1, "max_latency_ms": 1003.3}
+{"seq": 182, "ts": 1797687651.6230454, "kind": "write_tick", "run": 1, "t_run_s": 48.75, "ok": 0, "fail": 1, "max_latency_ms": 1024.1}
+{"seq": 183, "ts": 1797687652.734831, "kind": "write_tick", "run": 1, "t_run_s": 49.75, "ok": 0, "fail": 1, "max_latency_ms": 1003.8}
+{"seq": 184, "ts": 1797687653.7670777, "kind": "write_tick", "run": 1, "t_run_s": 50.75, "ok": 0, "fail": 1, "max_latency_ms": 1027.7}
+{"seq": 185, "ts": 1797687654.8763373, "kind": "write_tick", "run": 1, "t_run_s": 52.0, "ok": 0, "fail": 1, "max_latency_ms": 1031.8}
+{"seq": 186, "ts": 1797687655.9110854, "kind": "write_tick", "run": 1, "t_run_s": 53.0, "ok": 0, "fail": 1, "max_latency_ms": 1023.7}
+{"seq": 187, "ts": 1797687657.0154376, "kind": "write_tick", "run": 1, "t_run_s": 54.0, "ok": 0, "fail": 1, "max_latency_ms": 1034.6}
+{"seq": 188, "ts": 1797687658.0223598, "kind": "write_tick", "run": 1, "t_run_s": 55.0, "ok": 0, "fail": 1, "max_latency_ms": 1027.5}
+{"seq": 189, "ts": 1797687659.125947, "kind": "write_tick", "run": 1, "t_run_s": 56.25, "ok": 0, "fail": 1, "max_latency_ms": 1006.6}
+{"seq": 190, "ts": 1797687660.134434, "kind": "write_tick", "run": 1, "t_run_s": 57.25, "ok": 0, "fail": 1, "max_latency_ms": 1024.6}
+{"seq": 191, "ts": 1797687661.240541, "kind": "write_tick", "run": 1, "t_run_s": 58.25, "ok": 0, "fail": 1, "max_latency_ms": 1008.3}
+{"seq": 192, "ts": 1797687662.2465348, "kind": "write_tick", "run": 1, "t_run_s": 59.25, "ok": 0, "fail": 1, "max_latency_ms": 1024.1}
+{"seq": 193, "ts": 1797687663.3533826, "kind": "write_tick", "run": 1, "t_run_s": 60.5, "ok": 0, "fail": 1, "max_latency_ms": 1005.4}
+{"seq": 194, "ts": 1797687664.4263713, "kind": "write_tick", "run": 1, "t_run_s": 61.5, "ok": 0, "fail": 2, "max_latency_ms": 1023.9}
+{"seq": 195, "ts": 1797687665.5347753, "kind": "write_tick", "run": 1, "t_run_s": 62.5, "ok": 0, "fail": 1, "max_latency_ms": 1022.2}
+{"seq": 196, "ts": 1797687666.5656393, "kind": "write_tick", "run": 1, "t_run_s": 63.5, "ok": 0, "fail": 1, "max_latency_ms": 1020.0}
+{"seq": 197, "ts": 1797687667.6732876, "kind": "write_tick", "run": 1, "t_run_s": 64.75, "ok": 0, "fail": 1, "max_latency_ms": 1031.2}
+{"seq": 198, "ts": 1797687668.6781726, "kind": "write_tick", "run": 1, "t_run_s": 65.75, "ok": 0, "fail": 1, "max_latency_ms": 1024.1}
+{"seq": 199, "ts": 1797687669.4192374, "kind": "cluster", "run": 1, "t_s": 35.531, "status": {"primary": "", "target_primary": "pg-exp-1", "ready": 0, "desired": 3, "phase": "Waiting for the instances to become active", "healthy": false}}
+{"seq": 200, "ts": 1797687669.7880082, "kind": "write_tick", "run": 1, "t_run_s": 66.75, "ok": 0, "fail": 1, "max_latency_ms": 1004.8}
+{"seq": 201, "ts": 1797687670.822144, "kind": "write_tick", "run": 1, "t_run_s": 67.75, "ok": 0, "fail": 1, "max_latency_ms": 1023.8}
+{"seq": 202, "ts": 1797687671.926222, "kind": "write_tick", "run": 1, "t_run_s": 69.0, "ok": 0, "fail": 1, "max_latency_ms": 1033.6}
+{"seq": 203, "ts": 1797687672.9178197, "kind": "cluster", "run": 1, "t_s": 39.03, "status": {"primary": "pg-exp-1", "target_primary": "pg-exp-1", "ready": 0, "desired": 3, "phase": "Waiting for the instances to become active", "healthy": false}}
+{"seq": 204, "ts": 1797687672.937523, "kind": "write_tick", "run": 1, "t_run_s": 70.0, "ok": 0, "fail": 1, "max_latency_ms": 1024.0}
+{"seq": 205, "ts": 1797687674.0551429, "kind": "write_tick", "run": 1, "t_run_s": 71.0, "ok": 0, "fail": 1, "max_latency_ms": 1011.6}
+{"seq": 206, "ts": 1797687675.0768802, "kind": "write_tick", "run": 1, "t_run_s": 72.0, "ok": 0, "fail": 1, "max_latency_ms": 1019.9}
+{"seq": 207, "ts": 1797687676.1826613, "kind": "write_tick", "run": 1, "t_run_s": 73.25, "ok": 0, "fail": 1, "max_latency_ms": 1022.5}
+{"seq": 208, "ts": 1797687677.1893063, "kind": "write_tick", "run": 1, "t_run_s": 74.25, "ok": 0, "fail": 1, "max_latency_ms": 1023.7}
+{"seq": 209, "ts": 1797687678.2976413, "kind": "write_tick", "run": 1, "t_run_s": 75.25, "ok": 0, "fail": 1, "max_latency_ms": 1007.0}
+{"seq": 210, "ts": 1797687679.3057606, "kind": "write_tick", "run": 1, "t_run_s": 76.5, "ok": 0, "fail": 1, "max_latency_ms": 1028.3}
+{"seq": 211, "ts": 1797687680.2437298, "kind": "cluster", "run": 1, "t_s": 46.356, "status": {"primary": "pg-exp-1", "target_primary": "pg-exp-1", "ready": 1, "desired": 3, "phase": "Creating a new replica", "healthy": false}}
+{"seq": 212, "ts": 1797687680.4684148, "kind": "write_tick", "run": 1, "t_run_s": 77.5, "ok": 0, "fail": 2, "max_latency_ms": 1007.9}
+{"seq": 213, "ts": 1797687681.4931297, "kind": "write_tick", "run": 1, "t_run_s": 78.5, "ok": 0, "fail": 1, "max_latency_ms": 1033.5}
+{"seq": 214, "ts": 1797687681.7477002, "kind": "write_tick", "run": 1, "t_run_s": 79.75, "ok": 6, "fail": 0, "max_latency_ms": 1024.8}
+{"seq": 215, "ts": 1797687681.997598, "kind": "write_tick", "run": 1, "t_run_s": 80.0, "ok": 5, "fail": 0, "max_latency_ms": 4.2}
+{"seq": 216, "ts": 1797687682.2475266, "kind": "write_tick", "run": 1, "t_run_s": 80.25, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 217, "ts": 1797687682.4988267, "kind": "write_tick", "run": 1, "t_run_s": 80.5, "ok": 5, "fail": 0, "max_latency_ms": 5.9}
+{"seq": 218, "ts": 1797687682.747485, "kind": "write_tick", "run": 1, "t_run_s": 80.75, "ok": 5, "fail": 0, "max_latency_ms": 5.1}
+{"seq": 219, "ts": 1797687682.9998922, "kind": "write_tick", "run": 1, "t_run_s": 81.0, "ok": 5, "fail": 0, "max_latency_ms": 5.4}
+{"seq": 220, "ts": 1797687683.2479103, "kind": "write_tick", "run": 1, "t_run_s": 81.25, "ok": 5, "fail": 0, "max_latency_ms": 6.3}
+{"seq": 221, "ts": 1797687683.4978485, "kind": "write_tick", "run": 1, "t_run_s": 81.5, "ok": 5, "fail": 0, "max_latency_ms": 6.0}
+{"seq": 222, "ts": 1797687683.7476215, "kind": "write_tick", "run": 1, "t_run_s": 81.75, "ok": 5, "fail": 0, "max_latency_ms": 8.7}
+{"seq": 223, "ts": 1797687684.0101197, "kind": "write_tick", "run": 1, "t_run_s": 82.0, "ok": 5, "fail": 0, "max_latency_ms": 61.7}
+{"seq": 224, "ts": 1797687684.2595007, "kind": "write_tick", "run": 1, "t_run_s": 82.25, "ok": 5, "fail": 0, "max_latency_ms": 4.5}
+{"seq": 225, "ts": 1797687684.5091188, "kind": "write_tick", "run": 1, "t_run_s": 82.5, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 226, "ts": 1797687684.759557, "kind": "write_tick", "run": 1, "t_run_s": 82.75, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 227, "ts": 1797687685.011193, "kind": "write_tick", "run": 1, "t_run_s": 83.0, "ok": 5, "fail": 0, "max_latency_ms": 4.6}
+{"seq": 228, "ts": 1797687685.2662838, "kind": "write_tick", "run": 1, "t_run_s": 83.25, "ok": 5, "fail": 0, "max_latency_ms": 54.9}
+{"seq": 229, "ts": 1797687685.5150867, "kind": "write_tick", "run": 1, "t_run_s": 83.5, "ok": 5, "fail": 0, "max_latency_ms": 5.1}
+{"seq": 230, "ts": 1797687685.7652893, "kind": "write_tick", "run": 1, "t_run_s": 83.75, "ok": 5, "fail": 0, "max_latency_ms": 4.6}
+{"seq": 231, "ts": 1797687686.0174224, "kind": "write_tick", "run": 1, "t_run_s": 84.0, "ok": 5, "fail": 0, "max_latency_ms": 6.6}
+{"seq": 232, "ts": 1797687686.2173522, "kind": "write_tick", "run": 1, "t_run_s": 84.25, "ok": 4, "fail": 0, "max_latency_ms": 10.8}
+{"seq": 233, "ts": 1797687686.5157738, "kind": "write_tick", "run": 1, "t_run_s": 84.5, "ok": 6, "fail": 0, "max_latency_ms": 6.5}
+{"seq": 234, "ts": 1797687686.7658958, "kind": "write_tick", "run": 1, "t_run_s": 84.75, "ok": 5, "fail": 0, "max_latency_ms": 5.6}
+{"seq": 235, "ts": 1797687687.0428429, "kind": "write_tick", "run": 1, "t_run_s": 85.0, "ok": 1, "fail": 0, "max_latency_ms": 4.6}
+{"seq": 236, "ts": 1797687687.2486174, "kind": "write_tick", "run": 1, "t_run_s": 85.25, "ok": 5, "fail": 0, "max_latency_ms": 232.2}
+{"seq": 237, "ts": 1797687687.497202, "kind": "write_tick", "run": 1, "t_run_s": 85.5, "ok": 5, "fail": 0, "max_latency_ms": 5.2}
+{"seq": 238, "ts": 1797687687.7475865, "kind": "write_tick", "run": 1, "t_run_s": 85.75, "ok": 5, "fail": 0, "max_latency_ms": 4.3}
+{"seq": 239, "ts": 1797687687.9974794, "kind": "write_tick", "run": 1, "t_run_s": 86.0, "ok": 5, "fail": 0, "max_latency_ms": 4.2}
+{"seq": 240, "ts": 1797687688.2478309, "kind": "write_tick", "run": 1, "t_run_s": 86.25, "ok": 5, "fail": 0, "max_latency_ms": 5.2}
+{"seq": 241, "ts": 1797687688.4985642, "kind": "write_tick", "run": 1, "t_run_s": 86.5, "ok": 5, "fail": 0, "max_latency_ms": 4.5}
+{"seq": 242, "ts": 1797687688.748031, "kind": "write_tick", "run": 1, "t_run_s": 86.75, "ok": 5, "fail": 0, "max_latency_ms": 5.0}
+{"seq": 243, "ts": 1797687688.9981275, "kind": "write_tick", "run": 1, "t_run_s": 87.0, "ok": 5, "fail": 0, "max_latency_ms": 5.0}
+{"seq": 244, "ts": 1797687689.2478428, "kind": "write_tick", "run": 1, "t_run_s": 87.25, "ok": 5, "fail": 0, "max_latency_ms": 4.8}
+{"seq": 245, "ts": 1797687689.4983292, "kind": "write_tick", "run": 1, "t_run_s": 87.5, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 246, "ts": 1797687689.7484248, "kind": "write_tick", "run": 1, "t_run_s": 87.75, "ok": 5, "fail": 0, "max_latency_ms": 4.4}
+{"seq": 247, "ts": 1797687689.9983888, "kind": "write_tick", "run": 1, "t_run_s": 88.0, "ok": 5, "fail": 0, "max_latency_ms": 6.4}
+{"seq": 248, "ts": 1797687690.2481506, "kind": "write_tick", "run": 1, "t_run_s": 88.25, "ok": 5, "fail": 0, "max_latency_ms": 4.6}
+{"seq": 249, "ts": 1797687690.4980106, "kind": "write_tick", "run": 1, "t_run_s": 88.5, "ok": 5, "fail": 0, "max_latency_ms": 4.7}
+{"seq": 250, "ts": 1797687690.748224, "kind": "write_tick", "run": 1, "t_run_s": 88.75, "ok": 5, "fail": 0, "max_latency_ms": 6.6}
+{"seq": 251, "ts": 1797687690.998081, "kind": "write_tick", "run": 1, "t_run_s": 89.0, "ok": 5, "fail": 0, "max_latency_ms": 5.0}
+{"seq": 252, "ts": 1797687691.2477078, "kind": "write_tick", "run": 1, "t_run_s": 89.25, "ok": 5, "fail": 0, "max_latency_ms": 5.8}
+{"seq": 253, "ts": 1797687691.426072, "kind": "cluster", "run": 1, "t_s": 57.538, "status": {"primary": "pg-exp-1", "target_primary": "pg-exp-1", "ready": 1, "desired": 3, "phase": "Waiting for the instances to become active", "healthy": false}}
+{"seq": 254, "ts": 1797687691.4980495, "kind": "write_tick", "run": 1, "t_run_s": 89.5, "ok": 5, "fail": 0, "max_latency_ms": 6.4}
+{"seq": 255, "ts": 1797687691.8202214, "kind": "write_tick", "run": 1, "t_run_s": 89.75, "ok": 5, "fail": 0, "max_latency_ms": 6.8}
+{"seq": 256, "ts": 1797687691.9745257, "kind": "write_tick", "run": 1, "t_run_s": 90.0, "ok": 4, "fail": 0, "max_latency_ms": 76.5}
+{"seq": 257, "ts": 1797687692.2245834, "kind": "write_tick", "run": 1, "t_run_s": 90.25, "ok": 5, "fail": 0, "max_latency_ms": 4.1}
+{"seq": 258, "ts": 1797687692.4742362, "kind": "write_tick", "run": 1, "t_run_s": 90.5, "ok": 5, "fail": 0, "max_latency_ms": 4.6}
+{"seq": 259, "ts": 1797687692.724864, "kind": "write_tick", "run": 1, "t_run_s": 90.75, "ok": 5, "fail": 0, "max_latency_ms": 4.2}
+{"seq": 260, "ts": 1797687692.975115, "kind": "write_tick", "run": 1, "t_run_s": 91.0, "ok": 5, "fail": 0, "max_latency_ms": 4.8}
+{"seq": 261, "ts": 1797687693.224699, "kind": "write_tick", "run": 1, "t_run_s": 91.25, "ok": 5, "fail": 0, "max_latency_ms": 4.6}
+{"seq": 262, "ts": 1797687693.474866, "kind": "write_tick", "run": 1, "t_run_s": 91.5, "ok": 5, "fail": 0, "max_latency_ms": 4.1}
+{"seq": 263, "ts": 1797687693.724718, "kind": "write_tick", "run": 1, "t_run_s": 91.75, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 264, "ts": 1797687693.9750357, "kind": "write_tick", "run": 1, "t_run_s": 92.0, "ok": 5, "fail": 0, "max_latency_ms": 6.6}
+{"seq": 265, "ts": 1797687694.224531, "kind": "write_tick", "run": 1, "t_run_s": 92.25, "ok": 5, "fail": 0, "max_latency_ms": 6.3}
+{"seq": 266, "ts": 1797687694.4749572, "kind": "write_tick", "run": 1, "t_run_s": 92.5, "ok": 5, "fail": 0, "max_latency_ms": 4.3}
+{"seq": 267, "ts": 1797687694.723909, "kind": "write_tick", "run": 1, "t_run_s": 92.75, "ok": 5, "fail": 0, "max_latency_ms": 4.3}
+{"seq": 268, "ts": 1797687694.9751704, "kind": "write_tick", "run": 1, "t_run_s": 93.0, "ok": 5, "fail": 0, "max_latency_ms": 7.9}
+{"seq": 269, "ts": 1797687695.2249572, "kind": "write_tick", "run": 1, "t_run_s": 93.25, "ok": 5, "fail": 0, "max_latency_ms": 6.0}
+{"seq": 270, "ts": 1797687695.475158, "kind": "write_tick", "run": 1, "t_run_s": 93.5, "ok": 5, "fail": 0, "max_latency_ms": 4.6}
+{"seq": 271, "ts": 1797687695.7249303, "kind": "write_tick", "run": 1, "t_run_s": 93.75, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 272, "ts": 1797687695.9761524, "kind": "write_tick", "run": 1, "t_run_s": 94.0, "ok": 5, "fail": 0, "max_latency_ms": 4.7}
+{"seq": 273, "ts": 1797687696.223947, "kind": "write_tick", "run": 1, "t_run_s": 94.25, "ok": 5, "fail": 0, "max_latency_ms": 5.7}
+{"seq": 274, "ts": 1797687696.474249, "kind": "write_tick", "run": 1, "t_run_s": 94.5, "ok": 5, "fail": 0, "max_latency_ms": 4.4}
+{"seq": 275, "ts": 1797687696.7246559, "kind": "write_tick", "run": 1, "t_run_s": 94.75, "ok": 5, "fail": 0, "max_latency_ms": 4.7}
+{"seq": 276, "ts": 1797687696.9749334, "kind": "write_tick", "run": 1, "t_run_s": 95.0, "ok": 5, "fail": 0, "max_latency_ms": 4.7}
+{"seq": 277, "ts": 1797687697.2256317, "kind": "write_tick", "run": 1, "t_run_s": 95.25, "ok": 5, "fail": 0, "max_latency_ms": 4.5}
+{"seq": 278, "ts": 1797687697.4745297, "kind": "write_tick", "run": 1, "t_run_s": 95.5, "ok": 5, "fail": 0, "max_latency_ms": 5.1}
+{"seq": 279, "ts": 1797687697.7238514, "kind": "write_tick", "run": 1, "t_run_s": 95.75, "ok": 5, "fail": 0, "max_latency_ms": 6.1}
+{"seq": 280, "ts": 1797687697.974409, "kind": "write_tick", "run": 1, "t_run_s": 96.0, "ok": 5, "fail": 0, "max_latency_ms": 4.0}
+{"seq": 281, "ts": 1797687698.2256653, "kind": "write_tick", "run": 1, "t_run_s": 96.25, "ok": 5, "fail": 0, "max_latency_ms": 4.5}
+{"seq": 282, "ts": 1797687698.4744794, "kind": "write_tick", "run": 1, "t_run_s": 96.5, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 283, "ts": 1797687698.7255266, "kind": "write_tick", "run": 1, "t_run_s": 96.75, "ok": 5, "fail": 0, "max_latency_ms": 4.6}
+{"seq": 284, "ts": 1797687698.9746501, "kind": "write_tick", "run": 1, "t_run_s": 97.0, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 285, "ts": 1797687699.224712, "kind": "write_tick", "run": 1, "t_run_s": 97.25, "ok": 5, "fail": 0, "max_latency_ms": 6.2}
+{"seq": 286, "ts": 1797687699.4740174, "kind": "write_tick", "run": 1, "t_run_s": 97.5, "ok": 5, "fail": 0, "max_latency_ms": 4.3}
+{"seq": 287, "ts": 1797687699.7241154, "kind": "write_tick", "run": 1, "t_run_s": 97.75, "ok": 5, "fail": 0, "max_latency_ms": 5.0}
+{"seq": 288, "ts": 1797687699.9746754, "kind": "write_tick", "run": 1, "t_run_s": 98.0, "ok": 5, "fail": 0, "max_latency_ms": 4.6}
+{"seq": 289, "ts": 1797687700.2257593, "kind": "write_tick", "run": 1, "t_run_s": 98.25, "ok": 5, "fail": 0, "max_latency_ms": 5.3}
+{"seq": 290, "ts": 1797687700.4742641, "kind": "write_tick", "run": 1, "t_run_s": 98.5, "ok": 5, "fail": 0, "max_latency_ms": 5.2}
+{"seq": 291, "ts": 1797687700.724223, "kind": "write_tick", "run": 1, "t_run_s": 98.75, "ok": 5, "fail": 0, "max_latency_ms": 4.7}
+{"seq": 292, "ts": 1797687700.9749675, "kind": "write_tick", "run": 1, "t_run_s": 99.0, "ok": 5, "fail": 0, "max_latency_ms": 5.0}
+{"seq": 293, "ts": 1797687701.2251415, "kind": "write_tick", "run": 1, "t_run_s": 99.25, "ok": 5, "fail": 0, "max_latency_ms": 4.2}
+{"seq": 294, "ts": 1797687701.4762928, "kind": "write_tick", "run": 1, "t_run_s": 99.5, "ok": 5, "fail": 0, "max_latency_ms": 4.5}
+{"seq": 295, "ts": 1797687701.7244415, "kind": "write_tick", "run": 1, "t_run_s": 99.75, "ok": 5, "fail": 0, "max_latency_ms": 5.3}
+{"seq": 296, "ts": 1797687701.9748151, "kind": "write_tick", "run": 1, "t_run_s": 100.0, "ok": 5, "fail": 0, "max_latency_ms": 4.7}
+{"seq": 297, "ts": 1797687702.2247477, "kind": "write_tick", "run": 1, "t_run_s": 100.25, "ok": 5, "fail": 0, "max_latency_ms": 5.1}
+{"seq": 298, "ts": 1797687702.2756104, "kind": "cluster", "run": 1, "t_s": 68.388, "status": {"primary": "pg-exp-1", "target_primary": "pg-exp-1", "ready": 2, "desired": 3, "phase": "Creating a new replica", "healthy": false}}
+{"seq": 299, "ts": 1797687702.4747407, "kind": "write_tick", "run": 1, "t_run_s": 100.5, "ok": 5, "fail": 0, "max_latency_ms": 5.9}
+{"seq": 300, "ts": 1797687702.724346, "kind": "write_tick", "run": 1, "t_run_s": 100.75, "ok": 5, "fail": 0, "max_latency_ms": 5.6}
+{"seq": 301, "ts": 1797687702.9736207, "kind": "write_tick", "run": 1, "t_run_s": 101.0, "ok": 5, "fail": 0, "max_latency_ms": 6.8}
+{"seq": 302, "ts": 1797687703.2246544, "kind": "write_tick", "run": 1, "t_run_s": 101.25, "ok": 5, "fail": 0, "max_latency_ms": 4.7}
+{"seq": 303, "ts": 1797687703.4755044, "kind": "write_tick", "run": 1, "t_run_s": 101.5, "ok": 5, "fail": 0, "max_latency_ms": 4.6}
+{"seq": 304, "ts": 1797687703.7253225, "kind": "write_tick", "run": 1, "t_run_s": 101.75, "ok": 5, "fail": 0, "max_latency_ms": 5.1}
+{"seq": 305, "ts": 1797687703.9753096, "kind": "write_tick", "run": 1, "t_run_s": 102.0, "ok": 5, "fail": 0, "max_latency_ms": 5.2}
+{"seq": 306, "ts": 1797687704.226276, "kind": "write_tick", "run": 1, "t_run_s": 102.25, "ok": 5, "fail": 0, "max_latency_ms": 5.3}
+{"seq": 307, "ts": 1797687704.4750988, "kind": "write_tick", "run": 1, "t_run_s": 102.5, "ok": 5, "fail": 0, "max_latency_ms": 5.8}
+{"seq": 308, "ts": 1797687704.7245169, "kind": "write_tick", "run": 1, "t_run_s": 102.75, "ok": 5, "fail": 0, "max_latency_ms": 5.8}
+{"seq": 309, "ts": 1797687704.9752893, "kind": "write_tick", "run": 1, "t_run_s": 103.0, "ok": 5, "fail": 0, "max_latency_ms": 8.3}
+{"seq": 310, "ts": 1797687705.2245536, "kind": "write_tick", "run": 1, "t_run_s": 103.25, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 311, "ts": 1797687705.476208, "kind": "write_tick", "run": 1, "t_run_s": 103.5, "ok": 5, "fail": 0, "max_latency_ms": 4.7}
+{"seq": 312, "ts": 1797687705.7245514, "kind": "write_tick", "run": 1, "t_run_s": 103.75, "ok": 5, "fail": 0, "max_latency_ms": 5.6}
+{"seq": 313, "ts": 1797687705.9749975, "kind": "write_tick", "run": 1, "t_run_s": 104.0, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 314, "ts": 1797687706.224403, "kind": "write_tick", "run": 1, "t_run_s": 104.25, "ok": 5, "fail": 0, "max_latency_ms": 5.9}
+{"seq": 315, "ts": 1797687706.4753268, "kind": "write_tick", "run": 1, "t_run_s": 104.5, "ok": 5, "fail": 0, "max_latency_ms": 4.8}
+{"seq": 316, "ts": 1797687706.7240224, "kind": "write_tick", "run": 1, "t_run_s": 104.75, "ok": 5, "fail": 0, "max_latency_ms": 6.1}
+{"seq": 317, "ts": 1797687707.0528283, "kind": "write_tick", "run": 1, "t_run_s": 105.0, "ok": 5, "fail": 0, "max_latency_ms": 5.9}
+{"seq": 318, "ts": 1797687707.2579482, "kind": "write_tick", "run": 1, "t_run_s": 105.25, "ok": 5, "fail": 0, "max_latency_ms": 82.1}
+{"seq": 319, "ts": 1797687707.509171, "kind": "write_tick", "run": 1, "t_run_s": 105.5, "ok": 5, "fail": 0, "max_latency_ms": 5.8}
+{"seq": 320, "ts": 1797687707.7573829, "kind": "write_tick", "run": 1, "t_run_s": 105.75, "ok": 5, "fail": 0, "max_latency_ms": 5.4}
+{"seq": 321, "ts": 1797687708.0079284, "kind": "write_tick", "run": 1, "t_run_s": 106.0, "ok": 5, "fail": 0, "max_latency_ms": 5.0}
+{"seq": 322, "ts": 1797687708.2718413, "kind": "write_tick", "run": 1, "t_run_s": 106.25, "ok": 3, "fail": 0, "max_latency_ms": 6.3}
+{"seq": 323, "ts": 1797687708.4765623, "kind": "write_tick", "run": 1, "t_run_s": 106.5, "ok": 5, "fail": 0, "max_latency_ms": 118.6}
+{"seq": 324, "ts": 1797687708.72656, "kind": "write_tick", "run": 1, "t_run_s": 106.75, "ok": 5, "fail": 0, "max_latency_ms": 4.6}
+{"seq": 325, "ts": 1797687708.9765208, "kind": "write_tick", "run": 1, "t_run_s": 107.0, "ok": 5, "fail": 0, "max_latency_ms": 6.5}
+{"seq": 326, "ts": 1797687709.2266486, "kind": "write_tick", "run": 1, "t_run_s": 107.25, "ok": 5, "fail": 0, "max_latency_ms": 8.3}
+{"seq": 327, "ts": 1797687709.5416484, "kind": "write_tick", "run": 1, "t_run_s": 107.5, "ok": 2, "fail": 0, "max_latency_ms": 93.9}
+{"seq": 328, "ts": 1797687709.7464325, "kind": "write_tick", "run": 1, "t_run_s": 107.75, "ok": 5, "fail": 0, "max_latency_ms": 175.4}
+{"seq": 329, "ts": 1797687709.9972224, "kind": "write_tick", "run": 1, "t_run_s": 108.0, "ok": 5, "fail": 0, "max_latency_ms": 4.8}
+{"seq": 330, "ts": 1797687710.2464101, "kind": "write_tick", "run": 1, "t_run_s": 108.25, "ok": 5, "fail": 0, "max_latency_ms": 6.6}
+{"seq": 331, "ts": 1797687710.4962451, "kind": "write_tick", "run": 1, "t_run_s": 108.5, "ok": 5, "fail": 0, "max_latency_ms": 4.8}
+{"seq": 332, "ts": 1797687710.7462723, "kind": "write_tick", "run": 1, "t_run_s": 108.75, "ok": 5, "fail": 0, "max_latency_ms": 5.9}
+{"seq": 333, "ts": 1797687710.9959803, "kind": "write_tick", "run": 1, "t_run_s": 109.0, "ok": 5, "fail": 0, "max_latency_ms": 5.8}
+{"seq": 334, "ts": 1797687711.2458215, "kind": "write_tick", "run": 1, "t_run_s": 109.25, "ok": 5, "fail": 0, "max_latency_ms": 4.8}
+{"seq": 335, "ts": 1797687711.4963336, "kind": "write_tick", "run": 1, "t_run_s": 109.5, "ok": 5, "fail": 0, "max_latency_ms": 4.5}
+{"seq": 336, "ts": 1797687711.7459714, "kind": "write_tick", "run": 1, "t_run_s": 109.75, "ok": 5, "fail": 0, "max_latency_ms": 4.6}
+{"seq": 337, "ts": 1797687711.9965203, "kind": "write_tick", "run": 1, "t_run_s": 110.0, "ok": 5, "fail": 0, "max_latency_ms": 5.2}
+{"seq": 338, "ts": 1797687712.2464426, "kind": "write_tick", "run": 1, "t_run_s": 110.25, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 339, "ts": 1797687712.4964247, "kind": "write_tick", "run": 1, "t_run_s": 110.5, "ok": 5, "fail": 0, "max_latency_ms": 5.3}
+{"seq": 340, "ts": 1797687712.746704, "kind": "write_tick", "run": 1, "t_run_s": 110.75, "ok": 5, "fail": 0, "max_latency_ms": 5.0}
+{"seq": 341, "ts": 1797687712.9963095, "kind": "write_tick", "run": 1, "t_run_s": 111.0, "ok": 5, "fail": 0, "max_latency_ms": 6.3}
+{"seq": 342, "ts": 1797687713.2463694, "kind": "write_tick", "run": 1, "t_run_s": 111.25, "ok": 5, "fail": 0, "max_latency_ms": 6.6}
+{"seq": 343, "ts": 1797687713.4971316, "kind": "write_tick", "run": 1, "t_run_s": 111.5, "ok": 5, "fail": 0, "max_latency_ms": 5.5}
+{"seq": 344, "ts": 1797687713.5569568, "kind": "cluster", "run": 1, "t_s": 79.669, "status": {"primary": "pg-exp-1", "target_primary": "pg-exp-1", "ready": 2, "desired": 3, "phase": "Waiting for the instances to become active", "healthy": false}}
+{"seq": 345, "ts": 1797687713.7457268, "kind": "write_tick", "run": 1, "t_run_s": 111.75, "ok": 5, "fail": 0, "max_latency_ms": 7.3}
+{"seq": 346, "ts": 1797687713.9902067, "kind": "write_tick", "run": 1, "t_run_s": 112.0, "ok": 4, "fail": 0, "max_latency_ms": 91.0}
+{"seq": 347, "ts": 1797687714.2377923, "kind": "write_tick", "run": 1, "t_run_s": 112.25, "ok": 5, "fail": 0, "max_latency_ms": 6.4}
+{"seq": 348, "ts": 1797687714.487784, "kind": "write_tick", "run": 1, "t_run_s": 112.5, "ok": 5, "fail": 0, "max_latency_ms": 4.8}
+{"seq": 349, "ts": 1797687714.7369611, "kind": "write_tick", "run": 1, "t_run_s": 112.75, "ok": 5, "fail": 0, "max_latency_ms": 4.8}
+{"seq": 350, "ts": 1797687714.9878, "kind": "write_tick", "run": 1, "t_run_s": 113.0, "ok": 5, "fail": 0, "max_latency_ms": 8.1}
+{"seq": 351, "ts": 1797687715.237543, "kind": "write_tick", "run": 1, "t_run_s": 113.25, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 352, "ts": 1797687715.4880993, "kind": "write_tick", "run": 1, "t_run_s": 113.5, "ok": 5, "fail": 0, "max_latency_ms": 4.2}
+{"seq": 353, "ts": 1797687715.7365313, "kind": "write_tick", "run": 1, "t_run_s": 113.75, "ok": 5, "fail": 0, "max_latency_ms": 10.3}
+{"seq": 354, "ts": 1797687715.9876554, "kind": "write_tick", "run": 1, "t_run_s": 114.0, "ok": 5, "fail": 0, "max_latency_ms": 6.4}
+{"seq": 355, "ts": 1797687716.2378547, "kind": "write_tick", "run": 1, "t_run_s": 114.25, "ok": 5, "fail": 0, "max_latency_ms": 5.3}
+{"seq": 356, "ts": 1797687716.4876804, "kind": "write_tick", "run": 1, "t_run_s": 114.5, "ok": 5, "fail": 0, "max_latency_ms": 4.6}
+{"seq": 357, "ts": 1797687716.7377458, "kind": "write_tick", "run": 1, "t_run_s": 114.75, "ok": 5, "fail": 0, "max_latency_ms": 4.3}
+{"seq": 358, "ts": 1797687716.988264, "kind": "write_tick", "run": 1, "t_run_s": 115.0, "ok": 5, "fail": 0, "max_latency_ms": 5.5}
+{"seq": 359, "ts": 1797687717.2385292, "kind": "write_tick", "run": 1, "t_run_s": 115.25, "ok": 5, "fail": 0, "max_latency_ms": 5.0}
+{"seq": 360, "ts": 1797687717.488841, "kind": "write_tick", "run": 1, "t_run_s": 115.5, "ok": 5, "fail": 0, "max_latency_ms": 4.8}
+{"seq": 361, "ts": 1797687717.7361805, "kind": "write_tick", "run": 1, "t_run_s": 115.75, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 362, "ts": 1797687717.9889855, "kind": "write_tick", "run": 1, "t_run_s": 116.0, "ok": 5, "fail": 0, "max_latency_ms": 7.6}
+{"seq": 363, "ts": 1797687718.2376401, "kind": "write_tick", "run": 1, "t_run_s": 116.25, "ok": 5, "fail": 0, "max_latency_ms": 5.3}
+{"seq": 364, "ts": 1797687718.4870296, "kind": "write_tick", "run": 1, "t_run_s": 116.5, "ok": 5, "fail": 0, "max_latency_ms": 4.7}
+{"seq": 365, "ts": 1797687718.7377572, "kind": "write_tick", "run": 1, "t_run_s": 116.75, "ok": 5, "fail": 0, "max_latency_ms": 5.0}
+{"seq": 366, "ts": 1797687718.9878683, "kind": "write_tick", "run": 1, "t_run_s": 117.0, "ok": 5, "fail": 0, "max_latency_ms": 4.7}
+{"seq": 367, "ts": 1797687719.2378542, "kind": "write_tick", "run": 1, "t_run_s": 117.25, "ok": 5, "fail": 0, "max_latency_ms": 4.5}
+{"seq": 368, "ts": 1797687719.4875014, "kind": "write_tick", "run": 1, "t_run_s": 117.5, "ok": 5, "fail": 0, "max_latency_ms": 5.4}
+{"seq": 369, "ts": 1797687719.7376971, "kind": "write_tick", "run": 1, "t_run_s": 117.75, "ok": 5, "fail": 0, "max_latency_ms": 5.8}
+{"seq": 370, "ts": 1797687719.9874623, "kind": "write_tick", "run": 1, "t_run_s": 118.0, "ok": 5, "fail": 0, "max_latency_ms": 5.0}
+{"seq": 371, "ts": 1797687720.2378972, "kind": "write_tick", "run": 1, "t_run_s": 118.25, "ok": 5, "fail": 0, "max_latency_ms": 5.1}
+{"seq": 372, "ts": 1797687720.4874058, "kind": "write_tick", "run": 1, "t_run_s": 118.5, "ok": 5, "fail": 0, "max_latency_ms": 5.8}
+{"seq": 373, "ts": 1797687720.7381837, "kind": "write_tick", "run": 1, "t_run_s": 118.75, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 374, "ts": 1797687720.9874477, "kind": "write_tick", "run": 1, "t_run_s": 119.0, "ok": 5, "fail": 0, "max_latency_ms": 5.3}
+{"seq": 375, "ts": 1797687721.2378194, "kind": "write_tick", "run": 1, "t_run_s": 119.25, "ok": 5, "fail": 0, "max_latency_ms": 4.5}
+{"seq": 376, "ts": 1797687721.4868267, "kind": "write_tick", "run": 1, "t_run_s": 119.5, "ok": 5, "fail": 0, "max_latency_ms": 5.3}
+{"seq": 377, "ts": 1797687721.7383924, "kind": "write_tick", "run": 1, "t_run_s": 119.75, "ok": 5, "fail": 0, "max_latency_ms": 5.2}
+{"seq": 378, "ts": 1797687721.9878073, "kind": "write_tick", "run": 1, "t_run_s": 120.0, "ok": 5, "fail": 0, "max_latency_ms": 4.7}
+{"seq": 379, "ts": 1797687722.2378595, "kind": "write_tick", "run": 1, "t_run_s": 120.25, "ok": 5, "fail": 0, "max_latency_ms": 4.5}
+{"seq": 380, "ts": 1797687722.4877133, "kind": "write_tick", "run": 1, "t_run_s": 120.5, "ok": 5, "fail": 0, "max_latency_ms": 5.1}
+{"seq": 381, "ts": 1797687722.7392428, "kind": "write_tick", "run": 1, "t_run_s": 120.75, "ok": 5, "fail": 0, "max_latency_ms": 4.8}
+{"seq": 382, "ts": 1797687722.9880393, "kind": "write_tick", "run": 1, "t_run_s": 121.0, "ok": 5, "fail": 0, "max_latency_ms": 5.5}
+{"seq": 383, "ts": 1797687723.2387216, "kind": "write_tick", "run": 1, "t_run_s": 121.25, "ok": 5, "fail": 0, "max_latency_ms": 4.6}
+{"seq": 384, "ts": 1797687723.487968, "kind": "write_tick", "run": 1, "t_run_s": 121.5, "ok": 5, "fail": 0, "max_latency_ms": 6.0}
+{"seq": 385, "ts": 1797687723.737539, "kind": "write_tick", "run": 1, "t_run_s": 121.75, "ok": 5, "fail": 0, "max_latency_ms": 5.4}
+{"seq": 386, "ts": 1797687723.9883785, "kind": "write_tick", "run": 1, "t_run_s": 122.0, "ok": 5, "fail": 0, "max_latency_ms": 5.5}
+{"seq": 387, "ts": 1797687724.0650575, "kind": "cluster", "run": 1, "t_s": 90.177, "status": {"primary": "pg-exp-1", "target_primary": "pg-exp-1", "ready": 3, "desired": 3, "phase": "Waiting for the instances to become active", "healthy": false}}
+{"seq": 388, "ts": 1797687724.2431152, "kind": "write_tick", "run": 1, "t_run_s": 122.25, "ok": 5, "fail": 0, "max_latency_ms": 7.7}
+{"seq": 389, "ts": 1797687724.4492567, "kind": "cluster", "run": 1, "t_s": 90.561, "status": {"primary": "pg-exp-1", "target_primary": "pg-exp-1", "ready": 3, "desired": 3, "phase": "Cluster in healthy state", "healthy": true}}
+{"seq": 390, "ts": 1797687724.4492567, "kind": "milestone", "run": 1, "name": "cluster_healthy", "t_s": 90.561, "detail": "pg-exp-1"}
+{"seq": 391, "ts": 1797687724.4492567, "kind": "stage", "run": 1, "stage": "post_fault_writes"}
+{"seq": 392, "ts": 1797687724.4879472, "kind": "write_tick", "run": 1, "t_run_s": 122.5, "ok": 5, "fail": 0, "max_latency_ms": 9.5}
+{"seq": 393, "ts": 1797687724.737854, "kind": "write_tick", "run": 1, "t_run_s": 122.75, "ok": 5, "fail": 0, "max_latency_ms": 4.4}
+{"seq": 394, "ts": 1797687724.9876573, "kind": "write_tick", "run": 1, "t_run_s": 123.0, "ok": 5, "fail": 0, "max_latency_ms": 5.6}
+{"seq": 395, "ts": 1797687725.237981, "kind": "write_tick", "run": 1, "t_run_s": 123.25, "ok": 5, "fail": 0, "max_latency_ms": 4.4}
+{"seq": 396, "ts": 1797687725.4883885, "kind": "write_tick", "run": 1, "t_run_s": 123.5, "ok": 5, "fail": 0, "max_latency_ms": 5.0}
+{"seq": 397, "ts": 1797687725.7378857, "kind": "write_tick", "run": 1, "t_run_s": 123.75, "ok": 5, "fail": 0, "max_latency_ms": 4.7}
+{"seq": 398, "ts": 1797687725.988321, "kind": "write_tick", "run": 1, "t_run_s": 124.0, "ok": 5, "fail": 0, "max_latency_ms": 4.5}
+{"seq": 399, "ts": 1797687726.2381, "kind": "write_tick", "run": 1, "t_run_s": 124.25, "ok": 5, "fail": 0, "max_latency_ms": 4.5}
+{"seq": 400, "ts": 1797687726.4878852, "kind": "write_tick", "run": 1, "t_run_s": 124.5, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 401, "ts": 1797687726.737902, "kind": "write_tick", "run": 1, "t_run_s": 124.75, "ok": 5, "fail": 0, "max_latency_ms": 5.2}
+{"seq": 402, "ts": 1797687726.9877048, "kind": "write_tick", "run": 1, "t_run_s": 125.0, "ok": 5, "fail": 0, "max_latency_ms": 4.8}
+{"seq": 403, "ts": 1797687727.2376971, "kind": "write_tick", "run": 1, "t_run_s": 125.25, "ok": 5, "fail": 0, "max_latency_ms": 4.7}
+{"seq": 404, "ts": 1797687727.4880638, "kind": "write_tick", "run": 1, "t_run_s": 125.5, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 405, "ts": 1797687727.7376094, "kind": "write_tick", "run": 1, "t_run_s": 125.75, "ok": 5, "fail": 0, "max_latency_ms": 6.1}
+{"seq": 406, "ts": 1797687727.9877038, "kind": "write_tick", "run": 1, "t_run_s": 126.0, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 407, "ts": 1797687728.2381513, "kind": "write_tick", "run": 1, "t_run_s": 126.25, "ok": 5, "fail": 0, "max_latency_ms": 4.9}
+{"seq": 408, "ts": 1797687728.4881809, "kind": "write_tick", "run": 1, "t_run_s": 126.5, "ok": 5, "fail": 0, "max_latency_ms": 4.8}
+{"seq": 409, "ts": 1797687728.7381556, "kind": "write_tick", "run": 1, "t_run_s": 126.75, "ok": 5, "fail": 0, "max_latency_ms": 4.8}
+{"seq": 410, "ts": 1797687728.9878356, "kind": "write_tick", "run": 1, "t_run_s": 127.0, "ok": 5, "fail": 0, "max_latency_ms": 4.5}
+{"seq": 411, "ts": 1797687729.2379074, "kind": "write_tick", "run": 1, "t_run_s": 127.25, "ok": 5, "fail": 0, "max_latency_ms": 6.2}
+{"seq": 412, "ts": 1797687729.4839823, "kind": "write_tick", "run": 1, "t_run_s": 127.5, "ok": 5, "fail": 0, "max_latency_ms": 4.6}
+{"seq": 413, "ts": 1797687729.4839823, "kind": "stage", "run": 1, "stage": "verify"}
+{"seq": 414, "ts": 1797687729.8020606, "kind": "stage", "run": 1, "stage": "save"}
+{"seq": 415, "ts": 1797687729.9186614, "kind": "run_result", "run": 1, "result": {"run": 1, "timestamp": "2026-12-19T16:40:33.887+03:00", "target": "cnpg", "fault": "restore-pitr", "fault_duration_s": null, "old_primary": "pg-exp-1", "new_primary": "pg-exp-1", "target_selected_s": null, "primary_switched_s": null, "fault_healed_s": null, "full_recovery_s": 90.561, "metrics_max_primaries": 1, "attempt_count": 1711, "max_commit_gap_s": 46.281, "longest_attempt_s": 1.035, "confirmed_writes": 1620, "failed_writes": 91, "first_error_s": 1.362, "rto_write_s": 47.605, "outage_window_s": 46.281, "rpo_lost_count": 467, "rpo_lost_span_s": 23.344, "lost_ids": [204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253], "ambiguous_writes": 0, "error_types": {"OperationalError": 91}, "probe_table_restored": true, "delete_duration_s": 0.612, "restore_duration_s": 87.964, "base_backup_stopped": "2026-12-19T13:39:58Z", "pitr_target_time": "2026-12-19 13:40:11.819915+00", "pitr_target_s": -22.163, "pitr_missing_before_target": 0, "pitr_present_after_target": 0, "pitr_discarded_expected": 441, "lost_before_switch": 467, "split_brain_writes": 0, "split_brain_window_s": 0.0}}
+{"seq": 416, "ts": 1797687807.274878, "kind": "cluster_setting", "name": "deploy_file", "value": "re-applied", "restored": true}
+{"seq": 417, "ts": 1797687807.274878, "kind": "experiment_finished", "status": "done", "error": null}

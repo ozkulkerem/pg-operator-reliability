@@ -121,7 +121,7 @@ function ExperimentBody({ id }: { id: string }) {
           <h2 className="text-base font-semibold">{T.stages}{runNo !== null && ` — ${T.run} ${runNo}`}</h2>
           {run?.stage && <span className="text-sm text-ink-2">● {STAGES[run.stage]?.label}: {STAGES[run.stage]?.description}</span>}
         </div>
-        <div className="mt-3"><StageStepper run={run} /></div>
+        <div className="mt-3"><StageStepper run={run} fault={cfg.fault} /></div>
       </section>
 
       {/* live chart + cluster timeline */}

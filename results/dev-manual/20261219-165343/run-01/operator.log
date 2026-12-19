@@ -1,0 +1,38 @@
+=== pg-exp-0
+RECLONE marker found: removing the old data
+2026-12-19 13:53:28.888 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-19 13:53:28.889 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-19 13:53:28.889 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-19 13:53:28.895 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-19 13:53:28.903 UTC [35] LOG:  database system was interrupted; last known up at 2026-12-19 13:53:27 UTC
+2026-12-19 13:53:29.655 UTC [35] LOG:  starting backup recovery with redo LSN 0/D0000D8, checkpoint LSN 0/D002C70, on timeline ID 6
+2026-12-19 13:53:29.655 UTC [35] LOG:  entering standby mode
+2026-12-19 13:53:29.661 UTC [35] LOG:  redo starts at 0/D0000D8
+2026-12-19 13:53:29.663 UTC [35] LOG:  completed backup recovery with redo LSN 0/D0000D8 and end LSN 0/D002F20
+2026-12-19 13:53:29.663 UTC [35] LOG:  consistent recovery state reached at 0/D002F20
+2026-12-19 13:53:29.663 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-19 13:53:29.674 UTC [36] LOG:  started streaming WAL from primary at 0/E000000 on timeline 6
+2026-12-19 13:55:05.645 UTC [36] FATAL:  could not receive data from WAL stream: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+2026-12-19 13:55:05.647 UTC [35] LOG:  invalid record length at 0/E055D68: expected at least 24, got 0
+2026-12-19 13:55:05.656 UTC [100] LOG:  started streaming WAL from primary at 0/E000000 on timeline 6
+
+=== pg-exp-1
+2026-12-19 13:53:27.617 UTC [34] LOG:  checkpoint starting: immediate force wait
+2026-12-19 13:53:27.760 UTC [34] LOG:  checkpoint complete: wrote 17 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.017 s, sync=0.018 s, total=0.144 s; sync files=10, longest=0.006 s, average=0.002 s; distance=15829 kB, estimate=16827 kB; lsn=0/D002C70, redo lsn=0/D0000D8
+2026-12-19 13:55:05.642 UTC [277] LOG:  terminating walsender process due to replication timeout
+2026-12-19 13:55:05.642 UTC [277] STATEMENT:  START_REPLICATION 0/E000000 TIMELINE 6
+2026-12-19 13:55:05.642 UTC [148] LOG:  terminating walsender process due to replication timeout
+2026-12-19 13:55:05.642 UTC [148] STATEMENT:  START_REPLICATION 0/C000000 TIMELINE 6
+
+=== pg-exp-2
+2026-12-19 13:54:05.710 UTC [53] LOG:  restartpoint starting: time
+2026-12-19 13:54:09.469 UTC [53] LOG:  restartpoint complete: wrote 37 buffers (0.2%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.717 s, sync=0.025 s, total=3.760 s; sync files=39, longest=0.003 s, average=0.001 s; distance=98304 kB, estimate=98304 kB; lsn=0/D002C70, redo lsn=0/D0000D8
+2026-12-19 13:54:09.469 UTC [53] LOG:  recovery restart point at 0/D0000D8
+2026-12-19 13:54:09.469 UTC [53] DETAIL:  Last completed transaction was at log time 2026-12-19 13:54:05.639105+00.
+2026-12-19 13:55:05.644 UTC [798] FATAL:  could not receive data from WAL stream: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+2026-12-19 13:55:05.644 UTC [55] LOG:  invalid record length at 0/E06F820: expected at least 24, got 0
+2026-12-19 13:55:05.655 UTC [996] LOG:  started streaming WAL from primary at 0/E000000 on timeline 6

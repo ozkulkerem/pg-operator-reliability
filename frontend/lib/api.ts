@@ -59,6 +59,7 @@ export interface ExperimentConfig {
   client_timeout_s?: number | null;
   dataset_mb?: number;
   pitr_after_s?: number;
+  human_reaction_s?: number;
   group?: string;
 }
 

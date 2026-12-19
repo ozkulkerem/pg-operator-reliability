@@ -42,6 +42,8 @@ OPERATORS = {"cnpg": ("cnpg-system", "cnpg-controller-manager"),
 
 
 def _operator():
+    if active_target() == "manual":
+        return True, "yok (elle yönetim: StatefulSet + runbook)"
     ns, name = OPERATORS[active_target() or "cnpg"]
     dep = kubectl_json("-n", ns, "get", "deployment", name, timeout=10)
     available = dep.get("status", {}).get("availableReplicas", 0) or 0

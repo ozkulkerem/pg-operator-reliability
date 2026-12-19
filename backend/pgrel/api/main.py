@@ -148,7 +148,7 @@ def options():
 
 
 class StartRequest(BaseModel):
-    target: Literal["cnpg", "percona"] = "cnpg"
+    target: Literal["cnpg", "percona", "manual"] = "cnpg"
     fault: Literal["primary-pod-kill", "primary-pod-delete-graceful", "chaos-pod-kill",
                    "chaos-partition-peers", "chaos-partition-full", "node-freeze",
                    "minor-upgrade", "minor-upgrade-switchover",
@@ -166,6 +166,7 @@ class StartRequest(BaseModel):
     dataset_mb: int = Field(200, ge=1, le=2000)          # backup operations: data loaded at reset
     pitr_after_s: float = Field(20, ge=5, le=300)       # restore-pitr: writes after the target
     immediate_checkpoint: bool = False                  # backups: immediate initial checkpoint
+    human_reaction_s: float = Field(60, ge=0, le=3600)  # manual target: T0 -> runbook starts
 
 
 @app.post("/api/experiments", status_code=201)
@@ -177,6 +178,9 @@ def start(req: StartRequest):
         raise HTTPException(409, f"Target '{req.target}' is not active (active: {active}). Activate it first.")
     if req.target != "cnpg" and req.smart_shutdown_timeout_s is not None:
         raise HTTPException(422, "smartShutdownTimeout is a CNPG setting")
+    if req.target == "manual" and (req.fault.startswith(("minor-upgrade", "backup-", "restore-"))
+                                   or req.sync_replicas is not None):
+        raise HTTPException(422, "Not implemented for the manual target yet")
     if req.fault == "minor-upgrade-switchover" and req.target != "cnpg":
         raise HTTPException(422, "primaryUpdateMethod is a CNPG setting")
     if req.fault.startswith(("minor-upgrade", "backup-", "restore-")):

@@ -1,0 +1,9 @@
+t_s,event,detail
+0.0,fault_injected,primary-pod-kill pg-exp-0
+0.111,fault_command_returned,
+0.388,status,primary= target=pg-exp-0 ready=2/3 phase=primary does not answer
+3.533,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=0 standbys streaming
+5.239,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=healthy
+30.006,runbook_started,reaction time 30 s
+30.016,runbook_no_failover,the primary answers through the Service
+30.016,runbook_finished,none

@@ -173,8 +173,37 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
             "source": CNPG_REPLICATION_DOC if target == "cnpg" else PATRONI_REPLICATION_DOC,
         })
 
+    if target == "manual" and any(r.get("runbook_action") for r in runs):
+        none = [r for r in runs if r.get("runbook_action") == "none"]
+        done = [r for r in runs if r.get("runbook_action") == "failover"]
+        if none:
+            notes.append({
+                "level": "info", "title": "Failover gerekmedi.",
+                "text": ("Koşu " + ", ".join(str(r["run"]) for r in none) + ": insan tepki süresi dolduğunda "
+                         "primary yeniden cevap veriyordu, bu yüzden runbook kimseyi promote etmedi."),
+            })
+        if done:
+            notes.append({
+                "level": "info", "title": "Failover'ı runbook yaptı.",
+                "text": ("Koşu " + ", ".join(
+                    f"{r['run']}: {_s(r['human_reaction_s'])} s tepki + {_s(r['runbook_script_s'])} s betik"
+                    for r in done if r.get("runbook_script_s") is not None) + " (promote bitene kadar)."),
+            })
+
     lost = [r for r in runs if (r.get("rpo_lost_count") or 0) > 0]
-    if lost:
+    if fault == "restore-pitr":
+        # Writes after the target time are discarded on purpose; only these two counts are errors.
+        missing = sum(r.get("pitr_missing_before_target") or 0 for r in runs)
+        extra = sum(r.get("pitr_present_after_target") or 0 for r in runs)
+        ok = missing == 0 and extra == 0
+        notes.append({
+            "level": "info" if ok else "warning",
+            "title": "PITR doğru." if ok else "PITR hatalı.",
+            "text": (f"Hedef andan önce onaylanıp geri gelmeyen yazma: {missing}. Hedeften sonra başlayıp "
+                     f"geri gelen yazma: {extra}. Tablodaki 'RPO kayıp' sayısı hedeften sonraki yazmalardır; "
+                     "geri yükleme onları bilerek dışarıda bırakır, veri kaybı sayılmaz."),
+        })
+    elif lost:
         notes.append({
             "level": "warning",
             "title": "Veri kaybı var.",

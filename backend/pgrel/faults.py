@@ -135,12 +135,13 @@ class ChaosPartition(Fault):
                 "duration": duration,
                 "target": {"mode": "all", "selector": target.replica_selector()},
             }),
-            _chaos("NetworkChaos", "pgrel-partition-operator", target.namespace, {
+        ]
+        if target.operator_selector() is not None:   # None: manual management has no operator
+            objects.append(_chaos("NetworkChaos", "pgrel-partition-operator", target.namespace, {
                 "action": "partition", "mode": "all", "selector": selector, "direction": "both",
                 "duration": duration,
                 "target": {"mode": "all", "selector": target.operator_selector()},
-            }),
-        ]
+            }))
         if self.scope == "full":
             api_ip = json.loads(kubectl("-n", "default", "get", "svc", "kubernetes", "-o", "json"))["spec"]["clusterIP"]
             objects.append(_chaos("NetworkChaos", "pgrel-partition-apiserver", target.namespace, {

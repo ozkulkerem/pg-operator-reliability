@@ -60,6 +60,8 @@ Invoke-Checked { kubectl -n percona-exp rollout status deployment/percona-postgr
 Write-Host "4d/7 Backup stack: cert-manager, RustFS, Barman Cloud Plugin, credentials"
 Invoke-Checked { powershell -ExecutionPolicy Bypass -File deploy\backup\setup-backup.ps1 } "backup stack"
 
+# The manual target (no operator) is created on first use:  python -m pgrel.switch manual
+
 Write-Host "5/7 waiting for the PostgreSQL cluster"
 Invoke-Checked { kubectl -n cnpg-exp wait cluster/pg-exp --for=condition=Ready --timeout=900s } "cluster ready"
 
