@@ -25,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <div className="flex flex-wrap gap-4 text-ink-2">
               <Link href="/" className="hover:text-ink">{NAV.home}</Link>
+              <Link href="/overview" className="hover:text-ink">{NAV.overview}</Link>
               <Link href="/experiments" className="hover:text-ink">{NAV.experiments}</Link>
               <Link href="/method" className="hover:text-ink">{NAV.method}</Link>
               <Link href="/guide" className="hover:text-ink">{NAV.guide}</Link>

@@ -1,0 +1,1 @@
+{"level":"info","ts":"2026-12-20T00:22:07.169377358Z","msg":"Cluster has become healthy","controller":"cluster","controllerGroup":"postgresql.cnpg.io","controllerKind":"Cluster","Cluster":{"name":"pg-exp","namespace":"cnpg-exp"},"namespace":"cnpg-exp","name":"pg-exp","reconcileID":"f74fd3e4-8e1a-4789-94a0-a33be0e61e05"}

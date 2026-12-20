@@ -1,0 +1,55 @@
+=== pg-exp-0
+2026-12-20 00:27:00.365 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 00:27:00.365 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 00:27:00.365 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 00:27:00.375 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 00:27:00.385 UTC [22] LOG:  database system was shut down in recovery at 2026-12-20 00:04:57 UTC
+2026-12-20 00:27:00.386 UTC [22] LOG:  entering standby mode
+2026-12-20 00:27:00.391 UTC [22] LOG:  redo starts at 0/50E8C40
+2026-12-20 00:27:00.392 UTC [22] LOG:  consistent recovery state reached at 0/50F78B8
+2026-12-20 00:27:00.392 UTC [22] LOG:  invalid record length at 0/50F78B8: expected at least 24, got 0
+2026-12-20 00:27:00.392 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-20 00:27:00.398 UTC [23] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.8.102), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 00:27:00.402 UTC [24] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.8.102), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 00:27:00.402 UTC [22] LOG:  waiting for WAL to become available at 0/5002000
+2026-12-20 00:27:05.411 UTC [32] LOG:  started streaming WAL from primary at 0/5000000 on timeline 1
+2026-12-20 00:28:39.934 UTC [32] FATAL:  terminating walreceiver due to timeout
+2026-12-20 00:28:39.934 UTC [22] LOG:  invalid record length at 0/5153E88: expected at least 24, got 0
+2026-12-20 00:29:15.451 UTC [96] LOG:  started streaming WAL from primary at 0/5000000 on timeline 1
+
+=== pg-exp-1
+2026-12-20 00:27:00.366 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 00:27:00.366 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 00:27:00.366 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 00:27:00.377 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 00:27:00.387 UTC [22] LOG:  database system was shut down at 2026-12-20 00:04:57 UTC
+2026-12-20 00:27:00.387 UTC [23] FATAL:  the database system is starting up
+2026-12-20 00:27:00.394 UTC [1] LOG:  database system is ready to accept connections
+2026-12-20 00:28:39.934 UTC [39] LOG:  terminating walsender process due to replication timeout
+2026-12-20 00:28:39.934 UTC [39] STATEMENT:  START_REPLICATION 0/5000000 TIMELINE 1
+2026-12-20 00:28:39.934 UTC [38] LOG:  terminating walsender process due to replication timeout
+2026-12-20 00:28:39.934 UTC [38] STATEMENT:  START_REPLICATION 0/5000000 TIMELINE 1
+
+=== pg-exp-2
+2026-12-20 00:27:00.366 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 00:27:00.366 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 00:27:00.366 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 00:27:00.377 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 00:27:00.387 UTC [22] LOG:  database system was shut down in recovery at 2026-12-20 00:04:57 UTC
+2026-12-20 00:27:00.387 UTC [23] FATAL:  the database system is starting up
+2026-12-20 00:27:00.388 UTC [22] LOG:  entering standby mode
+2026-12-20 00:27:00.393 UTC [22] LOG:  redo starts at 0/50E8C40
+2026-12-20 00:27:00.394 UTC [22] LOG:  consistent recovery state reached at 0/50F78B8
+2026-12-20 00:27:00.394 UTC [22] LOG:  invalid record length at 0/50F78B8: expected at least 24, got 0
+2026-12-20 00:27:00.394 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-20 00:27:00.400 UTC [24] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.8.102), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 00:27:00.404 UTC [31] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.8.102), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 00:27:00.404 UTC [22] LOG:  waiting for WAL to become available at 0/5002000
+2026-12-20 00:27:05.411 UTC [33] LOG:  started streaming WAL from primary at 0/5000000 on timeline 1
+2026-12-20 00:28:39.942 UTC [33] FATAL:  terminating walreceiver due to timeout
+2026-12-20 00:28:39.942 UTC [22] LOG:  invalid record length at 0/5153E88: expected at least 24, got 0
+2026-12-20 00:29:15.451 UTC [97] LOG:  started streaming WAL from primary at 0/5000000 on timeline 1

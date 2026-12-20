@@ -19,6 +19,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
   const [repetitions, setRepetitions] = useState(1);
   const [intervalMs, setIntervalMs] = useState(50);
   const [warmup, setWarmup] = useState(10);
+  const [warmupMax, setWarmupMax] = useState("");
   const [postFault, setPostFault] = useState(5);
   const [rest, setRest] = useState(20);
   const [faultDuration, setFaultDuration] = useState(60);
@@ -39,13 +40,14 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const busy = cluster?.busy ?? false;
+  const campaign = cluster?.campaign_running ?? null;
+  const busy = (cluster?.busy ?? false) || campaign !== null;
   // Rough estimate from Example 1 (hard kill ~31 s, graceful ~195 s until healthy) — a guide only.
   // Rough guide from Examples 1 and 4: kill ~31 s, graceful ~195 s, full partition ~220 s to healthy.
   // Upgrade: guess before the first measurement (cluster rebuild + rolling update of 3 pods).
   // Backup (dev trials 2026-12-09, 50 MB): reset ~3 min, base backup ~4.5 min, backup ~4.5 min,
   // restore 60-100 s.
-  const perRun = warmup + postFault + 10 + (isManual && !isUpgrade ? detection + reaction : 0) + (
+  const perRun = (warmupMax === "" ? warmup : (warmup + Number(warmupMax)) / 2) + postFault + 10 + (isManual && !isUpgrade ? detection + reaction : 0) + (
     fault === "backup-under-load" ? 460
       : fault === "restore-pitr" ? 560 + pitrAfter
       : isBackup ? 560
@@ -67,6 +69,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
         repetitions,
         interval_s: intervalMs / 1000,
         warmup_s: warmup,
+        warmup_max_s: warmupMax === "" ? null : Number(warmupMax),
         post_fault_s: postFault,
         rest_s: rest,
         fault_duration_s: faultDuration,
@@ -143,7 +146,10 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
             <input className="input" type="number" min={10} max={1000} step={10} value={intervalMs} onChange={(e) => setIntervalMs(Number(e.target.value))} />
           </Field>
           <Field label={T.warmup} help={T.warmupHelp}>
-            <input className="input" type="number" min={3} max={120} value={warmup} onChange={(e) => setWarmup(Number(e.target.value))} />
+            <input className="input" type="number" min={3} max={900} value={warmup} onChange={(e) => setWarmup(Number(e.target.value))} />
+          </Field>
+          <Field label={T.warmupMax} help={T.warmupMaxHelp}>
+            <input className="input" type="number" min={warmup} max={900} placeholder="—" value={warmupMax} onChange={(e) => setWarmupMax(e.target.value)} />
           </Field>
           <Field label={T.postFault} help={T.postFaultHelp}>
             <input className="input" type="number" min={1} max={60} value={postFault} onChange={(e) => setPostFault(Number(e.target.value))} />
@@ -212,6 +218,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
           <span className="text-sm text-ink-2">
             {T.estimate}: ~{estimateMin} dk
           </span>
+          {campaign && <span className="text-sm">{T.campaignRunning}</span>}
           {busy && cluster?.active_experiment && (
             <span className="text-sm">
               {T.busy}{" "}

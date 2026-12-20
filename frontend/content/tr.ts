@@ -35,6 +35,7 @@ export const CHECKED_ON = "2026-12-07";
 
 export const NAV = {
   home: "Kontrol paneli",
+  overview: "Genel resim",
   experiments: "Deneyler",
   method: "Amaç ve yöntem",
   guide: "Rehber ve durum",
@@ -65,7 +66,7 @@ export const FAULTS: Record<string, { label: string; short: string; description:
     label: "Chaos Mesh: primary'yi standby'lardan ayır",
     short: "Ağ ayrımı (komşular)",
     description:
-      "Chaos Mesh NetworkChaos ile primary, belirtilen süre boyunca standby'lardan ve CNPG operatöründen koparılır. Kubernetes API'ye ulaşmaya devam eder. Uygulama trafiği kesilmez.",
+      "Chaos Mesh NetworkChaos ile primary, belirtilen süre boyunca standby'lardan ve operatörden koparılır (elle yönetimde operatör yoktur). Kubernetes API'ye ulaşmaya devam eder. Uygulama trafiği kesilmez.",
   },
   "chaos-partition-full": {
     label: "Chaos Mesh: primary'yi tamamen ayır (API dahil)",
@@ -83,19 +84,19 @@ export const FAULTS: Record<string, { label: string; short: string; description:
     label: "İşlem: küçük sürüm yükseltme (18.6 → 18.7)",
     short: "Sürüm yükseltme",
     description:
-      "Arıza değil, bakım işlemi. Her koşudan önce küme PostgreSQL 18.6 ile sıfırdan kurulur; T0'da imaj 18.7'ye çevrilir. Operatör sunucuları teker teker yeniler: önce standby'lar, en son primary. Primary'yi operatörün varsayılan yöntemiyle günceller: CNPG'de 'restart', Percona'da her zaman switchover (Patroni). Bitiş (T2): üç sunucu da 18.7'de ve hazır.",
+      "Arıza değil, bakım işlemi. Her koşudan önce küme PostgreSQL 18.6 ile sıfırdan kurulur; T0'da imaj 18.7'ye çevrilir. Sunucular teker teker yenilenir: önce standby'lar, en son primary. Primary, hedefin varsayılan yöntemiyle güncellenir: CNPG'de yerinde yeniden başlatma, Percona'da her zaman switchover (Patroni), elle yönetimde yerinde yeniden başlatma. Bitiş (T2): üç sunucu da 18.7'de ve hazır.",
   },
   "minor-upgrade-switchover": {
     label: "İşlem: sürüm yükseltme, primary switchover ile (CNPG, elle)",
     short: "Sürüm yükseltme (switchover)",
     description:
-      "Aynı yükseltme, ama CNPG'de primaryUpdateMethod: switchover. Primary yeniden başlatılmaz; önce en güncel standby primary yapılır, sonra eski primary kapatılır. Percona zaten böyle çalıştığı için bu seçenek iki operatörü aynı yöntemle karşılaştırır.",
+      "Aynı yükseltme, ama önce geçiş yapılır (CNPG'de primaryUpdateMethod: switchover, elle yönetimde betik). Primary yeniden başlatılmaz; önce en güncel standby primary yapılır, sonra eski primary kapatılır. Percona zaten böyle çalıştığı için bu seçenek üç hedefi aynı yöntemle karşılaştırır.",
   },
   "backup-under-load": {
     label: "İşlem: yük altında tam yedek",
     short: "Yük altında yedek",
     description:
-      "Arıza değil, bakım işlemi. Her koşudan önce küme sıfırdan kurulur, WAL arşivi RustFS'te boş bir klasöre yönlendirilir ve veri yüklenir. T0'da yazıcı çalışırken tam yedek istenir (CNPG: Barman Cloud Plugin, Percona: pgBackRest). Bitiş: yedek tamamlandı. Ölçülen: yedek süresi ve yedeğin yazma gecikmesine etkisi.",
+      "Arıza değil, bakım işlemi. Her koşudan önce küme sıfırdan kurulur, WAL arşivi RustFS'te boş bir klasöre yönlendirilir ve veri yüklenir. T0'da yazıcı çalışırken tam yedek istenir (CNPG: Barman Cloud Plugin, Percona: pgBackRest, elle: pg_basebackup). Bitiş: yedek tamamlandı. Ölçülen: yedek süresi ve yedeğin yazma gecikmesine etkisi.",
   },
   "restore-latest": {
     label: "Felaket: küme silinir, yedekten kurulur (zorla silme)",
@@ -139,11 +140,11 @@ export const TARGETS: Record<string, { label: string; description: string }> = {
 
 export const STAGES: Record<string, { label: string; description: string }> = {
   reset: { label: "Sıfırlama", description: "Yalnız işlemlerde: küme ve diskleri silinir, sıfırdan kurulur (sürüm yükseltmede eski sürümle; yedeklemede boş bir arşiv klasörü, veri yükleme ve gerekiyorsa temel yedekle). Her koşu aynı başlangıç durumundan başlar." },
-  preflight: { label: "Ön kontrol", description: "Küme sağlıklı mı? 3 sunucu hazır ve primary belli olana kadar beklenir." },
+  preflight: { label: "Ön kontrol", description: "Küme sağlıklı mı? 3 sunucu hazır, primary belli ve iki kopya da onu izliyor olana kadar beklenir. Bir kopya geride kalmışsa küme yeniden kurulur." },
   prepare_table: { label: "Tablo hazırlığı", description: "Ölçüm tablosu (write_probe) sıfırdan oluşturulur." },
   warmup: { label: "Isınma", description: "Yazıcı arızadan önce bir süre normal yazar; bu, kesintiyi karşılaştıracağımız normal durumdur." },
   inject_fault: { label: "Arıza (T0)", description: "Seçilen arıza verilir. Bu an T0'dır; bütün süreler buna göre ölçülür." },
-  failover_watch: { label: "Failover izleme", description: "Operatörün yeni primary seçmesi ve kümenin yeniden sağlıklı olması (T2) izlenir." },
+  failover_watch: { label: "Failover izleme", description: "Yeni primary'nin seçilmesi, kümenin yeniden sağlıklı olması ve bütün kopyaların primary'yi izlemesi (T2) beklenir." },
   post_fault_writes: { label: "Toparlanma sonrası yazma", description: "Küme sağlıklı olduktan sonra yazıcı birkaç saniye daha yazar." },
   verify: { label: "Doğrulama", description: "Onaylanmış her yazmanın tabloda olup olmadığına bakılır (RPO)." },
   save: { label: "Kayıt", description: "Ham veri ve özetler results/ klasörüne yazılır." },
@@ -201,6 +202,8 @@ export const MILESTONES: Record<string, string> = {
   outage_detected: "Alarm: hata fark edildi",
   runbook_started: "Nöbetçi müdahaleye başladı",
   runbook_promoted: "Yeni primary promote edildi",
+  standby_stuck: "Bir kopya primary'yi izlemiyor",
+  pitr_target: "PITR hedef anı alındı",
 };
 
 export const STATUS: Record<string, { label: string; icon: string }> = {
@@ -252,8 +255,26 @@ export const METRICS: { key: string; label: string; definition: string; why: str
   {
     key: "full_recovery_s",
     label: "Tam toparlanma (T2)",
-    definition: "Küme tekrar 'sağlıklı' ve 3 sunucunun 3'ü de hazır olduğunda geçen süre.",
+    definition: "Küme tekrar sağlıklı, 3 sunucunun 3'ü de hazır ve iki kopya da primary'yi izliyor olana kadar geçen süre. 2026-12-20'den önceki deneylerde kopyaların izleyip izlemediği denetlenmiyordu.",
     why: "Yazma geri gelse bile yedeklilik henüz dönmemiş olabilir; T2 kümenin bir sonraki arızaya hazır olduğu andır.",
+  },
+  {
+    key: "healthy_reported_s",
+    label: "Sağlıklı göründü",
+    definition: "Kümenin kendi durumuna göre 'sağlıklı' olduğu an.",
+    why: "T2'den erkense, küme sağlam görünürken bir kopya henüz primary'yi izlemiyordu demektir.",
+  },
+  {
+    key: "replica_stuck",
+    label: "Geride kalan kopya",
+    definition: "Küme sağlıklı göründükten 180 s sonra bile bir kopyanın primary'yi izlememesi. T2 bu koşuda boş kalır.",
+    why: "Böyle bir küme bir sonraki arızaya hazır değildir, ama dışarıdan sağlam görünür. CNPG'de node dondurmadan sonra iki kez görüldü.",
+  },
+  {
+    key: "lost_before_crash_s",
+    label: "Kaybın kapsadığı süre",
+    definition: "Yalnız felaket senaryolarında: kaybolan ilk yazma ile felaket arasındaki süre.",
+    why: "Arşivin ne kadar geride kaldığını gösterir; üst sınırı arşivleme aralığıdır.",
   },
   {
     key: "rpo_lost_count",
@@ -304,8 +325,8 @@ export const METHOD = {
   purpose: {
     heading: "Deneyin amacı",
     paragraphs: [
-      "PostgreSQL kendi başına yeni bir primary seçmez. Kubernetes'te bu işi operatör yapar. Bu deney, operatörün bir arıza anında ne kadar hızlı toparlandığını (RTO) ve onaylanmış veri kaybedip kaybetmediğini (RPO) ölçer.",
-      "Benzetme: Bir test pisti kuruyoruz. Arabalar (CNPG, ileride Percona ve elle yönetim) ve engeller (pod öldürme, ileride node kapatma, ağ kesme) değişir; kronometre (ölçüm motoru) hep aynı kalır. Böylece karşılaştırma adil olur.",
+      "PostgreSQL kendi başına yeni bir primary seçmez. Kubernetes'te bu işi bir operatör (CNPG, Percona) ya da insan yapar. Bu deneyler, üç yönetim şeklinin arıza ve bakım sırasında ne kadar hızlı toparlandığını (RTO) ve onaylanmış veri kaybedip kaybetmediğini (RPO) ölçer.",
+      "Benzetme: Bir test pisti kuruyoruz. Arabalar (CNPG, Percona, elle yönetim) ve engeller (pod öldürme, node dondurma, ağ ayrımı, sürüm yükseltme, yedekleme, felaket) değişir; kronometre (ölçüm motoru) hep aynı kalır. Böylece karşılaştırma adil olur.",
     ],
   },
   setup: {
@@ -313,8 +334,10 @@ export const METHOD = {
     items: [
       "Lokal Kind kümesi: 1 kontrol + 3 işçi node (Kubernetes v1.37.0).",
       "CloudNativePG v1.30.2 ve Percona Operator for PostgreSQL v3.1.1 (Patroni 4.1.5), ikisinde de PostgreSQL 18.7: 1 primary + 2 standby, her biri ayrı node'da, aynı kaynaklar. Replikasyon varsayılan olarak asenkron.",
-      "Aynı anda tek PostgreSQL kümesi çalışır (bellek). Hedef değiştirilince diğeri durdurulur (CNPG: hibernation, Percona: pause), verisi korunur ve 30432 kapısı devredilir.",
-      "Yazıcı bilgisayarda çalışır, kümeye NodePort ile bağlanır. Servisin seçicisini CNPG yönetir, servis her zaman primary'yi gösterir.",
+      "Elle yönetim: resmî postgres:18.7 imajı, 3 sunuculu StatefulSet, gözcü ve runbook betiği. Kaynaklar ve sağlık kontrolleri operatörlerdekiyle aynı.",
+      "Yedekler ve WAL arşivi kümenin içindeki RustFS deposuna gider (S3 uyumlu). CNPG Barman Cloud Plugin, Percona pgBackRest, elle yönetim pg_basebackup ve rclone kullanır.",
+      "Aynı anda tek PostgreSQL kümesi çalışır (bellek). Hedef değiştirilince diğeri durdurulur (CNPG: hibernation, Percona: pause, elle: 0 sunucu), verisi korunur ve 30432 kapısı devredilir.",
+      "Yazıcı bilgisayarda çalışır, kümeye NodePort ile bağlanır. Servisi operatör (elle yönetimde betik) her zaman primary'ye çevirir.",
       "Prometheus ve Grafana kümenin içinde çalışır. Canlı izleme içindir; tezdeki sayılar her zaman sonuç dosyalarından gelir.",
       "Yönetim bileşenleri (CNPG operatörü, Chaos Mesh kontrolcüsü, Prometheus, Grafana) kontrol düzlemi node'unda, PostgreSQL sunucuları işçi node'larında çalışır. Böylece bir node arızası operatörü de götürüp iki senaryoyu karıştırmaz (2026-12-07'den beri; öncesindeki pod ve ağ deneylerinde operatör node'u etkilenmedi).",
     ],
@@ -332,7 +355,10 @@ export const METHOD = {
       "Lokal Kind kümesi: sonuçlar gerçek bir veri merkezinin mutlak değerleri değil, aynı koşullardaki karşılaştırmalar için anlamlıdır.",
       "Yük hafif: saniyede yaklaşık 20 tek satırlık yazma. Ağır yükte replikasyon gecikmesi ve RPO farklı çıkabilir.",
       "Ölçüm çözünürlüğü: yazıcı 50 ms'de bir yazar. Örnek 1'de kesinti sırasında her bağlantı denemesinin ~1 s sürdüğü görüldü; kesintinin bitişi en fazla ~1 s geç yakalanabilir.",
-      "Durum izleyici kümeyi kubectl ile ~0,3 s aralıkla sorgular; T2 bu kadar geç yakalanabilir.",
+      "Durum izleyici kümeyi kubectl ile ~0,3 s aralıkla sorgular; T2'de ayrıca kopyalar denetlendiği için bu an ~1 s geç yakalanabilir.",
+      "Elle yönetimdeki fark etme ve müdahale süreleri varsayımdır: hızlı ekip 30 + 30 s, yavaş ekip 60 + 240 s. Bir kaynaktan gelmez.",
+      "Arşivleme aralığı hedeflerde farklıdır (CNPG 300 s, Percona 60 s, elle 60 s). Felaketteki kayıp farkı büyük ölçüde bu ayardan gelir.",
+      "Operatörler kendi varsayılan ayarlarıyla ölçülür; ayar değiştirilirse sonuç da değişir.",
     ],
   },
   findings: {
@@ -394,6 +420,8 @@ export const UI = {
     intervalHelp: "Yazıcının iki yazma arasındaki süre. Küçük aralık daha ince ölçüm demektir.",
     warmup: "Isınma (s)",
     warmupHelp: "Arızadan önce normal yazma süresi.",
+    warmupMax: "Isınma üst sınırı (s)",
+    warmupMaxHelp: "Boş: ısınma sabittir. Dolu: her koşuda ısınma, iki değer arasından rastgele seçilir. Ani çökme için 300 ile 600 önerilir; böylece çökme, arşivleme döngüsünün farklı anlarına denk gelir.",
     postFault: "Toparlanma sonrası yazma (s)",
     postFaultHelp: "Küme toparlandıktan sonra yazıcı bu kadar saniye daha yazar; yeni primary'nin gerçekten yazma kabul ettiği görülür. Sonra doğrulama yapılır.",
     rest: "Her tekrardan önce dinlenme (s)",
@@ -412,12 +440,13 @@ export const UI = {
     start: "Deneyi başlat",
     starting: "Başlatılıyor…",
     busy: "Şu anda çalışan bir deney var.",
+    campaignRunning: "Kampanya çalışıyor; bitene kadar buradan deney başlatılamaz. İlerleme: Genel resim sayfası.",
     goToActive: "Çalışan deneye git",
     notActive: "Bu hedef şu an etkin değil. Aynı anda tek PostgreSQL kümesi çalışır (bellek); etkinleştirince diğeri durdurulur ve verisi korunur (~1 dk).",
     activate: "Bu hedefi etkinleştir",
     switching: "Hedef değiştiriliyor…",
     upgradeNoSettings: "Bu işlemde küme her koşudan önce kurulum dosyasıyla sıfırdan kurulduğu için bu ayar kullanılmaz.",
-detection: "Hata fark etme süresi (s)",
+    detection: "Hata fark etme süresi (s)",
     detectionHelp: "Veritabanı bu kadar süre kesintisiz yazma kabul etmezse alarm çalar (gözcü saniyede bir dener). Daha önce kendiliğinden dönerse alarm çalmaz.",
     reaction: "Müdahaleye başlama süresi (s)",
     reactionHelp: "Alarmdan sonra nöbetçinin işe başlamasına kadar geçen süre. Başlamadan önce bir kez daha yazmayı dener; çalışıyorsa dokunmaz.",
@@ -444,7 +473,7 @@ detection: "Hata fark etme süresi (s)",
     results: "Sonuçlar",
     medians: "Medyan (en az – en çok)",
     resetNow: "Şu an",
-    operationValues: "İşleme özgü ölçümler (yedek, geri yükleme, PITR, runbook)",
+    operationValues: "Ek ölçümler (ısınma, kopyalar, yedek, geri yükleme, PITR, nöbetçi)",
     interpretation: "Otomatik ön yorum",
     interpretationHelp: "Kurallara dayalı ve yalnız doğrulanmış operatör davranışlarına dayanır. Kural tutmazsa açıklama uydurulmaz.",
     noInterpretation: "Otomatik açıklama yok.",
@@ -490,7 +519,7 @@ export const PROGRESS: Record<Progress, { label: string; icon: string; color: st
 export const GUIDE = {
   title: "Rehber ve durum",
   intro:
-    "Sistem üst üste binen katmanlardan oluşur; her katman altındakine muhtaçtır. Docker binanın zemini, Kind binanın kendisi, CNPG ve PostgreSQL içerideki mutfak ve müdür, API deneyi yöneten hakem, arayüz hakemin kumandası, Grafana duvardaki ekrandır.",
+    "Sistem üst üste binen katmanlardan oluşur; her katman altındakine muhtaçtır. Docker binanın zemini, Kind binanın kendisi, PostgreSQL içerideki mutfak, operatör (ya da elle yönetimde nöbetçi) müdür, API deneyi yöneten hakem, arayüz hakemin kumandası, Grafana duvardaki ekrandır.",
   liveTitle: "Şu an ne çalışıyor?",
   liveHelp: "Her 5 saniyede bir API üzerinden kontrol edilir. API kapalıysa bu kutu da güncellenemez.",
   apiDown: "API'ye ulaşılamadı. deploy\\start.ps1 ile API ve arayüzü başlat.",
@@ -498,7 +527,7 @@ export const GUIDE = {
   components: {
     api: { label: "API (FastAPI, :8000)", layer: 4 },
     kind: { label: "Kind kümesi (4 node)", layer: 1 },
-    operator: { label: "CNPG operatörü", layer: 2 },
+    operator: { label: "Yöneten (etkin hedefin operatörü)", layer: 2 },
     postgres: { label: "PostgreSQL kümesi (1 primary + 2 standby)", layer: 2 },
     prometheus: { label: "Prometheus (:19090)", layer: 3 },
     prometheus_api_scrape: { label: "Prometheus → API metrikleri", layer: 3 },
@@ -509,7 +538,7 @@ export const GUIDE = {
     { n: 5, name: "Arayüz (Next.js)", role: "Gördüğün ekran", by: "start.ps1" },
     { n: 4, name: "API (FastAPI) + deney motoru", role: "Düğmeye basınca ölçümü yapar", by: "start.ps1" },
     { n: 3, name: "Prometheus + Grafana, Chaos Mesh", role: "Canlı grafikler ve arıza aracı (kümenin içinde)", by: "setup.ps1" },
-    { n: 2, name: "CNPG + PostgreSQL (3 sunucu)", role: "Ölçtüğümüz şey", by: "setup.ps1" },
+    { n: 2, name: "PostgreSQL (3 sunucu) + yöneten", role: "Ölçtüğümüz şey", by: "setup.ps1" },
     { n: 1, name: "Kind kümesi (4 node)", role: "Bilgisayardaki küçük Kubernetes", by: "setup.ps1" },
     { n: 0, name: "Docker Desktop", role: "Hepsinin zemini", by: "Sen açarsın" },
   ],
@@ -519,9 +548,10 @@ export const GUIDE = {
       when: "İlk kurulumda ya da küme silindiyse. Her gün çalıştırılmaz; tekrar çalıştırmak zarar vermez (var olanı atlar).",
       steps: [
         ["kind ile pgrel kümesi: 1 yönetici + 3 işçi node", "Her PostgreSQL sunucusu ayrı makinede olsun; biri çökünce diğerleri ayakta kalsın."],
-        ["CNPG operatörü", "Failover'ı yapan 'müdür'. O olmadan yeni primary seçilmez."],
+        ["CNPG ve Percona operatörleri", "Failover'ı yapan 'müdürler'. Elle yönetimde bu işi runbook betiği yapar."],
         ["PostgreSQL kümesi: 1 primary + 2 standby", "Ölçtüğümüz şeyin kendisi. Bilgisayardan 127.0.0.1:15432 ile ulaşılır."],
         ["Prometheus + Grafana", "Canlı grafikler için."],
+        ["cert-manager, RustFS ve Barman Cloud Plugin (deploy\\backup\\setup-backup.ps1)", "Yedeklerin ve WAL arşivinin durduğu depo ve sertifikaları."],
         ["Chaos Mesh v2.8.9 (Helm ile; deploy\\chaos-mesh\\values.yaml)", "Pod öldürme ve ağ ayrımı gibi arızaları verir. Kind containerd kullandığı için containerd ayarıyla kurulur; bellek için tek kontrolcü, dashboard kapalı."],
         ["Kümenin hazır olmasını bekler", "Hazır olmadan deney başlarsa sonuç anlamsız olur."],
         ["Python ortamı (.venv) ve paketleri", "Ölçüm motoru ve API bunlarla çalışır."],
@@ -554,6 +584,15 @@ export const GUIDE = {
       when: "Panelsiz deney: arayüz kapalıyken ya da bellek azken.",
       steps: [["..\\.venv\\Scripts\\python -m pgrel.cli --fault primary-pod-kill --repetitions 3 --group deneme", "Aynı deney motorunu çalıştırır, sonuçları results/deneme/ altına yazar."]],
     },
+    {
+      name: "python -m pgrel.campaign campaign-02 (backend klasöründen)",
+      when: "Asıl kampanya: bütün senaryolar × 10 koşu. Yarıda kesilirse aynı komut kaldığı koşudan devam eder.",
+      steps: [
+        ["--dry-run", "Hiçbir şey başlatmaz; kalan senaryoları ve tahmini süreyi yazar."],
+        ["Kampanya çalışırken", "Panelden deney başlatılamaz ve hedef değiştirilemez; ilerleme Genel resim sayfasında görünür."],
+        ["docs/campaign-02.md", "Her senaryodan sonra yenilenen rapor."],
+      ],
+    },
   ],
   impact: {
     title: "Hangisi kapalıysa ne olur?",
@@ -565,7 +604,7 @@ export const GUIDE = {
       ["Prometheus / Grafana", "Gömülü grafikler boş kalır.", "yes"],
       ["Chaos Mesh", "Chaos Mesh arızaları başlatılamaz; kubectl ile pod silme çalışır.", "yes"],
     ] as [string, string, "yes" | "no" | "cli"][],
-    note: "Kritik zincir: Docker → Kind → CNPG → PostgreSQL → deney motoru. Grafana bu zincirde değil, yalnızca seyir ekranı. Tezdeki sayılar her zaman motorun yazdığı dosyalardan gelir.",
+    note: "Kritik zincir: Docker → Kind → yöneten → PostgreSQL → deney motoru. Grafana bu zincirde değil, yalnızca seyir ekranı. Tezdeki sayılar her zaman motorun yazdığı dosyalardan gelir.",
   },
   daily: {
     title: "Günlük kullanım",
@@ -582,13 +621,14 @@ export const GUIDE = {
   roadmap: [
     { n: "1", title: "CNPG + primary pod öldürme", detail: "Kind, CNPG, yazıcı, doğrulayıcı, deney motoru. 3 sert + 3 nazik koşu; lease ve smart shutdown bulguları.", status: "done" },
     { n: "Panel", title: "Deney paneli", detail: "Next.js + FastAPI + Prometheus/Grafana; canlı takip, sonuç, otomatik yorum, not. Adlar İngilizce.", status: "done" },
-    { n: "4", title: "Chaos Mesh ile arıza + node arızası", detail: "Chaos Mesh v2.8.9 kuruldu; panelden pod öldürme ve ağ ayrımı (komşu / tam), Docker ile node dondurma verilebiliyor. 1'er koşu: tam ayrımda split-brain ve 4061 kayıp yazma; smartShutdownTimeout 0 ile split-brain yazması 0, kayıp 589; senkron replikasyonla kayıp 0 (2×2 karşılaştırma); node dondurmada kayıp 0, yazma 60 s askıda. Kalan: 10'ar tekrar.", status: "partial" },
-    { n: "2", title: "Percona Operator for PostgreSQL", detail: "Percona v3.1.1 (Patroni 4.1.5) kuruldu; hedefler arası geçiş (aynı anda tek küme). 1'er koşu: pod öldürmede yeni primary 2,3 s (CNPG ~19,7 s; Patroni kilidi bırakıyor), node dondurmada 29,9 s (CNPG 67 s), tam ayrımda 398 kayıp ve 0 çift primary yazması (CNPG 4061 / 2619). Kalan: 10'ar tekrar, Patroni senkron modu.", status: "partial" },
-    { n: "3", title: "Elle yönetim", detail: "Resmî postgres imajıyla StatefulSet + elle failover betiği + insan tepki süresi.", status: "todo" },
-    { n: "5", title: "Yedekleme ve geri yükleme", detail: "Kümede nesne depolama, yedek/PITR, geri dönüş süresi ve veri doğruluğu.", status: "todo" },
-    { n: "6", title: "Küçük sürüm yükseltme (rolling update)", detail: "18.6 → 18.7 yükseltmesi panelde ve CLI'da hazır; ilk deneme koşuları yapıldı. Kalan: 10'ar koşu (asıl kampanyada) ve yükseltme sırasında arıza.", status: "partial" },
-    { n: "7", title: "Toplu koşu ve istatistik (ön test bitti)", detail: "Kampanya aracı ve istatistik (ortalama, standart sapma, %95 güven aralığı) hazır. campaign-01 (10 senaryo × 10 koşu) ön test sayıldı; protokol düzeltildi (ilk koşudan önce de dinlenme). Asıl kampanya tüm işlemler eklenince sıfırdan koşulacak. Rapor: docs/campaign-01.md", status: "partial" },
-    { n: "8", title: "Tam deney kampanyası", detail: "Bütün senaryo matrisi × en az 10 tekrar → tezin bulgular tabloları.", status: "todo" },
+    { n: "4", title: "Chaos Mesh ile arıza + node arızası", detail: "Panelden pod öldürme ve ağ ayrımı (Chaos Mesh), node dondurma (Docker). Üç hedefte de çalışıyor.", status: "done" },
+    { n: "2", title: "Percona Operator for PostgreSQL", detail: "v3.1.1 (Patroni). Failover, senkron replikasyon, yükseltme, yedek, felaket ve PITR.", status: "done" },
+    { n: "3", title: "Elle yönetim", detail: "StatefulSet + gözcü + runbook. Fark etme ve müdahale süreleri panelden ayarlanıyor; bütün işlemler çalışıyor.", status: "done" },
+    { n: "5", title: "Yedekleme ve geri yükleme", detail: "RustFS deposu; yük altında yedek, felaket (zorla silme ve ani çökme), PITR. Üç hedefte de denendi.", status: "done" },
+    { n: "6", title: "Küçük sürüm yükseltme (rolling update)", detail: "18.6 → 18.7; yerinde ve önce geçişle. Üç hedefte de denendi.", status: "done" },
+    { n: "7", title: "Toplu koşu ve istatistik", detail: "Kampanya aracı, kaldığı yerden devam, üç hedefli rapor, istatistik. campaign-01 ön test sayıldı (docs/campaign-01.md).", status: "done" },
+    { n: "8", title: "Asıl kampanya (campaign-02)", detail: "40 senaryo × 10 koşu, yaklaşık 39 saat → tezin bulgular tabloları. İlerleme: Genel resim sayfası.", status: "next" },
+    { n: "9", title: "Karşılaştırma sayfası", detail: "Kampanya bitince: her senaryo için üç hedefin sonuçları yan yana, grafiklerle.", status: "todo" },
   ] as { n: string; title: string; detail: string; status: Progress }[],
   formsTitle: "Formlarla karşılaştırma (YÖK ve SABİS, 2026-12-07)",
   formsHelp: "Formlar tezin tamamını 'yapılacak' olarak anlatır; çelişen bir şey yok. Tablo, hangi kısmın şimdiden yapıldığını gösterir.",
@@ -597,14 +637,14 @@ export const GUIDE = {
     { item: "Python istemci, her yazma benzersiz kimlikle; kaybolan onaylı işlem = RPO; arızadan ilk başarılı yazmaya = RTO", status: "done", note: "Bu tanımlarla ölçülüyor" },
     { item: "Grafana tabanlı panel", status: "done", note: "Grafana panelleri sayfaya gömülü" },
     { item: "Hata alan istek sayısı", status: "done", note: "Ölçülüyor" },
-    { item: "İç mimari analizi, akış diyagramları", status: "partial", note: "Lease ve smart shutdown bulguları var; diyagram yok" },
-    { item: "Gecikme değerleri", status: "partial", note: "Her yazmanın süresi kaydediliyor; p99 henüz hesaplanmıyor" },
+    { item: "İç mimari analizi, akış diyagramları", status: "partial", note: "Genel mimari şeması ve lease / lider kaydı bulguları var; ayrıntılı akış diyagramları yok" },
+    { item: "Gecikme değerleri", status: "done", note: "Her yazmanın süresi kaydediliyor; yedek senaryosunda p50, p99 ve en uzun" },
     { item: "Arızalar Chaos Mesh ile: pod öldürme, düğüm kapatma, ağ ayrımı", status: "done", note: "Pod öldürme ve ağ ayrımı Chaos Mesh ile; düğüm arızası Docker ile (Chaos Mesh'in Kubernetes modunda yok). Ön testte (campaign-01) 10'ar koşu" },
-    { item: "Percona Operator for PostgreSQL", status: "partial", note: "Kuruldu; ön testte CNPG ile aynı 5 senaryo, 10'ar koşu. Sürüm yükseltme hazır; yedek yok" },
-    { item: "Operatörsüz elle yönetimle kıyas", status: "todo", note: "" },
-    { item: "Yedekleme ve geri yükleme; küçük sürüm yükseltme", status: "partial", note: "Küçük sürüm yükseltme hazır (2026-12-09); yedekleme sırada" },
+    { item: "Percona Operator for PostgreSQL", status: "done", note: "Bütün senaryolar çalışıyor; asıl sayılar kampanyadan gelecek" },
+    { item: "Operatörsüz elle yönetimle kıyas", status: "done", note: "Bütün senaryolar çalışıyor (2026-12-19); asıl sayılar kampanyadan gelecek" },
+    { item: "Yedekleme ve geri yükleme; küçük sürüm yükseltme", status: "done", note: "Üç hedefte de denendi; asıl sayılar kampanyadan gelecek" },
     { item: "Kullanıcı panelinden Chaos Mesh ile saldırı (hocanın isteği)", status: "done", note: "Panelde Chaos Mesh arızaları seçilebiliyor" },
-    { item: "Her senaryo en az 10 tekrar", status: "partial", note: "Ön testte 10 senaryo × 10 koşu; asıl kampanya sıfırdan koşulacak" },
+    { item: "Her senaryo en az 10 tekrar", status: "next", note: "campaign-02: 40 senaryo × 10 koşu" },
     { item: "Ortalama, medyan, standart sapma, güven aralığı", status: "done", note: "Ortalama ± sd, %95 güven aralığı (Student t), medyan, en az–en çok" },
   ] as { item: string; status: Progress; note: string }[],
 };

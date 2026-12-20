@@ -19,6 +19,7 @@ export interface RunState {
   stage: string | null;
   completedStages: string[];
   resetDetail: string | null; // last step of the reset stage (operations only)
+  plannedWarmup: number | null; // this run's warm-up (random warm-ups differ per run)
   faultOffset: number | null; // seconds from writer start to T0
   ticks: Tick[]; // live ticks, relative to T0 (estimated before the fault)
   milestones: Milestone[];
@@ -51,7 +52,7 @@ const KINDS = [
 ];
 
 function emptyRun(run: number): RunState {
-  return { run, stage: null, completedStages: [], resetDetail: null, faultOffset: null, ticks: [], milestones: [], clusterEvents: [], result: null };
+  return { run, stage: null, completedStages: [], resetDetail: null, plannedWarmup: null, faultOffset: null, ticks: [], milestones: [], clusterEvents: [], result: null };
 }
 
 function applyEvent(runs: Record<number, RunState>, e: StreamEvent, warmup: number): Record<number, RunState> {
@@ -68,16 +69,19 @@ function applyEvent(runs: Record<number, RunState>, e: StreamEvent, warmup: numb
     case "reset":
       r.resetDetail = e.detail ?? null;
       break;
+    case "writer_started":
+      r.plannedWarmup = typeof e.warmup_s === "number" ? e.warmup_s : null;
+      break;
     case "fault_injected":
       r.faultOffset = e.t_run_s ?? null;
       // re-base ticks that were placed with the warm-up estimate
       if (r.faultOffset !== null) {
-        const shift = warmup - r.faultOffset;
+        const shift = (r.plannedWarmup ?? warmup) - r.faultOffset;
         r.ticks = r.ticks.map((t) => ({ ...t, t_s: Math.round((t.t_s + shift) * 100) / 100 }));
       }
       break;
     case "write_tick": {
-      const offset = r.faultOffset ?? warmup;
+      const offset = r.faultOffset ?? r.plannedWarmup ?? warmup;
       r.ticks = [...r.ticks, { t_s: Math.round(((e.t_run_s ?? 0) - offset) * 100) / 100, ok: e.ok ?? 0, fail: e.fail ?? 0, max_latency_ms: e.max_latency_ms ?? 0 }];
       break;
     }

@@ -17,6 +17,8 @@ def print_event(kind, **p):
         print(f"[{now}] run {p['run']}: {p['stage']}", flush=True)
     elif kind == "milestone":
         print(f"[{now}]   {p['name']} at {p['t_s']} s ({p['detail']})", flush=True)
+    elif kind == "repair":
+        print(f"[{now}]   repair: {p['detail']}", flush=True)
     elif kind == "reset":
         print(f"[{now}]   reset: {p['detail']}", flush=True)
     elif kind == "run_result":
@@ -32,6 +34,10 @@ def main(argv=None) -> int:
     p.add_argument("--repetitions", type=int, default=3)
     p.add_argument("--group", default="cli", help="results/<group>/<timestamp>/")
     p.add_argument("--warmup", type=float, default=10)
+    p.add_argument("--warmup-max", type=float, default=None,
+                   help="draw each run's warm-up at random from [--warmup, --warmup-max] (s)")
+    p.add_argument("--warmup-seed", type=int, default=None,
+                   help="same seed = same warm-ups per run number (to compare targets)")
     p.add_argument("--post-fault", type=float, default=5)
     p.add_argument("--interval", type=float, default=0.05)
     p.add_argument("--rest", type=float, default=20, help="pause between runs (s)")
@@ -54,7 +60,8 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
 
     cfg = ExperimentConfig(target=a.target, fault=a.fault, repetitions=a.repetitions,
-                           interval_s=a.interval, warmup_s=a.warmup, post_fault_s=a.post_fault,
+                           interval_s=a.interval, warmup_s=a.warmup,
+                           warmup_max_s=a.warmup_max, warmup_seed=a.warmup_seed, post_fault_s=a.post_fault,
                            rest_s=a.rest, fault_duration_s=a.fault_duration,
                            smart_shutdown_timeout_s=a.smart_shutdown_timeout,
                            sync_replicas=a.sync_replicas, client_timeout_s=a.client_timeout, group=a.group,

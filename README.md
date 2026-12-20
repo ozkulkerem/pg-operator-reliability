@@ -16,7 +16,7 @@ Yüksek lisans tezi deney düzeneği. **PostgreSQL Kubernetes operatörlerinin**
 | 4 | Chaos Mesh: pod öldürme, ağ ayrımı (komşu / tam) | 🟡 ilk koşular, [rapor](docs/examples/example-04.md) |
 | 2 | Percona Operator for PostgreSQL v3.1.1 (Patroni) | 🟡 ilk koşular, [rapor](docs/examples/example-02.md) |
 | 3, 5, 6 | Elle yönetim, yedek ve geri yükleme, küçük sürüm yükseltme (deneme koşuları: `results/dev-*`) | ✅ |
-| 8, 9 | Tam kampanya, karşılaştırma sayfası | ⏳ |
+| 8, 9 | Asıl kampanya `campaign-02` (40 senaryo × 10 koşu) çalışıyor; sonra karşılaştırma sayfası | 🟡 |
 
 ## Mimari
 ```

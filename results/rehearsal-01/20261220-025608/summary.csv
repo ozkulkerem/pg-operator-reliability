@@ -1,0 +1,2 @@
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,max_commit_gap_s,longest_attempt_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,healthy_reported_s,replica_stuck,warmup_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-20T02:56:59.526+03:00,chaos-pod-kill,pg-exp-instance1-n5fp-0,pg-exp-instance1-whjr-0,0.599,3.781,3.226,3.226,1.057,2.138,2.138,,7.805,7.805,False,10,409,23,0,0.0,0,0,0.0,,0

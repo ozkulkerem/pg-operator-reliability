@@ -74,6 +74,7 @@ const COLUMNS: { key: keyof RunResult; label: string; kind: "s" | "n" }[] = [
   { key: "longest_attempt_s", label: "En uzun tek deneme", kind: "s" },
   { key: "target_selected_s", label: "Aday seçildi", kind: "s" },
   { key: "primary_switched_s", label: "Primary değişti", kind: "s" },
+  { key: "healthy_reported_s", label: "Sağlıklı göründü", kind: "s" },
   { key: "full_recovery_s", label: "Tam toparlanma", kind: "s" },
   { key: "confirmed_writes", label: "Onaylı", kind: "n" },
   { key: "failed_writes", label: "Hatalı", kind: "n" },
@@ -116,6 +117,8 @@ export function ResultsTable({ runs, selected, onSelect }: { runs: RunResult[]; 
 /* Operation-specific values (backup/restore, pgrel/backup_ops.py extra_metrics). Shown only for
    the columns that at least one run has. */
 const OPERATION_COLUMNS: { key: string; label: string; kind: "s" | "n" | "ms" | "bytes" | "bool" | "text" | "action" }[] = [
+  { key: "warmup_s", label: "Arızadan önce yazma", kind: "s" },
+  { key: "replica_stuck", label: "Geride kalan kopya", kind: "bool" },
   { key: "detection_s", label: "Fark etme süresi (ayar)", kind: "s" },
   { key: "reaction_s", label: "Müdahaleye başlama (ayar)", kind: "s" },
   { key: "outage_detected_s", label: "Alarm anı (T0'dan)", kind: "s" },
@@ -127,6 +130,7 @@ const OPERATION_COLUMNS: { key: string; label: string; kind: "s" | "n" | "ms" | 
   { key: "latency_before_p99_ms", label: "Gecikme p99 (önce)", kind: "ms" },
   { key: "latency_during_p99_ms", label: "Gecikme p99 (yedek sırasında)", kind: "ms" },
   { key: "latency_during_max_ms", label: "En uzun gecikme (yedek sırasında)", kind: "ms" },
+  { key: "lost_before_crash_s", label: "Kaybın kapsadığı süre", kind: "s" },
   { key: "delete_duration_s", label: "Silme süresi", kind: "s" },
   { key: "restore_duration_s", label: "Geri yükleme süresi", kind: "s" },
   { key: "probe_table_restored", label: "Ölçüm tablosu geri geldi", kind: "bool" },

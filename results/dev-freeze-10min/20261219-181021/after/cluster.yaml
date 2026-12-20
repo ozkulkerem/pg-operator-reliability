@@ -1,0 +1,232 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  annotations:
+    cnpg.io/hibernation: "off"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"postgresql.cnpg.io/v1","kind":"Cluster","metadata":{"annotations":{},"name":"pg-exp","namespace":"cnpg-exp"},"spec":{"affinity":{"enablePodAntiAffinity":true,"podAntiAffinityType":"required","topologyKey":"kubernetes.io/hostname"},"instances":3,"managed":{"services":{"additional":[{"selectorType":"rw","serviceTemplate":{"metadata":{"name":"pg-exp-rw-nodeport"},"spec":{"ports":[{"name":"postgres","nodePort":30432,"port":5432,"targetPort":5432}],"type":"NodePort"}}}]}},"resources":{"limits":{"memory":"1Gi"},"requests":{"cpu":"250m","memory":"512Mi"}},"storage":{"size":"1Gi"}}}
+  creationTimestamp: "2026-12-19T13:42:20Z"
+  generation: 5
+  name: pg-exp
+  namespace: cnpg-exp
+  resourceVersion: "720605"
+  uid: f2831c49-fde9-4757-906c-92636f3a25da
+spec:
+  affinity:
+    enablePodAntiAffinity: true
+    podAntiAffinityType: required
+    topologyKey: kubernetes.io/hostname
+  bootstrap:
+    initdb:
+      database: app
+      encoding: UTF8
+      localeCType: C
+      localeCollate: C
+      owner: app
+  enablePDB: true
+  enableSuperuserAccess: false
+  failoverDelay: 0
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie
+  instances: 3
+  logLevel: info
+  managed:
+    services:
+      additional:
+      - selectorType: rw
+        serviceTemplate:
+          metadata:
+            name: pg-exp-rw-nodeport
+          spec:
+            ports:
+            - name: postgres
+              nodePort: 30432
+              port: 5432
+              protocol: TCP
+              targetPort: 5432
+            type: NodePort
+        updateStrategy: patch
+  maxSyncReplicas: 0
+  minSyncReplicas: 0
+  monitoring:
+    customQueriesConfigMap:
+    - key: queries
+      name: cnpg-default-monitoring
+    disableDefaultQueries: false
+    enablePodMonitor: false
+  postgresGID: 26
+  postgresUID: 26
+  postgresql:
+    parameters:
+      archive_mode: "on"
+      archive_timeout: 5min
+      dynamic_shared_memory_type: posix
+      full_page_writes: "on"
+      log_destination: csvlog
+      log_directory: /controller/log
+      log_filename: postgres
+      log_rotation_age: "0"
+      log_rotation_size: "0"
+      log_truncate_on_rotation: "false"
+      logging_collector: "on"
+      max_parallel_workers: "32"
+      max_replication_slots: "32"
+      max_worker_processes: "32"
+      shared_memory_type: mmap
+      shared_preload_libraries: ""
+      ssl_max_protocol_version: TLSv1.3
+      ssl_min_protocol_version: TLSv1.3
+      wal_keep_size: 512MB
+      wal_level: logical
+      wal_log_hints: "on"
+      wal_receiver_timeout: 5s
+      wal_sender_timeout: 5s
+    syncReplicaElectionConstraint:
+      enabled: false
+  primaryUpdateMethod: restart
+  primaryUpdateStrategy: unsupervised
+  probes:
+    liveness:
+      isolationCheck:
+        connectionTimeout: 1000
+        enabled: true
+        requestTimeout: 1000
+  replicationSlots:
+    highAvailability:
+      enabled: true
+      slotPrefix: _cnpg_
+    synchronizeReplicas:
+      enabled: true
+    updateInterval: 30
+  resources:
+    limits:
+      memory: 1Gi
+    requests:
+      cpu: 250m
+      memory: 512Mi
+  smartShutdownTimeout: 180
+  startDelay: 3600
+  stopDelay: 1800
+  storage:
+    resizeInUseVolumes: true
+    size: 1Gi
+  switchoverDelay: 3600
+status:
+  availableArchitectures:
+  - goArch: amd64
+    hash: a6dfa13db51ac4fe2cbab24dd170add4be10fcab472e3fc0eb24ed8684365733
+  - goArch: arm64
+    hash: 2d4f91dee3c2b9ee303969f2876b8c56f5690f436ffb68cf4e794c04530fdf26
+  certificates:
+    clientCASecret: pg-exp-ca
+    expirations:
+      pg-exp-ca: 2027-03-19 13:37:20 +0000 UTC
+      pg-exp-replication: 2027-03-19 13:37:20 +0000 UTC
+      pg-exp-server: 2027-03-19 23:05:01 +0000 UTC
+    replicationTLSSecret: pg-exp-replication
+    serverAltDNSNames:
+    - pg-exp-rw
+    - pg-exp-rw.cnpg-exp
+    - pg-exp-rw.cnpg-exp.svc
+    - pg-exp-rw.cnpg-exp.svc.cluster.local
+    - pg-exp-r
+    - pg-exp-r.cnpg-exp
+    - pg-exp-r.cnpg-exp.svc
+    - pg-exp-r.cnpg-exp.svc.cluster.local
+    - pg-exp-ro
+    - pg-exp-ro.cnpg-exp
+    - pg-exp-ro.cnpg-exp.svc
+    - pg-exp-ro.cnpg-exp.svc.cluster.local
+    - pg-exp-rw-nodeport
+    - pg-exp-rw-nodeport.cnpg-exp
+    - pg-exp-rw-nodeport.cnpg-exp.svc
+    - pg-exp-rw-nodeport.cnpg-exp.svc.cluster.local
+    serverCASecret: pg-exp-ca
+    serverTLSSecret: pg-exp-server
+  cloudNativePGCommitHash: 30cca36d3
+  cloudNativePGOperatorHash: a6dfa13db51ac4fe2cbab24dd170add4be10fcab472e3fc0eb24ed8684365733
+  conditions:
+  - lastTransitionTime: "2026-12-19T13:42:21Z"
+    message: Cluster has been bootstrapped
+    reason: BootstrapCompleted
+    status: "True"
+    type: Initialized
+  - lastTransitionTime: "2026-12-19T23:10:04Z"
+    message: A single, unique system ID was found across reporting instances.
+    reason: Unique
+    status: "True"
+    type: ConsistentSystemID
+  - lastTransitionTime: "2026-12-19T23:10:01Z"
+    message: Cluster Is Not Ready
+    reason: ClusterIsNotReady
+    status: "False"
+    type: Ready
+  - lastTransitionTime: "2026-12-19T15:21:10Z"
+    message: Continuous archiving is working
+    reason: ContinuousArchivingSuccess
+    status: "True"
+    type: ContinuousArchiving
+  configMapResourceVersion:
+    metrics:
+      cnpg-default-monitoring: "596447"
+  currentPrimary: pg-exp-1
+  currentPrimaryTimestamp: "2026-12-19T15:11:48.949621Z"
+  healthyPVC:
+  - pg-exp-1
+  - pg-exp-2
+  - pg-exp-3
+  image: ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie
+  instanceNames:
+  - pg-exp-1
+  - pg-exp-2
+  - pg-exp-3
+  instances: 3
+  instancesReportedState:
+    pg-exp-1:
+      ip: 10.244.1.78
+      isPrimary: true
+      timeLineID: 3
+    pg-exp-2:
+      ip: 10.244.3.77
+      isPrimary: false
+      timeLineID: 3
+    pg-exp-3:
+      ip: 10.244.2.78
+      isPrimary: false
+  instancesStatus:
+    healthy:
+    - pg-exp-1
+    - pg-exp-2
+    replicating:
+    - pg-exp-3
+  managedRolesStatus: {}
+  operatorCertificateFingerprint: 6ecdc415998e4bad815bb6c7e2843d28faf7f2a740681ccafd567714daa260e2
+  pgDataImageInfo:
+    image: ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie
+    majorVersion: 18
+  phase: Waiting for the instances to become active
+  phaseReason: Some instances are not yet active. Please wait.
+  poolerIntegrations:
+    pgBouncerIntegration: {}
+  pvcCount: 3
+  readService: pg-exp-r
+  readyInstances: 2
+  secretsResourceVersion:
+    applicationSecretVersion: "596412"
+    clientCaSecretVersion: "596409"
+    replicationSecretVersion: "596411"
+    serverCaSecretVersion: "596409"
+    serverSecretVersion: "720414"
+  selector: cnpg.io/cluster=pg-exp,cnpg.io/podRole=instance
+  switchReplicaClusterStatus: {}
+  systemID: "7721010078294224925"
+  targetPrimary: pg-exp-1
+  targetPrimaryTimestamp: "2026-12-19T15:11:32.113751Z"
+  timelineID: 3
+  topology:
+    instances:
+      pg-exp-1: {}
+      pg-exp-2: {}
+      pg-exp-3: {}
+    nodesUsed: 3
+    successfullyExtracted: true
+  writeService: pg-exp-rw

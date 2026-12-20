@@ -256,6 +256,30 @@ Beklemeler sonradan eklenen sayılar değildir, çünkü bu sürede Kubernetes p
 
 Deneme bulguları: `results/dev-manual/NOTES.md`.
 
+### 5.4 Asıl kampanya: `campaign-02` (2026-12-20)
+
+**Kararlar (Kerem, 2026-12-20):**
+- Bütün arıza türleri ve işlemler kampanyaya girer: 12 grup, 40 senaryo × 10 koşu, yaklaşık 39 saat.
+- İki felaket senaryosunda da (zorla silme, ani çökme) ısınma her koşuda 300–600 s arasından rastgele seçilir (`warmup_max_s`). Sabit ısınmada felaket hep arşivleme döngüsünün aynı anına denk geliyordu ve kayıp en fazla ısınma kadar görünebiliyordu.
+- Yedekler varsayılan checkpoint ayarıyla alınır.
+
+**Uygulamadaki seçimler (öneri olarak yapıldı):**
+- Aynı numaralı koşu üç hedefte de aynı ısınmayı alır (`warmup_seed`).
+- Koşular hedefe göre değil senaryoya göre sıralanır; makinedeki zamanla değişimler hedef farkı gibi görünmesin diye.
+
+**Senaryolar ve açıklamaları:** `backend/pgrel/scenarios.py`. Kampanya, rapor ve paneldeki "Genel resim" sayfası aynı dosyayı okur.
+
+**Kampanya aracı** (`pgrel.campaign`):
+- Yarıda kesilirse aynı komut kaldığı koşudan devam eder.
+- Hata veren koşu yinelenir; arka arkaya 3 hatada senaryo bırakılır. Bütün hatalar `progress.json`'da kalır.
+- Çalışırken panelden deney başlatılamaz ve hedef değiştirilemez.
+
+**Kopya denetimi** (`pgrel.replication`):
+- Neden: CNPG node dondurmadan sonra 3/3 sağlıklı göründü, ama bir kopya eski zaman çizgisindeydi (`results/dev-freeze-10min/NOTES.md`).
+- T2 artık bütün kopyaların primary'den akış aldığı andır. Kümenin kendi bildirdiği an `healthy_reported_s` olarak ayrıca kaydedilir.
+- Kopya 180 s içinde bağlanmazsa koşu `replica_stuck` olarak işaretlenir, T2 boş kalır, günlükler saklanır ve küme sonraki koşudan önce yeniden kurulur.
+- Bu yüzden 2026-12-20'den önceki T2 değerleri yenileriyle doğrudan karşılaştırılamaz.
+
 ---
 
 ## 6. Sabitlenen sürümler (Örnek 1)

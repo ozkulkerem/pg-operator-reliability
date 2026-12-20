@@ -7,7 +7,7 @@ from .stats import describe
 
 SUMMARY_FIELDS = ["run", "timestamp", "fault", "old_primary", "new_primary", "first_error_s", "rto_write_s",
                   "outage_window_s", "max_commit_gap_s", "longest_attempt_s", "target_selected_s", "primary_switched_s", "fault_healed_s",
-                  "full_recovery_s", "confirmed_writes", "failed_writes",
+                  "full_recovery_s", "healthy_reported_s", "replica_stuck", "warmup_s", "confirmed_writes", "failed_writes",
                   "rpo_lost_count", "rpo_lost_span_s", "lost_before_switch", "split_brain_writes",
                   "split_brain_window_s", "metrics_max_primaries", "ambiguous_writes"]
 MEDIAN_FIELDS = ["rto_write_s", "outage_window_s", "max_commit_gap_s", "primary_switched_s",

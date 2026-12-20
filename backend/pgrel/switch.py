@@ -73,7 +73,7 @@ def _wait_port_free(timeout: float = 120) -> None:
     raise TimeoutError("NodePort 30432 was not released")
 
 
-def activate(name: str, log=print) -> None:
+def activate(name: str, log=print, healthy_timeout: float = 900) -> None:
     if name not in ON:
         raise ValueError(f"unknown target: {name}")
     current = active_target()
@@ -90,7 +90,7 @@ def activate(name: str, log=print) -> None:
         _wait_port_free()
         log(f"starting {name}")
         ON[name]()
-    wait_healthy(TARGETS[name](), timeout=900)
+    wait_healthy(TARGETS[name](), timeout=healthy_timeout)
     log(f"{name} is active and healthy")
 
 

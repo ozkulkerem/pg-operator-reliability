@@ -23,6 +23,8 @@ from ..interpretation import interpret
 from ..paths import RESULTS_DIR
 from ..summary import medians
 from .components import check_all
+from ..campaign import campaign_running, runs_done
+from ..scenarios import CAMPAIGN, GROUPS, REPETITIONS
 from ..switch import activate, active_target
 import threading
 from .runner import TICK_S, experiment_dir, experiment_id, manager
@@ -104,6 +106,8 @@ def _do_switch(name: str) -> None:
 def activate_target(name: str):
     if name not in TARGETS:
         raise HTTPException(404, "unknown target")
+    if campaign_running():
+        raise HTTPException(409, "A campaign is running")
     with _switch_lock:
         if manager.busy():
             raise HTTPException(409, "An experiment is running")
@@ -130,7 +134,7 @@ def cluster():
         "switch": dict(_switch),
         "cluster": target.cluster, "namespace": target.namespace,
         "status": status, "settings": settings, "versions": versions, "error": error,
-        "busy": manager.busy(), "active_experiment": manager.current.id if manager.busy() else None,
+        "busy": manager.busy(), "campaign_running": campaign_running(), "active_experiment": manager.current.id if manager.busy() else None,
         "links": {"grafana": GRAFANA_URL, "prometheus": PROMETHEUS_URL,
                   "dashboard_uid": GRAFANA_DASHBOARD_UID},
     }
@@ -140,6 +144,26 @@ def cluster():
 def components():
     """Up/down state of every layer, for the guide page."""
     return {"api": {"ok": True, "busy": manager.busy()}, "components": check_all()}
+
+
+@app.get("/api/campaign")
+def campaign():
+    """The scenarios of the main campaign with their explanations and progress (overview page)."""
+    root = RESULTS_DIR / CAMPAIGN
+    entries = (_read_json(root / "progress.json", {}) or {}).get("scenarios", {})
+    groups = []
+    for g in GROUPS:
+        rows = []
+        for s in g.scenarios:
+            e = entries.get(s.key, {})
+            folder = e.get("experiment_dir")
+            rows.append({"key": s.key, "label": s.label, "target": s.target, "fault": s.fault, "extra": s.extra,
+                         "est_min": s.est_min, "status": e.get("status", "waiting"),
+                         "runs_done": runs_done(root / folder) if folder else 0,
+                         "errors": len(e.get("errors", [])),
+                         "experiment_id": experiment_id(CAMPAIGN, folder) if folder else None})
+        groups.append({"key": g.key, "title": g.title, "what": g.what, "why": g.why, "scenarios": rows})
+    return {"name": CAMPAIGN, "repetitions": REPETITIONS, "running": campaign_running() == CAMPAIGN, "groups": groups}
 
 
 @app.get("/api/options")
@@ -156,7 +180,8 @@ class StartRequest(BaseModel):
                    "restore-pitr"] = "primary-pod-kill"
     repetitions: int = Field(3, ge=1, le=20)
     interval_s: float = Field(0.05, ge=0.01, le=1)
-    warmup_s: float = Field(10, ge=3, le=120)
+    warmup_s: float = Field(10, ge=3, le=900)
+    warmup_max_s: float | None = Field(None, ge=3, le=900)  # set = random warm-up per run
     post_fault_s: float = Field(5, ge=1, le=60)
     rest_s: float = Field(20, ge=5, le=300)
     fault_duration_s: float = Field(60, ge=10, le=600)
@@ -172,6 +197,8 @@ class StartRequest(BaseModel):
 
 @app.post("/api/experiments", status_code=201)
 def start(req: StartRequest):
+    if campaign_running():
+        raise HTTPException(409, "A campaign is running")
     if _switch["running"]:
         raise HTTPException(409, "A target switch is running")
     active = active_target()
@@ -185,6 +212,8 @@ def start(req: StartRequest):
         if req.smart_shutdown_timeout_s is not None or req.sync_replicas is not None:
             raise HTTPException(422, "This operation rebuilds the cluster before every run: "
                                      "smartShutdownTimeout / synchronous are not supported")
+    if req.warmup_max_s is not None and req.warmup_max_s < req.warmup_s:
+        raise HTTPException(422, "warmup_max_s must not be smaller than warmup_s")
     cfg = ExperimentConfig(**req.model_dump(), group="ui")
     try:
         session = manager.start(cfg)

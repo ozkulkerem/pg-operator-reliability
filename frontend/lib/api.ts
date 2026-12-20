@@ -42,6 +42,7 @@ export interface ClusterInfo {
   error: string | null;
   busy: boolean;
   active_experiment: string | null;
+  campaign_running?: string | null;
   links: { grafana: string; prometheus: string; dashboard_uid: string };
 }
 
@@ -51,6 +52,7 @@ export interface ExperimentConfig {
   repetitions: number;
   interval_s: number;
   warmup_s: number;
+  warmup_max_s?: number | null;
   post_fault_s: number;
   rest_s: number;
   fault_duration_s?: number;
@@ -86,6 +88,10 @@ export interface RunResult {
   rpo_lost_span_s: number;
   ambiguous_writes: number;
   fault_healed_s?: number | null;
+  healthy_reported_s?: number | null;
+  replica_stuck?: boolean;
+  stuck_replicas?: string[];
+  warmup_s?: number;
   lost_before_switch?: number;
   split_brain_writes?: number;
   split_brain_window_s?: number;
@@ -190,7 +196,29 @@ export interface ComponentCheck {
   detail: string;
 }
 
+export interface CampaignScenario {
+  key: string;
+  label: string;
+  target: string;
+  fault: FaultKey;
+  extra: Partial<Pick<ExperimentConfig, "fault_duration_s" | "sync_replicas" | "detection_s" | "reaction_s"
+    | "warmup_s" | "warmup_max_s" | "dataset_mb" | "client_timeout_s">>;
+  est_min: number;
+  status: string;
+  runs_done: number;
+  errors: number;
+  experiment_id: string | null;
+}
+
+export interface CampaignInfo {
+  name: string;
+  repetitions: number;
+  running: boolean;
+  groups: { key: string; title: string; what: string; why: string; scenarios: CampaignScenario[] }[];
+}
+
 export const api = {
+  campaign: () => request<CampaignInfo>("/api/campaign"),
   cluster: () => request<ClusterInfo>("/api/cluster"),
   components: () => request<{ api: { ok: boolean; busy: boolean }; components: ComponentCheck[] }>("/api/components"),
   experiments: () => request<ExperimentListItem[]>("/api/experiments"),

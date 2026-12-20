@@ -1,0 +1,164 @@
+{
+  "scenarios": {
+    "manual-pod-kill-chaos": {
+      "target": "manual",
+      "fault": "chaos-pod-kill",
+      "extra": {
+        "client_timeout_s": 2,
+        "detection_s": 30,
+        "reaction_s": 30
+      },
+      "status": "done",
+      "repetitions": 1,
+      "started_at": "2026-12-20T02:55:09+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-025509",
+      "finished_at": "2026-12-20T02:56:08+03:00"
+    },
+    "percona-pod-kill-chaos": {
+      "target": "percona",
+      "fault": "chaos-pod-kill",
+      "extra": {
+        "client_timeout_s": 2
+      },
+      "status": "done",
+      "repetitions": 1,
+      "started_at": "2026-12-20T02:56:08+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-025608",
+      "finished_at": "2026-12-20T02:57:14+03:00"
+    },
+    "cnpg-pod-kill-chaos": {
+      "target": "cnpg",
+      "fault": "chaos-pod-kill",
+      "extra": {
+        "client_timeout_s": 2
+      },
+      "status": "done",
+      "repetitions": 1,
+      "started_at": "2026-12-20T02:57:14+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-025714",
+      "finished_at": "2026-12-20T02:58:52+03:00"
+    },
+    "cnpg-pod-delete": {
+      "target": "cnpg",
+      "fault": "primary-pod-delete-graceful",
+      "extra": {
+        "client_timeout_s": 2
+      },
+      "status": "done",
+      "repetitions": 1,
+      "started_at": "2026-12-20T02:58:52+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-025852",
+      "finished_at": "2026-12-20T03:02:44+03:00"
+    },
+    "percona-pod-delete": {
+      "target": "percona",
+      "fault": "primary-pod-delete-graceful",
+      "extra": {
+        "client_timeout_s": 2
+      },
+      "status": "done",
+      "repetitions": 1,
+      "started_at": "2026-12-20T03:02:44+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-030244",
+      "finished_at": "2026-12-20T03:03:55+03:00"
+    },
+    "manual-pod-delete": {
+      "target": "manual",
+      "fault": "primary-pod-delete-graceful",
+      "extra": {
+        "client_timeout_s": 2,
+        "detection_s": 30,
+        "reaction_s": 30
+      },
+      "status": "done",
+      "repetitions": 1,
+      "started_at": "2026-12-20T03:03:55+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-030355",
+      "finished_at": "2026-12-20T03:04:56+03:00"
+    },
+    "cnpg-node-freeze": {
+      "target": "cnpg",
+      "fault": "node-freeze",
+      "extra": {
+        "fault_duration_s": 600,
+        "client_timeout_s": 2
+      },
+      "status": "done",
+      "repetitions": 1,
+      "started_at": "2026-12-20T03:04:56+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-030456",
+      "finished_at": "2026-12-20T03:22:09+03:00"
+    },
+    "cnpg-partition-peers": {
+      "target": "cnpg",
+      "fault": "chaos-partition-peers",
+      "extra": {
+        "fault_duration_s": 90,
+        "client_timeout_s": 2,
+        "sync_replicas": 0
+      },
+      "status": "done",
+      "repetitions": 1,
+      "started_at": "2026-12-20T03:22:09+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-032209",
+      "finished_at": "2026-12-20T03:24:18+03:00"
+    },
+    "percona-partition-peers": {
+      "target": "percona",
+      "fault": "chaos-partition-peers",
+      "extra": {
+        "fault_duration_s": 90,
+        "client_timeout_s": 2,
+        "sync_replicas": 0
+      },
+      "status": "done",
+      "repetitions": 1,
+      "started_at": "2026-12-20T03:24:18+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-032418",
+      "finished_at": "2026-12-20T03:26:54+03:00"
+    },
+    "manual-partition-peers": {
+      "target": "manual",
+      "fault": "chaos-partition-peers",
+      "extra": {
+        "fault_duration_s": 90,
+        "client_timeout_s": 2,
+        "sync_replicas": 0,
+        "detection_s": 30,
+        "reaction_s": 30
+      },
+      "status": "done",
+      "repetitions": 1,
+      "started_at": "2026-12-20T03:26:54+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-032654",
+      "finished_at": "2026-12-20T03:29:23+03:00"
+    },
+    "manual-partition-sync-fast": {
+      "target": "manual",
+      "fault": "chaos-partition-full",
+      "extra": {
+        "fault_duration_s": 90,
+        "client_timeout_s": 2,
+        "sync_replicas": 1,
+        "detection_s": 30,
+        "reaction_s": 30
+      },
+      "status": "done",
+      "repetitions": 1,
+      "started_at": "2026-12-20T03:29:23+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-032923",
+      "finished_at": "2026-12-20T03:33:21+03:00"
+    }
+  }
+}

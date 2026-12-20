@@ -13,6 +13,7 @@ export default function HomePage() {
         <h1 className="text-2xl font-semibold">Deney kontrol paneli</h1>
         <p className="mt-2 max-w-3xl text-sm text-ink-2">
           {METHOD.purpose.paragraphs[0]}{" "}
+          <Link href="/overview" className="underline">Genel resim ve kavramlar →</Link>{" · "}
           <Link href="/method" className="underline">
             Amaç, yöntem ve ölçülen değerler →
           </Link>

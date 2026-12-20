@@ -240,6 +240,17 @@ def interpret(runs: list[dict], meta: dict) -> list[dict]:
                      + ". Bu kayıp değil; uygulamanın yeniden denemede çift kayıt yazma riskini gösterir."),
         })
 
+    stuck = [r for r in runs if r.get("replica_stuck")]
+    if stuck:
+        notes.append({
+            "level": "warning",
+            "title": "Bir kopya geride kaldı.",
+            "text": ("Küme sağlıklı göründü ama şu kopyalar primary'yi izlemedi: "
+                     + "; ".join(f"koşu {r['run']}: {', '.join(r['stuck_replicas'])}" for r in stuck)
+                     + ". Bu koşularda tam toparlanma süresi yok. Kopyaların günlükleri koşunun after/ klasöründe; "
+                     "sonraki koşudan önce küme yeniden kuruldu."),
+        })
+
     windows = [(r["run"], r["outage_window_s"]) for r in runs if r.get("outage_window_s") is not None]
     if len(windows) >= 3:
         med = statistics.median(v for _, v in windows)

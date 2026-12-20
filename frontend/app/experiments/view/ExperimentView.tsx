@@ -60,6 +60,8 @@ function ExperimentBody({ id }: { id: string }) {
   const timeline = loaded && loaded.key === timelineKey ? loaded.data : null;
 
   const ticks = useMemo(() => timeline?.ticks ?? run?.ticks ?? [], [timeline, run]);
+  // a long warm-up (300-600 s) would squeeze the interesting part: show its last minute only
+  const chartTicks = useMemo(() => ticks.filter((t) => t.t_s >= -60), [ticks]);
   const outage = useMemo(() => outageFrom(ticks), [ticks]);
 
   if (x.error) return <p className="text-critical">✕ {x.error}</p>;
@@ -74,7 +76,7 @@ function ExperimentBody({ id }: { id: string }) {
     .filter((r) => !Number.isNaN(r.t0));
   const runRange = runTimes.length
     ? {
-        from: Math.min(...runTimes.map((r) => r.t0)) - ((cfg.warmup_s ?? 10) + 5) * 1000,
+        from: Math.min(...runTimes.map((r) => r.t0)) - ((cfg.warmup_max_s ?? cfg.warmup_s ?? 10) + 5) * 1000,
         to: Math.max(...runTimes.map((r) => r.t0 + r.end * 1000)) + 10000,
       }
     : null;
@@ -108,7 +110,7 @@ function ExperimentBody({ id }: { id: string }) {
         <h2 className="text-base font-semibold">Bu deney ne yapıyor?</h2>
         <p className="mt-2">{fault?.description}</p>
         <p className="mt-2 text-ink-2">
-          {`Yazıcı her ${Math.round(cfg.interval_s * 1000)} ms'de bir numaralı tek bir satır yazar.`} {cfg.warmup_s} s ısınmadan sonra arıza verilir (T0).
+          {`Yazıcı her ${Math.round(cfg.interval_s * 1000)} ms'de bir numaralı tek bir satır yazar.`} {cfg.warmup_max_s ? `${cfg.warmup_s}–${cfg.warmup_max_s} s arasında rastgele seçilen` : `${cfg.warmup_s} s`} ısınmadan sonra arıza verilir (T0).
           Küme yeniden sağlıklı olana kadar her değişiklik kaydedilir, sonra {cfg.post_fault_s} s daha yazılır ve onaylanmış her yazmanın tabloda olup olmadığı kontrol edilir.
           {d.meta.versions && <> Sürümler: <span className="font-mono">{shortImage(d.meta.versions.operator_image)}</span>, <span className="font-mono">{shortImage(d.meta.versions.postgres_image)}</span>.</>}
         </p>
@@ -138,7 +140,7 @@ function ExperimentBody({ id }: { id: string }) {
           )}
         </div>
         <p className="mt-1 text-xs text-ink-2">{T.liveChartHelp}</p>
-        <div className="mt-3"><WriteChart ticks={ticks} milestones={run?.milestones ?? []} outage={outage} /></div>
+        <div className="mt-3"><WriteChart ticks={chartTicks} milestones={run?.milestones ?? []} outage={outage} /></div>
         <h3 className="mt-6 text-sm font-semibold">{T.timeline}</h3>
         <div className="mt-2">
           {run && run.clusterEvents.length > 0 ? <ClusterTimeline events={run.clusterEvents} /> : (

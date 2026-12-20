@@ -33,18 +33,18 @@ bunlardan değil, tüm senaryoların düzeltilmiş protokolle sıfırdan koşula
 
 ## Durum
 
-| Senaryo | Durum | Koşu | Deney klasörü |
-|---|---|---|---|
-| percona-pod-kill | done  | 10/10 | 20261207-060502 |
-| percona-node-freeze | done  | 10/10 | 20261207-062117 |
-| percona-node-freeze-to2 | done  | 10/10 | 20261207-063737 |
-| percona-partition-async | done  | 10/10 | 20261207-065356 |
-| percona-partition-sync | done  | 10/10 | 20261207-071630 |
-| cnpg-pod-kill | done  | 10/10 | 20261207-074026 |
-| cnpg-node-freeze | done  | 10/10 | 20261207-075111 |
-| cnpg-node-freeze-to2 | done  | 10/10 | 20261207-081223 |
-| cnpg-partition-async | done  | 10/10 | 20261207-084520 |
-| cnpg-partition-sync | done  | 10/10 | 20261207-092910 |
+| Senaryo | Durum | Koşu | Yinelenen hata | Deney klasörü |
+|---|---|---|---|---|
+| percona-pod-kill | done  | 10/10 | 0 | 20261207-060502 |
+| percona-node-freeze | done  | 10/10 | 0 | 20261207-062117 |
+| percona-node-freeze-to2 | done  | 10/10 | 0 | 20261207-063737 |
+| percona-partition-async | done  | 10/10 | 0 | 20261207-065356 |
+| percona-partition-sync | done  | 10/10 | 0 | 20261207-071630 |
+| cnpg-pod-kill | done  | 10/10 | 0 | 20261207-074026 |
+| cnpg-node-freeze | done  | 10/10 | 0 | 20261207-075111 |
+| cnpg-node-freeze-to2 | done  | 10/10 | 0 | 20261207-081223 |
+| cnpg-partition-async | done  | 10/10 | 0 | 20261207-084520 |
+| cnpg-partition-sync | done  | 10/10 | 0 | 20261207-092910 |
 
 ## Sert pod öldürme
 
@@ -105,3 +105,15 @@ bunlardan değil, tüm senaryoların düzeltilmiş protokolle sıfırdan koşula
 | Kaybolan onaylı yazma | 0 ± 0 [0; 0] · medyan 0 · 0–0 (n=10) | 0 ± 0 [0; 0] · medyan 0 · 0–0 (n=10) |
 | Çift primary yazması | 0 ± 0 [0; 0] · medyan 0 · 0–0 (n=10) | 0 ± 0 [0; 0] · medyan 0 · 0–0 (n=10) |
 | Belirsiz yazma | 0 ± 0 [0; 0] · medyan 0 · 0–0 (n=10) | 0 ± 0 [0; 0] · medyan 0 · 0–0 (n=10) |
+
+## Ölçütler ne anlama geliyor?
+
+| Ölçüt | Anlamı |
+|---|---|
+| En uzun commit boşluğu (s) | Uygulamanın art arda iki başarılı yazması arasındaki en uzun süre. Kesintinin ana ölçüsü. |
+| RTO, yazma (s) | Arızadan, kesinti sonrası ilk başarılı yazmaya kadar geçen süre. Yazmalar hiç hata almadıysa 0. |
+| Yeni primary devrede (s) | Başka bir sunucunun primary olduğu an. Çizgi: primary değişmedi. |
+| Tam toparlanma, T2 (s) | Kümenin bütün sunucularıyla yeniden hazır olduğu ve bütün kopyaların primary'yi izlediği an. campaign-01'de kopyaların izleyip izlemediği denetlenmiyordu. |
+| Kaybolan onaylı yazma | Uygulamaya 'kaydedildi' denmiş ama sonunda tabloda olmayan yazma sayısı (RPO). |
+| Çift primary yazması | Yeni primary varken eski primary'nin onayladığı ve sonra kaybolan yazmalar. |
+| Belirsiz yazma | Uygulamanın hata aldığı ama aslında kaydedilmiş yazmalar. |

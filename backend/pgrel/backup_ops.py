@@ -251,7 +251,10 @@ class RestoreLatest(_BackupOperation):
             probe_table = table_exists(self._conninfo())
         except Exception:  # noqa: BLE001
             probe_table = None
+        lost = [a.end for a in attempts if a.success and a.end <= t0 and a.id not in ids]
         return {
+            # from the first lost write to the disaster (how far back the archive ended)
+            "lost_before_crash_s": round(t0 - min(lost), 3) if lost else 0.0,
             # False: the probe table itself did not come back (its WAL was never archived)
             "probe_table_restored": probe_table,
             "delete_duration_s": round(times["cluster_deleted"] - t0, 3) if "cluster_deleted" in times else None,
