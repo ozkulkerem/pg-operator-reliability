@@ -1,0 +1,6 @@
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,max_commit_gap_s,longest_attempt_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,healthy_reported_s,replica_stuck,warmup_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-20T03:37:30.005+03:00,primary-pod-kill,pg-exp-instance1-lthw-0,pg-exp-instance1-n5fp-0,0.561,3.868,3.354,3.354,1.038,2.083,2.083,,7.605,7.605,False,10,409,26,0,0.0,0,0,0.0,,0
+2,2026-12-20T03:38:05.368+03:00,primary-pod-kill,pg-exp-instance1-n5fp-0,pg-exp-instance1-n5fp-0,0.483,5.742,5.306,5.306,2.012,,,,8.202,8.202,False,10,382,26,0,0.0,0,0,0.0,,0
+3,2026-12-20T03:38:41.345+03:00,primary-pod-kill,pg-exp-instance1-n5fp-0,pg-exp-instance1-n5fp-0,0.521,5.843,5.37,5.37,2.002,,,,8.205,8.205,False,10,381,28,0,0.0,0,0,0.0,,0
+4,2026-12-20T03:39:17.412+03:00,primary-pod-kill,pg-exp-instance1-n5fp-0,pg-exp-instance1-n5fp-0,0.46,5.7,5.287,5.287,2.01,,,,8.759,8.759,False,10,395,26,0,0.0,0,0,0.0,,0
+5,2026-12-20T03:39:54.020+03:00,primary-pod-kill,pg-exp-instance1-n5fp-0,pg-exp-instance1-whjr-0,0.407,3.656,3.295,3.295,1.038,2.079,1.501,,14.188,14.188,False,10,542,25,0,0.0,0,0,0.0,,0

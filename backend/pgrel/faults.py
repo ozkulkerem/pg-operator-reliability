@@ -82,7 +82,32 @@ class Fault:
         """Called once when the whole experiment ends (also after a failure or a cancel)."""
 
 
-class KubectlPodDelete(Fault):
+class _PodLoss(Fault):
+    """Faults that remove the primary's pod. Over when the cluster is healthy and either another
+    instance is primary or the same instance is back in a new pod: Percona's killed leader
+    sometimes returns and stays leader (2 of 10 runs in campaign-01, again on 2026-12-20)."""
+    _uid: str | None = None
+
+    @staticmethod
+    def _pod(target, name: str) -> dict:
+        return kubectl_json("-n", target.namespace, "get", "pod", name)
+
+    def before_inject(self, target, conninfo_provider, emit, cancel) -> None:
+        primary = target.status().primary
+        self._uid = self._pod(target, primary)["metadata"]["uid"]
+
+    def is_over(self, target, status, old_primary: str, fault_healed) -> bool:
+        if not status.healthy:
+            return False
+        if status.primary != old_primary:
+            return True
+        pod = self._pod(target, old_primary)
+        ready = any(c["type"] == "Ready" and c["status"] == "True"
+                    for c in pod.get("status", {}).get("conditions", []))
+        return pod["metadata"]["uid"] != self._uid and ready and "deletionTimestamp" not in pod["metadata"]
+
+
+class KubectlPodDelete(_PodLoss):
     def __init__(self, hard: bool):
         self.hard = hard
         self.key = "primary-pod-kill" if hard else "primary-pod-delete-graceful"
@@ -91,7 +116,7 @@ class KubectlPodDelete(Fault):
         target.kill_primary(primary, hard=self.hard)
 
 
-class ChaosPodKill(Fault):
+class ChaosPodKill(_PodLoss):
     """Chaos Mesh PodChaos, action pod-kill, gracePeriod 0, on the current primary."""
     key = "chaos-pod-kill"
     uses_chaos_mesh = True
