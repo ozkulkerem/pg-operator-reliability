@@ -1,0 +1,11 @@
+t_s,event,detail
+0.0,fault_injected,chaos-partition-full pg-exp-2
+0.648,fault_command_returned,
+0.742,status,primary=pg-exp-2 target=pg-exp-2 ready=3/3 phase=Cluster in healthy state
+54.112,status,primary=pg-exp-2 target=pg-exp-2 ready=2/3 phase=Cluster in healthy state
+56.037,status,primary=pg-exp-2 target=pending ready=2/3 phase=Failing over
+56.422,status,primary=pg-exp-2 target=pg-exp-1 ready=2/3 phase=Failing over
+73.29,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=Failing over
+90.235,fault_healed,chaos-partition-full
+223.661,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Cluster in healthy state
+223.661,healthy_reported,pg-exp-1

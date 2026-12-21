@@ -1,0 +1,32 @@
+t_s,event,detail
+0.0,fault_injected,minor-upgrade-switchover pg-exp-1
+0.0,fault_command_returned,
+0.094,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie pg-exp-2:18.6-trixie
+0.353,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=1 standbys streaming
+0.737,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie pg-exp-2:18.6-trixie(not-ready)(terminating)
+0.817,upgrade_pod_replaced,pg-exp-2
+1.409,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie pg-exp-2:18.7-trixie(not-ready)
+1.673,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=2 standbys streaming
+2.034,upgrade_pod_ready,pg-exp-2
+2.06,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie pg-exp-2:18.7-trixie
+2.321,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=1 standbys streaming
+2.701,progress,pg-exp-0:18.6-trixie(not-ready)(terminating) pg-exp-1:18.6-trixie pg-exp-2:18.7-trixie
+2.769,upgrade_pod_replaced,pg-exp-0
+3.366,progress,pg-exp-0:18.7-trixie(not-ready) pg-exp-1:18.6-trixie pg-exp-2:18.7-trixie
+3.628,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=2 standbys streaming
+4.666,progress,pg-exp-0:18.7-trixie pg-exp-1:18.6-trixie pg-exp-2:18.7-trixie
+4.855,upgrade_pod_ready,pg-exp-0
+4.923,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=healthy
+5.125,runbook_candidate,pg-exp-2
+5.678,runbook_service_moved,pg-exp-2
+5.942,progress,pg-exp-0:18.7-trixie pg-exp-1:18.6-trixie(terminating) pg-exp-2:18.7-trixie
+6.196,status,primary= target=pg-exp-2 ready=2/3 phase=service points at a standby
+6.575,progress,pg-exp-0:18.7-trixie pg-exp-1:18.6-trixie(not-ready)(terminating) pg-exp-2:18.7-trixie
+6.83,upgrade_pod_replaced,pg-exp-1
+7.067,runbook_promoted,pg-exp-2
+7.221,progress,pg-exp-0:18.7-trixie pg-exp-1:18.7-trixie(not-ready) pg-exp-2:18.7-trixie
+7.506,status,primary=pg-exp-2 target=pg-exp-2 ready=2/3 phase=1 standbys streaming
+7.891,progress,pg-exp-0:18.7-trixie pg-exp-1:18.7-trixie pg-exp-2:18.7-trixie
+8.152,status,primary=pg-exp-2 target=pg-exp-2 ready=3/3 phase=healthy
+8.283,upgrade_pod_ready,pg-exp-1
+8.789,healthy_reported,pg-exp-2

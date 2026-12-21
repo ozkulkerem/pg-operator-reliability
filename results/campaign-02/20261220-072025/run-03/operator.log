@@ -1,0 +1,350 @@
+=== pg-exp-0
+RECLONE marker found: removing the old data
+2026-12-20 04:53:10.619 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 04:53:10.620 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 04:53:10.620 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 04:53:10.632 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 04:53:10.646 UTC [37] LOG:  database system was interrupted; last known up at 2026-12-20 04:53:09 UTC
+2026-12-20 04:53:11.545 UTC [37] LOG:  starting backup recovery with redo LSN 0/20000238, checkpoint LSN 0/20000E80, on timeline ID 15
+2026-12-20 04:53:11.545 UTC [37] LOG:  entering standby mode
+2026-12-20 04:53:11.564 UTC [37] LOG:  redo starts at 0/20000238
+2026-12-20 04:53:11.570 UTC [37] LOG:  completed backup recovery with redo LSN 0/20000238 and end LSN 0/20001130
+2026-12-20 04:53:11.570 UTC [37] LOG:  consistent recovery state reached at 0/20001130
+2026-12-20 04:53:11.570 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-20 04:53:11.585 UTC [38] LOG:  started streaming WAL from primary at 0/21000000 on timeline 15
+
+=== pg-exp-1
+2026-12-20 04:43:58.016 UTC [38] FATAL:  terminating walreceiver due to timeout
+2026-12-20 04:43:58.016 UTC [37] LOG:  invalid record length at 0/1F062D00: expected at least 24, got 0
+2026-12-20 04:43:58.021 UTC [109] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:43:58.021 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:03.020 UTC [117] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:03.020 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:08.021 UTC [118] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:08.021 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:13.021 UTC [133] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:13.022 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:18.025 UTC [134] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:18.025 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:23.024 UTC [149] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:23.024 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:28.028 UTC [150] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:28.029 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:33.029 UTC [166] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:33.029 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:38.032 UTC [167] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:38.032 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:43.032 UTC [182] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:43.032 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:48.036 UTC [183] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:48.036 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:53.036 UTC [198] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:53.036 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:58.040 UTC [199] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:58.040 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:03.041 UTC [214] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:03.041 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:08.044 UTC [215] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:08.045 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:13.046 UTC [230] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:13.046 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:18.050 UTC [231] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:18.050 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:23.050 UTC [246] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:23.050 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:28.051 UTC [247] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:28.051 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:33.052 UTC [262] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:33.052 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:38.057 UTC [263] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:38.057 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:43.058 UTC [278] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:43.058 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:48.063 UTC [279] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:48.063 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:53.062 UTC [294] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:53.062 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:58.068 UTC [295] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:58.068 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:03.068 UTC [310] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:03.068 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:08.072 UTC [311] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:08.072 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:13.074 UTC [326] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:13.074 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:18.077 UTC [327] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:18.078 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:23.077 UTC [342] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:23.077 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:28.082 UTC [343] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:28.082 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:33.083 UTC [358] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:33.083 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:38.087 UTC [359] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:38.088 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:43.089 UTC [374] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:43.089 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:48.092 UTC [375] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:48.092 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:53.092 UTC [390] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:53.092 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:58.094 UTC [391] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:58.095 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:03.096 UTC [406] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:03.096 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:08.101 UTC [407] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:08.101 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:13.101 UTC [422] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:13.101 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:18.103 UTC [423] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:18.103 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:23.101 UTC [438] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:23.101 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:28.105 UTC [439] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:28.105 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:33.106 UTC [454] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:33.106 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:38.106 UTC [455] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:38.107 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:43.108 UTC [470] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:43.108 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:48.108 UTC [471] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:48.109 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:53.109 UTC [486] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:53.109 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:58.112 UTC [487] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:58.112 UTC [37] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:48:03.005 UTC [37] LOG:  received promote request
+2026-12-20 04:48:03.005 UTC [37] LOG:  redo done at 0/1F062CD8 system usage: CPU: user: 0.02 s, system: 0.02 s, elapsed: 350.80 s
+2026-12-20 04:48:03.005 UTC [37] LOG:  last completed transaction was at log time 2026-12-20 04:42:58.00427+00
+2026-12-20 04:48:03.022 UTC [37] LOG:  selected new timeline ID: 15
+2026-12-20 04:48:03.087 UTC [37] LOG:  archive recovery complete
+2026-12-20 04:48:03.101 UTC [35] LOG:  checkpoint starting: force
+2026-12-20 04:48:03.104 UTC [1] LOG:  database system is ready to accept connections
+2026-12-20 04:48:06.933 UTC [35] LOG:  checkpoint complete: wrote 37 buffers (0.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.757 s, sync=0.037 s, total=3.832 s; sync files=39, longest=0.006 s, average=0.001 s; distance=16778 kB, estimate=16778 kB; lsn=0/1F06B390, redo lsn=0/1F062D38
+2026-12-20 04:53:03.945 UTC [35] LOG:  checkpoint starting: time
+2026-12-20 04:53:09.242 UTC [35] LOG:  checkpoint complete: wrote 63 buffers (0.4%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.154 s, sync=0.057 s, total=5.298 s; sync files=11, longest=0.021 s, average=0.006 s; distance=1133 kB, estimate=15214 kB; lsn=0/20000110, redo lsn=0/1F17E1B0
+2026-12-20 04:53:09.242 UTC [35] LOG:  checkpoint starting: immediate force wait
+2026-12-20 04:53:09.325 UTC [35] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.041 s, sync=0.011 s, total=0.084 s; sync files=3, longest=0.006 s, average=0.004 s; distance=14856 kB, estimate=15178 kB; lsn=0/20000E80, redo lsn=0/20000238
+
+=== pg-exp-2
+2026-12-20 04:42:33.548 UTC [20] LOG:  restartpoint starting: time
+2026-12-20 04:42:39.625 UTC [20] LOG:  restartpoint complete: wrote 60 buffers (0.4%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=6.039 s, sync=0.014 s, total=6.077 s; sync files=9, longest=0.006 s, average=0.002 s; distance=15983 kB, estimate=23493 kB; lsn=0/1E000A00, redo lsn=0/1E000238
+2026-12-20 04:42:39.625 UTC [20] LOG:  recovery restart point at 0/1E000238
+2026-12-20 04:42:39.625 UTC [20] DETAIL:  Last completed transaction was at log time 2026-12-20 04:42:34.844891+00.
+2026-12-20 04:43:58.016 UTC [11618] FATAL:  terminating walreceiver due to timeout
+2026-12-20 04:43:58.016 UTC [22] LOG:  invalid record length at 0/1F062D00: expected at least 24, got 0
+2026-12-20 04:43:58.021 UTC [12196] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:43:58.021 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:03.020 UTC [12211] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:03.020 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:08.021 UTC [12212] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:08.021 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:13.021 UTC [12227] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:13.022 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:18.026 UTC [12228] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:18.026 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:23.025 UTC [12243] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:23.026 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:28.027 UTC [12244] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:28.027 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:33.027 UTC [12259] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:33.027 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:38.030 UTC [12260] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:38.030 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:43.030 UTC [12275] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:43.030 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:48.033 UTC [12276] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:48.033 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:53.031 UTC [12291] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:53.031 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:44:58.034 UTC [12292] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:44:58.034 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:03.034 UTC [12307] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:03.034 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:08.039 UTC [12308] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:08.039 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:13.040 UTC [12323] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:13.040 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:18.044 UTC [12324] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:18.044 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:23.042 UTC [12339] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:23.043 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:28.046 UTC [12340] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:28.046 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:33.046 UTC [12355] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:33.046 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:38.046 UTC [12356] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:38.046 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:43.046 UTC [12371] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:43.046 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:48.046 UTC [12372] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:48.046 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:53.045 UTC [12387] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:53.045 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:45:58.050 UTC [12388] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:45:58.051 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:03.050 UTC [12403] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:03.050 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:08.050 UTC [12404] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:08.050 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:13.051 UTC [12419] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:13.051 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:18.054 UTC [12420] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:18.054 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:23.053 UTC [12435] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:23.053 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:28.057 UTC [12436] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:28.057 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:33.057 UTC [12451] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:33.057 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:38.061 UTC [12452] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:38.061 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:43.061 UTC [12467] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:43.061 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:48.063 UTC [12468] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:48.063 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:53.062 UTC [12483] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:53.062 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:46:58.063 UTC [12484] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:46:58.063 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:03.063 UTC [12499] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:03.063 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:08.066 UTC [12500] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:08.067 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:13.067 UTC [12515] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:13.068 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:18.072 UTC [12516] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:18.072 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:23.070 UTC [12531] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:23.070 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:28.072 UTC [12532] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:28.072 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:33.072 UTC [12547] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:33.072 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:38.076 UTC [12548] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:38.076 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:43.075 UTC [12563] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:43.076 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:48.080 UTC [12564] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:48.080 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:53.079 UTC [12579] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:53.079 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:47:58.084 UTC [12580] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 04:47:58.084 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D18
+2026-12-20 04:48:03.092 UTC [12602] LOG:  started streaming WAL from primary at 0/1F000000 on timeline 14
+2026-12-20 04:48:03.101 UTC [12602] LOG:  replication terminated by primary server
+2026-12-20 04:48:03.101 UTC [12602] DETAIL:  End of WAL reached on timeline 14 at 0/1F062D00.
+2026-12-20 04:48:03.101 UTC [12602] LOG:  fetching timeline history file for timeline 15 from primary server
+2026-12-20 04:48:03.131 UTC [22] LOG:  new target timeline is 15
+2026-12-20 04:48:03.132 UTC [12602] LOG:  restarted WAL streaming at 0/1F000000 on timeline 15
+2026-12-20 04:48:03.252 UTC [12602] FATAL:  terminating walreceiver process due to administrator command
+2026-12-20 04:48:03.252 UTC [22] LOG:  waiting for WAL to become available at 0/1F062D50
+2026-12-20 04:48:08.085 UTC [22] LOG:  invalid record length at 0/1F062D38: expected at least 24, got 0
+2026-12-20 04:48:08.093 UTC [12611] LOG:  started streaming WAL from primary at 0/1F000000 on timeline 15
+2026-12-20 04:48:18.742 UTC [20] LOG:  restartpoint starting: time
+2026-12-20 04:48:22.846 UTC [20] LOG:  restartpoint complete: wrote 40 buffers (0.2%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.043 s, sync=0.038 s, total=4.105 s; sync files=37, longest=0.008 s, average=0.002 s; distance=16778 kB, estimate=22822 kB; lsn=0/1F06B390, redo lsn=0/1F062D38
+2026-12-20 04:48:22.846 UTC [20] LOG:  recovery restart point at 0/1F062D38
+2026-12-20 04:48:22.846 UTC [20] DETAIL:  Last completed transaction was at log time 2026-12-20 04:48:22.815823+00.
+2026-12-20 04:53:18.932 UTC [20] LOG:  restartpoint starting: time
+2026-12-20 04:53:25.127 UTC [20] LOG:  restartpoint complete: wrote 61 buffers (0.4%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=6.145 s, sync=0.018 s, total=6.196 s; sync files=9, longest=0.011 s, average=0.002 s; distance=15989 kB, estimate=22138 kB; lsn=0/20000E80, redo lsn=0/20000238
+2026-12-20 04:53:25.127 UTC [20] LOG:  recovery restart point at 0/20000238
+2026-12-20 04:53:25.127 UTC [20] DETAIL:  Last completed transaction was at log time 2026-12-20 04:53:25.097977+00.

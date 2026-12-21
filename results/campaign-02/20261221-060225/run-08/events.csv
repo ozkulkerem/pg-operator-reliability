@@ -1,0 +1,24 @@
+t_s,event,detail
+0.0,fault_injected,restore-latest pg-exp-1
+0.0,fault_command_returned,
+0.0,progress,restore:deleting
+0.0,cluster_delete_requested,
+0.0,delete_step,deleting cluster/pg-exp (pods forced)
+0.088,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Cluster in healthy state
+0.49,status_unavailable,"kubectl -n cnpg-exp get cluster pg-exp -o json: Error from server (NotFound): clusters.postgresql.cnpg.io ""pg-exp"" not f"
+0.516,delete_step,resource and pods gone
+0.617,delete_step,volumes deleted
+0.617,cluster_deleted,
+1.549,restore_cluster_created,latest
+1.586,progress,restore:created
+1.677,status,primary= target= ready=0/3 phase=
+2.057,status,primary= target= ready=0/3 phase=Cluster cannot proceed to reconciliation due to an error while interacting with plugins
+2.464,status,primary= target=pg-exp-1 ready=0/3 phase=Setting up primary
+37.402,status,primary= target=pg-exp-1 ready=0/3 phase=Waiting for the instances to become active
+40.08,status,primary=pg-exp-1 target=pg-exp-1 ready=0/3 phase=Waiting for the instances to become active
+48.505,status,primary=pg-exp-1 target=pg-exp-1 ready=1/3 phase=Creating a new replica
+57.319,status,primary=pg-exp-1 target=pg-exp-1 ready=1/3 phase=Waiting for the instances to become active
+68.455,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=Creating a new replica
+77.715,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=Waiting for the instances to become active
+88.517,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Cluster in healthy state
+88.517,healthy_reported,pg-exp-1

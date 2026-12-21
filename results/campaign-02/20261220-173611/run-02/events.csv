@@ -1,0 +1,22 @@
+t_s,event,detail
+0.0,fault_injected,chaos-partition-full pg-exp-1
+0.534,fault_command_returned,
+0.807,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=healthy
+1.54,watchdog_down,
+31.694,outage_detected,no write for 30 s
+60.714,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=0 standbys streaming
+61.708,runbook_started,30 s after the alarm
+65.999,runbook_candidate,"pg-exp-0 (pg-exp-0=822816904, pg-exp-2=822816904)"
+66.389,runbook_service_moved,pg-exp-0
+66.624,runbook_promoted,pg-exp-0
+66.757,runbook_standby_reconnected,pg-exp-2
+66.86,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=0 standbys streaming
+66.875,runbook_old_primary_back,pg-exp-1
+66.966,runbook_reclone_started,pg-exp-1
+66.966,runbook_finished,failover
+67.426,status,primary=pg-exp-0 target=pg-exp-0 ready=2/3 phase=0 standbys streaming
+70.805,status,primary=pg-exp-0 target=pg-exp-0 ready=2/3 phase=1 standbys streaming
+79.196,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=1 standbys streaming
+90.539,fault_healed,chaos-partition-full
+195.746,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=healthy
+195.746,healthy_reported,pg-exp-0

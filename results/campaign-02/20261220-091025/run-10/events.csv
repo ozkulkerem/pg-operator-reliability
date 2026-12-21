@@ -1,0 +1,10 @@
+t_s,event,detail
+0.0,fault_injected,node-freeze pg-exp-instance1-n5fp-0
+0.261,fault_command_returned,
+0.516,status,primary=pg-exp-instance1-n5fp-0 target=pg-exp-instance1-n5fp-0 ready=3/3 phase=ready
+24.318,status,primary=pg-exp-instance1-whjr-0 target=multiple ready=3/3 phase=ready
+600.19,fault_healed,node-freeze
+603.038,status,primary=pg-exp-instance1-whjr-0 target=pg-exp-instance1-whjr-0 ready=3/3 phase=ready
+603.038,healthy_reported,pg-exp-instance1-whjr-0
+604.293,status,primary=pg-exp-instance1-whjr-0 target=pg-exp-instance1-whjr-0 ready=2/3 phase=initializing
+620.66,status,primary=pg-exp-instance1-whjr-0 target=pg-exp-instance1-whjr-0 ready=3/3 phase=ready

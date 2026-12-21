@@ -1,0 +1,11 @@
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,max_commit_gap_s,longest_attempt_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,healthy_reported_s,replica_stuck,warmup_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-20T04:16:46.120+03:00,chaos-pod-kill,pg-exp-instance1-n5fp-0,pg-exp-instance1-whjr-0,0.383,3.594,3.256,3.256,1.041,1.652,1.652,,8.255,8.255,False,10,424,24,0,0.0,0,0,0.0,,0
+2,2026-12-20T04:17:32.392+03:00,chaos-pod-kill,pg-exp-instance1-whjr-0,pg-exp-instance1-lthw-0,0.629,3.853,3.27,3.27,1.046,2.135,2.135,,8.169,8.169,False,10,421,24,0,0.0,0,0,0.0,,0
+3,2026-12-20T04:18:18.496+03:00,chaos-pod-kill,pg-exp-instance1-lthw-0,pg-exp-instance1-lthw-0,0.683,5.923,5.287,5.287,2.011,,,,8.117,8.117,False,10,381,26,0,0.0,0,0,0.0,,0
+4,2026-12-20T04:19:04.664+03:00,chaos-pod-kill,pg-exp-instance1-lthw-0,pg-exp-instance1-lthw-0,0.481,5.829,5.393,5.393,2.015,,,,8.285,8.285,False,10,382,28,0,0.0,0,0,0.0,,0
+5,2026-12-20T04:19:50.950+03:00,chaos-pod-kill,pg-exp-instance1-lthw-0,pg-exp-instance1-n5fp-0,0.378,3.687,3.354,3.354,1.047,1.659,1.659,,7.748,7.748,False,10,411,26,0,0.0,0,0,0.0,,0
+6,2026-12-20T04:20:36.651+03:00,chaos-pod-kill,pg-exp-instance1-n5fp-0,pg-exp-instance1-lthw-0,0.673,3.834,3.205,3.205,1.038,2.133,2.133,,8.178,8.178,False,10,422,23,0,0.0,0,0,0.0,,0
+7,2026-12-20T04:21:22.710+03:00,chaos-pod-kill,pg-exp-instance1-lthw-0,pg-exp-instance1-whjr-0,0.431,3.696,3.311,3.311,1.04,2.187,1.624,,8.283,8.283,False,10,423,25,0,0.0,0,0,0.0,,0
+8,2026-12-20T04:22:08.963+03:00,chaos-pod-kill,pg-exp-instance1-whjr-0,pg-exp-instance1-n5fp-0,0.73,3.94,3.256,3.256,1.043,2.131,2.131,,8.159,8.159,False,10,422,24,0,0.0,0,0,0.0,,0
+9,2026-12-20T04:22:55.099+03:00,chaos-pod-kill,pg-exp-instance1-n5fp-0,pg-exp-instance1-whjr-0,0.484,3.59,3.152,3.152,1.043,2.209,1.654,,8.238,8.238,False,10,424,22,0,0.0,0,0,0.0,,0
+10,2026-12-20T04:23:41.242+03:00,chaos-pod-kill,pg-exp-instance1-whjr-0,pg-exp-instance1-lthw-0,0.431,3.589,3.198,3.198,1.042,1.629,1.629,,14.19,14.19,False,10,543,23,0,0.0,0,0,0.0,,0

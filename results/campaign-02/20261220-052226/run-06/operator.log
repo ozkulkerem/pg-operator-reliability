@@ -1,0 +1,33 @@
+=== pg-exp-0
+2026-12-20 02:27:05.318 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 02:27:05.318 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 02:27:05.318 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 02:27:05.322 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 02:27:05.328 UTC [22] LOG:  database system was shut down at 2026-12-20 02:27:03 UTC
+2026-12-20 02:27:05.333 UTC [1] LOG:  database system is ready to accept connections
+
+=== pg-exp-1
+2026-12-20 02:27:03.756 UTC [280] LOG:  replication terminated by primary server
+2026-12-20 02:27:03.756 UTC [280] DETAIL:  End of WAL reached on timeline 2 at 0/77B9128.
+2026-12-20 02:27:03.756 UTC [280] FATAL:  could not send end-of-streaming message to primary: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+	invalid socket
+	no COPY in progress
+2026-12-20 02:27:03.757 UTC [22] LOG:  invalid record length at 0/77B9128: expected at least 24, got 0
+2026-12-20 02:27:03.762 UTC [344] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: FATAL:  the database system is shutting down
+2026-12-20 02:27:03.762 UTC [22] LOG:  waiting for WAL to become available at 0/77B9140
+2026-12-20 02:27:08.771 UTC [345] LOG:  started streaming WAL from primary at 0/7000000 on timeline 2
+
+=== pg-exp-2
+2026-12-20 02:27:03.756 UTC [280] LOG:  replication terminated by primary server
+2026-12-20 02:27:03.756 UTC [280] DETAIL:  End of WAL reached on timeline 2 at 0/77B9128.
+2026-12-20 02:27:03.757 UTC [280] FATAL:  could not send end-of-streaming message to primary: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+	invalid socket
+	no COPY in progress
+2026-12-20 02:27:03.757 UTC [22] LOG:  invalid record length at 0/77B9128: expected at least 24, got 0
+2026-12-20 02:27:03.762 UTC [344] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: FATAL:  the database system is shutting down
+2026-12-20 02:27:03.763 UTC [22] LOG:  waiting for WAL to become available at 0/77B9140
+2026-12-20 02:27:08.771 UTC [345] LOG:  started streaming WAL from primary at 0/7000000 on timeline 2

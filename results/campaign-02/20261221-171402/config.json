@@ -1,0 +1,46 @@
+{
+  "config": {
+    "target": "percona",
+    "fault": "restore-pitr",
+    "repetitions": 10,
+    "interval_s": 0.05,
+    "warmup_s": 60,
+    "warmup_max_s": null,
+    "warmup_seed": null,
+    "post_fault_s": 5,
+    "rest_s": 20,
+    "fault_duration_s": 60,
+    "smart_shutdown_timeout_s": null,
+    "client_timeout_s": null,
+    "sync_replicas": null,
+    "watch_timeout_s": 300,
+    "dataset_mb": 50,
+    "pitr_after_s": 20,
+    "immediate_checkpoint": false,
+    "detection_s": 30,
+    "reaction_s": 30,
+    "group": "campaign-02",
+    "extra": {
+      "scenario": "percona-restore-pitr"
+    }
+  },
+  "started_at": "2026-12-21T17:14:21+03:00",
+  "versions": {
+    "operator_image": "docker.io/percona/percona-postgresql-operator:3.1.1",
+    "postgres_image": "docker.io/percona/percona-distribution-postgresql:18.7.1-2",
+    "patroni_version": "4.1.5",
+    "chaos_mesh_image": "cr.chaos-mesh.dev/chaos-mesh/chaos-mesh:v2.8.9"
+  },
+  "settings": {
+    "lease_duration_s": 30,
+    "lease_holder": "pg-exp-instance1-brwn-0",
+    "loop_wait_s": 10,
+    "smart_shutdown_timeout_s": null,
+    "synchronous": null,
+    "retry_timeout_s": null
+  },
+  "upgrade": {
+    "from_image": "docker.io/percona/percona-distribution-postgresql:18.6.1-4",
+    "to_image": "docker.io/percona/percona-distribution-postgresql:18.7.1-2"
+  }
+}

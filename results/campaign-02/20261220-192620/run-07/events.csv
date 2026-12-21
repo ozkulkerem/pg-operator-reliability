@@ -1,0 +1,29 @@
+t_s,event,detail
+0.0,fault_injected,minor-upgrade-switchover pg-exp-1
+0.0,fault_command_returned,
+0.088,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie pg-exp-2:18.6-trixie
+0.347,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=1 standbys streaming
+0.737,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie pg-exp-2:18.6-trixie(not-ready)(terminating)
+0.742,upgrade_pod_replaced,pg-exp-2
+1.412,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie pg-exp-2:18.7-trixie
+1.674,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=healthy
+1.963,upgrade_pod_ready,pg-exp-2
+2.065,progress,pg-exp-0:18.6-trixie(terminating) pg-exp-1:18.6-trixie pg-exp-2:18.7-trixie
+2.312,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=1 standbys streaming
+2.693,upgrade_pod_replaced,pg-exp-0
+2.697,progress,pg-exp-0:18.6-trixie(not-ready)(terminating) pg-exp-1:18.6-trixie pg-exp-2:18.7-trixie
+3.346,progress,pg-exp-0:18.7-trixie pg-exp-1:18.6-trixie pg-exp-2:18.7-trixie
+3.603,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=healthy
+3.912,upgrade_pod_ready,pg-exp-0
+4.192,runbook_candidate,pg-exp-2
+4.731,runbook_service_moved,pg-exp-2
+4.918,status,primary= target=pg-exp-2 ready=2/3 phase=service points at a standby
+5.297,progress,pg-exp-0:18.7-trixie pg-exp-1:18.6-trixie(not-ready)(terminating) pg-exp-2:18.7-trixie
+5.752,upgrade_pod_replaced,pg-exp-1
+5.934,progress,pg-exp-0:18.7-trixie pg-exp-1:18.7-trixie(not-ready) pg-exp-2:18.7-trixie
+6.012,runbook_promoted,pg-exp-2
+6.197,status,primary=pg-exp-2 target=pg-exp-2 ready=2/3 phase=1 standbys streaming
+6.582,progress,pg-exp-0:18.7-trixie pg-exp-1:18.7-trixie pg-exp-2:18.7-trixie
+6.837,status,primary=pg-exp-2 target=pg-exp-2 ready=3/3 phase=healthy
+7.246,upgrade_pod_ready,pg-exp-1
+7.473,healthy_reported,pg-exp-2

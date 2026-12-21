@@ -1,0 +1,24 @@
+t_s,event,detail
+0.0,fault_injected,minor-upgrade pg-exp-instance1-t2zv-0
+0.094,fault_command_returned,
+0.19,progress,pg-exp-instance1-hgfc-0:18.6.1-4 pg-exp-instance1-t2zv-0:18.6.1-4 pg-exp-instance1-xns5-0:18.6.1-4
+0.46,status,primary=pg-exp-instance1-t2zv-0 target=pg-exp-instance1-t2zv-0 ready=3/3 phase=ready
+1.722,progress,pg-exp-instance1-hgfc-0:18.6.1-4 pg-exp-instance1-t2zv-0:18.6.1-4 pg-exp-instance1-xns5-0:18.6.1-4(terminating)
+1.976,status,primary=pg-exp-instance1-t2zv-0 target=pg-exp-instance1-t2zv-0 ready=3/3 phase=initializing
+3.7,progress,pg-exp-instance1-hgfc-0:18.6.1-4 pg-exp-instance1-t2zv-0:18.6.1-4 pg-exp-instance1-xns5-0:18.7.1-2(not-ready)
+4.674,status,primary=pg-exp-instance1-t2zv-0 target=pg-exp-instance1-t2zv-0 ready=2/3 phase=initializing
+9.629,progress,pg-exp-instance1-hgfc-0:18.6.1-4 pg-exp-instance1-t2zv-0:18.6.1-4 pg-exp-instance1-xns5-0:18.7.1-2
+10.285,progress,pg-exp-instance1-hgfc-0:18.6.1-4(terminating) pg-exp-instance1-t2zv-0:18.6.1-4 pg-exp-instance1-xns5-0:18.7.1-2
+10.579,status,primary=pg-exp-instance1-t2zv-0 target=pg-exp-instance1-t2zv-0 ready=3/3 phase=initializing
+12.274,progress,pg-exp-instance1-hgfc-0:18.6.1-4(not-ready)(terminating) pg-exp-instance1-t2zv-0:18.6.1-4 pg-exp-instance1-xns5-0:18.7.1-2
+12.952,progress,pg-exp-instance1-hgfc-0:18.7.1-2(not-ready) pg-exp-instance1-t2zv-0:18.6.1-4 pg-exp-instance1-xns5-0:18.7.1-2
+13.226,status,primary=pg-exp-instance1-t2zv-0 target=pg-exp-instance1-t2zv-0 ready=2/3 phase=initializing
+18.987,progress,pg-exp-instance1-hgfc-0:18.7.1-2 pg-exp-instance1-t2zv-0:18.6.1-4 pg-exp-instance1-xns5-0:18.7.1-2
+21.234,status,primary=pg-exp-instance1-hgfc-0 target=pg-exp-instance1-hgfc-0 ready=2/3 phase=initializing
+22.321,progress,pg-exp-instance1-hgfc-0:18.7.1-2 pg-exp-instance1-t2zv-0:18.6.1-4(terminating) pg-exp-instance1-xns5-0:18.7.1-2
+22.575,status,primary=pg-exp-instance1-hgfc-0 target=pg-exp-instance1-hgfc-0 ready=3/3 phase=initializing
+23.642,progress,pg-exp-instance1-hgfc-0:18.7.1-2 pg-exp-instance1-t2zv-0:18.7.1-2(not-ready) pg-exp-instance1-xns5-0:18.7.1-2
+24.555,status,primary=pg-exp-instance1-hgfc-0 target=pg-exp-instance1-hgfc-0 ready=2/3 phase=initializing
+30.773,progress,pg-exp-instance1-hgfc-0:18.7.1-2 pg-exp-instance1-t2zv-0:18.7.1-2 pg-exp-instance1-xns5-0:18.7.1-2
+31.679,status,primary=pg-exp-instance1-hgfc-0 target=pg-exp-instance1-hgfc-0 ready=3/3 phase=ready
+31.679,healthy_reported,pg-exp-instance1-hgfc-0

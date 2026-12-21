@@ -1,0 +1,11 @@
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,max_commit_gap_s,longest_attempt_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,healthy_reported_s,replica_stuck,warmup_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-20T17:36:58.356+03:00,chaos-partition-full,pg-exp-0,pg-exp-1,0.489,67.802,67.36,67.36,2.017,65.697,65.697,90.43,195.685,195.685,False,10,2848,33,0,0.0,0,0,0.0,,0
+2,2026-12-20T17:40:52.011+03:00,chaos-partition-full,pg-exp-1,pg-exp-0,0.738,68.773,68.074,68.074,2.016,66.86,66.86,90.539,195.746,195.746,False,10,2836,33,0,0.0,0,0,0.0,,0
+3,2026-12-20T17:44:45.748+03:00,chaos-partition-full,pg-exp-0,pg-exp-1,0.729,68.893,68.207,68.207,2.016,66.679,66.679,90.223,195.401,195.401,False,10,2828,33,0,0.0,0,0,0.0,,0
+4,2026-12-20T17:48:39.141+03:00,chaos-partition-full,pg-exp-1,pg-exp-0,0.489,67.455,67.006,67.006,2.016,65.428,65.428,90.279,195.232,195.232,False,10,2848,33,0,0.0,0,0,0.0,,0
+5,2026-12-20T17:52:32.354+03:00,chaos-partition-full,pg-exp-0,pg-exp-1,0.465,67.545,67.125,67.125,2.014,65.584,65.584,90.443,195.358,195.358,False,10,2850,33,0,0.0,0,0,0.0,,0
+6,2026-12-20T17:56:25.658+03:00,chaos-partition-full,pg-exp-1,pg-exp-0,0.467,67.578,67.157,67.157,2.015,65.617,65.617,90.347,195.634,195.634,False,10,2856,33,0,0.0,0,0,0.0,,0
+7,2026-12-20T18:00:19.278+03:00,chaos-partition-full,pg-exp-0,pg-exp-1,0.439,67.403,67.009,67.009,2.016,65.748,65.748,90.441,195.8,195.8,False,10,2861,33,0,0.0,0,0,0.0,,0
+8,2026-12-20T18:04:13.066+03:00,chaos-partition-full,pg-exp-1,pg-exp-0,0.488,69.706,69.264,69.264,2.016,65.822,65.822,90.009,195.268,195.268,False,10,2837,34,0,0.0,0,0,0.0,,1
+9,2026-12-20T18:08:06.254+03:00,chaos-partition-full,pg-exp-0,pg-exp-1,0.489,67.343,66.901,66.901,2.015,65.944,65.944,90.153,195.55,195.55,False,10,2859,33,0,0.0,0,0,0.0,,0
+10,2026-12-20T18:11:59.790+03:00,chaos-partition-full,pg-exp-1,pg-exp-0,0.489,67.227,66.785,66.785,2.017,65.885,65.885,90.056,195.533,195.533,False,10,2861,33,0,0.0,0,0,0.0,,0

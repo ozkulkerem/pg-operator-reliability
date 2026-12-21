@@ -1,0 +1,10 @@
+t_s,event,detail
+0.0,fault_injected,primary-pod-delete-graceful pg-exp-0
+0.08,fault_command_returned,
+0.08,watchdog_down,
+0.331,status,primary= target=pg-exp-0 ready=2/3 phase=primary does not answer
+3.106,watchdog_up,
+3.425,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=0 standbys streaming
+5.67,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=healthy
+5.67,healthy_reported,pg-exp-0
+8.149,runbook_finished,no-alarm

@@ -1,0 +1,20 @@
+t_s,event,detail
+0.0,fault_injected,restore-latest pg-exp-instance1-57rx-0
+0.0,fault_command_returned,
+0.0,progress,restore:deleting
+0.0,cluster_delete_requested,
+0.0,delete_step,deleting perconapgcluster/pg-exp (pods forced)
+0.347,status,primary=pg-exp-instance1-57rx-0 target=pg-exp-instance1-57rx-0 ready=3/3 phase=ready
+0.752,status_unavailable,kubectl -n percona-exp get perconapgcluster pg-exp -o json: Error from server (NotFound): perconapgclusters.pgv2.percona
+3.052,delete_step,resource and pods gone
+3.265,delete_step,volumes deleted
+3.535,delete_step,leftover secrets deleted
+3.535,cluster_deleted,
+3.839,restore_cluster_created,latest
+4.061,status_unavailable,kubectl -n percona-exp get endpoints pg-exp-ha -o json: Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s
+4.362,progress,restore:created
+38.36,status,primary=pg-exp-instance1-85b7-0 target=pg-exp-instance1-85b7-0 ready=0/3 phase=initializing
+40.613,status,primary=pg-exp-instance1-85b7-0 target=pg-exp-instance1-85b7-0 ready=1/3 phase=initializing
+57.29,status,primary=pg-exp-instance1-85b7-0 target=pg-exp-instance1-85b7-0 ready=2/3 phase=initializing
+57.865,status,primary=pg-exp-instance1-85b7-0 target=pg-exp-instance1-85b7-0 ready=3/3 phase=ready
+57.865,healthy_reported,pg-exp-instance1-85b7-0

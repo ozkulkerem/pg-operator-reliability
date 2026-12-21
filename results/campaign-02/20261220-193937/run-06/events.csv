@@ -1,0 +1,25 @@
+t_s,event,detail
+0.0,fault_injected,minor-upgrade pg-exp-instance1-fnxr-0
+0.087,fault_command_returned,
+0.181,progress,pg-exp-instance1-fnxr-0:18.6.1-4 pg-exp-instance1-jzv5-0:18.6.1-4 pg-exp-instance1-tmx5-0:18.6.1-4
+0.446,status,primary=pg-exp-instance1-fnxr-0 target=pg-exp-instance1-fnxr-0 ready=3/3 phase=ready
+1.705,progress,pg-exp-instance1-fnxr-0:18.6.1-4 pg-exp-instance1-jzv5-0:18.6.1-4 pg-exp-instance1-tmx5-0:18.6.1-4(terminating)
+1.97,status,primary=pg-exp-instance1-fnxr-0 target=pg-exp-instance1-fnxr-0 ready=3/3 phase=initializing
+3.676,progress,pg-exp-instance1-fnxr-0:18.6.1-4 pg-exp-instance1-jzv5-0:18.6.1-4 pg-exp-instance1-tmx5-0:18.6.1-4(not-ready)(terminating)
+4.335,progress,pg-exp-instance1-fnxr-0:18.6.1-4 pg-exp-instance1-jzv5-0:18.6.1-4 pg-exp-instance1-tmx5-0:18.7.1-2(not-ready)
+4.614,status,primary=pg-exp-instance1-fnxr-0 target=pg-exp-instance1-fnxr-0 ready=2/3 phase=initializing
+10.24,progress,pg-exp-instance1-fnxr-0:18.6.1-4 pg-exp-instance1-jzv5-0:18.6.1-4 pg-exp-instance1-tmx5-0:18.7.1-2
+10.906,progress,pg-exp-instance1-fnxr-0:18.6.1-4 pg-exp-instance1-jzv5-0:18.6.1-4(terminating) pg-exp-instance1-tmx5-0:18.7.1-2
+11.221,status,primary=pg-exp-instance1-fnxr-0 target=pg-exp-instance1-fnxr-0 ready=3/3 phase=initializing
+12.28,progress,pg-exp-instance1-fnxr-0:18.6.1-4 pg-exp-instance1-jzv5-0:18.6.1-4(not-ready)(terminating) pg-exp-instance1-tmx5-0:18.7.1-2
+12.969,progress,pg-exp-instance1-fnxr-0:18.6.1-4 pg-exp-instance1-jzv5-0:18.7.1-2(not-ready) pg-exp-instance1-tmx5-0:18.7.1-2
+13.242,status,primary=pg-exp-instance1-fnxr-0 target=pg-exp-instance1-fnxr-0 ready=2/3 phase=initializing
+18.932,progress,pg-exp-instance1-fnxr-0:18.6.1-4 pg-exp-instance1-jzv5-0:18.7.1-2 pg-exp-instance1-tmx5-0:18.7.1-2
+21.239,status,primary=pg-exp-instance1-jzv5-0 target=pg-exp-instance1-jzv5-0 ready=2/3 phase=initializing
+22.371,progress,pg-exp-instance1-fnxr-0:18.6.1-4(terminating) pg-exp-instance1-jzv5-0:18.7.1-2 pg-exp-instance1-tmx5-0:18.7.1-2
+22.628,status,primary=pg-exp-instance1-jzv5-0 target=pg-exp-instance1-jzv5-0 ready=3/3 phase=initializing
+23.693,progress,pg-exp-instance1-fnxr-0:18.7.1-2(not-ready) pg-exp-instance1-jzv5-0:18.7.1-2 pg-exp-instance1-tmx5-0:18.7.1-2
+24.646,status,primary=pg-exp-instance1-jzv5-0 target=pg-exp-instance1-jzv5-0 ready=2/3 phase=initializing
+30.234,progress,pg-exp-instance1-fnxr-0:18.7.1-2 pg-exp-instance1-jzv5-0:18.7.1-2 pg-exp-instance1-tmx5-0:18.7.1-2
+31.178,status,primary=pg-exp-instance1-jzv5-0 target=pg-exp-instance1-jzv5-0 ready=3/3 phase=ready
+31.178,healthy_reported,pg-exp-instance1-jzv5-0

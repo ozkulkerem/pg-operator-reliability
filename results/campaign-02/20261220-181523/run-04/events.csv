@@ -1,0 +1,13 @@
+t_s,event,detail
+0.0,fault_injected,chaos-partition-full pg-exp-0
+0.523,fault_command_returned,
+0.523,watchdog_down,
+0.806,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=healthy
+60.6,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=0 standbys streaming
+60.837,outage_detected,no write for 60 s
+90.485,fault_healed,chaos-partition-full
+96.084,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=healthy
+96.084,healthy_reported,pg-exp-0
+300.844,runbook_started,240 s after the alarm
+300.863,runbook_no_failover,writes work again
+305.918,runbook_finished,recovered-before-action

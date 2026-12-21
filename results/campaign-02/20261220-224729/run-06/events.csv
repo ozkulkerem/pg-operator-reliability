@@ -1,0 +1,9 @@
+t_s,event,detail
+0.0,fault_injected,backup-under-load pg-exp-instance1-gd5f-0
+0.0,backup_requested,
+0.136,fault_command_returned,
+0.224,progress,backup:Starting
+0.487,status,primary=pg-exp-instance1-gd5f-0 target=pg-exp-instance1-gd5f-0 ready=3/3 phase=ready
+5.465,progress,backup:Running
+261.032,healthy_reported,pg-exp-instance1-gd5f-0
+261.129,backup_completed,instance=None

@@ -1,0 +1,10 @@
+t_s,event,detail
+0.0,fault_injected,backup-under-load pg-exp-instance1-w89h-0
+0.0,backup_requested,
+0.139,fault_command_returned,
+0.226,progress,backup:Starting
+0.493,status,primary=pg-exp-instance1-w89h-0 target=pg-exp-instance1-w89h-0 ready=3/3 phase=ready
+5.497,progress,backup:Running
+256.242,progress,backup:Succeeded
+256.558,healthy_reported,pg-exp-instance1-w89h-0
+256.644,backup_completed,instance=None

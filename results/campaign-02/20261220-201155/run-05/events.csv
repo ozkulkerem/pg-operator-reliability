@@ -1,0 +1,23 @@
+t_s,event,detail
+0.0,fault_injected,minor-upgrade pg-exp-1
+0.097,fault_command_returned,
+0.22,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.6-system-trixie pg-exp-3:18.6-system-trixie
+0.313,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Cluster in healthy state
+0.84,progress,pg-exp-1:18.6-system-trixie pg-exp-3:18.6-system-trixie
+0.955,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=Waiting for the instances to become active
+1.353,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie(not-ready) pg-exp-3:18.6-system-trixie
+11.962,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Waiting for the instances to become active
+12.357,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie pg-exp-3:18.6-system-trixie(terminating)
+12.442,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=Waiting for the instances to become active
+12.829,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie pg-exp-3:18.6-system-trixie(not-ready)(terminating)
+13.314,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie(not-ready)
+24.21,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+24.321,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Primary instance is being restarted without a switchover
+24.709,progress,pg-exp-1:18.6-system-trixie(terminating) pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+24.79,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=Primary instance is being restarted without a switchover
+46.371,progress,pg-exp-1:18.6-system-trixie(not-ready)(terminating) pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+205.826,progress,pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+206.305,progress,pg-exp-1:18.7-system-trixie(not-ready) pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+216.652,progress,pg-exp-1:18.7-system-trixie pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+216.74,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Cluster in healthy state
+216.74,healthy_reported,pg-exp-1

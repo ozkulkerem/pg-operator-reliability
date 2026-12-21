@@ -1,0 +1,25 @@
+t_s,event,detail
+0.0,fault_injected,minor-upgrade pg-exp-0
+0.0,fault_command_returned,
+0.087,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie pg-exp-2:18.6-trixie
+0.344,status,primary=pg-exp-0 target=pg-exp-0 ready=2/3 phase=1 standbys streaming
+0.727,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie pg-exp-2:18.6-trixie(not-ready)(terminating)
+1.285,upgrade_pod_replaced,pg-exp-2
+1.377,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie pg-exp-2:18.7-trixie(not-ready)
+2.286,status,primary=pg-exp-0 target=pg-exp-0 ready=2/3 phase=2 standbys streaming
+2.513,upgrade_pod_ready,pg-exp-2
+2.683,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie(terminating) pg-exp-2:18.7-trixie
+2.944,status,primary=pg-exp-0 target=pg-exp-0 ready=2/3 phase=1 standbys streaming
+3.281,upgrade_pod_replaced,pg-exp-1
+3.352,progress,pg-exp-0:18.6-trixie pg-exp-1:18.7-trixie(not-ready) pg-exp-2:18.7-trixie
+4.013,progress,pg-exp-0:18.6-trixie pg-exp-1:18.7-trixie pg-exp-2:18.7-trixie
+4.264,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=healthy
+4.506,upgrade_pod_ready,pg-exp-1
+4.653,progress,pg-exp-0:18.6-trixie(terminating) pg-exp-1:18.7-trixie pg-exp-2:18.7-trixie
+5.91,upgrade_pod_replaced,pg-exp-0
+6.919,status,primary= target=pg-exp-0 ready=2/3 phase=primary does not answer
+7.305,progress,pg-exp-0:18.7-trixie pg-exp-1:18.7-trixie pg-exp-2:18.7-trixie
+7.556,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=0 standbys streaming
+9.678,upgrade_pod_ready,pg-exp-0
+10.143,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=healthy
+10.143,healthy_reported,pg-exp-0

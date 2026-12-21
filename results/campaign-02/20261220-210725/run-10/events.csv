@@ -1,0 +1,29 @@
+t_s,event,detail
+0.0,fault_injected,minor-upgrade-switchover pg-exp-1
+0.096,fault_command_returned,
+0.206,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.6-system-trixie pg-exp-3:18.6-system-trixie
+0.303,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Upgrading cluster
+0.698,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.6-system-trixie(not-ready)(terminating) pg-exp-3:18.6-system-trixie
+0.779,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=Waiting for the instances to become active
+1.189,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie(not-ready) pg-exp-3:18.6-system-trixie
+12.063,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie pg-exp-3:18.6-system-trixie
+12.169,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Upgrading cluster
+12.562,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie pg-exp-3:18.6-system-trixie(not-ready)(terminating)
+12.642,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=Waiting for the instances to become active
+13.044,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie
+13.539,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie(not-ready)
+24.124,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Waiting for the instances to become active
+24.522,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+24.604,status,primary=pg-exp-1 target=pg-exp-3 ready=3/3 phase=Upgrading cluster
+25.014,progress,pg-exp-1:18.6-system-trixie(not-ready) pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+25.1,status,primary=pg-exp-1 target=pg-exp-3 ready=2/3 phase=Upgrading cluster
+27.007,status,primary=pg-exp-3 target=pg-exp-3 ready=2/3 phase=Upgrading cluster
+36.361,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+36.461,status,primary=pg-exp-3 target=pg-exp-3 ready=3/3 phase=Upgrading cluster
+36.855,progress,pg-exp-1:18.6-system-trixie(terminating) pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+36.942,status,primary=pg-exp-3 target=pg-exp-3 ready=2/3 phase=Waiting for the instances to become active
+38.742,progress,pg-exp-1:18.6-system-trixie(not-ready)(terminating) pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+39.215,progress,pg-exp-1:18.7-system-trixie(not-ready) pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+50.251,progress,pg-exp-1:18.7-system-trixie pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+50.331,status,primary=pg-exp-3 target=pg-exp-3 ready=3/3 phase=Cluster in healthy state
+50.331,healthy_reported,pg-exp-3

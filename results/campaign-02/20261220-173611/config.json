@@ -1,0 +1,41 @@
+{
+  "config": {
+    "target": "manual",
+    "fault": "chaos-partition-full",
+    "repetitions": 10,
+    "interval_s": 0.05,
+    "warmup_s": 10,
+    "warmup_max_s": null,
+    "warmup_seed": null,
+    "post_fault_s": 5,
+    "rest_s": 20,
+    "fault_duration_s": 90,
+    "smart_shutdown_timeout_s": null,
+    "client_timeout_s": 2,
+    "sync_replicas": 1,
+    "watch_timeout_s": 300,
+    "dataset_mb": 200,
+    "pitr_after_s": 20,
+    "immediate_checkpoint": false,
+    "detection_s": 30,
+    "reaction_s": 30,
+    "group": "campaign-02",
+    "extra": {
+      "scenario": "manual-partition-sync-fast"
+    }
+  },
+  "started_at": "2026-12-20T17:36:26+03:00",
+  "versions": {
+    "operator_image": "none (StatefulSet + runbook)",
+    "postgres_image": "docker.io/library/postgres:18.7-trixie",
+    "chaos_mesh_image": "cr.chaos-mesh.dev/chaos-mesh/chaos-mesh:v2.8.9"
+  },
+  "settings": {
+    "smart_shutdown_timeout_s": null,
+    "synchronous": {
+      "standby_names": "ANY 1 (\"pg-exp-0\", \"pg-exp-1\", \"pg-exp-2\")"
+    },
+    "lease_duration_s": null,
+    "lease_holder": null
+  }
+}

@@ -1,0 +1,11 @@
+t_s,event,detail
+0.0,fault_injected,primary-pod-delete-graceful pg-exp-1
+0.081,fault_command_returned,
+0.181,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=Cluster in healthy state
+0.562,status,primary=pg-exp-1 target=pending ready=2/3 phase=Failing over
+181.496,status,primary=pg-exp-1 target=pg-exp-2 ready=2/3 phase=Failing over
+182.283,status,primary=pg-exp-2 target=pg-exp-2 ready=2/3 phase=Failing over
+182.669,status,primary=pg-exp-2 target=pg-exp-2 ready=2/3 phase=Waiting for the instances to become active
+193.703,status,primary=pg-exp-2 target=pg-exp-2 ready=3/3 phase=Waiting for the instances to become active
+194.083,status,primary=pg-exp-2 target=pg-exp-2 ready=3/3 phase=Cluster in healthy state
+194.083,healthy_reported,pg-exp-2

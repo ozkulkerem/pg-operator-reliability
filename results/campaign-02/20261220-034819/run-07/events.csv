@@ -1,0 +1,10 @@
+t_s,event,detail
+0.0,fault_injected,primary-pod-kill pg-exp-1
+0.105,fault_command_returned,
+0.192,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=Cluster in healthy state
+0.571,status,primary=pg-exp-1 target=pending ready=2/3 phase=Failing over
+2.851,status,primary=pg-exp-1 target=pg-exp-2 ready=2/3 phase=Failing over
+19.613,status,primary=pg-exp-2 target=pg-exp-2 ready=2/3 phase=Failing over
+19.991,status,primary=pg-exp-2 target=pg-exp-2 ready=2/3 phase=Waiting for the instances to become active
+30.702,status,primary=pg-exp-2 target=pg-exp-2 ready=3/3 phase=Cluster in healthy state
+30.702,healthy_reported,pg-exp-2

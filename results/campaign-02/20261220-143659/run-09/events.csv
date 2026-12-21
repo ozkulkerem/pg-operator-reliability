@@ -1,0 +1,10 @@
+t_s,event,detail
+0.0,fault_injected,chaos-partition-peers pg-exp-0
+0.249,fault_command_returned,
+0.528,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=healthy
+60.791,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=0 standbys streaming
+90.403,fault_healed,chaos-partition-peers
+90.842,runbook_finished,no-alarm
+95.956,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=1 standbys streaming
+96.525,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=healthy
+96.525,healthy_reported,pg-exp-0

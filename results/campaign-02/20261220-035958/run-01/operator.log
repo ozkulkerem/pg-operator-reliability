@@ -1,0 +1,66 @@
+=== pg-exp-0
+2026-12-20 01:00:41.672 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 01:00:41.672 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 01:00:41.672 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 01:00:41.685 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 01:00:41.699 UTC [22] LOG:  database system was shut down at 2026-12-20 01:00:41 UTC
+2026-12-20 01:00:41.700 UTC [23] FATAL:  the database system is starting up
+2026-12-20 01:00:41.708 UTC [1] LOG:  database system is ready to accept connections
+
+=== pg-exp-1
+2026-12-20 01:00:01.601 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 01:00:01.602 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 01:00:01.602 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 01:00:01.621 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 01:00:01.641 UTC [22] LOG:  database system was shut down in recovery at 2026-12-20 00:34:09 UTC
+2026-12-20 01:00:01.646 UTC [22] LOG:  entering standby mode
+2026-12-20 01:00:01.658 UTC [22] LOG:  redo starts at 0/60000D8
+2026-12-20 01:00:01.661 UTC [22] LOG:  consistent recovery state reached at 0/7080E00
+2026-12-20 01:00:01.661 UTC [22] LOG:  invalid record length at 0/7080E00: expected at least 24, got 0
+2026-12-20 01:00:01.661 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-20 01:00:01.671 UTC [23] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.32.167), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 01:00:01.675 UTC [25] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.32.167), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 01:00:01.675 UTC [22] LOG:  waiting for WAL to become available at 0/7002000
+2026-12-20 01:00:06.685 UTC [26] LOG:  started streaming WAL from primary at 0/7000000 on timeline 2
+2026-12-20 01:00:41.077 UTC [26] LOG:  replication terminated by primary server
+2026-12-20 01:00:41.077 UTC [26] DETAIL:  End of WAL reached on timeline 2 at 0/70AFFC0.
+2026-12-20 01:00:41.077 UTC [26] FATAL:  could not send end-of-streaming message to primary: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+	invalid socket
+	no COPY in progress
+2026-12-20 01:00:41.077 UTC [22] LOG:  invalid record length at 0/70AFFC0: expected at least 24, got 0
+2026-12-20 01:00:41.082 UTC [48] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.32.167), port 5432 failed: FATAL:  the database system is shutting down
+2026-12-20 01:00:41.082 UTC [22] LOG:  waiting for WAL to become available at 0/70AFFD8
+2026-12-20 01:00:46.089 UTC [56] LOG:  started streaming WAL from primary at 0/7000000 on timeline 2
+
+=== pg-exp-2
+2026-12-20 01:00:01.656 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 01:00:01.657 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 01:00:01.657 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 01:00:01.675 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 01:00:01.690 UTC [22] LOG:  database system was shut down in recovery at 2026-12-20 00:34:09 UTC
+2026-12-20 01:00:01.691 UTC [22] LOG:  entering standby mode
+2026-12-20 01:00:01.701 UTC [22] LOG:  redo starts at 0/60000D8
+2026-12-20 01:00:01.706 UTC [22] LOG:  consistent recovery state reached at 0/7080E00
+2026-12-20 01:00:01.706 UTC [22] LOG:  invalid record length at 0/7080E00: expected at least 24, got 0
+2026-12-20 01:00:01.706 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-20 01:00:01.721 UTC [23] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.32.167), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 01:00:01.725 UTC [24] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.32.167), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 01:00:01.725 UTC [22] LOG:  waiting for WAL to become available at 0/7002000
+2026-12-20 01:00:06.736 UTC [32] LOG:  started streaming WAL from primary at 0/7000000 on timeline 2
+2026-12-20 01:00:41.076 UTC [32] LOG:  replication terminated by primary server
+2026-12-20 01:00:41.076 UTC [32] DETAIL:  End of WAL reached on timeline 2 at 0/70AFFC0.
+2026-12-20 01:00:41.076 UTC [32] FATAL:  could not send end-of-streaming message to primary: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+	invalid socket
+	no COPY in progress
+2026-12-20 01:00:41.077 UTC [22] LOG:  invalid record length at 0/70AFFC0: expected at least 24, got 0
+2026-12-20 01:00:41.083 UTC [54] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.32.167), port 5432 failed: FATAL:  the database system is shutting down
+2026-12-20 01:00:41.083 UTC [22] LOG:  waiting for WAL to become available at 0/70AFFD8
+2026-12-20 01:00:46.089 UTC [62] LOG:  started streaming WAL from primary at 0/7000000 on timeline 2

@@ -1,0 +1,24 @@
+t_s,event,detail
+0.0,fault_injected,minor-upgrade pg-exp-instance1-mhsc-0
+0.091,fault_command_returned,
+0.184,progress,pg-exp-instance1-cgjm-0:18.6.1-4 pg-exp-instance1-mhsc-0:18.6.1-4 pg-exp-instance1-p7wn-0:18.6.1-4
+0.453,status,primary=pg-exp-instance1-mhsc-0 target=pg-exp-instance1-mhsc-0 ready=3/3 phase=ready
+1.997,status,primary=pg-exp-instance1-mhsc-0 target=pg-exp-instance1-mhsc-0 ready=3/3 phase=initializing
+2.395,progress,pg-exp-instance1-cgjm-0:18.6.1-4(terminating) pg-exp-instance1-mhsc-0:18.6.1-4 pg-exp-instance1-p7wn-0:18.6.1-4
+4.374,progress,pg-exp-instance1-cgjm-0:18.6.1-4(not-ready)(terminating) pg-exp-instance1-mhsc-0:18.6.1-4 pg-exp-instance1-p7wn-0:18.6.1-4
+5.14,progress,pg-exp-instance1-cgjm-0:18.7.1-2(not-ready) pg-exp-instance1-mhsc-0:18.6.1-4 pg-exp-instance1-p7wn-0:18.6.1-4
+5.407,status,primary=pg-exp-instance1-mhsc-0 target=pg-exp-instance1-mhsc-0 ready=2/3 phase=initializing
+11.109,progress,pg-exp-instance1-cgjm-0:18.7.1-2 pg-exp-instance1-mhsc-0:18.6.1-4 pg-exp-instance1-p7wn-0:18.6.1-4(terminating)
+12.032,status,primary=pg-exp-instance1-mhsc-0 target=pg-exp-instance1-mhsc-0 ready=3/3 phase=initializing
+13.087,progress,pg-exp-instance1-cgjm-0:18.7.1-2 pg-exp-instance1-mhsc-0:18.6.1-4 pg-exp-instance1-p7wn-0:18.6.1-4(not-ready)(terminating)
+13.762,progress,pg-exp-instance1-cgjm-0:18.7.1-2 pg-exp-instance1-mhsc-0:18.6.1-4 pg-exp-instance1-p7wn-0:18.7.1-2(not-ready)
+14.131,status,primary=pg-exp-instance1-mhsc-0 target=pg-exp-instance1-mhsc-0 ready=2/3 phase=initializing
+19.781,progress,pg-exp-instance1-cgjm-0:18.7.1-2 pg-exp-instance1-mhsc-0:18.6.1-4 pg-exp-instance1-p7wn-0:18.7.1-2
+22.046,status,primary=pg-exp-instance1-p7wn-0 target=pg-exp-instance1-p7wn-0 ready=2/3 phase=initializing
+23.413,status,primary=pg-exp-instance1-p7wn-0 target=pg-exp-instance1-p7wn-0 ready=3/3 phase=initializing
+23.834,progress,pg-exp-instance1-cgjm-0:18.7.1-2 pg-exp-instance1-mhsc-0:18.6.1-4(terminating) pg-exp-instance1-p7wn-0:18.7.1-2
+24.496,progress,pg-exp-instance1-cgjm-0:18.7.1-2 pg-exp-instance1-mhsc-0:18.7.1-2(not-ready) pg-exp-instance1-p7wn-0:18.7.1-2
+25.504,status,primary=pg-exp-instance1-p7wn-0 target=pg-exp-instance1-p7wn-0 ready=2/3 phase=initializing
+30.449,progress,pg-exp-instance1-cgjm-0:18.7.1-2 pg-exp-instance1-mhsc-0:18.7.1-2 pg-exp-instance1-p7wn-0:18.7.1-2
+32.025,status,primary=pg-exp-instance1-p7wn-0 target=pg-exp-instance1-p7wn-0 ready=3/3 phase=ready
+32.025,healthy_reported,pg-exp-instance1-p7wn-0

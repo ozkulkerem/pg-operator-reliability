@@ -1,0 +1,41 @@
+=== pg-exp-0
+2026-12-20 15:15:23.117 UTC [1] LOG:  received SIGHUP, reloading configuration files
+2026-12-20 15:15:23.118 UTC [1] LOG:  parameter "synchronous_standby_names" changed to ""
+2026-12-20 15:15:25.432 UTC [1] LOG:  received SIGHUP, reloading configuration files
+2026-12-20 15:15:25.432 UTC [1] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 ("pg-exp-0", "pg-exp-1", "pg-exp-2")"
+2026-12-20 15:16:58.313 UTC [733] LOG:  terminating walsender process due to replication timeout
+2026-12-20 15:16:58.313 UTC [733] STATEMENT:  START_REPLICATION 0/41000000 TIMELINE 32
+2026-12-20 15:16:58.314 UTC [313] LOG:  terminating walsender process due to replication timeout
+2026-12-20 15:16:58.314 UTC [313] STATEMENT:  START_REPLICATION 0/43000000 TIMELINE 32
+2026-12-20 15:17:33.854 UTC [1269] LOG:  standby "pg-exp-2" is now a candidate for quorum synchronous standby
+2026-12-20 15:17:33.854 UTC [1269] STATEMENT:  START_REPLICATION 0/43000000 TIMELINE 32
+2026-12-20 15:17:33.856 UTC [1270] LOG:  standby "pg-exp-1" is now a candidate for quorum synchronous standby
+2026-12-20 15:17:33.856 UTC [1270] STATEMENT:  START_REPLICATION 0/43000000 TIMELINE 32
+2026-12-20 15:18:06.527 UTC [35] LOG:  checkpoint starting: time
+2026-12-20 15:18:11.177 UTC [35] LOG:  checkpoint complete: wrote 46 buffers (0.3%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.615 s, sync=0.026 s, total=4.651 s; sync files=37, longest=0.003 s, average=0.001 s; distance=17223 kB, estimate=17223 kB; lsn=0/430D8B78, redo lsn=0/430D1EC0
+
+=== pg-exp-1
+2026-12-20 15:15:23.389 UTC [1] LOG:  received SIGHUP, reloading configuration files
+2026-12-20 15:15:23.389 UTC [1] LOG:  parameter "synchronous_standby_names" changed to ""
+2026-12-20 15:15:25.707 UTC [1] LOG:  received SIGHUP, reloading configuration files
+2026-12-20 15:15:25.708 UTC [1] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 ("pg-exp-0", "pg-exp-1", "pg-exp-2")"
+2026-12-20 15:16:58.315 UTC [38] FATAL:  terminating walreceiver due to timeout
+2026-12-20 15:16:58.315 UTC [37] LOG:  invalid record length at 0/430B0FC8: expected at least 24, got 0
+2026-12-20 15:17:33.855 UTC [314] LOG:  started streaming WAL from primary at 0/43000000 on timeline 32
+2026-12-20 15:18:22.795 UTC [35] LOG:  restartpoint starting: time
+2026-12-20 15:18:27.747 UTC [35] LOG:  restartpoint complete: wrote 49 buffers (0.3%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.920 s, sync=0.024 s, total=4.952 s; sync files=39, longest=0.002 s, average=0.001 s; distance=17223 kB, estimate=17223 kB; lsn=0/430D8B78, redo lsn=0/430D1EC0
+2026-12-20 15:18:27.747 UTC [35] LOG:  recovery restart point at 0/430D1EC0
+2026-12-20 15:18:27.747 UTC [35] DETAIL:  Last completed transaction was at log time 2026-12-20 15:18:27.714507+00.
+
+=== pg-exp-2
+2026-12-20 15:15:23.668 UTC [1] LOG:  received SIGHUP, reloading configuration files
+2026-12-20 15:15:23.668 UTC [1] LOG:  parameter "synchronous_standby_names" changed to ""
+2026-12-20 15:15:25.973 UTC [1] LOG:  received SIGHUP, reloading configuration files
+2026-12-20 15:15:25.974 UTC [1] LOG:  parameter "synchronous_standby_names" changed to "ANY 1 ("pg-exp-0", "pg-exp-1", "pg-exp-2")"
+2026-12-20 15:16:18.996 UTC [20] LOG:  restartpoint starting: time
+2026-12-20 15:16:23.066 UTC [20] LOG:  restartpoint complete: wrote 40 buffers (0.2%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 3 recycled; write=4.018 s, sync=0.031 s, total=4.071 s; sync files=38, longest=0.004 s, average=0.001 s; distance=65535 kB, estimate=65535 kB; lsn=0/42000130, redo lsn=0/420000D8
+2026-12-20 15:16:23.066 UTC [20] LOG:  recovery restart point at 0/420000D8
+2026-12-20 15:16:23.066 UTC [20] DETAIL:  Last completed transaction was at log time 2026-12-20 15:15:58.309444+00.
+2026-12-20 15:16:58.316 UTC [3411] FATAL:  terminating walreceiver due to timeout
+2026-12-20 15:16:58.316 UTC [22] LOG:  record with incorrect prev-link 1E0F3/4001 at 0/430B0FC8
+2026-12-20 15:17:33.852 UTC [3587] LOG:  started streaming WAL from primary at 0/43000000 on timeline 32

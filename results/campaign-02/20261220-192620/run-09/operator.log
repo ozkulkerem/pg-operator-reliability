@@ -1,0 +1,78 @@
+=== pg-exp-0
+2026-12-20 16:38:05.098 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 16:38:05.098 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 16:38:05.098 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 16:38:05.104 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 16:38:05.111 UTC [22] LOG:  database system was shut down in recovery at 2026-12-20 16:38:03 UTC
+2026-12-20 16:38:05.112 UTC [22] LOG:  entering standby mode
+2026-12-20 16:38:05.114 UTC [22] LOG:  redo starts at 0/30000D8
+2026-12-20 16:38:05.116 UTC [22] LOG:  consistent recovery state reached at 0/503C338
+2026-12-20 16:38:05.116 UTC [22] LOG:  invalid record length at 0/503C338: expected at least 24, got 0
+2026-12-20 16:38:05.116 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-20 16:38:05.126 UTC [23] LOG:  started streaming WAL from primary at 0/5000000 on timeline 1
+2026-12-20 16:38:06.717 UTC [23] LOG:  replication terminated by primary server
+2026-12-20 16:38:06.717 UTC [23] DETAIL:  End of WAL reached on timeline 1 at 0/503E998.
+2026-12-20 16:38:06.717 UTC [23] FATAL:  could not send end-of-streaming message to primary: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+	invalid socket
+	no COPY in progress
+2026-12-20 16:38:06.717 UTC [22] LOG:  invalid record length at 0/503E998: expected at least 24, got 0
+2026-12-20 16:38:06.725 UTC [32] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.226.171), port 5432 failed: FATAL:  the database system is shutting down
+2026-12-20 16:38:06.726 UTC [22] LOG:  waiting for WAL to become available at 0/503E9B0
+2026-12-20 16:38:11.727 UTC [33] LOG:  fetching timeline history file for timeline 2 from primary server
+2026-12-20 16:38:11.731 UTC [33] LOG:  started streaming WAL from primary at 0/5000000 on timeline 1
+2026-12-20 16:38:11.732 UTC [33] LOG:  replication terminated by primary server
+2026-12-20 16:38:11.732 UTC [33] DETAIL:  End of WAL reached on timeline 1 at 0/503E998.
+2026-12-20 16:38:11.732 UTC [22] LOG:  new target timeline is 2
+2026-12-20 16:38:11.733 UTC [33] LOG:  restarted WAL streaming at 0/5000000 on timeline 2
+
+=== pg-exp-1
+2026-12-20 16:38:08.219 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 16:38:08.219 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 16:38:08.219 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 16:38:08.224 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 16:38:08.231 UTC [22] LOG:  database system was shut down at 2026-12-20 16:38:06 UTC
+2026-12-20 16:38:08.231 UTC [22] LOG:  entering standby mode
+2026-12-20 16:38:08.234 UTC [22] LOG:  consistent recovery state reached at 0/503E998
+2026-12-20 16:38:08.235 UTC [22] LOG:  invalid record length at 0/503E998: expected at least 24, got 0
+2026-12-20 16:38:08.235 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-20 16:38:08.245 UTC [23] LOG:  fetching timeline history file for timeline 2 from primary server
+2026-12-20 16:38:08.250 UTC [23] LOG:  started streaming WAL from primary at 0/5000000 on timeline 1
+2026-12-20 16:38:08.251 UTC [23] LOG:  replication terminated by primary server
+2026-12-20 16:38:08.251 UTC [23] DETAIL:  End of WAL reached on timeline 1 at 0/503E998.
+2026-12-20 16:38:08.251 UTC [22] LOG:  new target timeline is 2
+2026-12-20 16:38:08.252 UTC [23] LOG:  restarted WAL streaming at 0/5000000 on timeline 2
+2026-12-20 16:38:08.277 UTC [22] LOG:  redo starts at 0/503E998
+
+=== pg-exp-2
+2026-12-20 16:38:03.160 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 16:38:03.160 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 16:38:03.160 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 16:38:03.166 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 16:38:03.172 UTC [22] LOG:  database system was shut down in recovery at 2026-12-20 16:38:01 UTC
+2026-12-20 16:38:03.173 UTC [22] LOG:  entering standby mode
+2026-12-20 16:38:03.176 UTC [22] LOG:  redo starts at 0/30000D8
+2026-12-20 16:38:03.177 UTC [22] LOG:  consistent recovery state reached at 0/503A380
+2026-12-20 16:38:03.177 UTC [22] LOG:  invalid record length at 0/503A380: expected at least 24, got 0
+2026-12-20 16:38:03.177 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-20 16:38:03.188 UTC [23] LOG:  started streaming WAL from primary at 0/5000000 on timeline 1
+2026-12-20 16:38:06.717 UTC [23] LOG:  replication terminated by primary server
+2026-12-20 16:38:06.717 UTC [23] DETAIL:  End of WAL reached on timeline 1 at 0/503E998.
+2026-12-20 16:38:06.717 UTC [23] FATAL:  could not send end-of-streaming message to primary: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+	invalid socket
+	no COPY in progress
+2026-12-20 16:38:06.717 UTC [22] LOG:  invalid record length at 0/503E998: expected at least 24, got 0
+2026-12-20 16:38:06.730 UTC [32] LOG:  started streaming WAL from primary at 0/5000000 on timeline 1
+2026-12-20 16:38:07.733 UTC [22] LOG:  received promote request
+2026-12-20 16:38:07.734 UTC [32] FATAL:  terminating walreceiver process due to administrator command
+2026-12-20 16:38:07.734 UTC [22] LOG:  waiting for WAL to become available at 0/503E9B0
+2026-12-20 16:38:07.734 UTC [22] LOG:  redo done at 0/503E920 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 4.55 s
+2026-12-20 16:38:07.734 UTC [22] LOG:  last completed transaction was at log time 2026-12-20 16:38:06.636489+00
+2026-12-20 16:38:07.738 UTC [22] LOG:  selected new timeline ID: 2
+2026-12-20 16:38:07.765 UTC [22] LOG:  archive recovery complete
+2026-12-20 16:38:07.769 UTC [20] LOG:  checkpoint starting: force
+2026-12-20 16:38:07.771 UTC [1] LOG:  database system is ready to accept connections
+2026-12-20 16:38:12.622 UTC [20] LOG:  checkpoint complete: wrote 48 buffers (0.3%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.815 s, sync=0.028 s, total=4.853 s; sync files=44, longest=0.002 s, average=0.001 s; distance=33018 kB, estimate=33018 kB; lsn=0/5045A00, redo lsn=0/503E9D0

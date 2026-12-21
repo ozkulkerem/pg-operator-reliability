@@ -1,0 +1,692 @@
+[2026-12-20 03:40:37] campaign campaign-02: 40 scenarios to run, ~2330 min (~38.8 h)
+[2026-12-20 03:40:37]   percona-pod-kill: 10 runs, ~9 min
+[2026-12-20 03:40:37]   cnpg-pod-kill: 10 runs, ~12 min
+[2026-12-20 03:40:37]   manual-pod-kill: 10 runs, ~8 min
+[2026-12-20 03:40:37]   manual-pod-kill-chaos: 10 runs, ~8 min
+[2026-12-20 03:40:37]   percona-pod-kill-chaos: 10 runs, ~9 min
+[2026-12-20 03:40:37]   cnpg-pod-kill-chaos: 10 runs, ~12 min
+[2026-12-20 03:40:37]   cnpg-pod-delete: 10 runs, ~42 min
+[2026-12-20 03:40:37]   percona-pod-delete: 10 runs, ~10 min
+[2026-12-20 03:40:37]   manual-pod-delete: 10 runs, ~10 min
+[2026-12-20 03:40:37]   manual-node-freeze-fast: 10 runs, ~110 min
+[2026-12-20 03:40:37]   manual-node-freeze-slow: 10 runs, ~110 min
+[2026-12-20 03:40:37]   percona-node-freeze: 10 runs, ~110 min
+[2026-12-20 03:40:37]   cnpg-node-freeze: 10 runs, ~110 min
+[2026-12-20 03:40:37]   cnpg-partition-peers: 10 runs, ~23 min
+[2026-12-20 03:40:37]   percona-partition-peers: 10 runs, ~23 min
+[2026-12-20 03:40:37]   manual-partition-peers: 10 runs, ~22 min
+[2026-12-20 03:40:37]   manual-partition-async: 10 runs, ~22 min
+[2026-12-20 03:40:37]   percona-partition-async: 10 runs, ~23 min
+[2026-12-20 03:40:37]   cnpg-partition-async: 10 runs, ~43 min
+[2026-12-20 03:40:37]   cnpg-partition-sync: 10 runs, ~43 min
+[2026-12-20 03:40:37]   percona-partition-sync: 10 runs, ~23 min
+[2026-12-20 03:40:37]   manual-partition-sync-fast: 10 runs, ~30 min
+[2026-12-20 03:40:37]   manual-partition-sync-slow: 10 runs, ~60 min
+[2026-12-20 03:40:37]   manual-upgrade-restart: 10 runs, ~14 min
+[2026-12-20 03:40:37]   manual-upgrade-switchover: 10 runs, ~13 min
+[2026-12-20 03:40:37]   percona-upgrade-switchover: 10 runs, ~34 min
+[2026-12-20 03:40:37]   cnpg-upgrade-restart: 10 runs, ~56 min
+[2026-12-20 03:40:37]   cnpg-upgrade-switchover: 10 runs, ~27 min
+[2026-12-20 03:40:37]   cnpg-backup: 10 runs, ~73 min
+[2026-12-20 03:40:37]   percona-backup: 10 runs, ~83 min
+[2026-12-20 03:40:37]   manual-backup: 10 runs, ~57 min
+[2026-12-20 03:40:37]   manual-restore-delete: 10 runs, ~124 min
+[2026-12-20 03:40:37]   percona-restore-delete: 10 runs, ~154 min
+[2026-12-20 03:40:37]   cnpg-restore-delete: 10 runs, ~152 min
+[2026-12-20 03:40:37]   cnpg-restore-crash: 10 runs, ~152 min
+[2026-12-20 03:40:37]   percona-restore-crash: 10 runs, ~151 min
+[2026-12-20 03:40:37]   manual-restore-crash: 10 runs, ~124 min
+[2026-12-20 03:40:37]   manual-restore-pitr: 10 runs, ~62 min
+[2026-12-20 03:40:37]   percona-restore-pitr: 10 runs, ~90 min
+[2026-12-20 03:40:37]   cnpg-restore-pitr: 10 runs, ~92 min
+[2026-12-20 03:40:38] percona-pod-kill: start (20261220-034038, 0/10 runs done)
+[2026-12-20 03:41:25]   percona-pod-kill run 1: gap=3.274 s T2=7.646 s lost=0
+[2026-12-20 03:42:10]   percona-pod-kill run 2: gap=3.256 s T2=7.602 s lost=0
+[2026-12-20 03:42:57]   percona-pod-kill run 3: gap=5.736 s T2=8.595 s lost=0
+[2026-12-20 03:43:43]   percona-pod-kill run 4: gap=5.823 s T2=8.676 s lost=0
+[2026-12-20 03:44:28]   percona-pod-kill run 5: gap=3.191 s T2=7.575 s lost=0
+[2026-12-20 03:45:14]   percona-pod-kill run 6: gap=3.253 s T2=8.204 s lost=0
+[2026-12-20 03:46:00]   percona-pod-kill run 7: gap=3.188 s T2=7.532 s lost=0
+[2026-12-20 03:46:45]   percona-pod-kill run 8: gap=3.369 s T2=8.152 s lost=0
+[2026-12-20 03:47:31]   percona-pod-kill run 9: gap=5.247 s T2=8.08 s lost=0
+[2026-12-20 03:48:18]   percona-pod-kill run 10: gap=5.438 s T2=9.087 s lost=0
+[2026-12-20 03:48:19] percona-pod-kill: done
+[2026-12-20 03:48:19] cnpg-pod-kill: start (20261220-034819, 0/10 runs done)
+[2026-12-20 03:48:19] switching to cnpg
+[2026-12-20 03:48:19]   stopping percona
+[2026-12-20 03:48:20]   stopping manual
+[2026-12-20 03:48:20]   starting cnpg
+[2026-12-20 03:48:46]   cnpg is active and healthy
+[2026-12-20 03:49:54]   cnpg-pod-kill run 1: gap=19.549 s T2=30.635 s lost=0
+[2026-12-20 03:51:01]   cnpg-pod-kill run 2: gap=18.537 s T2=30.65 s lost=0
+[2026-12-20 03:52:08]   cnpg-pod-kill run 3: gap=19.579 s T2=30.699 s lost=0
+[2026-12-20 03:53:15]   cnpg-pod-kill run 4: gap=18.542 s T2=30.608 s lost=0
+[2026-12-20 03:54:22]   cnpg-pod-kill run 5: gap=17.678 s T2=30.669 s lost=0
+[2026-12-20 03:55:29]   cnpg-pod-kill run 6: gap=18.549 s T2=30.651 s lost=0
+[2026-12-20 03:56:36]   cnpg-pod-kill run 7: gap=18.543 s T2=30.702 s lost=0
+[2026-12-20 03:57:43]   cnpg-pod-kill run 8: gap=19.549 s T2=30.658 s lost=0
+[2026-12-20 03:58:51]   cnpg-pod-kill run 9: gap=19.576 s T2=30.709 s lost=0
+[2026-12-20 03:59:58]   cnpg-pod-kill run 10: gap=18.523 s T2=30.7 s lost=0
+[2026-12-20 03:59:58] cnpg-pod-kill: done
+[2026-12-20 03:59:58] manual-pod-kill: start (20261220-035958, 0/10 runs done)
+[2026-12-20 03:59:58] switching to manual
+[2026-12-20 03:59:58]   stopping cnpg
+[2026-12-20 03:59:59]   stopping percona
+[2026-12-20 03:59:59]   starting manual
+[2026-12-20 04:00:07]   manual is active and healthy
+[2026-12-20 04:00:55]   manual-pod-kill run 1: gap=2.412 s T2=5.683 s lost=0
+[2026-12-20 04:01:42]   manual-pod-kill run 2: gap=2.377 s T2=5.705 s lost=0
+[2026-12-20 04:02:28]   manual-pod-kill run 3: gap=2.373 s T2=5.714 s lost=0
+[2026-12-20 04:03:14]   manual-pod-kill run 4: gap=2.421 s T2=5.744 s lost=0
+[2026-12-20 04:04:01]   manual-pod-kill run 5: gap=2.434 s T2=5.403 s lost=0
+[2026-12-20 04:04:47]   manual-pod-kill run 6: gap=2.432 s T2=5.73 s lost=0
+[2026-12-20 04:05:34]   manual-pod-kill run 7: gap=2.42 s T2=5.717 s lost=0
+[2026-12-20 04:06:20]   manual-pod-kill run 8: gap=2.374 s T2=5.719 s lost=0
+[2026-12-20 04:07:06]   manual-pod-kill run 9: gap=2.48 s T2=5.653 s lost=0
+[2026-12-20 04:07:53]   manual-pod-kill run 10: gap=2.409 s T2=5.77 s lost=0
+[2026-12-20 04:07:54] manual-pod-kill: done
+[2026-12-20 04:07:54] manual-pod-kill-chaos: start (20261220-040754, 0/10 runs done)
+[2026-12-20 04:08:42]   manual-pod-kill-chaos run 1: gap=2.472 s T2=5.778 s lost=0
+[2026-12-20 04:09:29]   manual-pod-kill-chaos run 2: gap=2.331 s T2=5.814 s lost=0
+[2026-12-20 04:10:15]   manual-pod-kill-chaos run 3: gap=2.539 s T2=5.774 s lost=0
+[2026-12-20 04:11:02]   manual-pod-kill-chaos run 4: gap=3.407 s T2=5.815 s lost=0
+[2026-12-20 04:11:49]   manual-pod-kill-chaos run 5: gap=2.423 s T2=5.819 s lost=0
+[2026-12-20 04:12:36]   manual-pod-kill-chaos run 6: gap=2.429 s T2=5.8 s lost=0
+[2026-12-20 04:13:22]   manual-pod-kill-chaos run 7: gap=2.427 s T2=5.827 s lost=0
+[2026-12-20 04:14:09]   manual-pod-kill-chaos run 8: gap=2.377 s T2=5.786 s lost=0
+[2026-12-20 04:14:56]   manual-pod-kill-chaos run 9: gap=2.434 s T2=5.842 s lost=0
+[2026-12-20 04:15:43]   manual-pod-kill-chaos run 10: gap=2.44 s T2=5.8 s lost=0
+[2026-12-20 04:15:44] manual-pod-kill-chaos: done
+[2026-12-20 04:15:44] percona-pod-kill-chaos: start (20261220-041544, 0/10 runs done)
+[2026-12-20 04:15:44] switching to percona
+[2026-12-20 04:15:44]   stopping cnpg
+[2026-12-20 04:15:44]   stopping manual
+[2026-12-20 04:15:45]   starting percona
+[2026-12-20 04:16:13]   percona is active and healthy
+[2026-12-20 04:17:00]   percona-pod-kill-chaos run 1: gap=3.256 s T2=8.255 s lost=0
+[2026-12-20 04:17:46]   percona-pod-kill-chaos run 2: gap=3.27 s T2=8.169 s lost=0
+[2026-12-20 04:18:32]   percona-pod-kill-chaos run 3: gap=5.287 s T2=8.117 s lost=0
+[2026-12-20 04:19:19]   percona-pod-kill-chaos run 4: gap=5.393 s T2=8.285 s lost=0
+[2026-12-20 04:20:04]   percona-pod-kill-chaos run 5: gap=3.354 s T2=7.748 s lost=0
+[2026-12-20 04:20:50]   percona-pod-kill-chaos run 6: gap=3.205 s T2=8.178 s lost=0
+[2026-12-20 04:21:37]   percona-pod-kill-chaos run 7: gap=3.311 s T2=8.283 s lost=0
+[2026-12-20 04:22:23]   percona-pod-kill-chaos run 8: gap=3.256 s T2=8.159 s lost=0
+[2026-12-20 04:23:09]   percona-pod-kill-chaos run 9: gap=3.152 s T2=8.238 s lost=0
+[2026-12-20 04:24:01]   percona-pod-kill-chaos run 10: gap=3.198 s T2=14.19 s lost=0
+[2026-12-20 04:24:02] percona-pod-kill-chaos: done
+[2026-12-20 04:24:02] cnpg-pod-kill-chaos: start (20261220-042402, 0/10 runs done)
+[2026-12-20 04:24:02] switching to cnpg
+[2026-12-20 04:24:02]   stopping percona
+[2026-12-20 04:24:03]   stopping manual
+[2026-12-20 04:24:03]   starting cnpg
+[2026-12-20 04:24:31]   cnpg is active and healthy
+[2026-12-20 04:25:40]   cnpg-pod-kill-chaos run 1: gap=18.553 s T2=31.296 s lost=0
+[2026-12-20 04:26:47]   cnpg-pod-kill-chaos run 2: gap=18.545 s T2=30.536 s lost=0
+[2026-12-20 04:27:55]   cnpg-pod-kill-chaos run 3: gap=18.545 s T2=31.207 s lost=0
+[2026-12-20 04:29:02]   cnpg-pod-kill-chaos run 4: gap=19.565 s T2=30.74 s lost=0
+[2026-12-20 04:30:10]   cnpg-pod-kill-chaos run 5: gap=17.62 s T2=31.24 s lost=0
+[2026-12-20 04:31:17]   cnpg-pod-kill-chaos run 6: gap=17.528 s T2=30.415 s lost=0
+[2026-12-20 04:32:24]   cnpg-pod-kill-chaos run 7: gap=17.508 s T2=30.417 s lost=0
+[2026-12-20 04:33:31]   cnpg-pod-kill-chaos run 8: gap=18.58 s T2=30.413 s lost=0
+[2026-12-20 04:34:39]   cnpg-pod-kill-chaos run 9: gap=17.559 s T2=30.485 s lost=0
+[2026-12-20 04:35:46]   cnpg-pod-kill-chaos run 10: gap=17.653 s T2=30.444 s lost=0
+[2026-12-20 04:35:46] cnpg-pod-kill-chaos: done
+[2026-12-20 04:35:46] cnpg-pod-delete: start (20261220-043546, 0/10 runs done)
+[2026-12-20 04:39:37]   cnpg-pod-delete run 1: gap=2.138 s T2=193.599 s lost=0
+[2026-12-20 04:43:28]   cnpg-pod-delete run 2: gap=2.162 s T2=193.94 s lost=0
+[2026-12-20 04:47:18]   cnpg-pod-delete run 3: gap=3.173 s T2=194.083 s lost=0
+[2026-12-20 04:51:08]   cnpg-pod-delete run 4: gap=4.211 s T2=193.847 s lost=0
+[2026-12-20 04:54:59]   cnpg-pod-delete run 5: gap=2.138 s T2=193.659 s lost=0
+[2026-12-20 04:58:48]   cnpg-pod-delete run 6: gap=2.163 s T2=192.998 s lost=0
+[2026-12-20 05:02:38]   cnpg-pod-delete run 7: gap=2.164 s T2=193.041 s lost=0
+[2026-12-20 05:06:28]   cnpg-pod-delete run 8: gap=2.156 s T2=193.813 s lost=0
+[2026-12-20 05:10:17]   cnpg-pod-delete run 9: gap=2.153 s T2=192.93 s lost=0
+[2026-12-20 05:14:07]   cnpg-pod-delete run 10: gap=2.156 s T2=192.931 s lost=0
+[2026-12-20 05:14:07] cnpg-pod-delete: done
+[2026-12-20 05:14:07] percona-pod-delete: start (20261220-051407, 0/10 runs done)
+[2026-12-20 05:14:07] switching to percona
+[2026-12-20 05:14:07]   stopping cnpg
+[2026-12-20 05:14:08]   stopping manual
+[2026-12-20 05:14:08]   starting percona
+[2026-12-20 05:14:25]   percona is active and healthy
+[2026-12-20 05:15:13]   percona-pod-delete run 1: gap=2.298 s T2=9.508 s lost=0
+[2026-12-20 05:16:01]   percona-pod-delete run 2: gap=3.159 s T2=9.638 s lost=0
+[2026-12-20 05:16:48]   percona-pod-delete run 3: gap=3.24 s T2=9.512 s lost=0
+[2026-12-20 05:17:36]   percona-pod-delete run 4: gap=3.254 s T2=10.092 s lost=0
+[2026-12-20 05:18:23]   percona-pod-delete run 5: gap=3.309 s T2=9.531 s lost=0
+[2026-12-20 05:19:10]   percona-pod-delete run 6: gap=3.204 s T2=9.539 s lost=0
+[2026-12-20 05:20:01]   percona-pod-delete run 7: gap=3.223 s T2=13.818 s lost=0
+[2026-12-20 05:20:49]   percona-pod-delete run 8: gap=3.369 s T2=9.957 s lost=0
+[2026-12-20 05:21:36]   percona-pod-delete run 9: gap=3.222 s T2=9.529 s lost=0
+[2026-12-20 05:22:25]   percona-pod-delete run 10: gap=2.259 s T2=11.181 s lost=0
+[2026-12-20 05:22:26] percona-pod-delete: done
+[2026-12-20 05:22:26] manual-pod-delete: start (20261220-052226, 0/10 runs done)
+[2026-12-20 05:22:26] switching to manual
+[2026-12-20 05:22:27]   stopping cnpg
+[2026-12-20 05:22:27]   stopping percona
+[2026-12-20 05:22:30]   starting manual
+[2026-12-20 05:22:38]   manual is active and healthy
+[2026-12-20 05:23:26]   manual-pod-delete run 1: gap=3.537 s T2=5.559 s lost=0
+[2026-12-20 05:24:12]   manual-pod-delete run 2: gap=2.363 s T2=5.672 s lost=0
+[2026-12-20 05:24:59]   manual-pod-delete run 3: gap=3.328 s T2=5.695 s lost=0
+[2026-12-20 05:25:45]   manual-pod-delete run 4: gap=2.329 s T2=5.678 s lost=0
+[2026-12-20 05:26:32]   manual-pod-delete run 5: gap=3.351 s T2=5.67 s lost=0
+[2026-12-20 05:27:18]   manual-pod-delete run 6: gap=3.377 s T2=5.635 s lost=0
+[2026-12-20 05:28:04]   manual-pod-delete run 7: gap=3.427 s T2=5.667 s lost=0
+[2026-12-20 05:28:51]   manual-pod-delete run 8: gap=2.33 s T2=5.714 s lost=0
+[2026-12-20 05:29:37]   manual-pod-delete run 9: gap=3.286 s T2=5.703 s lost=0
+[2026-12-20 05:30:23]   manual-pod-delete run 10: gap=3.244 s T2=5.674 s lost=0
+[2026-12-20 05:30:24] manual-pod-delete: done
+[2026-12-20 05:30:24] manual-node-freeze-fast: start (20261220-053024, 0/10 runs done)
+[2026-12-20 05:41:26]   manual-node-freeze-fast run 1: gap=63.27 s T2=622.724 s lost=0
+[2026-12-20 05:52:26]   manual-node-freeze-fast run 2: gap=63.276 s T2=621.879 s lost=0
+[2026-12-20 06:03:25]   manual-node-freeze-fast run 3: gap=65.435 s T2=621.76 s lost=0
+[2026-12-20 06:14:25]   manual-node-freeze-fast run 4: gap=65.443 s T2=621.717 s lost=0
+[2026-12-20 06:25:25]   manual-node-freeze-fast run 5: gap=63.289 s T2=622.593 s lost=0
+[2026-12-20 06:36:24]   manual-node-freeze-fast run 6: gap=64.336 s T2=621.81 s lost=0
+[2026-12-20 06:47:24]   manual-node-freeze-fast run 7: gap=65.353 s T2=621.855 s lost=0
+[2026-12-20 06:58:23]   manual-node-freeze-fast run 8: gap=63.321 s T2=621.896 s lost=0
+[2026-12-20 07:09:24]   manual-node-freeze-fast run 9: gap=63.363 s T2=622.981 s lost=0
+[2026-12-20 07:20:24]   manual-node-freeze-fast run 10: gap=65.258 s T2=622.732 s lost=0
+[2026-12-20 07:20:25] manual-node-freeze-fast: done
+[2026-12-20 07:20:25] manual-node-freeze-slow: start (20261220-072025, 0/10 runs done)
+[2026-12-20 07:31:27]   manual-node-freeze-slow run 1: gap=303.545 s T2=622.018 s lost=0
+[2026-12-20 07:42:26]   manual-node-freeze-slow run 2: gap=306.861 s T2=621.749 s lost=0
+[2026-12-20 07:53:26]   manual-node-freeze-slow run 3: gap=305.878 s T2=622.014 s lost=0
+[2026-12-20 08:04:25]   manual-node-freeze-slow run 4: gap=303.722 s T2=621.689 s lost=0
+[2026-12-20 08:15:25]   manual-node-freeze-slow run 5: gap=306.697 s T2=622.734 s lost=0
+[2026-12-20 08:26:25]   manual-node-freeze-slow run 6: gap=306.214 s T2=621.67 s lost=0
+[2026-12-20 08:37:24]   manual-node-freeze-slow run 7: gap=305.926 s T2=621.582 s lost=0
+[2026-12-20 08:48:23]   manual-node-freeze-slow run 8: gap=306.427 s T2=621.572 s lost=0
+[2026-12-20 08:59:23]   manual-node-freeze-slow run 9: gap=305.449 s T2=621.656 s lost=0
+[2026-12-20 09:10:23]   manual-node-freeze-slow run 10: gap=303.799 s T2=621.95 s lost=0
+[2026-12-20 09:10:24] manual-node-freeze-slow: done
+[2026-12-20 09:10:25] percona-node-freeze: start (20261220-091025, 0/10 runs done)
+[2026-12-20 09:10:25] switching to percona
+[2026-12-20 09:10:25]   stopping cnpg
+[2026-12-20 09:10:26]   stopping manual
+[2026-12-20 09:10:27]   starting percona
+[2026-12-20 09:10:55]   percona is active and healthy
+[2026-12-20 09:21:59]   percona-node-freeze run 1: gap=28.14 s T2=622.452 s lost=0
+[2026-12-20 09:32:49]   percona-node-freeze run 2: gap=32.187 s T2=612.842 s lost=0
+[2026-12-20 09:43:48]   percona-node-freeze run 3: gap=26.169 s T2=621.359 s lost=0
+[2026-12-20 09:54:47]   percona-node-freeze run 4: gap=30.181 s T2=621.335 s lost=0
+[2026-12-20 10:05:48]   percona-node-freeze run 5: gap=24.19 s T2=622.909 s lost=0
+[2026-12-20 10:16:45]   percona-node-freeze run 6: gap=28.144 s T2=619.678 s lost=0
+[2026-12-20 10:27:43]   percona-node-freeze run 7: gap=24.123 s T2=621.182 s lost=0
+[2026-12-20 10:38:43]   percona-node-freeze run 8: gap=30.172 s T2=622.028 s lost=0
+[2026-12-20 10:49:45]   percona-node-freeze run 9: gap=34.181 s T2=624.86 s lost=0
+[2026-12-20 11:00:43]   percona-node-freeze run 10: gap=24.127 s T2=620.66 s lost=0
+[2026-12-20 11:00:44] percona-node-freeze: done
+[2026-12-20 11:00:45] cnpg-node-freeze: start (20261220-110045, 0/10 runs done)
+[2026-12-20 11:00:45] switching to cnpg
+[2026-12-20 11:00:45]   stopping percona
+[2026-12-20 11:00:45]   stopping manual
+[2026-12-20 11:00:45]   starting cnpg
+[2026-12-20 11:01:13]   cnpg is active and healthy
+[2026-12-20 11:15:13]   cnpg-node-freeze run 1: gap=72.751 s T2=None s lost=0 STUCK STANDBY
+[2026-12-20 11:17:05]   cnpg-node-freeze: cluster is rebuilt (not streaming from the primary: pg-exp-3)
+[2026-12-20 11:17:05]   cnpg-node-freeze: deleting cluster/pg-exp
+[2026-12-20 11:17:14]   cnpg-node-freeze: resource and pods gone
+[2026-12-20 11:17:14]   cnpg-node-freeze: volumes deleted
+[2026-12-20 11:17:14]   cnpg-node-freeze: creating pg-exp
+[2026-12-20 11:32:18]   cnpg-node-freeze run 2: gap=72.836 s T2=None s lost=0 STUCK STANDBY
+[2026-12-20 11:34:10]   cnpg-node-freeze: cluster is rebuilt (not streaming from the primary: pg-exp-3)
+[2026-12-20 11:34:11]   cnpg-node-freeze: deleting cluster/pg-exp
+[2026-12-20 11:34:20]   cnpg-node-freeze: resource and pods gone
+[2026-12-20 11:34:20]   cnpg-node-freeze: volumes deleted
+[2026-12-20 11:34:20]   cnpg-node-freeze: creating pg-exp
+[2026-12-20 11:49:26]   cnpg-node-freeze run 3: gap=69.664 s T2=None s lost=0 STUCK STANDBY
+[2026-12-20 11:51:18]   cnpg-node-freeze: cluster is rebuilt (not streaming from the primary: pg-exp-3)
+[2026-12-20 11:51:18]   cnpg-node-freeze: deleting cluster/pg-exp
+[2026-12-20 11:51:26]   cnpg-node-freeze: resource and pods gone
+[2026-12-20 11:51:26]   cnpg-node-freeze: volumes deleted
+[2026-12-20 11:51:26]   cnpg-node-freeze: creating pg-exp
+[2026-12-20 12:06:29]   cnpg-node-freeze run 4: gap=71.835 s T2=None s lost=0 STUCK STANDBY
+[2026-12-20 12:08:21]   cnpg-node-freeze: cluster is rebuilt (not streaming from the primary: pg-exp-3)
+[2026-12-20 12:08:22]   cnpg-node-freeze: deleting cluster/pg-exp
+[2026-12-20 12:08:30]   cnpg-node-freeze: resource and pods gone
+[2026-12-20 12:08:30]   cnpg-node-freeze: volumes deleted
+[2026-12-20 12:08:30]   cnpg-node-freeze: creating pg-exp
+[2026-12-20 12:23:59]   cnpg-node-freeze run 5: gap=72.84 s T2=None s lost=0 STUCK STANDBY
+[2026-12-20 12:25:51]   cnpg-node-freeze: cluster is rebuilt (not streaming from the primary: pg-exp-3)
+[2026-12-20 12:25:51]   cnpg-node-freeze: deleting cluster/pg-exp
+[2026-12-20 12:25:59]   cnpg-node-freeze: resource and pods gone
+[2026-12-20 12:25:59]   cnpg-node-freeze: volumes deleted
+[2026-12-20 12:25:59]   cnpg-node-freeze: creating pg-exp
+[2026-12-20 12:41:03]   cnpg-node-freeze run 6: gap=69.679 s T2=None s lost=0 STUCK STANDBY
+[2026-12-20 12:42:55]   cnpg-node-freeze: cluster is rebuilt (not streaming from the primary: pg-exp-3)
+[2026-12-20 12:42:55]   cnpg-node-freeze: deleting cluster/pg-exp
+[2026-12-20 12:43:04]   cnpg-node-freeze: resource and pods gone
+[2026-12-20 12:43:04]   cnpg-node-freeze: volumes deleted
+[2026-12-20 12:43:04]   cnpg-node-freeze: creating pg-exp
+[2026-12-20 12:58:05]   cnpg-node-freeze run 7: gap=71.721 s T2=None s lost=0 STUCK STANDBY
+[2026-12-20 12:59:57]   cnpg-node-freeze: cluster is rebuilt (not streaming from the primary: pg-exp-3)
+[2026-12-20 12:59:58]   cnpg-node-freeze: deleting cluster/pg-exp
+[2026-12-20 13:00:06]   cnpg-node-freeze: resource and pods gone
+[2026-12-20 13:00:06]   cnpg-node-freeze: volumes deleted
+[2026-12-20 13:00:06]   cnpg-node-freeze: creating pg-exp
+[2026-12-20 13:15:11]   cnpg-node-freeze run 8: gap=72.876 s T2=None s lost=0 STUCK STANDBY
+[2026-12-20 13:17:03]   cnpg-node-freeze: cluster is rebuilt (not streaming from the primary: pg-exp-3)
+[2026-12-20 13:17:03]   cnpg-node-freeze: deleting cluster/pg-exp
+[2026-12-20 13:17:11]   cnpg-node-freeze: resource and pods gone
+[2026-12-20 13:17:11]   cnpg-node-freeze: volumes deleted
+[2026-12-20 13:17:12]   cnpg-node-freeze: creating pg-exp
+[2026-12-20 13:32:18]   cnpg-node-freeze run 9: gap=65.714 s T2=None s lost=0 STUCK STANDBY
+[2026-12-20 13:34:10]   cnpg-node-freeze: cluster is rebuilt (not streaming from the primary: pg-exp-3)
+[2026-12-20 13:34:10]   cnpg-node-freeze: deleting cluster/pg-exp
+[2026-12-20 13:34:19]   cnpg-node-freeze: resource and pods gone
+[2026-12-20 13:34:19]   cnpg-node-freeze: volumes deleted
+[2026-12-20 13:34:19]   cnpg-node-freeze: creating pg-exp
+[2026-12-20 13:49:25]   cnpg-node-freeze run 10: gap=69.612 s T2=None s lost=0 STUCK STANDBY
+[2026-12-20 13:50:57]   cnpg-node-freeze: cluster is rebuilt (not streaming from the primary: pg-exp-3)
+[2026-12-20 13:50:57]   cnpg-node-freeze: deleting cluster/pg-exp
+[2026-12-20 13:51:05]   cnpg-node-freeze: resource and pods gone
+[2026-12-20 13:51:05]   cnpg-node-freeze: volumes deleted
+[2026-12-20 13:51:06]   cnpg-node-freeze: creating pg-exp
+[2026-12-20 13:52:09] cnpg-node-freeze: done
+[2026-12-20 13:52:09] cnpg-partition-peers: start (20261220-135209, 0/10 runs done)
+[2026-12-20 13:54:18]   cnpg-partition-peers run 1: gap=0.055 s T2=91.017 s lost=0
+[2026-12-20 13:56:25]   cnpg-partition-peers run 2: gap=0.054 s T2=91.094 s lost=0
+[2026-12-20 13:58:32]   cnpg-partition-peers run 3: gap=0.06 s T2=90.3 s lost=0
+[2026-12-20 14:00:39]   cnpg-partition-peers run 4: gap=0.06 s T2=90.353 s lost=0
+[2026-12-20 14:02:46]   cnpg-partition-peers run 5: gap=0.071 s T2=90.285 s lost=0
+[2026-12-20 14:04:53]   cnpg-partition-peers run 6: gap=0.055 s T2=90.297 s lost=0
+[2026-12-20 14:07:00]   cnpg-partition-peers run 7: gap=0.118 s T2=90.195 s lost=0
+[2026-12-20 14:09:07]   cnpg-partition-peers run 8: gap=0.054 s T2=90.197 s lost=0
+[2026-12-20 14:11:14]   cnpg-partition-peers run 9: gap=0.065 s T2=91.114 s lost=0
+[2026-12-20 14:13:21]   cnpg-partition-peers run 10: gap=0.078 s T2=90.185 s lost=0
+[2026-12-20 14:13:22] cnpg-partition-peers: done
+[2026-12-20 14:13:22] percona-partition-peers: start (20261220-141322, 0/10 runs done)
+[2026-12-20 14:13:22] switching to percona
+[2026-12-20 14:13:22]   stopping cnpg
+[2026-12-20 14:13:22]   stopping manual
+[2026-12-20 14:13:23]   starting percona
+[2026-12-20 14:13:39]   percona is active and healthy
+[2026-12-20 14:15:58]   percona-partition-peers run 1: gap=0.095 s T2=99.522 s lost=0
+[2026-12-20 14:18:18]   percona-partition-peers run 2: gap=0.062 s T2=102.133 s lost=0
+[2026-12-20 14:20:38]   percona-partition-peers run 3: gap=0.091 s T2=102.092 s lost=0
+[2026-12-20 14:22:58]   percona-partition-peers run 4: gap=0.089 s T2=102.521 s lost=0
+[2026-12-20 14:25:18]   percona-partition-peers run 5: gap=0.09 s T2=102.341 s lost=0
+[2026-12-20 14:27:38]   percona-partition-peers run 6: gap=0.098 s T2=102.338 s lost=0
+[2026-12-20 14:29:58]   percona-partition-peers run 7: gap=0.12 s T2=102.112 s lost=0
+[2026-12-20 14:32:18]   percona-partition-peers run 8: gap=0.124 s T2=102.327 s lost=0
+[2026-12-20 14:34:38]   percona-partition-peers run 9: gap=0.109 s T2=102.097 s lost=0
+[2026-12-20 14:36:58]   percona-partition-peers run 10: gap=0.127 s T2=102.096 s lost=0
+[2026-12-20 14:36:59] percona-partition-peers: done
+[2026-12-20 14:36:59] manual-partition-peers: start (20261220-143659, 0/10 runs done)
+[2026-12-20 14:36:59] switching to manual
+[2026-12-20 14:36:59]   stopping cnpg
+[2026-12-20 14:36:59]   stopping percona
+[2026-12-20 14:37:03]   starting manual
+[2026-12-20 14:37:11]   manual is active and healthy
+[2026-12-20 14:39:27]   manual-partition-peers run 1: gap=0.058 s T2=96.394 s lost=0
+[2026-12-20 14:41:41]   manual-partition-peers run 2: gap=0.053 s T2=96.419 s lost=0
+[2026-12-20 14:43:55]   manual-partition-peers run 3: gap=0.06 s T2=96.35 s lost=0
+[2026-12-20 14:46:09]   manual-partition-peers run 4: gap=0.054 s T2=96.265 s lost=0
+[2026-12-20 14:48:24]   manual-partition-peers run 5: gap=0.053 s T2=96.403 s lost=0
+[2026-12-20 14:50:38]   manual-partition-peers run 6: gap=0.053 s T2=96.15 s lost=0
+[2026-12-20 14:52:52]   manual-partition-peers run 7: gap=0.058 s T2=96.517 s lost=0
+[2026-12-20 14:55:06]   manual-partition-peers run 8: gap=0.06 s T2=96.528 s lost=0
+[2026-12-20 14:57:21]   manual-partition-peers run 9: gap=0.054 s T2=96.525 s lost=0
+[2026-12-20 14:59:35]   manual-partition-peers run 10: gap=0.055 s T2=96.386 s lost=0
+[2026-12-20 14:59:36] manual-partition-peers: done
+[2026-12-20 14:59:36] manual-partition-async: start (20261220-145936, 0/10 runs done)
+[2026-12-20 15:01:52]   manual-partition-async run 1: gap=0.063 s T2=96.392 s lost=0
+[2026-12-20 15:04:07]   manual-partition-async run 2: gap=0.056 s T2=96.512 s lost=0
+[2026-12-20 15:06:21]   manual-partition-async run 3: gap=0.057 s T2=96.035 s lost=0
+[2026-12-20 15:08:34]   manual-partition-async run 4: gap=0.055 s T2=96.047 s lost=0
+[2026-12-20 15:10:49]   manual-partition-async run 5: gap=0.056 s T2=96.378 s lost=0
+[2026-12-20 15:13:04]   manual-partition-async run 6: gap=0.065 s T2=96.623 s lost=0
+[2026-12-20 15:15:18]   manual-partition-async run 7: gap=0.071 s T2=96.198 s lost=0
+[2026-12-20 15:17:32]   manual-partition-async run 8: gap=0.077 s T2=96.306 s lost=0
+[2026-12-20 15:19:47]   manual-partition-async run 9: gap=0.056 s T2=96.79 s lost=0
+[2026-12-20 15:22:02]   manual-partition-async run 10: gap=0.054 s T2=96.696 s lost=0
+[2026-12-20 15:22:03] manual-partition-async: done
+[2026-12-20 15:22:03] percona-partition-async: start (20261220-152203, 0/10 runs done)
+[2026-12-20 15:22:03] switching to percona
+[2026-12-20 15:22:03]   stopping cnpg
+[2026-12-20 15:22:04]   stopping manual
+[2026-12-20 15:22:04]   starting percona
+[2026-12-20 15:22:30]   percona is active and healthy
+[2026-12-20 15:24:47]   percona-partition-async run 1: gap=13.698 s T2=97.685 s lost=341
+[2026-12-20 15:27:03]   percona-partition-async run 2: gap=13.692 s T2=98.569 s lost=302
+[2026-12-20 15:29:17]   percona-partition-async run 3: gap=13.369 s T2=96.305 s lost=250
+[2026-12-20 15:31:37]   percona-partition-async run 4: gap=13.018 s T2=101.931 s lost=248
+[2026-12-20 15:33:53]   percona-partition-async run 5: gap=13.292 s T2=98.41 s lost=318
+[2026-12-20 15:36:15]   percona-partition-async run 6: gap=13.569 s T2=103.464 s lost=253
+[2026-12-20 15:38:31]   percona-partition-async run 7: gap=13.418 s T2=97.936 s lost=301
+[2026-12-20 15:40:47]   percona-partition-async run 8: gap=12.919 s T2=97.622 s lost=261
+[2026-12-20 15:43:05]   percona-partition-async run 9: gap=13.62 s T2=99.838 s lost=210
+[2026-12-20 15:45:29]   percona-partition-async run 10: gap=12.972 s T2=106.046 s lost=335
+[2026-12-20 15:45:29] percona-partition-async: done
+[2026-12-20 15:45:30] cnpg-partition-async: start (20261220-154530, 0/10 runs done)
+[2026-12-20 15:45:30] switching to cnpg
+[2026-12-20 15:45:30]   stopping percona
+[2026-12-20 15:45:30]   stopping manual
+[2026-12-20 15:45:30]   starting cnpg
+[2026-12-20 15:45:58]   cnpg is active and healthy
+[2026-12-20 15:50:18]   cnpg-partition-async run 1: gap=0.115 s T2=221.604 s lost=4052
+[2026-12-20 15:54:38]   cnpg-partition-async run 2: gap=0.112 s T2=223.704 s lost=4080
+[2026-12-20 15:58:58]   cnpg-partition-async run 3: gap=0.3 s T2=222.673 s lost=4073
+[2026-12-20 16:03:18]   cnpg-partition-async run 4: gap=0.269 s T2=223.661 s lost=4094
+[2026-12-20 16:07:37]   cnpg-partition-async run 5: gap=0.286 s T2=222.512 s lost=4055
+[2026-12-20 16:11:58]   cnpg-partition-async run 6: gap=0.315 s T2=223.896 s lost=4083
+[2026-12-20 16:16:18]   cnpg-partition-async run 7: gap=0.163 s T2=222.681 s lost=4058
+[2026-12-20 16:20:48]   cnpg-partition-async run 8: gap=0.303 s T2=233.677 s lost=4231
+[2026-12-20 16:25:07]   cnpg-partition-async run 9: gap=0.247 s T2=222.488 s lost=4069
+[2026-12-20 16:29:28]   cnpg-partition-async run 10: gap=0.499 s T2=223.811 s lost=4097
+[2026-12-20 16:29:28] cnpg-partition-async: done
+[2026-12-20 16:29:29] cnpg-partition-sync: start (20261220-162929, 0/10 runs done)
+[2026-12-20 16:33:58]   cnpg-partition-sync run 1: gap=90.486 s T2=230.793 s lost=0
+[2026-12-20 16:38:18]   cnpg-partition-sync run 2: gap=78.125 s T2=223.747 s lost=0
+[2026-12-20 16:42:38]   cnpg-partition-sync run 3: gap=82.239 s T2=222.705 s lost=0
+[2026-12-20 16:46:58]   cnpg-partition-sync run 4: gap=78.169 s T2=223.518 s lost=0
+[2026-12-20 16:51:18]   cnpg-partition-sync run 5: gap=82.402 s T2=223.023 s lost=0
+[2026-12-20 16:55:38]   cnpg-partition-sync run 6: gap=77.723 s T2=223.463 s lost=0
+[2026-12-20 16:59:57]   cnpg-partition-sync run 7: gap=82.395 s T2=222.666 s lost=0
+[2026-12-20 17:04:18]   cnpg-partition-sync run 8: gap=78.6 s T2=223.881 s lost=0
+[2026-12-20 17:08:38]   cnpg-partition-sync run 9: gap=82.489 s T2=222.806 s lost=0
+[2026-12-20 17:12:58]   cnpg-partition-sync run 10: gap=82.997 s T2=223.428 s lost=0
+[2026-12-20 17:12:58] cnpg-partition-sync: done
+[2026-12-20 17:12:59] percona-partition-sync: start (20261220-171259, 0/10 runs done)
+[2026-12-20 17:12:59] switching to percona
+[2026-12-20 17:12:59]   stopping cnpg
+[2026-12-20 17:12:59]   stopping manual
+[2026-12-20 17:13:00]   starting percona
+[2026-12-20 17:13:27]   percona is active and healthy
+[2026-12-20 17:15:49]   percona-partition-sync run 1: gap=28.356 s T2=99.553 s lost=0
+[2026-12-20 17:18:04]   percona-partition-sync run 2: gap=24.656 s T2=96.927 s lost=0
+[2026-12-20 17:20:20]   percona-partition-sync run 3: gap=33.427 s T2=97.837 s lost=0
+[2026-12-20 17:22:35]   percona-partition-sync run 4: gap=31.34 s T2=97.82 s lost=0
+[2026-12-20 17:24:52]   percona-partition-sync run 5: gap=29.339 s T2=98.852 s lost=0
+[2026-12-20 17:27:06]   percona-partition-sync run 6: gap=26.335 s T2=96.023 s lost=0
+[2026-12-20 17:29:23]   percona-partition-sync run 7: gap=25.937 s T2=98.525 s lost=0
+[2026-12-20 17:31:39]   percona-partition-sync run 8: gap=32.903 s T2=98.532 s lost=0
+[2026-12-20 17:33:54]   percona-partition-sync run 9: gap=30.203 s T2=96.786 s lost=0
+[2026-12-20 17:36:09]   percona-partition-sync run 10: gap=29.195 s T2=97.11 s lost=0
+[2026-12-20 17:36:10] percona-partition-sync: done
+[2026-12-20 17:36:11] manual-partition-sync-fast: start (20261220-173611, 0/10 runs done)
+[2026-12-20 17:36:11] switching to manual
+[2026-12-20 17:36:12]   stopping cnpg
+[2026-12-20 17:36:12]   stopping percona
+[2026-12-20 17:36:15]   starting manual
+[2026-12-20 17:36:24]   manual is active and healthy
+[2026-12-20 17:40:20]   manual-partition-sync-fast run 1: gap=67.36 s T2=195.685 s lost=0
+[2026-12-20 17:44:14]   manual-partition-sync-fast run 2: gap=68.074 s T2=195.746 s lost=0
+[2026-12-20 17:48:07]   manual-partition-sync-fast run 3: gap=68.207 s T2=195.401 s lost=0
+[2026-12-20 17:52:00]   manual-partition-sync-fast run 4: gap=67.006 s T2=195.232 s lost=0
+[2026-12-20 17:55:54]   manual-partition-sync-fast run 5: gap=67.125 s T2=195.358 s lost=0
+[2026-12-20 17:59:47]   manual-partition-sync-fast run 6: gap=67.157 s T2=195.634 s lost=0
+[2026-12-20 18:03:41]   manual-partition-sync-fast run 7: gap=67.009 s T2=195.8 s lost=0
+[2026-12-20 18:07:34]   manual-partition-sync-fast run 8: gap=69.264 s T2=195.268 s lost=0
+[2026-12-20 18:11:28]   manual-partition-sync-fast run 9: gap=66.901 s T2=195.55 s lost=0
+[2026-12-20 18:15:21]   manual-partition-sync-fast run 10: gap=66.785 s T2=195.533 s lost=0
+[2026-12-20 18:15:23] manual-partition-sync-fast: done
+[2026-12-20 18:15:23] manual-partition-sync-slow: start (20261220-181523, 0/10 runs done)
+[2026-12-20 18:21:10]   manual-partition-sync-slow run 1: gap=95.552 s T2=96.057 s lost=0
+[2026-12-20 18:26:54]   manual-partition-sync-slow run 2: gap=95.63 s T2=96.566 s lost=0
+[2026-12-20 18:32:38]   manual-partition-sync-slow run 3: gap=95.671 s T2=96.439 s lost=0
+[2026-12-20 18:38:23]   manual-partition-sync-slow run 4: gap=95.653 s T2=96.084 s lost=0
+[2026-12-20 18:44:07]   manual-partition-sync-slow run 5: gap=95.545 s T2=96.184 s lost=0
+[2026-12-20 18:49:51]   manual-partition-sync-slow run 6: gap=95.614 s T2=96.383 s lost=0
+[2026-12-20 18:55:35]   manual-partition-sync-slow run 7: gap=95.674 s T2=96.52 s lost=0
+[2026-12-20 19:01:20]   manual-partition-sync-slow run 8: gap=95.692 s T2=96.127 s lost=0
+[2026-12-20 19:07:05]   manual-partition-sync-slow run 9: gap=95.614 s T2=96.464 s lost=0
+[2026-12-20 19:12:49]   manual-partition-sync-slow run 10: gap=95.798 s T2=96.441 s lost=0
+[2026-12-20 19:12:51] manual-partition-sync-slow: done
+[2026-12-20 19:12:51] manual-upgrade-restart: start (20261220-191251, 0/10 runs done)
+[2026-12-20 19:14:13]   manual-upgrade-restart run 1: gap=2.418 s T2=10.782 s lost=0
+[2026-12-20 19:15:33]   manual-upgrade-restart run 2: gap=2.495 s T2=10.224 s lost=0
+[2026-12-20 19:16:54]   manual-upgrade-restart run 3: gap=2.372 s T2=10.115 s lost=0
+[2026-12-20 19:18:15]   manual-upgrade-restart run 4: gap=2.549 s T2=11.351 s lost=0
+[2026-12-20 19:19:36]   manual-upgrade-restart run 5: gap=3.614 s T2=10.74 s lost=0
+[2026-12-20 19:20:56]   manual-upgrade-restart run 6: gap=2.475 s T2=10.15 s lost=0
+[2026-12-20 19:22:18]   manual-upgrade-restart run 7: gap=2.485 s T2=11.518 s lost=0
+[2026-12-20 19:23:38]   manual-upgrade-restart run 8: gap=2.385 s T2=10.081 s lost=0
+[2026-12-20 19:24:58]   manual-upgrade-restart run 9: gap=2.391 s T2=10.143 s lost=0
+[2026-12-20 19:26:19]   manual-upgrade-restart run 10: gap=2.326 s T2=10.118 s lost=0
+[2026-12-20 19:26:20] manual-upgrade-restart: done
+[2026-12-20 19:26:20] manual-upgrade-switchover: start (20261220-192620, 0/10 runs done)
+[2026-12-20 19:27:40]   manual-upgrade-switchover run 1: gap=1.015 s T2=8.222 s lost=0
+[2026-12-20 19:29:01]   manual-upgrade-switchover run 2: gap=1.414 s T2=9.399 s lost=0
+[2026-12-20 19:30:19]   manual-upgrade-switchover run 3: gap=1.17 s T2=8.138 s lost=0
+[2026-12-20 19:31:42]   manual-upgrade-switchover run 4: gap=1.471 s T2=11.359 s lost=0
+[2026-12-20 19:33:02]   manual-upgrade-switchover run 5: gap=1.313 s T2=8.789 s lost=0
+[2026-12-20 19:34:21]   manual-upgrade-switchover run 6: gap=1.532 s T2=8.292 s lost=0
+[2026-12-20 19:35:40]   manual-upgrade-switchover run 7: gap=1.174 s T2=7.473 s lost=0
+[2026-12-20 19:36:57]   manual-upgrade-switchover run 8: gap=1.213 s T2=7.477 s lost=0
+[2026-12-20 19:38:19]   manual-upgrade-switchover run 9: gap=1.159 s T2=11.381 s lost=0
+[2026-12-20 19:39:36]   manual-upgrade-switchover run 10: gap=0.761 s T2=7.516 s lost=0
+[2026-12-20 19:39:37] manual-upgrade-switchover: done
+[2026-12-20 19:39:37] percona-upgrade-switchover: start (20261220-193937, 0/10 runs done)
+[2026-12-20 19:39:37] switching to percona
+[2026-12-20 19:39:38]   stopping cnpg
+[2026-12-20 19:39:38]   stopping manual
+[2026-12-20 19:39:38]   starting percona
+[2026-12-20 19:39:55]   percona is active and healthy
+[2026-12-20 19:43:02]   percona-upgrade-switchover run 1: gap=1.236 s T2=32.025 s lost=0
+[2026-12-20 19:46:19]   percona-upgrade-switchover run 2: gap=1.366 s T2=30.956 s lost=0
+[2026-12-20 19:49:37]   percona-upgrade-switchover run 3: gap=3.204 s T2=32.998 s lost=0
+[2026-12-20 19:52:56]   percona-upgrade-switchover run 4: gap=1.872 s T2=31.319 s lost=0
+[2026-12-20 19:56:14]   percona-upgrade-switchover run 5: gap=3.157 s T2=32.943 s lost=0
+[2026-12-20 19:59:33]   percona-upgrade-switchover run 6: gap=2.308 s T2=31.178 s lost=0
+[2026-12-20 20:02:55]   percona-upgrade-switchover run 7: gap=1.17 s T2=33.304 s lost=0
+[2026-12-20 20:06:14]   percona-upgrade-switchover run 8: gap=1.27 s T2=31.679 s lost=0
+[2026-12-20 20:09:31]   percona-upgrade-switchover run 9: gap=1.416 s T2=31.956 s lost=0
+[2026-12-20 20:11:54]   percona-upgrade-switchover run 10: gap=1.312 s T2=31.733 s lost=0
+[2026-12-20 20:11:55] percona-upgrade-switchover: done
+[2026-12-20 20:11:55] cnpg-upgrade-restart: start (20261220-201155, 0/10 runs done)
+[2026-12-20 20:11:55] switching to cnpg
+[2026-12-20 20:11:55]   stopping percona
+[2026-12-20 20:11:55]   stopping manual
+[2026-12-20 20:11:56]   starting cnpg
+[2026-12-20 20:12:24]   cnpg is active and healthy
+[2026-12-20 20:17:57]   cnpg-upgrade-restart run 1: gap=14.434 s T2=220.646 s lost=0
+[2026-12-20 20:23:26]   cnpg-upgrade-restart run 2: gap=13.435 s T2=220.903 s lost=0
+[2026-12-20 20:28:58]   cnpg-upgrade-restart run 3: gap=12.4 s T2=219.456 s lost=0
+[2026-12-20 20:34:27]   cnpg-upgrade-restart run 4: gap=13.411 s T2=220.494 s lost=0
+[2026-12-20 20:39:55]   cnpg-upgrade-restart run 5: gap=13.424 s T2=220.623 s lost=0
+[2026-12-20 20:45:25]   cnpg-upgrade-restart run 6: gap=14.436 s T2=220.455 s lost=0
+[2026-12-20 20:50:56]   cnpg-upgrade-restart run 7: gap=13.414 s T2=220.376 s lost=0
+[2026-12-20 20:56:24]   cnpg-upgrade-restart run 8: gap=12.416 s T2=219.607 s lost=0
+[2026-12-20 21:01:52]   cnpg-upgrade-restart run 9: gap=13.424 s T2=219.556 s lost=0
+[2026-12-20 21:07:23]   cnpg-upgrade-restart run 10: gap=13.403 s T2=221.264 s lost=0
+[2026-12-20 21:07:24] cnpg-upgrade-restart: done
+[2026-12-20 21:07:25] cnpg-upgrade-switchover: start (20261220-210725, 0/10 runs done)
+[2026-12-20 21:10:05]   cnpg-upgrade-switchover run 1: gap=4.019 s T2=48.474 s lost=0
+[2026-12-20 21:12:41]   cnpg-upgrade-switchover run 2: gap=4.175 s T2=49.373 s lost=0
+[2026-12-20 21:15:20]   cnpg-upgrade-switchover run 3: gap=4.806 s T2=50.341 s lost=0
+[2026-12-20 21:18:01]   cnpg-upgrade-switchover run 4: gap=3.978 s T2=51.198 s lost=0
+[2026-12-20 21:20:41]   cnpg-upgrade-switchover run 5: gap=4.08 s T2=50.187 s lost=0
+[2026-12-20 21:23:19]   cnpg-upgrade-switchover run 6: gap=4.139 s T2=51.125 s lost=0
+[2026-12-20 21:25:56]   cnpg-upgrade-switchover run 7: gap=5.175 s T2=49.643 s lost=0
+[2026-12-20 21:28:36]   cnpg-upgrade-switchover run 8: gap=4.037 s T2=50.08 s lost=0
+[2026-12-20 21:31:16]   cnpg-upgrade-switchover run 9: gap=3.865 s T2=51.235 s lost=0
+[2026-12-20 21:33:53]   cnpg-upgrade-switchover run 10: gap=4.131 s T2=50.331 s lost=0
+[2026-12-20 21:33:53] cnpg-upgrade-switchover: done
+[2026-12-20 21:33:54] cnpg-backup: start (20261220-213354, 0/10 runs done)
+[2026-12-20 21:41:09]   cnpg-backup run 1: gap=0.17 s T2=273.527 s lost=0
+[2026-12-20 21:48:25]   cnpg-backup run 2: gap=0.074 s T2=273.192 s lost=0
+[2026-12-20 21:55:38]   cnpg-backup run 3: gap=0.103 s T2=272.99 s lost=0
+[2026-12-20 22:02:52]   cnpg-backup run 4: gap=0.135 s T2=273.019 s lost=0
+[2026-12-20 22:10:07]   cnpg-backup run 5: gap=0.136 s T2=272.759 s lost=0
+[2026-12-20 22:17:22]   cnpg-backup run 6: gap=0.115 s T2=272.518 s lost=0
+[2026-12-20 22:24:36]   cnpg-backup run 7: gap=0.132 s T2=273.481 s lost=0
+[2026-12-20 22:31:51]   cnpg-backup run 8: gap=0.075 s T2=272.193 s lost=0
+[2026-12-20 22:39:01]   cnpg-backup run 9: gap=0.126 s T2=273.278 s lost=0
+[2026-12-20 22:46:14]   cnpg-backup run 10: gap=0.14 s T2=272.932 s lost=0
+[2026-12-20 22:47:28] cnpg-backup: done
+[2026-12-20 22:47:29] percona-backup: start (20261220-224729, 0/10 runs done)
+[2026-12-20 22:47:29] switching to percona
+[2026-12-20 22:47:29]   stopping cnpg
+[2026-12-20 22:47:29]   stopping manual
+[2026-12-20 22:47:30]   starting percona
+[2026-12-20 22:47:46]   percona is active and healthy
+[2026-12-20 22:55:48]   percona-backup run 1: gap=0.164 s T2=246.024 s lost=0
+[2026-12-20 23:04:03]   percona-backup run 2: gap=0.109 s T2=266.766 s lost=0
+[2026-12-20 23:12:18]   percona-backup run 3: gap=0.111 s T2=256.558 s lost=0
+[2026-12-20 23:20:34]   percona-backup run 4: gap=0.195 s T2=262.456 s lost=0
+[2026-12-20 23:28:44]   percona-backup run 5: gap=0.225 s T2=246.119 s lost=0
+[2026-12-20 23:37:05]   percona-backup run 6: gap=0.177 s T2=261.032 s lost=0
+[2026-12-20 23:45:21]   percona-backup run 7: gap=0.208 s T2=246.478 s lost=0
+[2026-12-20 23:53:38]   percona-backup run 8: gap=0.142 s T2=261.656 s lost=0
+[2026-12-21 00:01:52]   percona-backup run 9: gap=0.084 s T2=256.648 s lost=0
+[2026-12-21 00:10:24]   percona-backup run 10: gap=0.15 s T2=261.222 s lost=0
+[2026-12-21 00:12:37] percona-backup: done
+[2026-12-21 00:12:37] manual-backup: start (20261221-001237, 0/10 runs done)
+[2026-12-21 00:12:37] switching to manual
+[2026-12-21 00:12:37]   stopping cnpg
+[2026-12-21 00:12:37]   stopping percona
+[2026-12-21 00:12:41]   starting manual
+[2026-12-21 00:12:49]   manual is active and healthy
+[2026-12-21 00:18:32]   manual-backup run 1: gap=0.195 s T2=216.697 s lost=0
+[2026-12-21 00:24:16]   manual-backup run 2: gap=0.082 s T2=217.156 s lost=0
+[2026-12-21 00:29:57]   manual-backup run 3: gap=0.178 s T2=217.378 s lost=0
+[2026-12-21 00:35:41]   manual-backup run 4: gap=0.244 s T2=217.496 s lost=0
+[2026-12-21 00:41:22]   manual-backup run 5: gap=0.155 s T2=217.165 s lost=0
+[2026-12-21 00:47:06]   manual-backup run 6: gap=0.18 s T2=217.518 s lost=0
+[2026-12-21 00:52:47]   manual-backup run 7: gap=0.18 s T2=217.365 s lost=0
+[2026-12-21 00:58:31]   manual-backup run 8: gap=0.161 s T2=217.058 s lost=0
+[2026-12-21 01:04:14]   manual-backup run 9: gap=0.199 s T2=217.166 s lost=0
+[2026-12-21 01:09:57]   manual-backup run 10: gap=0.164 s T2=216.798 s lost=0
+[2026-12-21 01:10:30] manual-backup: done
+[2026-12-21 01:10:31] manual-restore-delete: start (20261221-011031, 0/10 runs done)
+[2026-12-21 01:23:57]   manual-restore-delete run 1: gap=23.029 s T2=32.278 s lost=706
+[2026-12-21 01:34:20]   manual-restore-delete run 2: gap=23.014 s T2=32.533 s lost=0
+[2026-12-21 01:45:04]   manual-restore-delete run 3: gap=20.85 s T2=32.261 s lost=0
+[2026-12-21 01:59:04]   manual-restore-delete run 4: gap=20.894 s T2=33.09 s lost=0
+[2026-12-21 02:12:43]   manual-restore-delete run 5: gap=21.016 s T2=32.574 s lost=0
+[2026-12-21 02:26:54]   manual-restore-delete run 6: gap=21.049 s T2=32.965 s lost=0
+[2026-12-21 02:41:30]   manual-restore-delete run 7: gap=23.112 s T2=32.731 s lost=0
+[2026-12-21 02:54:18]   manual-restore-delete run 8: gap=21.077 s T2=32.278 s lost=1116
+[2026-12-21 03:06:13]   manual-restore-delete run 9: gap=23.076 s T2=33.046 s lost=0
+[2026-12-21 03:19:29]   manual-restore-delete run 10: gap=21.001 s T2=32.074 s lost=0
+[2026-12-21 03:20:02] manual-restore-delete: done
+[2026-12-21 03:20:04] percona-restore-delete: start (20261221-032004, 0/10 runs done)
+[2026-12-21 03:20:04] switching to percona
+[2026-12-21 03:20:04]   stopping cnpg
+[2026-12-21 03:20:05]   stopping manual
+[2026-12-21 03:20:05]   starting percona
+[2026-12-21 03:20:22]   percona is active and healthy
+[2026-12-21 03:36:39]   percona-restore-delete run 1: gap=42.742 s T2=62.47 s lost=0
+[2026-12-21 03:49:55]   percona-restore-delete run 2: gap=40.818 s T2=61.493 s lost=0
+[2026-12-21 04:03:57]   percona-restore-delete run 3: gap=38.031 s T2=59.844 s lost=0
+[2026-12-21 04:21:03]   percona-restore-delete run 4: gap=40.855 s T2=63.377 s lost=0
+[2026-12-21 04:37:36]   percona-restore-delete run 5: gap=41.926 s T2=65.003 s lost=0
+[2026-12-21 04:55:13]   percona-restore-delete run 6: gap=36.266 s T2=56.628 s lost=0
+[2026-12-21 05:12:47]   percona-restore-delete run 7: gap=42.41 s T2=64.397 s lost=0
+[2026-12-21 05:28:36]   percona-restore-delete run 8: gap=43.253 s T2=63.09 s lost=0
+[2026-12-21 05:43:42]   percona-restore-delete run 9: gap=43.944 s T2=65.707 s lost=0
+[2026-12-21 06:00:11]   percona-restore-delete run 10: gap=37.552 s T2=57.865 s lost=0
+[2026-12-21 06:02:23] percona-restore-delete: done
+[2026-12-21 06:02:25] cnpg-restore-delete: start (20261221-060225, 0/10 runs done)
+[2026-12-21 06:02:25] switching to cnpg
+[2026-12-21 06:02:25]   stopping percona
+[2026-12-21 06:02:25]   stopping manual
+[2026-12-21 06:02:26]   starting cnpg
+[2026-12-21 06:02:51]   cnpg is active and healthy
+[2026-12-21 06:19:11]   cnpg-restore-delete run 1: gap=45.941 s T2=89.312 s lost=4559
+[2026-12-21 06:32:23]   cnpg-restore-delete run 2: gap=47.062 s T2=91.159 s lost=784
+[2026-12-21 06:46:04]   cnpg-restore-delete run 3: gap=47.989 s T2=93.04 s lost=1297
+[2026-12-21 07:03:01]   cnpg-restore-delete run 4: gap=47.592 s T2=91.678 s lost=5192
+[2026-12-21 07:19:32]   cnpg-restore-delete run 5: gap=48.022 s T2=86.56 s lost=4765
+[2026-12-21 07:36:33]   cnpg-restore-delete run 6: gap=46.138 s T2=86.221 s lost=5446
+[2026-12-21 07:54:00]   cnpg-restore-delete run 7: gap=46.023 s T2=85.728 s lost=5956
+[2026-12-21 08:09:40]   cnpg-restore-delete run 8: gap=47.587 s T2=88.517 s lost=3749
+[2026-12-21 08:24:24]   cnpg-restore-delete run 9: gap=47.109 s T2=86.92 s lost=2640
+[2026-12-21 08:40:31]   cnpg-restore-delete run 10: gap=48.034 s T2=87.779 s lost=4306
+[2026-12-21 08:41:45] cnpg-restore-delete: done
+[2026-12-21 08:41:45] cnpg-restore-crash: start (20261221-084145, 0/10 runs done)
+[2026-12-21 08:58:09]   cnpg-restore-crash run 1: gap=49.309 s T2=91.227 s lost=4529
+[2026-12-21 09:11:23]   cnpg-restore-crash run 2: gap=47.065 s T2=90.367 s lost=814
+[2026-12-21 09:24:59]   cnpg-restore-crash run 3: gap=48.339 s T2=88.449 s lost=1284
+[2026-12-21 09:41:53]   cnpg-restore-crash run 4: gap=49.462 s T2=92.847 s lost=5156
+[2026-12-21 09:58:28]   cnpg-restore-crash run 5: gap=50.375 s T2=92.511 s lost=4738
+[2026-12-21 10:15:31]   cnpg-restore-crash run 6: gap=43.661 s T2=85.553 s lost=5429
+[2026-12-21 10:33:01]   cnpg-restore-crash run 7: gap=47.226 s T2=90.758 s lost=5933
+[2026-12-21 10:48:40]   cnpg-restore-crash run 8: gap=49.05 s T2=87.056 s lost=3717
+[2026-12-21 11:03:23]   cnpg-restore-crash run 9: gap=49.178 s T2=88.809 s lost=2635
+[2026-12-21 11:19:30]   cnpg-restore-crash run 10: gap=47.078 s T2=87.753 s lost=4278
+[2026-12-21 11:20:44] cnpg-restore-crash: done
+[2026-12-21 11:20:44] percona-restore-crash: start (20261221-112044, 0/10 runs done)
+[2026-12-21 11:20:45] switching to percona
+[2026-12-21 11:20:45]   stopping cnpg
+[2026-12-21 11:20:45]   stopping manual
+[2026-12-21 11:20:45]   starting percona
+[2026-12-21 11:21:02]   percona is active and healthy
+[2026-12-21 11:37:51]   percona-restore-crash run 1: gap=44.588 s T2=66.033 s lost=1042
+[2026-12-21 11:51:03]   percona-restore-crash run 2: gap=37.529 s T2=59.402 s lost=616
+[2026-12-21 12:04:37]   percona-restore-crash run 3: gap=43.816 s T2=66.44 s lost=217
+[2026-12-21 12:21:25]   percona-restore-crash run 4: gap=43.909 s T2=63.98 s lost=480
+[2026-12-21 12:37:50]   percona-restore-crash run 5: gap=39.543 s T2=61.47 s lost=82
+[2026-12-21 12:55:01]   percona-restore-crash run 6: gap=45.699 s T2=68.422 s lost=741
+[2026-12-21 13:12:30]   percona-restore-crash run 7: gap=37.079 s T2=57.483 s lost=41
+[2026-12-21 13:28:17]   percona-restore-crash run 8: gap=42.791 s T2=65.836 s lost=297
+[2026-12-21 13:43:08]   percona-restore-crash run 9: gap=44.194 s T2=64.787 s lost=311
+[2026-12-21 13:59:50]   percona-restore-crash run 10: gap=45.098 s T2=66.861 s lost=851
+[2026-12-21 14:00:59] percona-restore-crash: done
+[2026-12-21 14:00:59] manual-restore-crash: start (20261221-140059, 0/10 runs done)
+[2026-12-21 14:01:00] switching to manual
+[2026-12-21 14:01:00]   stopping cnpg
+[2026-12-21 14:01:00]   stopping percona
+[2026-12-21 14:01:04]   starting manual
+[2026-12-21 14:01:12]   manual is active and healthy
+[2026-12-21 14:14:41]   manual-restore-crash run 1: gap=30.337 s T2=33.543 s lost=713
+[2026-12-21 14:25:05]   manual-restore-crash run 2: gap=30.244 s T2=32.738 s lost=623
+[2026-12-21 14:35:50]   manual-restore-crash run 3: gap=30.222 s T2=31.099 s lost=1066
+[2026-12-21 14:49:59]   manual-restore-crash run 4: gap=30.304 s T2=40.813 s lost=178
+[2026-12-21 15:03:38]   manual-restore-crash run 5: gap=30.223 s T2=32.246 s lost=932
+[2026-12-21 15:17:48]   manual-restore-crash run 6: gap=30.211 s T2=31.688 s lost=418
+[2026-12-21 15:32:25]   manual-restore-crash run 7: gap=30.25 s T2=32.072 s lost=925
+[2026-12-21 15:45:13]   manual-restore-crash run 8: gap=30.213 s T2=32.681 s lost=1124
+[2026-12-21 15:57:05]   manual-restore-crash run 9: gap=30.214 s T2=32.778 s lost=30
+[2026-12-21 16:10:19]   manual-restore-crash run 10: gap=30.209 s T2=33.36 s lost=482
+[2026-12-21 16:10:52] manual-restore-crash: done
+[2026-12-21 16:10:52] manual-restore-pitr: start (20261221-161052, 0/10 runs done)
+[2026-12-21 16:17:10]   manual-restore-pitr run 1: gap=23.062 s T2=32.456 s lost=456
+[2026-12-21 16:23:27]   manual-restore-pitr run 2: gap=23.124 s T2=32.698 s lost=454
+[2026-12-21 16:29:41]   manual-restore-pitr run 3: gap=21.968 s T2=32.816 s lost=455
+[2026-12-21 16:35:55]   manual-restore-pitr run 4: gap=21.978 s T2=33.248 s lost=455
+[2026-12-21 16:42:08]   manual-restore-pitr run 5: gap=21.979 s T2=32.942 s lost=455
+[2026-12-21 16:48:25]   manual-restore-pitr run 6: gap=21.047 s T2=32.583 s lost=455
+[2026-12-21 16:54:40]   manual-restore-pitr run 7: gap=21.0 s T2=32.715 s lost=455
+[2026-12-21 17:00:59]   manual-restore-pitr run 8: gap=22.045 s T2=32.494 s lost=456
+[2026-12-21 17:07:14]   manual-restore-pitr run 9: gap=22.117 s T2=32.221 s lost=455
+[2026-12-21 17:13:28]   manual-restore-pitr run 10: gap=22.271 s T2=31.437 s lost=455
+[2026-12-21 17:14:02] manual-restore-pitr: done
+[2026-12-21 17:14:02] percona-restore-pitr: start (20261221-171402, 0/10 runs done)
+[2026-12-21 17:14:02] switching to percona
+[2026-12-21 17:14:03]   stopping cnpg
+[2026-12-21 17:14:03]   stopping manual
+[2026-12-21 17:14:03]   starting percona
+[2026-12-21 17:14:20]   percona is active and healthy
+[2026-12-21 17:23:57]   percona-restore-pitr run 1: gap=41.953 s T2=62.641 s lost=433
+[2026-12-21 17:33:42]   percona-restore-pitr run 2: gap=44.665 s T2=64.796 s lost=459
+[2026-12-21 17:43:08]   percona-restore-pitr run 3: gap=45.393 s T2=70.397 s lost=466
+[2026-12-21 17:52:25]   percona-restore-pitr run 4: gap=37.235 s T2=58.057 s lost=463
+[2026-12-21 18:01:36]   percona-restore-pitr run 5: gap=42.813 s T2=66.42 s lost=431
+[2026-12-21 18:10:59]   percona-restore-pitr run 6: gap=43.748 s T2=66.834 s lost=460
+[2026-12-21 18:20:13]   percona-restore-pitr run 7: gap=41.18 s T2=61.65 s lost=439
+[2026-12-21 18:29:39]   percona-restore-pitr run 8: gap=44.513 s T2=70.787 s lost=460
+[2026-12-21 18:39:21]   percona-restore-pitr run 9: gap=42.039 s T2=62.091 s lost=468
+[2026-12-21 18:48:34]   percona-restore-pitr run 10: gap=36.314 s T2=57.679 s lost=433
+[2026-12-21 18:50:44] percona-restore-pitr: done
+[2026-12-21 18:50:46] cnpg-restore-pitr: start (20261221-185046, 0/10 runs done)
+[2026-12-21 18:50:46] switching to cnpg
+[2026-12-21 18:50:46]   stopping percona
+[2026-12-21 18:50:47]   stopping manual
+[2026-12-21 18:50:47]   starting cnpg
+[2026-12-21 18:51:13]   cnpg is active and healthy
+[2026-12-21 19:00:26]   cnpg-restore-pitr run 1: gap=47.919 s T2=92.095 s lost=465
+[2026-12-21 19:09:35]   cnpg-restore-pitr run 2: gap=47.899 s T2=89.635 s lost=465
+[2026-12-21 19:18:39]   cnpg-restore-pitr run 3: gap=42.972 s T2=85.232 s lost=458
+[2026-12-21 19:27:42]   cnpg-restore-pitr run 4: gap=40.522 s T2=83.781 s lost=465
+[2026-12-21 19:36:52]   cnpg-restore-pitr run 5: gap=44.724 s T2=90.987 s lost=484
+[2026-12-21 19:46:04]   cnpg-restore-pitr run 6: gap=48.647 s T2=90.357 s lost=469
+[2026-12-21 19:55:10]   cnpg-restore-pitr run 7: gap=43.542 s T2=86.556 s lost=469
+[2026-12-21 20:04:23]   cnpg-restore-pitr run 8: gap=47.045 s T2=94.007 s lost=464
+[2026-12-21 20:13:31]   cnpg-restore-pitr run 9: gap=45.723 s T2=90.058 s lost=468
+[2026-12-21 20:22:42]   cnpg-restore-pitr run 10: gap=45.837 s T2=89.728 s lost=483
+[2026-12-21 20:23:56] cnpg-restore-pitr: done
+[2026-12-21 20:23:56] campaign finished

@@ -1,0 +1,20 @@
+t_s,event,detail
+0.0,fault_injected,minor-upgrade pg-exp-1
+0.096,fault_command_returned,
+0.219,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.6-system-trixie pg-exp-3:18.6-system-trixie
+0.325,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Cluster in healthy state
+0.837,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.6-system-trixie pg-exp-3:18.6-system-trixie(not-ready)(terminating)
+0.933,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=Waiting for the instances to become active
+1.321,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.6-system-trixie pg-exp-3:18.7-system-trixie(not-ready)
+12.246,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.6-system-trixie(terminating) pg-exp-3:18.7-system-trixie
+12.737,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.6-system-trixie(not-ready)(terminating) pg-exp-3:18.7-system-trixie
+13.225,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie(not-ready) pg-exp-3:18.7-system-trixie
+24.122,progress,pg-exp-1:18.6-system-trixie pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+24.226,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Primary instance is being restarted without a switchover
+24.612,progress,pg-exp-1:18.6-system-trixie(terminating) pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+24.691,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=Primary instance is being restarted without a switchover
+46.804,progress,pg-exp-1:18.6-system-trixie(not-ready)(terminating) pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+206.478,progress,pg-exp-1:18.7-system-trixie(not-ready) pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+217.318,progress,pg-exp-1:18.7-system-trixie pg-exp-2:18.7-system-trixie pg-exp-3:18.7-system-trixie
+217.43,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Cluster in healthy state
+217.43,healthy_reported,pg-exp-1

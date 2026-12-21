@@ -1,0 +1,9 @@
+t_s,event,detail
+0.0,fault_injected,backup-under-load pg-exp-1
+0.0,backup_requested,
+0.137,fault_command_returned,
+0.224,progress,backup:started
+0.325,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Cluster in healthy state
+273.438,progress,backup:completed
+273.527,healthy_reported,pg-exp-1
+273.607,backup_completed,instance=pg-exp-2

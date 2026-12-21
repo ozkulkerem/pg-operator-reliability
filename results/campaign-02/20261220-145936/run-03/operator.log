@@ -1,0 +1,17 @@
+=== pg-exp-0
+2026-12-20 12:05:38.983 UTC [6033] LOG:  terminating walsender process due to replication timeout
+2026-12-20 12:05:38.983 UTC [6033] STATEMENT:  START_REPLICATION 0/2F000000 TIMELINE 22
+2026-12-20 12:05:38.983 UTC [6032] LOG:  terminating walsender process due to replication timeout
+2026-12-20 12:05:38.983 UTC [6032] STATEMENT:  START_REPLICATION 0/2F000000 TIMELINE 22
+
+=== pg-exp-1
+2026-12-20 12:04:00.147 UTC [2163] LOG:  started streaming WAL from primary at 0/2F000000 on timeline 22
+2026-12-20 12:05:38.985 UTC [2163] FATAL:  terminating walreceiver due to timeout
+2026-12-20 12:05:38.986 UTC [22] LOG:  invalid record length at 0/2F723B50: expected at least 24, got 0
+2026-12-20 12:06:14.541 UTC [2360] LOG:  started streaming WAL from primary at 0/2F000000 on timeline 22
+
+=== pg-exp-2
+2026-12-20 12:04:00.146 UTC [2166] LOG:  started streaming WAL from primary at 0/2F000000 on timeline 22
+2026-12-20 12:05:38.987 UTC [2166] FATAL:  terminating walreceiver due to timeout
+2026-12-20 12:05:38.988 UTC [22] LOG:  invalid record length at 0/2F723B50: expected at least 24, got 0
+2026-12-20 12:06:14.541 UTC [2363] LOG:  started streaming WAL from primary at 0/2F000000 on timeline 22

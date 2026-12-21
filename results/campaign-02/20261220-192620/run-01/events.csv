@@ -1,0 +1,33 @@
+t_s,event,detail
+0.0,fault_injected,minor-upgrade-switchover pg-exp-0
+0.0,fault_command_returned,
+0.085,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie pg-exp-2:18.6-trixie
+0.336,status,primary=pg-exp-0 target=pg-exp-0 ready=2/3 phase=1 standbys streaming
+0.716,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie pg-exp-2:18.6-trixie(not-ready)(terminating)
+0.782,upgrade_pod_replaced,pg-exp-2
+1.375,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie pg-exp-2:18.7-trixie(not-ready)
+1.666,status,primary=pg-exp-0 target=pg-exp-0 ready=2/3 phase=2 standbys streaming
+2.003,upgrade_pod_ready,pg-exp-2
+2.047,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie pg-exp-2:18.7-trixie
+2.303,status,primary=pg-exp-0 target=pg-exp-0 ready=2/3 phase=1 standbys streaming
+2.683,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie(not-ready)(terminating) pg-exp-2:18.7-trixie
+2.82,upgrade_pod_replaced,pg-exp-1
+3.336,progress,pg-exp-0:18.6-trixie pg-exp-1:18.7-trixie(not-ready) pg-exp-2:18.7-trixie
+3.61,status,primary=pg-exp-0 target=pg-exp-0 ready=2/3 phase=2 standbys streaming
+3.996,progress,pg-exp-0:18.6-trixie pg-exp-1:18.7-trixie pg-exp-2:18.7-trixie
+4.079,upgrade_pod_ready,pg-exp-1
+4.294,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=healthy
+4.345,runbook_candidate,pg-exp-2
+4.886,runbook_service_moved,pg-exp-2
+4.96,status,primary=pg-exp-2 target=pg-exp-2 ready=3/3 phase=healthy
+5.344,progress,pg-exp-0:18.6-trixie(not-ready)(terminating) pg-exp-1:18.7-trixie pg-exp-2:18.7-trixie
+5.592,status,primary= target=pg-exp-2 ready=2/3 phase=service points at a standby
+5.711,upgrade_pod_replaced,pg-exp-0
+5.948,runbook_promoted,pg-exp-2
+5.989,progress,pg-exp-0:18.7-trixie(not-ready) pg-exp-1:18.7-trixie pg-exp-2:18.7-trixie
+6.282,status,primary=pg-exp-2 target=pg-exp-2 ready=2/3 phase=1 standbys streaming
+6.917,status,primary=pg-exp-2 target=pg-exp-2 ready=2/3 phase=2 standbys streaming
+7.577,status,primary=pg-exp-2 target=pg-exp-2 ready=3/3 phase=healthy
+7.962,progress,pg-exp-0:18.7-trixie pg-exp-1:18.7-trixie pg-exp-2:18.7-trixie
+8.025,upgrade_pod_ready,pg-exp-0
+8.222,healthy_reported,pg-exp-2

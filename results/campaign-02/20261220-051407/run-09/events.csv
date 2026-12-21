@@ -1,0 +1,8 @@
+t_s,event,detail
+0.0,fault_injected,primary-pod-delete-graceful pg-exp-instance1-n5fp-0
+0.083,fault_command_returned,
+0.352,status,primary=pg-exp-instance1-n5fp-0 target=pg-exp-instance1-n5fp-0 ready=3/3 phase=ready
+1.62,status,primary=pg-exp-instance1-lthw-0 target=pg-exp-instance1-lthw-0 ready=3/3 phase=ready
+1.62,healthy_reported,pg-exp-instance1-lthw-0
+2.984,status,primary=pg-exp-instance1-lthw-0 target=pg-exp-instance1-lthw-0 ready=2/3 phase=initializing
+9.529,status,primary=pg-exp-instance1-lthw-0 target=pg-exp-instance1-lthw-0 ready=3/3 phase=ready

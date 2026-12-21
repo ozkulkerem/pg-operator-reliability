@@ -1,0 +1,6 @@
+t_s,event,detail
+0.0,fault_injected,chaos-partition-peers pg-exp-1
+0.354,fault_command_returned,
+0.437,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Cluster in healthy state
+90.353,fault_healed,chaos-partition-peers
+90.353,healthy_reported,pg-exp-1

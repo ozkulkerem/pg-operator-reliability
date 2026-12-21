@@ -1,0 +1,25 @@
+t_s,event,detail
+0.0,fault_injected,minor-upgrade pg-exp-instance1-rzdp-0
+0.087,fault_command_returned,
+0.182,progress,pg-exp-instance1-68jn-0:18.6.1-4 pg-exp-instance1-ccgp-0:18.6.1-4 pg-exp-instance1-rzdp-0:18.6.1-4
+0.445,status,primary=pg-exp-instance1-rzdp-0 target=pg-exp-instance1-rzdp-0 ready=3/3 phase=ready
+1.711,progress,pg-exp-instance1-68jn-0:18.6.1-4 pg-exp-instance1-ccgp-0:18.6.1-4(terminating) pg-exp-instance1-rzdp-0:18.6.1-4
+1.975,status,primary=pg-exp-instance1-rzdp-0 target=pg-exp-instance1-rzdp-0 ready=3/3 phase=initializing
+3.686,progress,pg-exp-instance1-68jn-0:18.6.1-4 pg-exp-instance1-ccgp-0:18.6.1-4(not-ready)(terminating) pg-exp-instance1-rzdp-0:18.6.1-4
+3.964,status,primary=pg-exp-instance1-rzdp-0 target=pg-exp-instance1-rzdp-0 ready=2/3 phase=initializing
+4.364,progress,pg-exp-instance1-68jn-0:18.6.1-4 pg-exp-instance1-ccgp-0:18.7.1-2(not-ready) pg-exp-instance1-rzdp-0:18.6.1-4
+11.491,progress,pg-exp-instance1-68jn-0:18.6.1-4 pg-exp-instance1-ccgp-0:18.7.1-2 pg-exp-instance1-rzdp-0:18.6.1-4
+12.157,progress,pg-exp-instance1-68jn-0:18.6.1-4(terminating) pg-exp-instance1-ccgp-0:18.7.1-2 pg-exp-instance1-rzdp-0:18.6.1-4
+12.413,status,primary=pg-exp-instance1-rzdp-0 target=pg-exp-instance1-rzdp-0 ready=3/3 phase=initializing
+13.487,progress,pg-exp-instance1-68jn-0:18.7.1-2(not-ready) pg-exp-instance1-ccgp-0:18.7.1-2 pg-exp-instance1-rzdp-0:18.6.1-4
+14.433,status,primary=pg-exp-instance1-rzdp-0 target=pg-exp-instance1-rzdp-0 ready=2/3 phase=initializing
+21.507,progress,pg-exp-instance1-68jn-0:18.7.1-2 pg-exp-instance1-ccgp-0:18.7.1-2 pg-exp-instance1-rzdp-0:18.6.1-4
+23.724,status,primary=pg-exp-instance1-68jn-0 target=pg-exp-instance1-68jn-0 ready=2/3 phase=initializing
+24.812,progress,pg-exp-instance1-68jn-0:18.7.1-2 pg-exp-instance1-ccgp-0:18.7.1-2 pg-exp-instance1-rzdp-0:18.6.1-4(terminating)
+25.069,status,primary=pg-exp-instance1-68jn-0 target=pg-exp-instance1-68jn-0 ready=3/3 phase=initializing
+25.471,progress,pg-exp-instance1-68jn-0:18.7.1-2 pg-exp-instance1-ccgp-0:18.7.1-2 pg-exp-instance1-rzdp-0:18.6.1-4(not-ready)(terminating)
+26.164,progress,pg-exp-instance1-68jn-0:18.7.1-2 pg-exp-instance1-ccgp-0:18.7.1-2 pg-exp-instance1-rzdp-0:18.7.1-2(not-ready)
+26.448,status,primary=pg-exp-instance1-68jn-0 target=pg-exp-instance1-68jn-0 ready=2/3 phase=initializing
+32.076,progress,pg-exp-instance1-68jn-0:18.7.1-2 pg-exp-instance1-ccgp-0:18.7.1-2 pg-exp-instance1-rzdp-0:18.7.1-2
+32.998,status,primary=pg-exp-instance1-68jn-0 target=pg-exp-instance1-68jn-0 ready=3/3 phase=ready
+32.998,healthy_reported,pg-exp-instance1-68jn-0

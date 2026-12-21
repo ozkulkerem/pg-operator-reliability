@@ -1,0 +1,11 @@
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,max_commit_gap_s,longest_attempt_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,healthy_reported_s,replica_stuck,warmup_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-20T09:11:30.826+03:00,node-freeze,pg-exp-instance1-n5fp-0,pg-exp-instance1-whjr-0,0.2,28.292,28.14,28.14,2.014,603.035,27.586,600.221,622.452,603.035,False,10,12197,14,0,0.0,0,0,0.0,,0
+2,2026-12-20T09:22:30.843+03:00,node-freeze,pg-exp-instance1-whjr-0,pg-exp-instance1-lthw-0,0.2,32.341,32.187,32.187,2.015,602.794,31.382,600.56,612.842,602.794,False,10,11928,16,0,0.0,0,0,0.0,,0
+3,2026-12-20T09:33:21.173+03:00,node-freeze,pg-exp-instance1-lthw-0,pg-exp-instance1-n5fp-0,0.2,26.321,26.169,26.169,2.016,602.832,24.308,600.045,621.359,621.359,False,10,12220,13,0,0.0,0,0,0.0,,0
+4,2026-12-20T09:44:20.014+03:00,node-freeze,pg-exp-instance1-n5fp-0,pg-exp-instance1-lthw-0,0.2,30.333,30.181,30.181,2.015,603.881,29.166,600.576,621.335,621.335,False,10,12136,15,0,0.0,0,0,0.0,,0
+5,2026-12-20T09:55:18.930+03:00,node-freeze,pg-exp-instance1-lthw-0,pg-exp-instance1-whjr-0,0.25,24.396,24.19,24.19,2.015,603.072,24.225,600.304,622.909,603.072,False,10,12281,12,0,0.0,0,0,0.0,,0
+6,2026-12-20T10:06:19.317+03:00,node-freeze,pg-exp-instance1-whjr-0,pg-exp-instance1-n5fp-0,0.2,28.298,28.144,28.144,2.016,603.688,27.449,600.364,619.678,603.688,False,10,12144,14,0,0.0,0,0,0.0,,0
+7,2026-12-20T10:17:16.508+03:00,node-freeze,pg-exp-instance1-n5fp-0,pg-exp-instance1-whjr-0,0.25,24.325,24.123,24.123,2.015,602.95,23.863,600.625,621.182,602.95,False,10,12256,12,0,0.0,0,0,0.0,,0
+8,2026-12-20T10:28:15.231+03:00,node-freeze,pg-exp-instance1-whjr-0,pg-exp-instance1-lthw-0,0.2,30.324,30.172,30.172,2.015,602.674,28.694,600.351,622.028,603.228,False,10,12145,15,0,0.0,0,0,0.0,,0
+9,2026-12-20T10:39:14.764+03:00,node-freeze,pg-exp-instance1-lthw-0,pg-exp-instance1-n5fp-0,0.2,34.334,34.181,34.181,2.016,602.718,32.938,600.396,624.86,602.718,False,10,12120,17,0,0.0,0,0,0.0,,0
+10,2026-12-20T10:50:17.074+03:00,node-freeze,pg-exp-instance1-n5fp-0,pg-exp-instance1-whjr-0,0.25,24.332,24.127,24.127,2.014,603.038,24.318,600.19,620.66,603.038,False,10,12247,12,0,0.0,0,0,0.0,,0

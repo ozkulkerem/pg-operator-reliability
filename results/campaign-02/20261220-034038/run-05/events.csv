@@ -1,0 +1,8 @@
+t_s,event,detail
+0.0,fault_injected,primary-pod-kill pg-exp-instance1-whjr-0
+0.121,fault_command_returned,
+0.399,status,primary=pg-exp-instance1-whjr-0 target=pending ready=3/3 phase=ready
+1.538,status,primary=pg-exp-instance1-whjr-0 target=pending ready=2/3 phase=initializing
+2.094,status,primary=pg-exp-instance1-lthw-0 target=pg-exp-instance1-lthw-0 ready=2/3 phase=initializing
+7.575,status,primary=pg-exp-instance1-lthw-0 target=pg-exp-instance1-lthw-0 ready=3/3 phase=ready
+7.575,healthy_reported,pg-exp-instance1-lthw-0

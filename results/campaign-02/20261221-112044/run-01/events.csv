@@ -1,0 +1,21 @@
+t_s,event,detail
+0.0,fault_injected,restore-latest-crash pg-exp-instance1-7cx8-0
+0.0,cluster_delete_requested,
+0.001,fault_command_returned,
+0.001,progress,restore:deleting
+0.284,instances_frozen,"pg-exp-instance1-7cx8-0=frozen, pg-exp-instance1-89th-0=frozen, pg-exp-instance1-phkx-0=frozen"
+0.284,delete_step,deleting perconapgcluster/pg-exp (pods forced)
+0.3,status,primary=pg-exp-instance1-7cx8-0 target=pg-exp-instance1-7cx8-0 ready=3/3 phase=ready
+0.695,status_unavailable,kubectl -n percona-exp get perconapgcluster pg-exp -o json: Error from server (NotFound): perconapgclusters.pgv2.percona
+3.15,delete_step,resource and pods gone
+3.358,delete_step,volumes deleted
+3.637,delete_step,leftover secrets deleted
+3.637,cluster_deleted,
+3.974,restore_cluster_created,latest
+4.103,progress,restore:created
+4.401,status_unavailable,kubectl -n percona-exp get endpoints pg-exp-ha -o json: Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s
+44.822,status,primary=pg-exp-instance1-85b7-0 target=pg-exp-instance1-85b7-0 ready=0/3 phase=initializing
+47.091,status,primary=pg-exp-instance1-85b7-0 target=pg-exp-instance1-85b7-0 ready=1/3 phase=initializing
+64.905,status,primary=pg-exp-instance1-85b7-0 target=pg-exp-instance1-85b7-0 ready=2/3 phase=initializing
+66.033,status,primary=pg-exp-instance1-85b7-0 target=pg-exp-instance1-85b7-0 ready=3/3 phase=ready
+66.033,healthy_reported,pg-exp-instance1-85b7-0

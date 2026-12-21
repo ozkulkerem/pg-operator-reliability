@@ -1,0 +1,33 @@
+t_s,event,detail
+0.0,fault_injected,minor-upgrade-switchover pg-exp-2
+0.0,fault_command_returned,
+0.092,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie pg-exp-2:18.6-trixie
+0.353,status,primary=pg-exp-2 target=pg-exp-2 ready=2/3 phase=1 standbys streaming
+0.736,progress,pg-exp-0:18.6-trixie pg-exp-1:18.6-trixie(not-ready)(terminating) pg-exp-2:18.6-trixie
+1.132,upgrade_pod_replaced,pg-exp-1
+1.368,progress,pg-exp-0:18.6-trixie pg-exp-1:18.7-trixie(not-ready) pg-exp-2:18.6-trixie
+2.287,status,primary=pg-exp-2 target=pg-exp-2 ready=3/3 phase=healthy
+2.351,upgrade_pod_ready,pg-exp-1
+2.667,progress,pg-exp-0:18.6-trixie(terminating) pg-exp-1:18.7-trixie pg-exp-2:18.6-trixie
+2.909,status,primary=pg-exp-2 target=pg-exp-2 ready=2/3 phase=1 standbys streaming
+3.29,progress,pg-exp-0:18.6-trixie(not-ready)(terminating) pg-exp-1:18.7-trixie pg-exp-2:18.6-trixie
+3.776,upgrade_pod_replaced,pg-exp-0
+3.924,progress,pg-exp-0:18.7-trixie(not-ready) pg-exp-1:18.7-trixie pg-exp-2:18.6-trixie
+4.836,status,primary=pg-exp-2 target=pg-exp-2 ready=2/3 phase=2 standbys streaming
+4.986,upgrade_pod_ready,pg-exp-0
+5.22,progress,pg-exp-0:18.7-trixie pg-exp-1:18.7-trixie pg-exp-2:18.6-trixie
+5.265,runbook_candidate,pg-exp-1
+5.495,status,primary=pg-exp-2 target=pg-exp-2 ready=3/3 phase=healthy
+5.817,runbook_service_moved,pg-exp-1
+6.141,status,primary= target=pg-exp-1 ready=2/3 phase=service points at a standby
+6.522,progress,pg-exp-0:18.7-trixie pg-exp-1:18.7-trixie pg-exp-2:18.6-trixie(not-ready)(terminating)
+7.142,upgrade_pod_replaced,pg-exp-2
+7.162,progress,pg-exp-0:18.7-trixie pg-exp-1:18.7-trixie pg-exp-2:18.7-trixie(not-ready)
+7.386,runbook_promoted,pg-exp-1
+7.416,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=0 standbys streaming
+8.07,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=1 standbys streaming
+8.454,progress,pg-exp-0:18.7-trixie pg-exp-1:18.7-trixie pg-exp-2:18.7-trixie
+8.727,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=1 standbys streaming
+11.231,upgrade_pod_ready,pg-exp-2
+11.359,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=healthy
+11.359,healthy_reported,pg-exp-1

@@ -1,0 +1,11 @@
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,max_commit_gap_s,longest_attempt_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,healthy_reported_s,replica_stuck,warmup_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-21T17:22:48.633+03:00,restore-pitr,pg-exp-instance1-wjjl-0,pg-exp-instance1-85b7-0,0.426,42.335,41.953,41.953,2.025,42.641,42.055,,62.641,62.641,False,60,2157,518,433,21.607,433,0,0.0,,0
+2,2026-12-21T17:32:31.225+03:00,restore-pitr,pg-exp-instance1-qv4p-0,pg-exp-instance1-85b7-0,0.458,45.079,44.665,44.665,2.017,44.825,44.825,,64.796,64.796,False,60,2171,552,459,23.009,459,0,0.0,,0
+3,2026-12-21T17:41:52.137+03:00,restore-pitr,pg-exp-instance1-slst-0,pg-exp-instance1-85b7-0,0.818,46.176,45.393,45.393,2.0,46.583,45.976,,70.397,70.397,False,60,2264,589,466,23.338,466,0,0.0,,0
+4,2026-12-21T17:51:20.581+03:00,restore-pitr,pg-exp-instance1-9hhl-0,pg-exp-instance1-85b7-0,0.595,37.784,37.235,37.235,1.038,38.102,37.5,,58.057,58.057,False,60,2188,449,463,23.192,463,0,0.0,,0
+5,2026-12-21T18:00:23.299+03:00,restore-pitr,pg-exp-instance1-6rdg-0,pg-exp-instance1-85b7-0,0.443,43.215,42.813,42.813,1.038,43.503,43.503,,66.42,66.42,False,60,2199,557,431,21.598,431,0,0.0,,0
+6,2026-12-21T18:09:46.538+03:00,restore-pitr,pg-exp-instance1-2ssd-0,pg-exp-instance1-85b7-0,0.488,44.192,43.748,43.748,2.014,44.216,44.216,,66.834,66.834,False,60,2224,536,460,23.032,460,0,0.0,,0
+7,2026-12-21T18:19:05.875+03:00,restore-pitr,pg-exp-instance1-tkrk-0,pg-exp-instance1-85b7-0,0.819,41.958,41.18,41.18,1.033,41.886,41.886,,61.65,61.65,False,60,2151,546,439,21.961,439,0,0.0,,0
+8,2026-12-21T18:28:22.093+03:00,restore-pitr,pg-exp-instance1-ks6n-0,pg-exp-instance1-85b7-0,0.468,44.937,44.513,44.513,2.013,45.311,44.721,,70.787,70.787,False,60,2292,571,460,23.037,460,0,0.0,,0
+9,2026-12-21T18:38:13.248+03:00,restore-pitr,pg-exp-instance1-ts6q-0,pg-exp-instance1-85b7-0,0.831,42.829,42.039,42.039,1.041,42.961,42.961,,62.091,62.091,False,60,2172,564,468,23.425,468,0,0.0,,0
+10,2026-12-21T18:47:30.344+03:00,restore-pitr,pg-exp-instance1-9sp8-0,pg-exp-instance1-85b7-0,0.493,36.761,36.314,36.314,2.012,35.921,35.921,,57.679,57.679,False,60,2163,391,433,21.604,433,0,0.0,,0

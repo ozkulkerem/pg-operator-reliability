@@ -1,0 +1,10 @@
+t_s,event,detail
+0.0,fault_injected,backup-under-load pg-exp-instance1-nwm7-0
+0.0,backup_requested,
+0.138,fault_command_returned,
+0.222,progress,backup:Starting
+0.496,status,primary=pg-exp-instance1-nwm7-0 target=pg-exp-instance1-nwm7-0 ready=3/3 phase=ready
+5.436,progress,backup:Running
+246.19,progress,backup:Succeeded
+246.478,healthy_reported,pg-exp-instance1-nwm7-0
+246.579,backup_completed,instance=None

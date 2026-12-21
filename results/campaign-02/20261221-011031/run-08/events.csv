@@ -1,0 +1,20 @@
+t_s,event,detail
+0.0,fault_injected,restore-latest pg-exp-1
+0.0,fault_command_returned,
+0.0,progress,restore:deleting
+0.0,cluster_delete_requested,
+0.0,delete_step,deleting statefulset/pg-exp (pods forced)
+0.319,status,primary= target=pg-exp-1 ready=0/3 phase=primary does not answer
+0.437,delete_step,resource and pods gone
+0.637,delete_step,volumes deleted
+0.637,cluster_deleted,
+0.705,status_unavailable,"kubectl -n manual-exp get statefulset pg-exp -o json: Error from server (NotFound): statefulsets.apps ""pg-exp"" not found"
+2.231,restore_cluster_created,latest
+3.79,progress,restore:created
+21.358,status,primary=pg-exp-1 target=pg-exp-1 ready=0/3 phase=0 standbys streaming
+21.94,status,primary=pg-exp-1 target=pg-exp-1 ready=1/3 phase=0 standbys streaming
+23.622,status,primary=pg-exp-1 target=pg-exp-1 ready=1/3 phase=1 standbys streaming
+24.201,status,primary=pg-exp-1 target=pg-exp-1 ready=1/3 phase=2 standbys streaming
+31.686,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=2 standbys streaming
+32.278,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=healthy
+32.278,healthy_reported,pg-exp-1

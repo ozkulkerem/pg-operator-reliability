@@ -1,0 +1,11 @@
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,max_commit_gap_s,longest_attempt_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,healthy_reported_s,replica_stuck,warmup_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-20T18:15:57.890+03:00,chaos-partition-full,pg-exp-0,pg-exp-0,0.469,95.974,95.552,95.552,2.016,,,90.442,96.057,96.057,False,10,4532,47,0,0.0,0,0,0.0,,47
+2,2026-12-20T18:21:42.103+03:00,chaos-partition-full,pg-exp-0,pg-exp-0,0.49,96.073,95.63,95.63,2.016,,,90.365,96.566,96.566,False,10,4525,47,0,0.0,0,0,0.0,,47
+3,2026-12-20T18:27:26.133+03:00,chaos-partition-full,pg-exp-0,pg-exp-0,0.474,96.098,95.671,95.671,2.016,,,90.239,96.439,96.439,False,10,4531,47,0,0.0,0,0,0.0,,47
+4,2026-12-20T18:33:10.446+03:00,chaos-partition-full,pg-exp-0,pg-exp-0,0.489,96.101,95.653,95.653,2.016,,,90.485,96.084,96.084,False,10,4532,47,0,0.0,0,0,0.0,,47
+5,2026-12-20T18:38:54.837+03:00,chaos-partition-full,pg-exp-0,pg-exp-0,0.523,96.025,95.545,95.545,2.017,,,90.526,96.184,96.184,False,10,4528,47,0,0.0,0,0,0.0,,47
+6,2026-12-20T18:44:38.856+03:00,chaos-partition-full,pg-exp-0,pg-exp-0,0.489,96.06,95.614,95.614,2.016,,,90.221,96.383,96.383,False,10,4524,47,0,0.0,0,0,0.0,,47
+7,2026-12-20T18:50:22.846+03:00,chaos-partition-full,pg-exp-0,pg-exp-0,0.49,96.121,95.674,95.674,2.016,,,90.312,96.52,96.52,False,10,4531,47,0,0.0,0,0,0.0,,47
+8,2026-12-20T18:56:07.133+03:00,chaos-partition-full,pg-exp-0,pg-exp-0,0.49,96.139,95.692,95.692,2.016,,,90.486,96.127,96.127,False,10,4530,47,0,0.0,0,0,0.0,,47
+9,2026-12-20T19:01:51.482+03:00,chaos-partition-full,pg-exp-0,pg-exp-0,0.79,96.36,95.614,95.614,2.016,,,90.185,96.464,96.464,False,10,4547,47,0,0.0,0,0,0.0,,47
+10,2026-12-20T19:07:36.643+03:00,chaos-partition-full,pg-exp-0,pg-exp-0,0.519,96.275,95.798,95.798,2.016,,,90.297,96.441,96.441,False,10,4526,47,0,0.0,0,0,0.0,,47

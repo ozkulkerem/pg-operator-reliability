@@ -1,0 +1,59 @@
+=== pg-exp-0
+RECLONE marker found: removing the old data
+2026-12-20 14:45:55.571 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 14:45:55.572 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 14:45:55.572 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 14:45:55.583 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 14:45:55.596 UTC [37] LOG:  database system was interrupted; last known up at 2026-12-20 14:45:54 UTC
+2026-12-20 14:45:56.338 UTC [37] LOG:  starting backup recovery with redo LSN 0/340000D8, checkpoint LSN 0/34000130, on timeline ID 25
+2026-12-20 14:45:56.338 UTC [37] LOG:  entering standby mode
+2026-12-20 14:45:56.350 UTC [37] LOG:  redo starts at 0/340000D8
+2026-12-20 14:45:56.356 UTC [37] LOG:  completed backup recovery with redo LSN 0/340000D8 and end LSN 0/34001920
+2026-12-20 14:45:56.356 UTC [37] LOG:  consistent recovery state reached at 0/34001920
+2026-12-20 14:45:56.356 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-20 14:45:56.370 UTC [38] LOG:  started streaming WAL from primary at 0/35000000 on timeline 25
+
+=== pg-exp-1
+2026-12-20 14:45:46.432 UTC [38] FATAL:  terminating walreceiver due to timeout
+2026-12-20 14:45:46.432 UTC [37] LOG:  invalid record length at 0/330AC7A0: expected at least 24, got 0
+2026-12-20 14:45:52.257 UTC [37] LOG:  received promote request
+2026-12-20 14:45:52.258 UTC [271] FATAL:  terminating walreceiver process due to administrator command
+2026-12-20 14:45:52.258 UTC [37] LOG:  redo done at 0/330AC778 system usage: CPU: user: 0.12 s, system: 0.09 s, elapsed: 229.72 s
+2026-12-20 14:45:52.258 UTC [37] LOG:  last completed transaction was at log time 2026-12-20 14:44:46.427744+00
+2026-12-20 14:45:52.271 UTC [37] LOG:  selected new timeline ID: 25
+2026-12-20 14:45:52.355 UTC [37] LOG:  archive recovery complete
+2026-12-20 14:45:52.369 UTC [35] LOG:  checkpoint starting: force
+2026-12-20 14:45:52.371 UTC [1] LOG:  database system is ready to accept connections
+2026-12-20 14:45:54.552 UTC [35] LOG:  checkpoint complete: wrote 42 buffers (0.3%), wrote 5 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.973 s, sync=0.146 s, total=2.184 s; sync files=39, longest=0.017 s, average=0.004 s; distance=17073 kB, estimate=17073 kB; lsn=0/34000060, redo lsn=0/330AC7D8
+2026-12-20 14:45:54.552 UTC [35] LOG:  checkpoint starting: immediate force wait
+2026-12-20 14:45:54.601 UTC [35] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.010 s, total=0.049 s; sync files=3, longest=0.006 s, average=0.004 s; distance=15694 kB, estimate=16935 kB; lsn=0/34000130, redo lsn=0/340000D8
+2026-12-20 14:45:54.640 UTC [310] LOG:  standby "pg-exp-0" is now a candidate for quorum synchronous standby
+2026-12-20 14:45:54.640 UTC [310] STATEMENT:  START_REPLICATION SLOT "pg_basebackup_310" 0/34000000 TIMELINE 25
+2026-12-20 14:45:56.370 UTC [314] LOG:  standby "pg-exp-0" is now a candidate for quorum synchronous standby
+2026-12-20 14:45:56.370 UTC [314] STATEMENT:  START_REPLICATION 0/35000000 TIMELINE 25
+2026-12-20 14:48:00.758 UTC [722] LOG:  standby "pg-exp-2" is now a candidate for quorum synchronous standby
+2026-12-20 14:48:00.758 UTC [722] STATEMENT:  START_REPLICATION 0/33000000 TIMELINE 25
+
+=== pg-exp-2
+2026-12-20 14:44:07.143 UTC [450] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.226.171), port 5432 failed: Connection timed out
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 14:44:07.154 UTC [649] LOG:  fetching timeline history file for timeline 24 from primary server
+2026-12-20 14:44:07.175 UTC [649] LOG:  started streaming WAL from primary at 0/31000000 on timeline 23
+2026-12-20 14:44:07.176 UTC [649] LOG:  replication terminated by primary server
+2026-12-20 14:44:07.176 UTC [649] DETAIL:  End of WAL reached on timeline 23 at 0/310B3088.
+2026-12-20 14:44:07.177 UTC [22] LOG:  new target timeline is 24
+2026-12-20 14:44:07.177 UTC [649] LOG:  restarted WAL streaming at 0/31000000 on timeline 24
+2026-12-20 14:45:46.440 UTC [649] FATAL:  terminating walreceiver due to timeout
+2026-12-20 14:45:46.440 UTC [22] LOG:  record with incorrect prev-link 10AA2/40 at 0/330AC7A0
+2026-12-20 14:46:17.123 UTC [20] LOG:  restartpoint starting: time
+2026-12-20 14:46:21.530 UTC [20] LOG:  restartpoint complete: wrote 43 buffers (0.3%), wrote 3 SLRU buffers; 0 WAL file(s) added, 1 removed, 2 recycled; write=4.328 s, sync=0.033 s, total=4.407 s; sync files=38, longest=0.006 s, average=0.001 s; distance=32768 kB, estimate=32768 kB; lsn=0/32000130, redo lsn=0/320000D8
+2026-12-20 14:46:21.530 UTC [20] LOG:  recovery restart point at 0/320000D8
+2026-12-20 14:46:21.530 UTC [20] DETAIL:  Last completed transaction was at log time 2026-12-20 14:44:46.427744+00.
+2026-12-20 14:48:00.606 UTC [791] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.226.171), port 5432 failed: Connection timed out
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 14:48:00.616 UTC [1003] LOG:  fetching timeline history file for timeline 25 from primary server
+2026-12-20 14:48:00.639 UTC [1003] LOG:  started streaming WAL from primary at 0/33000000 on timeline 24
+2026-12-20 14:48:00.640 UTC [1003] LOG:  replication terminated by primary server
+2026-12-20 14:48:00.640 UTC [1003] DETAIL:  End of WAL reached on timeline 24 at 0/330AC7A0.
+2026-12-20 14:48:00.641 UTC [22] LOG:  new target timeline is 25
+2026-12-20 14:48:00.641 UTC [1003] LOG:  restarted WAL streaming at 0/33000000 on timeline 25

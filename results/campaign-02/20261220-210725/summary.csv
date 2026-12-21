@@ -1,0 +1,11 @@
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,max_commit_gap_s,longest_attempt_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,healthy_reported_s,replica_stuck,warmup_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-20T21:09:11.176+03:00,minor-upgrade-switchover,pg-exp-1,pg-exp-3,24.449,28.421,4.019,4.019,1.04,24.732,27.108,,48.474,48.474,False,10,1202,20,0,0.0,0,0,0.0,1,0
+2,2026-12-20T21:11:46.561+03:00,minor-upgrade-switchover,pg-exp-1,pg-exp-2,24.549,28.677,4.175,4.175,1.036,24.6,27.432,,49.373,49.373,False,10,1216,23,0,0.0,0,0,0.0,1,0
+3,2026-12-20T21:14:24.044+03:00,minor-upgrade-switchover,pg-exp-1,pg-exp-2,24.569,29.33,4.806,4.806,1.039,24.701,27.569,,50.341,50.341,False,10,1222,16,0,0.0,0,0,0.0,1,0
+4,2026-12-20T21:17:04.660+03:00,minor-upgrade-switchover,pg-exp-1,pg-exp-3,25.288,29.223,3.978,3.978,1.041,25.427,28.288,,51.198,51.198,False,10,1252,19,0,0.0,0,0,0.0,1,0
+5,2026-12-20T21:19:46.026+03:00,minor-upgrade-switchover,pg-exp-1,pg-exp-2,25.099,29.131,4.08,4.08,1.043,25.039,27.866,,50.187,50.187,False,10,1234,21,0,0.0,0,0,0.0,1,0
+6,2026-12-20T21:22:23.059+03:00,minor-upgrade-switchover,pg-exp-1,pg-exp-3,24.349,28.44,4.139,4.139,1.039,24.198,27.036,,51.125,51.125,False,10,1252,22,0,0.0,0,0,0.0,1,0
+7,2026-12-20T21:25:01.082+03:00,minor-upgrade-switchover,pg-exp-1,pg-exp-3,24.549,29.677,5.175,5.175,1.105,24.551,27.42,,49.643,49.643,False,10,1202,22,0,0.0,0,0,0.0,1,0
+8,2026-12-20T21:27:40.973+03:00,minor-upgrade-switchover,pg-exp-1,pg-exp-2,25.048,29.038,4.037,4.037,1.032,24.978,27.81,,50.08,50.08,False,10,1231,20,0,0.0,0,0,0.0,1,0
+9,2026-12-20T21:30:19.095+03:00,minor-upgrade-switchover,pg-exp-1,pg-exp-3,24.375,28.195,3.865,3.865,1.039,24.183,27.052,,51.235,51.235,False,10,1252,17,0,0.0,0,0,0.0,1,0
+10,2026-12-20T21:32:57.260+03:00,minor-upgrade-switchover,pg-exp-1,pg-exp-3,24.399,28.483,4.131,4.131,1.034,24.604,27.007,,50.331,50.331,False,10,1236,22,0,0.0,0,0,0.0,1,0

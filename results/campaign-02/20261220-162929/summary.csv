@@ -1,0 +1,11 @@
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,max_commit_gap_s,longest_attempt_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,healthy_reported_s,replica_stuck,warmup_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-20T16:30:01.402+03:00,chaos-partition-full,pg-exp-1,pg-exp-2,0.45,90.897,90.486,90.486,2.016,63.141,80.01,90.357,230.793,230.793,False,10,3105,602,0,0.0,0,0,0.0,1,2
+2,2026-12-20T16:34:28.948+03:00,chaos-partition-full,pg-exp-2,pg-exp-1,0.4,78.479,78.125,78.125,2.016,55.92,72.771,90.377,223.747,223.747,False,10,3211,577,0,0.0,0,0,0.0,1,0
+3,2026-12-20T16:38:49.462+03:00,chaos-partition-full,pg-exp-1,pg-exp-2,0.45,82.646,82.239,82.239,2.016,55.127,71.977,90.349,222.705,222.705,False,10,3120,600,0,0.0,0,0,0.0,1,2
+4,2026-12-20T16:43:08.951+03:00,chaos-partition-full,pg-exp-2,pg-exp-1,0.4,78.523,78.169,78.169,2.014,56.27,72.744,90.332,223.518,223.518,False,10,3217,597,0,0.0,0,0,0.0,1,0
+5,2026-12-20T16:47:29.206+03:00,chaos-partition-full,pg-exp-1,pg-exp-2,0.4,82.755,82.402,82.402,2.015,55.225,72.045,90.041,223.023,223.023,False,10,3123,627,0,0.0,0,0,0.0,1,3
+6,2026-12-20T16:51:48.981+03:00,chaos-partition-full,pg-exp-2,pg-exp-1,0.75,78.426,77.723,77.723,2.015,55.947,72.802,90.064,223.463,223.463,False,10,3225,574,0,0.0,0,0,0.0,1,0
+7,2026-12-20T16:56:09.173+03:00,chaos-partition-full,pg-exp-1,pg-exp-2,0.4,82.75,82.395,82.395,2.016,55.481,71.976,90.029,222.666,222.666,False,10,3116,627,0,0.0,0,0,0.0,1,3
+8,2026-12-20T17:00:28.610+03:00,chaos-partition-full,pg-exp-2,pg-exp-1,0.45,79.008,78.6,78.6,2.015,56.292,73.103,90.301,223.881,223.881,False,10,3201,605,0,0.0,0,0,0.0,1,1
+9,2026-12-20T17:04:49.275+03:00,chaos-partition-full,pg-exp-1,pg-exp-2,0.4,82.847,82.489,82.489,2.015,55.155,71.99,90.016,222.806,222.806,False,10,3101,602,0,0.0,0,0,0.0,1,3
+10,2026-12-20T17:09:08.849+03:00,chaos-partition-full,pg-exp-2,pg-exp-1,0.8,83.754,82.997,82.997,2.015,55.912,73.122,90.349,223.428,223.428,False,10,3105,614,0,0.0,0,0,0.0,1,3

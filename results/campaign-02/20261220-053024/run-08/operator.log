@@ -1,0 +1,58 @@
+=== pg-exp-0
+2026-12-20 03:48:55.716 UTC [38] FATAL:  terminating walreceiver due to timeout
+2026-12-20 03:48:55.717 UTC [37] LOG:  invalid record length at 0/1504B000: expected at least 24, got 0
+2026-12-20 03:48:55.721 UTC [109] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 03:48:55.721 UTC [37] LOG:  waiting for WAL to become available at 0/1504B018
+2026-12-20 03:48:58.626 UTC [37] LOG:  received promote request
+2026-12-20 03:48:58.626 UTC [37] LOG:  redo done at 0/1504AFD8 system usage: CPU: user: 0.01 s, system: 0.02 s, elapsed: 108.85 s
+2026-12-20 03:48:58.626 UTC [37] LOG:  last completed transaction was at log time 2026-12-20 03:47:55.709024+00
+2026-12-20 03:48:58.638 UTC [37] LOG:  selected new timeline ID: 10
+2026-12-20 03:48:58.713 UTC [37] LOG:  archive recovery complete
+2026-12-20 03:48:58.727 UTC [35] LOG:  checkpoint starting: force
+2026-12-20 03:48:58.729 UTC [1] LOG:  database system is ready to accept connections
+2026-12-20 03:49:02.610 UTC [35] LOG:  checkpoint complete: wrote 38 buffers (0.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=3.821 s, sync=0.035 s, total=3.884 s; sync files=37, longest=0.008 s, average=0.001 s; distance=16683 kB, estimate=16683 kB; lsn=0/15050A10, redo lsn=0/1504B038
+2026-12-20 03:53:58.695 UTC [35] LOG:  checkpoint starting: time
+2026-12-20 03:54:04.905 UTC [35] LOG:  checkpoint complete: wrote 61 buffers (0.4%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=6.133 s, sync=0.021 s, total=6.210 s; sync files=9, longest=0.006 s, average=0.003 s; distance=1120 kB, estimate=15127 kB; lsn=0/1516B698, redo lsn=0/151630C8
+2026-12-20 03:58:06.781 UTC [35] LOG:  checkpoint starting: immediate force wait
+2026-12-20 03:58:06.982 UTC [35] LOG:  checkpoint complete: wrote 59 buffers (0.4%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.025 s, sync=0.021 s, total=0.202 s; sync files=7, longest=0.008 s, average=0.003 s; distance=14964 kB, estimate=15111 kB; lsn=0/16001C48, redo lsn=0/160000D8
+
+=== pg-exp-1
+RECLONE marker found: removing the old data
+2026-12-20 03:58:08.226 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 03:58:08.226 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 03:58:08.226 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 03:58:08.231 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 03:58:08.238 UTC [37] LOG:  database system was interrupted; last known up at 2026-12-20 03:58:06 UTC
+2026-12-20 03:58:08.991 UTC [37] LOG:  starting backup recovery with redo LSN 0/160000D8, checkpoint LSN 0/16001C48, on timeline ID 10
+2026-12-20 03:58:08.991 UTC [37] LOG:  entering standby mode
+2026-12-20 03:58:08.996 UTC [37] LOG:  redo starts at 0/160000D8
+2026-12-20 03:58:08.999 UTC [37] LOG:  completed backup recovery with redo LSN 0/160000D8 and end LSN 0/16001E48
+2026-12-20 03:58:08.999 UTC [37] LOG:  consistent recovery state reached at 0/16001E48
+2026-12-20 03:58:08.999 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-20 03:58:09.013 UTC [38] LOG:  started streaming WAL from primary at 0/17000000 on timeline 10
+
+=== pg-exp-2
+2026-12-20 03:47:32.557 UTC [20] LOG:  restartpoint starting: time
+2026-12-20 03:47:38.935 UTC [20] LOG:  restartpoint complete: wrote 63 buffers (0.4%), wrote 5 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=6.334 s, sync=0.018 s, total=6.379 s; sync files=8, longest=0.006 s, average=0.003 s; distance=16091 kB, estimate=25162 kB; lsn=0/14001248, redo lsn=0/140000D8
+2026-12-20 03:47:38.935 UTC [20] LOG:  recovery restart point at 0/140000D8
+2026-12-20 03:47:38.935 UTC [20] DETAIL:  Last completed transaction was at log time 2026-12-20 03:47:23.607766+00.
+2026-12-20 03:48:55.720 UTC [6463] FATAL:  terminating walreceiver due to timeout
+2026-12-20 03:48:55.721 UTC [22] LOG:  invalid record length at 0/1504B000: expected at least 24, got 0
+2026-12-20 03:48:55.725 UTC [7378] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 03:48:55.725 UTC [22] LOG:  waiting for WAL to become available at 0/1504B018
+2026-12-20 03:49:00.735 UTC [7394] LOG:  fetching timeline history file for timeline 10 from primary server
+2026-12-20 03:49:00.747 UTC [7394] LOG:  started streaming WAL from primary at 0/15000000 on timeline 9
+2026-12-20 03:49:00.748 UTC [7394] LOG:  replication terminated by primary server
+2026-12-20 03:49:00.748 UTC [7394] DETAIL:  End of WAL reached on timeline 9 at 0/1504B000.
+2026-12-20 03:49:00.748 UTC [22] LOG:  new target timeline is 10
+2026-12-20 03:49:00.749 UTC [7394] LOG:  restarted WAL streaming at 0/15000000 on timeline 10
+2026-12-20 03:52:33.019 UTC [20] LOG:  restartpoint starting: time
+2026-12-20 03:52:41.036 UTC [20] LOG:  restartpoint complete: wrote 79 buffers (0.5%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=7.950 s, sync=0.042 s, total=8.018 s; sync files=38, longest=0.007 s, average=0.002 s; distance=16683 kB, estimate=24314 kB; lsn=0/15050A10, redo lsn=0/1504B038
+2026-12-20 03:52:41.036 UTC [20] LOG:  recovery restart point at 0/1504B038
+2026-12-20 03:52:41.036 UTC [20] DETAIL:  Last completed transaction was at log time 2026-12-20 03:52:41.017006+00.
+2026-12-20 03:57:33.122 UTC [20] LOG:  restartpoint starting: time
+2026-12-20 03:57:39.014 UTC [20] LOG:  restartpoint complete: wrote 58 buffers (0.4%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.850 s, sync=0.020 s, total=5.892 s; sync files=8, longest=0.006 s, average=0.003 s; distance=1120 kB, estimate=21995 kB; lsn=0/1516B698, redo lsn=0/151630C8
+2026-12-20 03:57:39.014 UTC [20] LOG:  recovery restart point at 0/151630C8
+2026-12-20 03:57:39.014 UTC [20] DETAIL:  Last completed transaction was at log time 2026-12-20 03:57:38.966626+00.

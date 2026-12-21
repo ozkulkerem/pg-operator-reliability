@@ -1,0 +1,24 @@
+t_s,event,detail
+0.0,fault_injected,restore-latest-crash pg-exp-1
+0.0,fault_command_returned,
+0.0,progress,restore:deleting
+0.0,cluster_delete_requested,
+0.087,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Cluster in healthy state
+0.248,instances_frozen,"pg-exp-1=frozen, pg-exp-2=frozen, pg-exp-3=frozen"
+0.249,delete_step,deleting cluster/pg-exp (pods forced)
+0.497,status_unavailable,"kubectl -n cnpg-exp get cluster pg-exp -o json: Error from server (NotFound): clusters.postgresql.cnpg.io ""pg-exp"" not f"
+0.733,delete_step,resource and pods gone
+0.823,delete_step,volumes deleted
+0.823,cluster_deleted,
+1.776,restore_cluster_created,latest
+2.0,progress,restore:created
+2.09,status,primary= target= ready=0/3 phase=
+2.512,status,primary= target=pg-exp-1 ready=0/3 phase=Setting up primary
+37.098,status,primary= target=pg-exp-1 ready=0/3 phase=Waiting for the instances to become active
+39.395,status,primary=pg-exp-1 target=pg-exp-1 ready=0/3 phase=Waiting for the instances to become active
+47.811,status,primary=pg-exp-1 target=pg-exp-1 ready=1/3 phase=Creating a new replica
+57.037,status,primary=pg-exp-1 target=pg-exp-1 ready=1/3 phase=Waiting for the instances to become active
+67.77,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=Creating a new replica
+75.884,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=Waiting for the instances to become active
+87.056,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Cluster in healthy state
+87.056,healthy_reported,pg-exp-1

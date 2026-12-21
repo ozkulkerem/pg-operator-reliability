@@ -1,0 +1,11 @@
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,max_commit_gap_s,longest_attempt_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,healthy_reported_s,replica_stuck,warmup_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-20T03:49:17.938+03:00,primary-pod-kill,pg-exp-1,pg-exp-2,2.129,21.633,19.549,19.549,1.037,2.858,19.575,,30.635,30.635,False,10,533,19,0,0.0,0,0,0.0,1,0
+2,2026-12-20T03:50:25.059+03:00,primary-pod-kill,pg-exp-2,pg-exp-1,2.13,20.622,18.537,18.537,1.038,2.863,19.539,,30.65,30.65,False,10,555,18,0,0.0,0,0,0.0,1,0
+3,2026-12-20T03:51:32.099+03:00,primary-pod-kill,pg-exp-1,pg-exp-2,2.095,21.626,19.579,19.579,1.058,2.859,19.554,,30.699,30.699,False,10,534,19,0,0.0,0,0,0.0,1,0
+4,2026-12-20T03:52:39.266+03:00,primary-pod-kill,pg-exp-2,pg-exp-1,2.094,20.589,18.542,18.542,1.046,2.847,19.561,,30.608,30.608,False,10,553,18,0,0.0,0,0,0.0,1,0
+5,2026-12-20T03:53:46.305+03:00,primary-pod-kill,pg-exp-1,pg-exp-2,2.141,19.772,17.678,17.678,1.03,2.845,19.583,,30.669,30.669,False,10,573,21,0,0.0,0,0,0.0,1,0
+6,2026-12-20T03:54:53.439+03:00,primary-pod-kill,pg-exp-2,pg-exp-1,2.14,20.642,18.549,18.549,1.034,2.861,19.59,,30.651,30.651,False,10,555,18,0,0.0,0,0,0.0,1,0
+7,2026-12-20T03:56:00.472+03:00,primary-pod-kill,pg-exp-1,pg-exp-2,2.093,20.591,18.543,18.543,1.043,2.851,19.613,,30.702,30.702,False,10,556,18,0,0.0,0,0,0.0,1,0
+8,2026-12-20T03:57:07.600+03:00,primary-pod-kill,pg-exp-2,pg-exp-1,2.143,21.646,19.549,19.549,1.041,2.846,19.919,,30.658,30.658,False,10,536,19,0,0.0,0,0,0.0,1,0
+9,2026-12-20T03:58:14.718+03:00,primary-pod-kill,pg-exp-1,pg-exp-2,2.132,21.66,19.576,19.576,1.035,2.865,19.568,,30.709,30.709,False,10,532,19,0,0.0,0,0,0.0,1,0
+10,2026-12-20T03:59:21.895+03:00,primary-pod-kill,pg-exp-2,pg-exp-1,2.143,20.621,18.523,18.523,1.036,2.866,19.598,,30.7,30.7,False,10,557,18,0,0.0,0,0,0.0,1,0

@@ -1,0 +1,31 @@
+=== pg-exp-0
+2026-12-20 15:33:06.277 UTC [35] LOG:  checkpoint starting: time
+2026-12-20 15:33:10.475 UTC [35] LOG:  checkpoint complete: wrote 41 buffers (0.3%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.121 s, sync=0.037 s, total=4.198 s; sync files=36, longest=0.011 s, average=0.001 s; distance=1030 kB, estimate=12832 kB; lsn=0/433D3E90, redo lsn=0/433CE668
+2026-12-20 15:34:10.895 UTC [3593] LOG:  terminating walsender process due to replication timeout
+2026-12-20 15:34:10.895 UTC [3593] STATEMENT:  START_REPLICATION 0/43000000 TIMELINE 32
+2026-12-20 15:34:10.897 UTC [3594] LOG:  terminating walsender process due to replication timeout
+2026-12-20 15:34:10.897 UTC [3594] STATEMENT:  START_REPLICATION 0/43000000 TIMELINE 32
+2026-12-20 15:34:46.518 UTC [4767] LOG:  standby "pg-exp-2" is now a candidate for quorum synchronous standby
+2026-12-20 15:34:46.518 UTC [4767] STATEMENT:  START_REPLICATION 0/43000000 TIMELINE 32
+2026-12-20 15:34:46.520 UTC [4768] LOG:  standby "pg-exp-1" is now a candidate for quorum synchronous standby
+2026-12-20 15:34:46.520 UTC [4768] STATEMENT:  START_REPLICATION 0/43000000 TIMELINE 32
+2026-12-20 15:38:06.554 UTC [35] LOG:  checkpoint starting: time
+2026-12-20 15:38:11.228 UTC [35] LOG:  checkpoint complete: wrote 46 buffers (0.3%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.629 s, sync=0.019 s, total=4.674 s; sync files=9, longest=0.009 s, average=0.002 s; distance=804 kB, estimate=11629 kB; lsn=0/4349CB58, redo lsn=0/43497778
+
+=== pg-exp-1
+2026-12-20 15:34:08.043 UTC [35] LOG:  restartpoint starting: time
+2026-12-20 15:34:10.899 UTC [1277] FATAL:  terminating walreceiver due to timeout
+2026-12-20 15:34:10.899 UTC [37] LOG:  invalid record length at 0/433D4550: expected at least 24, got 0
+2026-12-20 15:34:12.345 UTC [35] LOG:  restartpoint complete: wrote 42 buffers (0.3%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.229 s, sync=0.044 s, total=4.303 s; sync files=40, longest=0.006 s, average=0.002 s; distance=1030 kB, estimate=12832 kB; lsn=0/433D3E90, redo lsn=0/433CE668
+2026-12-20 15:34:12.345 UTC [35] LOG:  recovery restart point at 0/433CE668
+2026-12-20 15:34:12.345 UTC [35] DETAIL:  Last completed transaction was at log time 2026-12-20 15:33:10.887437+00.
+2026-12-20 15:34:46.515 UTC [1763] LOG:  started streaming WAL from primary at 0/43000000 on timeline 32
+
+=== pg-exp-2
+2026-12-20 15:34:10.899 UTC [4553] FATAL:  terminating walreceiver due to timeout
+2026-12-20 15:34:10.899 UTC [22] LOG:  invalid record length at 0/433D4550: expected at least 24, got 0
+2026-12-20 15:34:46.512 UTC [5044] LOG:  started streaming WAL from primary at 0/43000000 on timeline 32
+2026-12-20 15:36:18.298 UTC [20] LOG:  restartpoint starting: time
+2026-12-20 15:36:24.711 UTC [20] LOG:  restartpoint complete: wrote 63 buffers (0.4%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=6.344 s, sync=0.039 s, total=6.413 s; sync files=42, longest=0.006 s, average=0.001 s; distance=1030 kB, estimate=44530 kB; lsn=0/433D3E90, redo lsn=0/433CE668
+2026-12-20 15:36:24.711 UTC [20] LOG:  recovery restart point at 0/433CE668
+2026-12-20 15:36:24.711 UTC [20] DETAIL:  Last completed transaction was at log time 2026-12-20 15:36:24.697831+00.

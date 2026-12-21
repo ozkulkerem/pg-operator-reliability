@@ -1,0 +1,54 @@
+=== pg-exp-0
+RECLONE marker found: removing the old data
+2026-12-20 03:25:09.354 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 03:25:09.354 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 03:25:09.354 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 03:25:09.371 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 03:25:09.385 UTC [37] LOG:  database system was interrupted; last known up at 2026-12-20 03:25:08 UTC
+2026-12-20 03:25:10.239 UTC [37] LOG:  starting backup recovery with redo LSN 0/100000D8, checkpoint LSN 0/10001D18, on timeline ID 7
+2026-12-20 03:25:10.239 UTC [37] LOG:  entering standby mode
+2026-12-20 03:25:10.251 UTC [37] LOG:  redo starts at 0/100000D8
+2026-12-20 03:25:10.257 UTC [37] LOG:  completed backup recovery with redo LSN 0/100000D8 and end LSN 0/10001FC8
+2026-12-20 03:25:10.257 UTC [37] LOG:  consistent recovery state reached at 0/10001FC8
+2026-12-20 03:25:10.257 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-20 03:25:10.272 UTC [38] LOG:  started streaming WAL from primary at 0/11000000 on timeline 7
+
+=== pg-exp-1
+2026-12-20 03:15:56.519 UTC [38] FATAL:  terminating walreceiver due to timeout
+2026-12-20 03:15:56.520 UTC [37] LOG:  invalid record length at 0/F04D708: expected at least 24, got 0
+2026-12-20 03:15:56.524 UTC [109] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 03:15:56.524 UTC [37] LOG:  waiting for WAL to become available at 0/F04D720
+2026-12-20 03:15:59.444 UTC [37] LOG:  received promote request
+2026-12-20 03:15:59.444 UTC [37] LOG:  redo done at 0/F04D6E0 system usage: CPU: user: 0.03 s, system: 0.00 s, elapsed: 108.80 s
+2026-12-20 03:15:59.444 UTC [37] LOG:  last completed transaction was at log time 2026-12-20 03:14:56.513756+00
+2026-12-20 03:15:59.457 UTC [37] LOG:  selected new timeline ID: 7
+2026-12-20 03:15:59.527 UTC [37] LOG:  archive recovery complete
+2026-12-20 03:15:59.541 UTC [35] LOG:  checkpoint starting: force
+2026-12-20 03:15:59.543 UTC [1] LOG:  database system is ready to accept connections
+2026-12-20 03:16:03.724 UTC [35] LOG:  checkpoint complete: wrote 41 buffers (0.3%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.121 s, sync=0.036 s, total=4.184 s; sync files=38, longest=0.006 s, average=0.001 s; distance=16693 kB, estimate=16693 kB; lsn=0/F053858, redo lsn=0/F04D740
+2026-12-20 03:20:59.764 UTC [35] LOG:  checkpoint starting: time
+2026-12-20 03:21:05.950 UTC [35] LOG:  checkpoint complete: wrote 61 buffers (0.4%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=6.125 s, sync=0.025 s, total=6.187 s; sync files=9, longest=0.007 s, average=0.003 s; distance=1119 kB, estimate=15136 kB; lsn=0/F16DE50, redo lsn=0/F165700
+2026-12-20 03:25:07.829 UTC [35] LOG:  checkpoint starting: immediate force wait
+2026-12-20 03:25:08.022 UTC [35] LOG:  checkpoint complete: wrote 59 buffers (0.4%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.022 s, sync=0.052 s, total=0.193 s; sync files=7, longest=0.032 s, average=0.008 s; distance=14954 kB, estimate=15118 kB; lsn=0/10001D18, redo lsn=0/100000D8
+
+=== pg-exp-2
+2026-12-20 03:15:56.524 UTC [3629] FATAL:  terminating walreceiver due to timeout
+2026-12-20 03:15:56.524 UTC [22] LOG:  invalid record length at 0/F04D708: expected at least 24, got 0
+2026-12-20 03:15:56.530 UTC [4546] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.131.233), port 5432 failed: Connection refused
+		Is the server running on that host and accepting TCP/IP connections?
+2026-12-20 03:15:56.530 UTC [22] LOG:  waiting for WAL to become available at 0/F04D720
+2026-12-20 03:16:01.534 UTC [4562] LOG:  fetching timeline history file for timeline 7 from primary server
+2026-12-20 03:16:01.546 UTC [4562] LOG:  started streaming WAL from primary at 0/F000000 on timeline 6
+2026-12-20 03:16:01.547 UTC [4562] LOG:  replication terminated by primary server
+2026-12-20 03:16:01.547 UTC [4562] DETAIL:  End of WAL reached on timeline 6 at 0/F04D708.
+2026-12-20 03:16:01.548 UTC [22] LOG:  new target timeline is 7
+2026-12-20 03:16:01.548 UTC [4562] LOG:  restarted WAL streaming at 0/F000000 on timeline 7
+2026-12-20 03:17:32.664 UTC [20] LOG:  restartpoint starting: time
+2026-12-20 03:17:38.882 UTC [20] LOG:  restartpoint complete: wrote 61 buffers (0.4%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=6.147 s, sync=0.034 s, total=6.219 s; sync files=38, longest=0.005 s, average=0.001 s; distance=31631 kB, estimate=31631 kB; lsn=0/F053858, redo lsn=0/F04D740
+2026-12-20 03:17:38.882 UTC [20] LOG:  recovery restart point at 0/F04D740
+2026-12-20 03:17:38.882 UTC [20] DETAIL:  Last completed transaction was at log time 2026-12-20 03:17:38.826292+00.
+2026-12-20 03:22:32.922 UTC [20] LOG:  restartpoint starting: time
+2026-12-20 03:22:38.806 UTC [20] LOG:  restartpoint complete: wrote 58 buffers (0.4%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.834 s, sync=0.022 s, total=5.884 s; sync files=8, longest=0.006 s, average=0.003 s; distance=1119 kB, estimate=28579 kB; lsn=0/F16DE50, redo lsn=0/F165700
+2026-12-20 03:22:38.806 UTC [20] LOG:  recovery restart point at 0/F165700
+2026-12-20 03:22:38.806 UTC [20] DETAIL:  Last completed transaction was at log time 2026-12-20 03:22:38.776641+00.

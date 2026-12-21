@@ -1,0 +1,21 @@
+t_s,event,detail
+0.0,fault_injected,node-freeze pg-exp-1
+0.219,fault_command_returned,
+0.219,watchdog_down,
+2.479,status,primary= target=pg-exp-1 ready=3/3 phase=primary does not answer
+30.303,outage_detected,no write for 30 s
+50.914,status,primary= target=pg-exp-1 ready=2/3 phase=primary does not answer
+60.31,runbook_started,30 s after the alarm
+62.582,runbook_candidate,"pg-exp-0 (pg-exp-0=151328776, pg-exp-2=151328776)"
+62.96,runbook_service_moved,pg-exp-0
+63.236,status,primary=pg-exp-0 target=pg-exp-0 ready=2/3 phase=0 standbys streaming
+63.304,runbook_promoted,pg-exp-0
+63.433,runbook_standby_reconnected,pg-exp-2
+65.45,status,primary=pg-exp-0 target=pg-exp-0 ready=2/3 phase=1 standbys streaming
+600.039,fault_healed,node-freeze
+600.416,runbook_old_primary_back,pg-exp-1
+600.501,runbook_reclone_started,pg-exp-1
+600.501,runbook_finished,failover
+614.019,status,primary=pg-exp-0 target=pg-exp-0 ready=2/3 phase=2 standbys streaming
+621.879,status,primary=pg-exp-0 target=pg-exp-0 ready=3/3 phase=healthy
+621.879,healthy_reported,pg-exp-0

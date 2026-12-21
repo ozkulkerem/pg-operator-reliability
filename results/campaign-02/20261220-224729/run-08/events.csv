@@ -1,0 +1,10 @@
+t_s,event,detail
+0.0,fault_injected,backup-under-load pg-exp-instance1-rlwg-0
+0.0,backup_requested,
+0.141,fault_command_returned,
+0.226,progress,backup:Starting
+0.486,status,primary=pg-exp-instance1-rlwg-0 target=pg-exp-instance1-rlwg-0 ready=3/3 phase=ready
+5.359,progress,backup:Running
+261.398,progress,backup:Succeeded
+261.656,healthy_reported,pg-exp-instance1-rlwg-0
+261.737,backup_completed,instance=None

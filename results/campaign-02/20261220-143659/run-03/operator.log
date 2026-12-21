@@ -1,0 +1,27 @@
+=== pg-exp-0
+2026-12-20 11:42:05.416 UTC [20] LOG:  checkpoint starting: time
+2026-12-20 11:42:11.296 UTC [20] LOG:  checkpoint complete: wrote 57 buffers (0.3%), wrote 5 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.726 s, sync=0.096 s, total=5.880 s; sync files=45, longest=0.007 s, average=0.003 s; distance=1213 kB, estimate=1213 kB; lsn=0/2F14F818, redo lsn=0/2F1478C0
+2026-12-20 11:43:13.195 UTC [923] LOG:  terminating walsender process due to replication timeout
+2026-12-20 11:43:13.195 UTC [923] STATEMENT:  START_REPLICATION 0/2F000000 TIMELINE 22
+2026-12-20 11:43:13.196 UTC [924] LOG:  terminating walsender process due to replication timeout
+2026-12-20 11:43:13.196 UTC [924] STATEMENT:  START_REPLICATION 0/2F000000 TIMELINE 22
+
+=== pg-exp-1
+2026-12-20 11:41:34.678 UTC [272] LOG:  started streaming WAL from primary at 0/2F000000 on timeline 22
+2026-12-20 11:42:05.384 UTC [20] LOG:  restartpoint starting: time
+2026-12-20 11:42:11.296 UTC [20] LOG:  restartpoint complete: wrote 57 buffers (0.3%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.763 s, sync=0.110 s, total=5.912 s; sync files=46, longest=0.012 s, average=0.003 s; distance=16480 kB, estimate=16480 kB; lsn=0/2F0183A8, redo lsn=0/2F0183A8
+2026-12-20 11:42:11.296 UTC [20] LOG:  recovery restart point at 0/2F0183A8
+2026-12-20 11:42:11.296 UTC [20] DETAIL:  Last completed transaction was at log time 2026-12-20 11:42:11.238969+00.
+2026-12-20 11:43:13.201 UTC [272] FATAL:  terminating walreceiver due to timeout
+2026-12-20 11:43:13.201 UTC [22] LOG:  invalid record length at 0/2F151798: expected at least 24, got 0
+2026-12-20 11:43:48.814 UTC [455] LOG:  started streaming WAL from primary at 0/2F000000 on timeline 22
+
+=== pg-exp-2
+2026-12-20 11:41:34.675 UTC [272] LOG:  started streaming WAL from primary at 0/2F000000 on timeline 22
+2026-12-20 11:42:05.388 UTC [20] LOG:  restartpoint starting: time
+2026-12-20 11:42:11.306 UTC [20] LOG:  restartpoint complete: wrote 57 buffers (0.3%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.763 s, sync=0.121 s, total=5.919 s; sync files=46, longest=0.018 s, average=0.003 s; distance=16480 kB, estimate=16480 kB; lsn=0/2F0183A8, redo lsn=0/2F0183A8
+2026-12-20 11:42:11.306 UTC [20] LOG:  recovery restart point at 0/2F0183A8
+2026-12-20 11:42:11.306 UTC [20] DETAIL:  Last completed transaction was at log time 2026-12-20 11:42:11.28906+00.
+2026-12-20 11:43:13.192 UTC [272] FATAL:  terminating walreceiver due to timeout
+2026-12-20 11:43:13.193 UTC [22] LOG:  invalid record length at 0/2F151798: expected at least 24, got 0
+2026-12-20 11:43:48.814 UTC [456] LOG:  started streaming WAL from primary at 0/2F000000 on timeline 22

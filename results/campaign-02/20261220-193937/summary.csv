@@ -1,0 +1,11 @@
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,max_commit_gap_s,longest_attempt_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,healthy_reported_s,replica_stuck,warmup_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-20T19:42:24.709+03:00,minor-upgrade,pg-exp-instance1-mhsc-0,pg-exp-instance1-p7wn-0,20.699,21.887,1.236,1.236,0.038,22.046,22.046,,32.025,32.025,False,10,934,23,0,0.0,0,0,0.0,,0
+2,2026-12-20T19:45:41.859+03:00,minor-upgrade,pg-exp-instance1-mp6h-0,pg-exp-instance1-8sq8-0,19.95,21.268,1.366,1.366,0.026,21.692,21.057,,30.956,30.956,False,10,910,26,0,0.0,0,0,0.0,,0
+3,2026-12-20T19:48:58.058+03:00,minor-upgrade,pg-exp-instance1-rzdp-0,pg-exp-instance1-68jn-0,22.199,25.358,3.204,3.204,1.044,23.724,23.724,,32.998,32.998,False,10,915,23,0,0.0,0,0,0.0,,0
+4,2026-12-20T19:52:18.551+03:00,minor-upgrade,pg-exp-instance1-q7s9-0,pg-exp-instance1-j4s6-0,20.137,21.964,1.872,1.872,0.076,21.331,21.331,,31.319,31.319,False,10,907,36,0,0.0,0,0,0.0,,0
+5,2026-12-20T19:55:35.199+03:00,minor-upgrade,pg-exp-instance1-4gvn-0,pg-exp-instance1-d9vg-0,20.993,24.105,3.157,3.157,1.049,22.403,22.403,,32.943,32.943,False,10,915,22,0,0.0,0,0,0.0,,0
+6,2026-12-20T19:58:55.789+03:00,minor-upgrade,pg-exp-instance1-fnxr-0,pg-exp-instance1-jzv5-0,19.749,22.011,2.308,2.308,1.017,21.239,21.239,,31.178,31.178,False,10,897,25,0,0.0,0,0,0.0,,0
+7,2026-12-20T20:02:15.652+03:00,minor-upgrade,pg-exp-instance1-jrzx-0,pg-exp-instance1-84fm-0,22.333,23.459,1.17,1.17,0.064,24.042,23.394,,33.304,33.304,False,10,961,22,0,0.0,0,0,0.0,,0
+8,2026-12-20T20:05:36.608+03:00,minor-upgrade,pg-exp-instance1-t2zv-0,pg-exp-instance1-hgfc-0,19.765,20.991,1.27,1.27,0.056,21.234,21.234,,31.679,31.679,False,10,927,24,0,0.0,0,0,0.0,,0
+9,2026-12-20T20:08:53.613+03:00,minor-upgrade,pg-exp-instance1-nv4j-0,pg-exp-instance1-8pcz-0,20.768,22.136,1.416,1.416,0.053,22.339,22.339,,31.956,31.956,False,10,929,27,0,0.0,0,0,0.0,,0
+10,2026-12-20T20:11:16.906+03:00,minor-upgrade,pg-exp-instance1-4cf8-0,pg-exp-instance1-dtlt-0,20.273,21.54,1.312,1.312,0.067,21.837,21.837,,31.733,31.733,False,10,926,25,0,0.0,0,0,0.0,,0

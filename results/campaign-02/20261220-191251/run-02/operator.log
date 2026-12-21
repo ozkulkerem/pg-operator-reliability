@@ -1,0 +1,55 @@
+=== pg-exp-0
+2026-12-20 16:15:23.218 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 16:15:23.219 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 16:15:23.219 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 16:15:23.236 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 16:15:23.256 UTC [22] LOG:  database system was shut down at 2026-12-20 16:15:21 UTC
+2026-12-20 16:15:23.263 UTC [1] LOG:  database system is ready to accept connections
+
+=== pg-exp-1
+2026-12-20 16:15:20.813 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 16:15:20.813 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 16:15:20.813 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 16:15:20.844 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 16:15:20.876 UTC [22] LOG:  database system was shut down in recovery at 2026-12-20 16:15:19 UTC
+2026-12-20 16:15:20.879 UTC [22] LOG:  entering standby mode
+2026-12-20 16:15:20.892 UTC [22] LOG:  redo starts at 0/20000F8
+2026-12-20 16:15:20.894 UTC [22] LOG:  consistent recovery state reached at 0/403BCF0
+2026-12-20 16:15:20.894 UTC [22] LOG:  invalid record length at 0/403BCF0: expected at least 24, got 0
+2026-12-20 16:15:20.894 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-20 16:15:20.915 UTC [23] LOG:  started streaming WAL from primary at 0/4000000 on timeline 1
+2026-12-20 16:15:21.427 UTC [23] LOG:  replication terminated by primary server
+2026-12-20 16:15:21.427 UTC [23] DETAIL:  End of WAL reached on timeline 1 at 0/403D9B0.
+2026-12-20 16:15:21.427 UTC [23] FATAL:  could not send end-of-streaming message to primary: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+	invalid socket
+	no COPY in progress
+2026-12-20 16:15:21.427 UTC [22] LOG:  invalid record length at 0/403D9B0: expected at least 24, got 0
+2026-12-20 16:15:21.434 UTC [31] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.226.171), port 5432 failed: FATAL:  the database system is shutting down
+2026-12-20 16:15:21.434 UTC [22] LOG:  waiting for WAL to become available at 0/403D9C8
+2026-12-20 16:15:26.438 UTC [32] LOG:  started streaming WAL from primary at 0/4000000 on timeline 1
+
+=== pg-exp-2
+2026-12-20 16:15:18.680 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 16:15:18.680 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 16:15:18.680 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 16:15:18.699 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 16:15:18.718 UTC [22] LOG:  database system was shut down in recovery at 2026-12-20 16:15:17 UTC
+2026-12-20 16:15:18.719 UTC [22] LOG:  entering standby mode
+2026-12-20 16:15:18.735 UTC [22] LOG:  redo starts at 0/20000F8
+2026-12-20 16:15:18.736 UTC [22] LOG:  consistent recovery state reached at 0/403A430
+2026-12-20 16:15:18.736 UTC [22] LOG:  invalid record length at 0/403A430: expected at least 24, got 0
+2026-12-20 16:15:18.736 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-20 16:15:18.755 UTC [23] LOG:  started streaming WAL from primary at 0/4000000 on timeline 1
+2026-12-20 16:15:21.427 UTC [23] LOG:  replication terminated by primary server
+2026-12-20 16:15:21.427 UTC [23] DETAIL:  End of WAL reached on timeline 1 at 0/403D9B0.
+2026-12-20 16:15:21.427 UTC [23] FATAL:  could not send end-of-streaming message to primary: server closed the connection unexpectedly
+		This probably means the server terminated abnormally
+		before or while processing the request.
+	invalid socket
+	no COPY in progress
+2026-12-20 16:15:21.427 UTC [22] LOG:  invalid record length at 0/403D9B0: expected at least 24, got 0
+2026-12-20 16:15:21.434 UTC [31] FATAL:  streaming replication receiver "walreceiver" could not connect to the primary server: connection to server at "pg-exp-primary" (10.96.226.171), port 5432 failed: FATAL:  the database system is shutting down
+2026-12-20 16:15:21.434 UTC [22] LOG:  waiting for WAL to become available at 0/403D9C8
+2026-12-20 16:15:26.438 UTC [32] LOG:  started streaming WAL from primary at 0/4000000 on timeline 1

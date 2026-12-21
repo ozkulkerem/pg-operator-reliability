@@ -1,0 +1,580 @@
+{
+  "scenarios": {
+    "percona-pod-kill": {
+      "target": "percona",
+      "fault": "primary-pod-kill",
+      "extra": {
+        "client_timeout_s": 2
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T03:40:38+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-034038",
+      "finished_at": "2026-12-20T03:48:19+03:00"
+    },
+    "cnpg-pod-kill": {
+      "target": "cnpg",
+      "fault": "primary-pod-kill",
+      "extra": {
+        "client_timeout_s": 2
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T03:48:19+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-034819",
+      "finished_at": "2026-12-20T03:59:58+03:00"
+    },
+    "manual-pod-kill": {
+      "target": "manual",
+      "fault": "primary-pod-kill",
+      "extra": {
+        "client_timeout_s": 2,
+        "detection_s": 30,
+        "reaction_s": 30
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T03:59:58+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-035958",
+      "finished_at": "2026-12-20T04:07:54+03:00"
+    },
+    "manual-pod-kill-chaos": {
+      "target": "manual",
+      "fault": "chaos-pod-kill",
+      "extra": {
+        "client_timeout_s": 2,
+        "detection_s": 30,
+        "reaction_s": 30
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T04:07:54+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-040754",
+      "finished_at": "2026-12-20T04:15:44+03:00"
+    },
+    "percona-pod-kill-chaos": {
+      "target": "percona",
+      "fault": "chaos-pod-kill",
+      "extra": {
+        "client_timeout_s": 2
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T04:15:44+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-041544",
+      "finished_at": "2026-12-20T04:24:02+03:00"
+    },
+    "cnpg-pod-kill-chaos": {
+      "target": "cnpg",
+      "fault": "chaos-pod-kill",
+      "extra": {
+        "client_timeout_s": 2
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T04:24:02+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-042402",
+      "finished_at": "2026-12-20T04:35:46+03:00"
+    },
+    "cnpg-pod-delete": {
+      "target": "cnpg",
+      "fault": "primary-pod-delete-graceful",
+      "extra": {
+        "client_timeout_s": 2
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T04:35:46+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-043546",
+      "finished_at": "2026-12-20T05:14:07+03:00"
+    },
+    "percona-pod-delete": {
+      "target": "percona",
+      "fault": "primary-pod-delete-graceful",
+      "extra": {
+        "client_timeout_s": 2
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T05:14:07+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-051407",
+      "finished_at": "2026-12-20T05:22:26+03:00"
+    },
+    "manual-pod-delete": {
+      "target": "manual",
+      "fault": "primary-pod-delete-graceful",
+      "extra": {
+        "client_timeout_s": 2,
+        "detection_s": 30,
+        "reaction_s": 30
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T05:22:26+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-052226",
+      "finished_at": "2026-12-20T05:30:24+03:00"
+    },
+    "manual-node-freeze-fast": {
+      "target": "manual",
+      "fault": "node-freeze",
+      "extra": {
+        "fault_duration_s": 600,
+        "client_timeout_s": 2,
+        "detection_s": 30,
+        "reaction_s": 30
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T05:30:24+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-053024",
+      "finished_at": "2026-12-20T07:20:25+03:00"
+    },
+    "manual-node-freeze-slow": {
+      "target": "manual",
+      "fault": "node-freeze",
+      "extra": {
+        "fault_duration_s": 600,
+        "client_timeout_s": 2,
+        "detection_s": 60,
+        "reaction_s": 240
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T07:20:25+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-072025",
+      "finished_at": "2026-12-20T09:10:24+03:00"
+    },
+    "percona-node-freeze": {
+      "target": "percona",
+      "fault": "node-freeze",
+      "extra": {
+        "fault_duration_s": 600,
+        "client_timeout_s": 2
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T09:10:25+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-091025",
+      "finished_at": "2026-12-20T11:00:44+03:00"
+    },
+    "cnpg-node-freeze": {
+      "target": "cnpg",
+      "fault": "node-freeze",
+      "extra": {
+        "fault_duration_s": 600,
+        "client_timeout_s": 2
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T11:00:45+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-110045",
+      "finished_at": "2026-12-20T13:52:09+03:00"
+    },
+    "cnpg-partition-peers": {
+      "target": "cnpg",
+      "fault": "chaos-partition-peers",
+      "extra": {
+        "fault_duration_s": 90,
+        "client_timeout_s": 2,
+        "sync_replicas": 0
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T13:52:09+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-135209",
+      "finished_at": "2026-12-20T14:13:22+03:00"
+    },
+    "percona-partition-peers": {
+      "target": "percona",
+      "fault": "chaos-partition-peers",
+      "extra": {
+        "fault_duration_s": 90,
+        "client_timeout_s": 2,
+        "sync_replicas": 0
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T14:13:22+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-141322",
+      "finished_at": "2026-12-20T14:36:59+03:00"
+    },
+    "manual-partition-peers": {
+      "target": "manual",
+      "fault": "chaos-partition-peers",
+      "extra": {
+        "fault_duration_s": 90,
+        "client_timeout_s": 2,
+        "sync_replicas": 0,
+        "detection_s": 30,
+        "reaction_s": 30
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T14:36:59+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-143659",
+      "finished_at": "2026-12-20T14:59:36+03:00"
+    },
+    "manual-partition-async": {
+      "target": "manual",
+      "fault": "chaos-partition-full",
+      "extra": {
+        "fault_duration_s": 90,
+        "client_timeout_s": 2,
+        "sync_replicas": 0,
+        "detection_s": 30,
+        "reaction_s": 30
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T14:59:36+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-145936",
+      "finished_at": "2026-12-20T15:22:03+03:00"
+    },
+    "percona-partition-async": {
+      "target": "percona",
+      "fault": "chaos-partition-full",
+      "extra": {
+        "fault_duration_s": 90,
+        "client_timeout_s": 2,
+        "sync_replicas": 0
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T15:22:03+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-152203",
+      "finished_at": "2026-12-20T15:45:29+03:00"
+    },
+    "cnpg-partition-async": {
+      "target": "cnpg",
+      "fault": "chaos-partition-full",
+      "extra": {
+        "fault_duration_s": 90,
+        "client_timeout_s": 2,
+        "sync_replicas": 0
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T15:45:30+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-154530",
+      "finished_at": "2026-12-20T16:29:28+03:00"
+    },
+    "cnpg-partition-sync": {
+      "target": "cnpg",
+      "fault": "chaos-partition-full",
+      "extra": {
+        "fault_duration_s": 90,
+        "client_timeout_s": 2,
+        "sync_replicas": 1
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T16:29:29+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-162929",
+      "finished_at": "2026-12-20T17:12:58+03:00"
+    },
+    "percona-partition-sync": {
+      "target": "percona",
+      "fault": "chaos-partition-full",
+      "extra": {
+        "fault_duration_s": 90,
+        "client_timeout_s": 2,
+        "sync_replicas": 1
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T17:12:59+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-171259",
+      "finished_at": "2026-12-20T17:36:10+03:00"
+    },
+    "manual-partition-sync-fast": {
+      "target": "manual",
+      "fault": "chaos-partition-full",
+      "extra": {
+        "fault_duration_s": 90,
+        "client_timeout_s": 2,
+        "sync_replicas": 1,
+        "detection_s": 30,
+        "reaction_s": 30
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T17:36:11+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-173611",
+      "finished_at": "2026-12-20T18:15:23+03:00"
+    },
+    "manual-partition-sync-slow": {
+      "target": "manual",
+      "fault": "chaos-partition-full",
+      "extra": {
+        "fault_duration_s": 90,
+        "client_timeout_s": 2,
+        "sync_replicas": 1,
+        "detection_s": 60,
+        "reaction_s": 240
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T18:15:23+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-181523",
+      "finished_at": "2026-12-20T19:12:51+03:00"
+    },
+    "manual-upgrade-restart": {
+      "target": "manual",
+      "fault": "minor-upgrade",
+      "extra": {},
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T19:12:51+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-191251",
+      "finished_at": "2026-12-20T19:26:20+03:00"
+    },
+    "manual-upgrade-switchover": {
+      "target": "manual",
+      "fault": "minor-upgrade-switchover",
+      "extra": {},
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T19:26:20+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-192620",
+      "finished_at": "2026-12-20T19:39:37+03:00"
+    },
+    "percona-upgrade-switchover": {
+      "target": "percona",
+      "fault": "minor-upgrade",
+      "extra": {},
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T19:39:37+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-193937",
+      "finished_at": "2026-12-20T20:11:55+03:00"
+    },
+    "cnpg-upgrade-restart": {
+      "target": "cnpg",
+      "fault": "minor-upgrade",
+      "extra": {},
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T20:11:55+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-201155",
+      "finished_at": "2026-12-20T21:07:24+03:00"
+    },
+    "cnpg-upgrade-switchover": {
+      "target": "cnpg",
+      "fault": "minor-upgrade-switchover",
+      "extra": {},
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T21:07:25+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-210725",
+      "finished_at": "2026-12-20T21:33:53+03:00"
+    },
+    "cnpg-backup": {
+      "target": "cnpg",
+      "fault": "backup-under-load",
+      "extra": {
+        "dataset_mb": 50,
+        "warmup_s": 60
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T21:33:54+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-213354",
+      "finished_at": "2026-12-20T22:47:28+03:00"
+    },
+    "percona-backup": {
+      "target": "percona",
+      "fault": "backup-under-load",
+      "extra": {
+        "dataset_mb": 50,
+        "warmup_s": 60
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-20T22:47:29+03:00",
+      "errors": [],
+      "experiment_dir": "20261220-224729",
+      "finished_at": "2026-12-21T00:12:37+03:00"
+    },
+    "manual-backup": {
+      "target": "manual",
+      "fault": "backup-under-load",
+      "extra": {
+        "dataset_mb": 50,
+        "warmup_s": 60
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-21T00:12:37+03:00",
+      "errors": [],
+      "experiment_dir": "20261221-001237",
+      "finished_at": "2026-12-21T01:10:30+03:00"
+    },
+    "manual-restore-delete": {
+      "target": "manual",
+      "fault": "restore-latest",
+      "extra": {
+        "dataset_mb": 50,
+        "warmup_s": 300,
+        "warmup_max_s": 600,
+        "warmup_seed": 1
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-21T01:10:31+03:00",
+      "errors": [],
+      "experiment_dir": "20261221-011031",
+      "finished_at": "2026-12-21T03:20:02+03:00"
+    },
+    "percona-restore-delete": {
+      "target": "percona",
+      "fault": "restore-latest",
+      "extra": {
+        "dataset_mb": 50,
+        "warmup_s": 300,
+        "warmup_max_s": 600,
+        "warmup_seed": 1
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-21T03:20:04+03:00",
+      "errors": [],
+      "experiment_dir": "20261221-032004",
+      "finished_at": "2026-12-21T06:02:23+03:00"
+    },
+    "cnpg-restore-delete": {
+      "target": "cnpg",
+      "fault": "restore-latest",
+      "extra": {
+        "dataset_mb": 50,
+        "warmup_s": 300,
+        "warmup_max_s": 600,
+        "warmup_seed": 1
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-21T06:02:25+03:00",
+      "errors": [],
+      "experiment_dir": "20261221-060225",
+      "finished_at": "2026-12-21T08:41:45+03:00"
+    },
+    "cnpg-restore-crash": {
+      "target": "cnpg",
+      "fault": "restore-latest-crash",
+      "extra": {
+        "dataset_mb": 50,
+        "warmup_s": 300,
+        "warmup_max_s": 600,
+        "warmup_seed": 1
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-21T08:41:45+03:00",
+      "errors": [],
+      "experiment_dir": "20261221-084145",
+      "finished_at": "2026-12-21T11:20:44+03:00"
+    },
+    "percona-restore-crash": {
+      "target": "percona",
+      "fault": "restore-latest-crash",
+      "extra": {
+        "dataset_mb": 50,
+        "warmup_s": 300,
+        "warmup_max_s": 600,
+        "warmup_seed": 1
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-21T11:20:44+03:00",
+      "errors": [],
+      "experiment_dir": "20261221-112044",
+      "finished_at": "2026-12-21T14:00:59+03:00"
+    },
+    "manual-restore-crash": {
+      "target": "manual",
+      "fault": "restore-latest-crash",
+      "extra": {
+        "dataset_mb": 50,
+        "warmup_s": 300,
+        "warmup_max_s": 600,
+        "warmup_seed": 1
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-21T14:00:59+03:00",
+      "errors": [],
+      "experiment_dir": "20261221-140059",
+      "finished_at": "2026-12-21T16:10:52+03:00"
+    },
+    "manual-restore-pitr": {
+      "target": "manual",
+      "fault": "restore-pitr",
+      "extra": {
+        "dataset_mb": 50,
+        "warmup_s": 60
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-21T16:10:52+03:00",
+      "errors": [],
+      "experiment_dir": "20261221-161052",
+      "finished_at": "2026-12-21T17:14:02+03:00"
+    },
+    "percona-restore-pitr": {
+      "target": "percona",
+      "fault": "restore-pitr",
+      "extra": {
+        "dataset_mb": 50,
+        "warmup_s": 60
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-21T17:14:02+03:00",
+      "errors": [],
+      "experiment_dir": "20261221-171402",
+      "finished_at": "2026-12-21T18:50:44+03:00"
+    },
+    "cnpg-restore-pitr": {
+      "target": "cnpg",
+      "fault": "restore-pitr",
+      "extra": {
+        "dataset_mb": 50,
+        "warmup_s": 60
+      },
+      "status": "done",
+      "repetitions": 10,
+      "started_at": "2026-12-21T18:50:46+03:00",
+      "errors": [],
+      "experiment_dir": "20261221-185046",
+      "finished_at": "2026-12-21T20:23:56+03:00"
+    }
+  }
+}

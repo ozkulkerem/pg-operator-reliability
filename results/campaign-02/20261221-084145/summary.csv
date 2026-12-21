@@ -1,0 +1,11 @@
+run,timestamp,fault,old_primary,new_primary,first_error_s,rto_write_s,outage_window_s,max_commit_gap_s,longest_attempt_s,target_selected_s,primary_switched_s,fault_healed_s,full_recovery_s,healthy_reported_s,replica_stuck,warmup_s,confirmed_writes,failed_writes,rpo_lost_count,rpo_lost_span_s,lost_before_switch,split_brain_writes,split_brain_window_s,metrics_max_primaries,ambiguous_writes
+1,2026-12-21T08:56:32.064+03:00,restore-latest-crash,pg-exp-1,pg-exp-1,0.23,49.493,49.309,49.309,2.245,,,,91.227,91.227,False,514.9,11236,52,4529,226.435,4529,0,0.0,1,0
+2,2026-12-21T09:09:47.167+03:00,restore-latest-crash,pg-exp-1,pg-exp-1,0.27,47.288,47.065,47.065,2.193,,,,90.367,90.367,False,329.5,7559,47,814,40.724,814,0,0.0,1,0
+3,2026-12-21T09:23:24.740+03:00,restore-latest-crash,pg-exp-1,pg-exp-1,0.25,48.543,48.339,48.339,2.217,,,,88.449,88.449,False,352.9,7971,51,1284,64.154,1284,0,0.0,1,0
+4,2026-12-21T09:40:14.362+03:00,restore-latest-crash,pg-exp-1,pg-exp-1,0.249,49.666,49.462,49.462,2.234,,,,92.847,92.847,False,546.7,11900,54,5156,257.854,5156,0,0.0,1,0
+5,2026-12-21T09:56:50.531+03:00,restore-latest-crash,pg-exp-1,pg-exp-1,0.273,50.602,50.375,50.375,2.206,,,,92.511,92.511,False,525.8,11456,52,4738,236.928,4738,0,0.0,1,0
+6,2026-12-21T10:14:00.061+03:00,restore-latest-crash,pg-exp-1,pg-exp-1,0.265,43.878,43.661,43.661,5.101,,,,85.553,85.553,False,560.4,12145,43,5429,271.468,5429,0,0.0,1,0
+7,2026-12-21T10:31:25.103+03:00,restore-latest-crash,pg-exp-1,pg-exp-1,0.249,47.431,47.226,47.226,2.247,,,,90.758,90.758,False,585.2,12677,51,5933,296.605,5933,0,0.0,1,0
+8,2026-12-21T10:47:07.402+03:00,restore-latest-crash,pg-exp-1,pg-exp-1,0.249,49.254,49.05,49.05,5.223,,,,87.056,87.056,False,474.9,10369,48,3717,185.805,3717,0,0.0,1,0
+9,2026-12-21T11:01:49.194+03:00,restore-latest-crash,pg-exp-1,pg-exp-1,0.249,49.381,49.178,49.178,2.239,,,,88.809,88.809,False,420.2,9304,50,2635,131.704,2635,0,0.0,1,0
+10,2026-12-21T11:17:57.280+03:00,restore-latest-crash,pg-exp-1,pg-exp-1,0.267,47.298,47.078,47.078,2.18,,,,87.753,87.753,False,502.6,10970,50,4278,213.921,4278,0,0.0,1,0
