@@ -1,0 +1,2 @@
+# Only for pgrel.thesis (tables and figures for the thesis); the engine does not need it.
+matplotlib==3.10.9
