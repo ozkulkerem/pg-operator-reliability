@@ -217,7 +217,33 @@ export interface CampaignInfo {
   groups: { key: string; title: string; what: string; why: string; scenarios: CampaignScenario[] }[];
 }
 
+/** One metric's statistics over the runs (backend stats.describe). */
+export interface Describe {
+  n: number; mean: number; median: number; min: number; max: number;
+  sd: number | null; ci95_low: number | null; ci95_high: number | null;
+}
+
+export interface ComparisonScenario {
+  key: string;
+  label: string;
+  target: string;
+  experiment_id: string;
+  runs: number[];
+  /** kind s/n/ms: Describe; kind yes: {count, n}; kind text: {value: runs} */
+  stats: Record<string, Describe | { count: number; n: number } | Record<string, number> | null>;
+  values: Record<string, (number | null)[]>;
+}
+
+export interface Comparison {
+  name: string;
+  campaigns: string[];
+  metrics: Record<string, { label: string; kind: "s" | "n" | "ms" | "yes" | "text"; help: string }>;
+  groups: { key: string; title: string; what: string; why: string; metrics: string[]; scenarios: ComparisonScenario[] }[];
+}
+
 export const api = {
+  comparison: (campaign?: string) =>
+    request<Comparison>(`/api/comparison${campaign ? `?campaign=${encodeURIComponent(campaign)}` : ""}`),
   campaign: () => request<CampaignInfo>("/api/campaign"),
   cluster: () => request<ClusterInfo>("/api/cluster"),
   components: () => request<{ api: { ok: boolean; busy: boolean }; components: ComponentCheck[] }>("/api/components"),

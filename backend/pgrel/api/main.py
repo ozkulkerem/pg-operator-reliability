@@ -7,6 +7,7 @@ import asyncio
 import csv
 import json
 import re
+from collections import Counter
 from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
@@ -24,7 +25,10 @@ from ..paths import RESULTS_DIR
 from ..summary import medians
 from .components import check_all
 from ..campaign import campaign_running, runs_done
-from ..scenarios import CAMPAIGN, GROUPS, REPETITIONS
+from ..scenarios import CAMPAIGN, GROUPS, REPETITIONS, groups_of
+from ..report import METRICS as REPORT_METRICS
+from ..stats import describe
+from ..thesis import ordered, variant
 from ..switch import activate, active_target
 import threading
 from .runner import TICK_S, experiment_dir, experiment_id, manager
@@ -164,6 +168,44 @@ def campaign():
                          "experiment_id": experiment_id(CAMPAIGN, folder) if folder else None})
         groups.append({"key": g.key, "title": g.title, "what": g.what, "why": g.why, "scenarios": rows})
     return {"name": CAMPAIGN, "repetitions": REPETITIONS, "running": campaign_running() == CAMPAIGN, "groups": groups}
+
+
+@app.get("/api/comparison")
+def comparison(campaign: str = CAMPAIGN):
+    """Comparison page: every group of a finished (or running) campaign, its scenarios side by side,
+    the statistics of each metric (same as docs/<campaign>.md) and every run's value for the dot plots."""
+    campaigns = sorted(p.name for p in RESULTS_DIR.glob("campaign-*") if (p / "progress.json").exists())
+    if campaign not in campaigns:
+        raise HTTPException(404, "campaign not found")
+    entries = (_read_json(RESULTS_DIR / campaign / "progress.json", {}) or {}).get("scenarios", {})
+    groups = []
+    for g in groups_of(campaign):
+        scenarios = []
+        for s in ordered(g.scenarios):
+            folder = entries.get(s.key, {}).get("experiment_dir")
+            if not folder:
+                continue
+            runs = _runs(RESULTS_DIR / campaign / folder)
+            stats, values = {}, {}
+            for m in g.metrics:
+                kind = REPORT_METRICS[m][1]
+                vs = [r.get(m) for r in runs]
+                if kind == "yes":
+                    known = [v for v in vs if v is not None]
+                    stats[m] = {"count": sum(map(bool, known)), "n": len(known)} if known else None
+                elif kind == "text":
+                    stats[m] = dict(Counter(v for v in vs if v is not None)) or None
+                else:
+                    stats[m] = describe(vs)
+                    values[m] = vs
+            scenarios.append({"key": s.key, "label": variant(s), "target": s.target,
+                              "experiment_id": experiment_id(campaign, folder),
+                              "runs": [r.get("run") for r in runs], "stats": stats, "values": values})
+        if scenarios:
+            groups.append({"key": g.key, "title": g.title, "what": g.what, "why": g.why,
+                           "metrics": g.metrics, "scenarios": scenarios})
+    metrics = {k: {"label": v[0], "kind": v[1], "help": v[2]} for k, v in REPORT_METRICS.items()}
+    return {"name": campaign, "campaigns": campaigns, "metrics": metrics, "groups": groups}
 
 
 @app.get("/api/options")

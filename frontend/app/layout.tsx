@@ -27,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/" className="hover:text-ink">{NAV.home}</Link>
               <Link href="/overview" className="hover:text-ink">{NAV.overview}</Link>
               <Link href="/experiments" className="hover:text-ink">{NAV.experiments}</Link>
+              <Link href="/compare" className="hover:text-ink">{NAV.compare}</Link>
               <Link href="/method" className="hover:text-ink">{NAV.method}</Link>
               <Link href="/guide" className="hover:text-ink">{NAV.guide}</Link>
               <a href={`${GRAFANA_URL}/d/pgrel-experiment`} target="_blank" rel="noreferrer" className="hover:text-ink">

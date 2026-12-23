@@ -139,7 +139,7 @@ const OPERATION_COLUMNS: { key: string; label: string; kind: "s" | "n" | "ms" | 
   { key: "pitr_present_after_target", label: "Hedeften sonra olup gelen", kind: "n" },
 ];
 
-const RUNBOOK_ACTIONS: Record<string, string> = {
+export const RUNBOOK_ACTIONS: Record<string, string> = {
   "no-alarm": "alarm çalmadı", "recovered-before-action": "müdahale gerekmedi", failover: "failover",
 };
 
