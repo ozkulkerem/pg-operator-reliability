@@ -6,6 +6,7 @@ to results/<campaign>/<experiment>/run-NN/summary.json.
 Writes to docs/thesis/<campaign>/:
   all-metrics.csv   every numeric metric of every scenario: n, mean, sd, 95% CI, median, min, max
   tables.md         the compact tables of the findings chapter (median and range; Turkish)
+  ek-b.md           appendix B: every reported metric with mean, sd, 95% CI, median and range
   sekil-*.png/.svg  the figures (300 dpi PNG for Word, SVG for editing)
 
 Usage (from backend/):  python -m pgrel.thesis campaign-02
@@ -346,12 +347,111 @@ def fig_disaster(runs, out: Path) -> None:
     plt.close(fig)
 
 
+# --- appendix B: every reported metric with mean, sd and 95% CI ------------------------------------
+
+# Group and metric names as the thesis text uses them (terimler.md), not the shorter panel names.
+APPENDIX_GROUP = {
+    "pod-kill": "Pod öldürme", "pod-kill-chaos": "Pod öldürme (Chaos Mesh)",
+    "pod-delete": "Pod'u düzgün kapatma", "node-freeze": "Düğüm dondurma, 600 s",
+    "partition-peers": "Kısmi ağ ayrımı", "partition-async": "Tam ağ ayrımı, eşzamansız",
+    "partition-sync": "Tam ağ ayrımı, eşzamanlı", "upgrade": "Küçük sürüm yükseltme",
+    "backup": "Yük altında yedek", "restore-delete": "Felaket: zorla silme",
+    "restore-crash": "Felaket: ani çökme", "restore-pitr": "Belirli bir ana geri yükleme",
+}
+APPENDIX_TARGET = {"cnpg": "CloudNativePG", "percona": "Percona", "manual": "Elle yönetim"}
+# (key, label, digits)
+FAULT_METRICS = [
+    ("max_commit_gap_s", "En uzun yazma boşluğu (s)", 1),
+    ("longest_attempt_s", "En uzun bekleme (s)", 1),
+    ("rto_write_s", "RTO, yazma (s)", 1),
+    ("primary_switched_s", "Yeni birincil (s)", 1),
+    ("full_recovery_s", "Tam toparlanma, T2 (s)", 1),
+    ("outage_detected_s", "Alarm anı (s)", 1),
+    ("rpo_lost_count", "Kaybolan onaylı yazma", 0),
+    ("split_brain_writes", "Çift birincil yazması", 0),
+    ("ambiguous_writes", "Belirsiz yazma", 0),
+    ("failed_writes", "Hatalı yazma denemesi", 0),
+]
+APPENDIX_METRICS = {
+    "backup": [
+        ("backup_duration_s", "Yedek süresi (s)", 1),
+        ("latency_before_p99_ms", "p99 gecikme, önce (ms)", 1),
+        ("latency_during_p99_ms", "p99 gecikme, yedek sırasında (ms)", 1),
+        ("latency_during_max_ms", "En yavaş yazma, yedek sırasında (ms)", 0),
+        ("max_commit_gap_s", "En uzun yazma boşluğu (s)", 1),
+        ("failed_writes", "Hatalı yazma denemesi", 0),
+    ],
+    "restore": [
+        ("rpo_lost_count", "Kaybolan onaylı yazma", 0),
+        ("lost_before_crash_s", "Kaybın süresi (s)", 1),
+        ("restore_duration_s", "Geri yükleme (s)", 1),
+        ("rto_write_s", "RTO, yazma (s)", 1),
+        ("full_recovery_s", "Tam toparlanma, T2 (s)", 1),
+    ],
+    "restore-pitr": [
+        ("pitr_missing_before_target", "Hedeften önce olup gelmeyen", 0),
+        ("pitr_present_after_target", "Hedeften sonra olup gelen", 0),
+        ("restore_duration_s", "Geri yükleme (s)", 1),
+        ("rto_write_s", "RTO, yazma (s)", 1),
+        ("full_recovery_s", "Tam toparlanma, T2 (s)", 1),
+    ],
+}
+
+
+def appendix_variant(s: Scenario) -> str:
+    name = APPENDIX_TARGET[s.target]
+    k = s.key
+    for end, extra in (("-fast", "hızlı ekip"), ("-slow", "yavaş ekip"),
+                       ("-upgrade-restart", "yeniden başlatma"), ("-upgrade-switchover", "önce planlı geçiş")):
+        if k.endswith(end):
+            return f"{name}, {extra}"
+    return name
+
+
+def write_appendix(runs: dict[str, list[dict]], campaign: str, out: Path) -> None:
+    L = [f"<!-- Otomatik üretildi: python -m pgrel.thesis {campaign}. Elle değiştirmeyin. -->", "",
+         "# Ek B. Bütün Ölçütlerin İstatistikleri", "",
+         "Her senaryo 10 kez koşulmuştur. n, ölçütün hesaplanabildiği koşu sayısıdır: yeni birincil yalnız "
+         "birincilin değiştiği koşularda, T2 yalnız kümenin bütünüyle toparlandığı koşularda, alarm anı "
+         "yalnız alarmın çaldığı koşularda vardır. Hiçbir koşuda hesaplanamayan ölçüt satırı verilmemiştir. "
+         "Güven aralığı, Student t dağılımıyla hesaplanan ortalamanın %95 güven aralığıdır (Bölüm 4.9.3). "
+         "Ondalık ayırıcı virgüldür.", ""]
+    head = ["Ölçüt", "Yaklaşım", "n", "Ortalama ± ss", "%95 GA", "Ortanca", "En az–en çok"]
+    no = 0
+    for g in GROUPS:
+        if g.key == "backup":
+            metrics = APPENDIX_METRICS["backup"]
+        elif g.key == "restore-pitr":
+            metrics = APPENDIX_METRICS["restore-pitr"]
+        elif g.key.startswith("restore"):
+            metrics = APPENDIX_METRICS["restore"]
+        else:
+            metrics = FAULT_METRICS
+        rows = []
+        for key, label, digits in metrics:
+            for s in ordered(g.scenarios):
+                d = describe(values(runs.get(s.key, []), key))
+                if not d:
+                    continue
+                f = lambda v: num(v, digits)  # noqa: E731
+                sd = f"{f(d['mean'])} ± {f(d['sd'])}" if d["sd"] is not None else f(d["mean"])
+                ci = (f"{f(d['ci95_low'])}; {f(d['ci95_high'])}" if d["ci95_low"] is not None else "—")
+                rng = f(d["min"]) if d["min"] == d["max"] else f"{f(d['min'])}–{f(d['max'])}"
+                rows.append([label, appendix_variant(s), str(d["n"]), sd, ci, f(d["median"]), rng])
+        if not rows:
+            continue
+        no += 1
+        L += [f"**Tablo B.{no}.** {APPENDIX_GROUP[g.key]}.", ""] + md_table(head, rows) + [""]
+    (out / "ek-b.md").write_text("\n".join(L), encoding="utf-8")
+
+
 def main(campaign: str) -> Path:
     out = REPO_ROOT / "docs" / "thesis" / campaign
     out.mkdir(parents=True, exist_ok=True)
     runs = load(campaign)
     write_all_metrics(runs, out)
     write_tables(runs, campaign, out)
+    write_appendix(runs, campaign, out)
     fig_user(runs, out)
     fig_system(runs, out)
     fig_disaster(runs, out)
