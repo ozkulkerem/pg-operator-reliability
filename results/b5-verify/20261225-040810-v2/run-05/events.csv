@@ -1,0 +1,12 @@
+t_s,event,detail
+0.0,fault_injected,node-freeze pg-exp-1
+0.222,fault_command_returned,
+0.333,status,primary=pg-exp-1 target=pg-exp-1 ready=3/3 phase=Cluster in healthy state
+46.792,status,primary=pg-exp-1 target=pg-exp-1 ready=2/3 phase=Cluster in healthy state
+76.656,status,primary=pg-exp-1 target=pending ready=2/3 phase=Failing over
+77.043,status,primary=pg-exp-1 target=pg-exp-2 ready=2/3 phase=Failing over
+93.925,status,primary=pg-exp-2 target=pg-exp-2 ready=2/3 phase=Failing over
+180.254,fault_healed,node-freeze
+214.532,status,primary=pg-exp-2 target=pg-exp-2 ready=3/3 phase=Failing over
+214.919,status,primary=pg-exp-2 target=pg-exp-2 ready=3/3 phase=Cluster in healthy state
+214.919,healthy_reported,pg-exp-2

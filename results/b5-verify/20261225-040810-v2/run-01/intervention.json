@@ -1,0 +1,8 @@
+[
+  {
+    "unix": 1798161165.3,
+    "pod": "pg-exp-3",
+    "result": "pid=733 rc=0",
+    "new_primary": "pg-exp-2"
+  }
+]

@@ -1,0 +1,223 @@
+{
+  "pg-exp-2": [
+    {
+      "unix": 1798157538.251,
+      "tcp": [
+        [
+          "10.96.37.113:5432",
+          "ESTABLISHED"
+        ]
+      ],
+      "wait_event": [
+        "WalReceiverMain"
+      ],
+      "wal_receiver": [
+        [
+          "streaming",
+          "1",
+          "pg-exp-rw"
+        ]
+      ]
+    },
+    {
+      "unix": 1798157539.261,
+      "tcp": [
+        [
+          "10.96.37.113:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.37.113:5432",
+          "ESTABLISHED"
+        ]
+      ],
+      "wait_event": [
+        "WalReceiverMain"
+      ],
+      "wal_receiver": [
+        [
+          "streaming",
+          "1",
+          "pg-exp-rw"
+        ]
+      ]
+    },
+    {
+      "unix": 1798157543.294,
+      "tcp": [
+        [
+          "10.96.37.113:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.37.113:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.37.113:5432",
+          "FIN_WAIT2"
+        ]
+      ],
+      "wait_event": [
+        "LibpqwalreceiverConnect"
+      ],
+      "wal_receiver": []
+    },
+    {
+      "unix": 1798157603.724,
+      "tcp": [
+        [
+          "10.96.37.113:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.37.113:5432",
+          "ESTABLISHED"
+        ]
+      ],
+      "wait_event": [
+        "LibpqwalreceiverConnect"
+      ],
+      "wal_receiver": []
+    },
+    {
+      "unix": 1798157607.748,
+      "tcp": [
+        [
+          "10.96.37.113:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.37.113:5432",
+          "FIN_WAIT2"
+        ]
+      ],
+      "wait_event": [],
+      "wal_receiver": []
+    },
+    {
+      "unix": 1798157669.103,
+      "tcp": [
+        [
+          "10.96.37.113:5432",
+          "ESTABLISHED"
+        ]
+      ],
+      "wait_event": [],
+      "wal_receiver": []
+    },
+    {
+      "unix": 1798157718.424,
+      "tcp": [],
+      "wait_event": [],
+      "wal_receiver": []
+    }
+  ],
+  "pg-exp-3": [
+    {
+      "unix": 1798157338.754,
+      "tcp": [],
+      "wait_event": [],
+      "wal_receiver": []
+    },
+    {
+      "unix": 1798157498.966,
+      "tcp": [
+        [
+          "10.96.37.113:5432",
+          "ESTABLISHED"
+        ]
+      ],
+      "wait_event": [
+        "WalReceiverMain"
+      ],
+      "wal_receiver": [
+        [
+          "streaming",
+          "1",
+          "pg-exp-rw"
+        ]
+      ]
+    },
+    {
+      "unix": 1798157543.294,
+      "tcp": [
+        [
+          "10.96.37.113:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.37.113:5432",
+          "FIN_WAIT2"
+        ]
+      ],
+      "wait_event": [
+        "LibpqwalreceiverConnect"
+      ],
+      "wal_receiver": []
+    },
+    {
+      "unix": 1798157559.42,
+      "tcp": [
+        [
+          "10.96.37.113:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.37.113:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.37.113:5432",
+          "FIN_WAIT2"
+        ]
+      ],
+      "wait_event": [
+        "LibpqwalreceiverConnect"
+      ],
+      "wal_receiver": []
+    },
+    {
+      "unix": 1798157603.724,
+      "tcp": [
+        [
+          "10.96.37.113:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.37.113:5432",
+          "ESTABLISHED"
+        ]
+      ],
+      "wait_event": [
+        "LibpqwalreceiverConnect"
+      ],
+      "wal_receiver": []
+    },
+    {
+      "unix": 1798157718.424,
+      "tcp": [
+        [
+          "10.96.37.113:5432",
+          "ESTABLISHED"
+        ]
+      ],
+      "wait_event": [
+        "WalReceiverMain"
+      ],
+      "wal_receiver": [
+        [
+          "streaming",
+          "1",
+          "pg-exp-rw"
+        ]
+      ]
+    },
+    {
+      "unix": 1798157719.439,
+      "tcp": [],
+      "wait_event": [],
+      "wal_receiver": []
+    }
+  ]
+}

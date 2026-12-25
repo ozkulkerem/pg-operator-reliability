@@ -1,0 +1,1 @@
+Ilk deneme (2026-12-25): ornekleyici eski birincili kosu baslamadan once kaydediyordu; on kontroldeki onarim birincili degistirdigi icin v1 kosu 2-5'te donmus pod yoklandi (8 s ornek araligi), v2 kosu 1'de mudahale arizadan once ve yanlis kosulda tetiklendi. Duzeltilmis kodla yeniden calistirildi; bu klasor analizde kullanilmaz.

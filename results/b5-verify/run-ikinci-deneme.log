@@ -1,0 +1,79 @@
+[03:08:58] v1 run 1: stage preflight  
+[03:12:07] v1 run 1: stage prepare_table  
+[03:12:08] v1 run 1: stage warmup  
+[03:12:18] v1 run 1: stage inject_fault  
+[03:12:18] v1 run 1: stage failover_watch  
+[03:13:11] v1 run 1: milestone target_primary_selected 53.645 pg-exp-2
+[03:13:28] v1 run 1: milestone primary_switched 70.54 pg-exp-2
+[03:15:18] v1 run 1: milestone fault_healed 180.149 node-freeze
+[03:18:34] v1 run 1: milestone standby_stuck 376.069 pg-exp-3
+[03:18:34] v1 run 1: stage post_fault_writes  
+[03:18:39] v1 run 1: stage verify  
+[03:18:40] v1 run 1: stage save  
+[03:18:40] v1 run 1: stuck=True T2=None intervened=0
+[03:18:40] v1 run 2: stage preflight  
+[03:21:48] v1 run 2: stage prepare_table  
+[03:21:48] v1 run 2: stage warmup  
+[03:21:58] v1 run 2: stage inject_fault  
+[03:21:58] v1 run 2: stage failover_watch  
+[03:22:52] v1 run 2: milestone target_primary_selected 53.665 pg-exp-2
+[03:23:08] v1 run 2: milestone primary_switched 70.497 pg-exp-2
+[03:24:58] v1 run 2: milestone fault_healed 180.224 node-freeze
+[03:28:13] v1 run 2: milestone standby_stuck 375.122 pg-exp-3
+[03:28:14] v1 run 2: stage post_fault_writes  
+[03:28:19] v1 run 2: stage verify  
+[03:28:19] v1 run 2: stage save  
+[03:28:19] v1 run 2: stuck=True T2=None intervened=0
+[03:28:19] v1 run 3: stage preflight  
+[03:31:23] v1 run 3: stage prepare_table  
+[03:31:23] v1 run 3: stage warmup  
+[03:31:33] v1 run 3: stage inject_fault  
+[03:31:33] v1 run 3: stage failover_watch  
+[03:32:22] v1 run 3: milestone target_primary_selected 48.546 pg-exp-2
+[03:32:39] v1 run 3: milestone primary_switched 65.769 pg-exp-2
+[03:34:34] v1 run 3: milestone fault_healed 180.468 node-freeze
+[03:37:53] v1 run 3: milestone standby_stuck 378.923 pg-exp-3
+[03:37:53] v1 run 3: stage post_fault_writes  
+[03:37:58] v1 run 3: stage verify  
+[03:37:58] v1 run 3: stage save  
+[03:37:59] v1 run 3: stuck=True T2=None intervened=0
+[03:37:59] v1 run 4: stage preflight  
+[03:41:08] v1 run 4: stage prepare_table  
+[03:41:08] v1 run 4: stage warmup  
+[03:41:18] v1 run 4: stage inject_fault  
+[03:41:18] v1 run 4: stage failover_watch  
+[03:42:12] v1 run 4: milestone target_primary_selected 54.398 pg-exp-2
+[03:42:29] v1 run 4: milestone primary_switched 71.649 pg-exp-2
+[03:44:18] v1 run 4: milestone fault_healed 180.032 node-freeze
+[03:47:34] v1 run 4: milestone standby_stuck 375.476 pg-exp-3
+[03:47:34] v1 run 4: stage post_fault_writes  
+[03:47:39] v1 run 4: stage verify  
+[03:47:39] v1 run 4: stage save  
+[03:47:39] v1 run 4: stuck=True T2=None intervened=0
+[03:47:39] v1 run 5: stage preflight  
+[03:50:48] v1 run 5: stage prepare_table  
+[03:50:49] v1 run 5: stage warmup  
+[03:50:59] v1 run 5: stage inject_fault  
+[03:50:59] v1 run 5: stage failover_watch  
+[03:51:52] v1 run 5: milestone target_primary_selected 53.583 pg-exp-2
+[03:52:09] v1 run 5: milestone primary_switched 70.855 pg-exp-2
+[03:53:59] v1 run 5: milestone fault_healed 180.124 node-freeze
+[03:57:14] v1 run 5: milestone standby_stuck 375.194 pg-exp-3
+[03:57:15] v1 run 5: stage post_fault_writes  
+[03:57:20] v1 run 5: stage verify  
+[03:57:20] v1 run 5: stage save  
+[03:57:20] v1 run 5: stuck=True T2=None intervened=0
+[03:57:21] v2 run 1: stage preflight  
+[04:00:30] v2 run 1: stage prepare_table  
+[04:00:30] v2 run 1: stage warmup  
+[04:00:40] v2 run 1: stage inject_fault  
+[04:00:40] v2 run 1: stage failover_watch  
+[04:01:33] v2 run 1: milestone target_primary_selected 52.739 pg-exp-2
+[04:01:50] v2 run 1: milestone primary_switched 69.592 pg-exp-2
+[04:03:40] v2 run 1: milestone fault_healed 180.326 node-freeze
+[04:07:03] v2 run 1: milestone standby_stuck 382.426 pg-exp-3
+[04:07:03] v2 run 1: stage post_fault_writes  
+[04:07:08] v2 run 1: stage verify  
+[04:07:08] v2 run 1: stage save  
+[04:07:08] v2 run 1: stuck=True T2=None intervened=1
+[04:07:09] v2 run 2: stage preflight  

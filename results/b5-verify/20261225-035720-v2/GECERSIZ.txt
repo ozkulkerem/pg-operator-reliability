@@ -1,0 +1,1 @@
+Mudahale etkisiz: pg_terminate_backend WAL alicisini sonlandiramadi (f dondu; 'PID n is not a PostgreSQL backend process', yardimci surec). Yontem SIGTERM olarak degistirildi; v2 yeniden calistirildi. Analizde kullanilmaz.

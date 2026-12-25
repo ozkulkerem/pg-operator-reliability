@@ -1,0 +1,225 @@
+{
+  "pg-exp-2": [
+    {
+      "unix": 1798158694.213,
+      "tcp": [
+        [
+          "10.96.170.196:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.170.196:5432",
+          "ESTABLISHED"
+        ]
+      ],
+      "wait_event": [
+        "WalReceiverMain"
+      ],
+      "wal_receiver": [
+        [
+          "streaming",
+          "1",
+          "pg-exp-rw"
+        ]
+      ]
+    },
+    {
+      "unix": 1798158699.251,
+      "tcp": [
+        [
+          "10.96.170.196:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.170.196:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.170.196:5432",
+          "FIN_WAIT2"
+        ]
+      ],
+      "wait_event": [
+        "LibpqwalreceiverConnect"
+      ],
+      "wal_receiver": []
+    },
+    {
+      "unix": 1798158758.635,
+      "tcp": [
+        [
+          "10.96.170.196:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.170.196:5432",
+          "FIN_WAIT2"
+        ],
+        [
+          "10.96.170.196:5432",
+          "FIN_WAIT2"
+        ]
+      ],
+      "wait_event": [],
+      "wal_receiver": []
+    },
+    {
+      "unix": 1798158760.649,
+      "tcp": [
+        [
+          "10.96.170.196:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.170.196:5432",
+          "FIN_WAIT2"
+        ]
+      ],
+      "wait_event": [],
+      "wal_receiver": []
+    },
+    {
+      "unix": 1798158820.004,
+      "tcp": [
+        [
+          "10.96.170.196:5432",
+          "ESTABLISHED"
+        ]
+      ],
+      "wait_event": [],
+      "wal_receiver": []
+    },
+    {
+      "unix": 1798158874.284,
+      "tcp": [],
+      "wait_event": [],
+      "wal_receiver": []
+    }
+  ],
+  "pg-exp-3": [
+    {
+      "unix": 1798158499.694,
+      "tcp": [],
+      "wait_event": [],
+      "wal_receiver": []
+    },
+    {
+      "unix": 1798158654.947,
+      "tcp": [
+        [
+          "10.96.170.196:5432",
+          "ESTABLISHED"
+        ]
+      ],
+      "wait_event": [
+        "WalReceiverMain"
+      ],
+      "wal_receiver": [
+        [
+          "streaming",
+          "1",
+          "pg-exp-rw"
+        ]
+      ]
+    },
+    {
+      "unix": 1798158656.963,
+      "tcp": [
+        [
+          "10.96.170.196:5432",
+          "ESTABLISHED"
+        ]
+      ],
+      "wait_event": [
+        "WalSync"
+      ],
+      "wal_receiver": [
+        [
+          "streaming",
+          "1",
+          "pg-exp-rw"
+        ]
+      ]
+    },
+    {
+      "unix": 1798158657.969,
+      "tcp": [
+        [
+          "10.96.170.196:5432",
+          "ESTABLISHED"
+        ]
+      ],
+      "wait_event": [
+        "WalReceiverMain"
+      ],
+      "wal_receiver": [
+        [
+          "streaming",
+          "1",
+          "pg-exp-rw"
+        ]
+      ]
+    },
+    {
+      "unix": 1798158699.251,
+      "tcp": [
+        [
+          "10.96.170.196:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.170.196:5432",
+          "FIN_WAIT2"
+        ]
+      ],
+      "wait_event": [
+        "LibpqwalreceiverConnect"
+      ],
+      "wal_receiver": []
+    },
+    {
+      "unix": 1798158715.361,
+      "tcp": [
+        [
+          "10.96.170.196:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.170.196:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.170.196:5432",
+          "FIN_WAIT2"
+        ]
+      ],
+      "wait_event": [
+        "LibpqwalreceiverConnect"
+      ],
+      "wal_receiver": []
+    },
+    {
+      "unix": 1798158760.649,
+      "tcp": [
+        [
+          "10.96.170.196:5432",
+          "ESTABLISHED"
+        ],
+        [
+          "10.96.170.196:5432",
+          "ESTABLISHED"
+        ]
+      ],
+      "wait_event": [
+        "LibpqwalreceiverConnect"
+      ],
+      "wal_receiver": []
+    },
+    {
+      "unix": 1798158874.284,
+      "tcp": [],
+      "wait_event": [],
+      "wal_receiver": []
+    }
+  ]
+}

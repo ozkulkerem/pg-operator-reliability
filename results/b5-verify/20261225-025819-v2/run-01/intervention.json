@@ -1,0 +1,8 @@
+[
+  {
+    "unix": 1798156856.251,
+    "pod": "pg-exp-3",
+    "result": "error: kubectl -n cnpg-exp exec pg-exp-3 -c postgres -- psql -X -U postgres -At -c SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE backend_type = 'walrece",
+    "new_primary": "pg-exp-1"
+  }
+]

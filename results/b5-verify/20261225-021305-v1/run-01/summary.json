@@ -1,0 +1,40 @@
+{
+  "run": 1,
+  "timestamp": "2026-12-25T02:13:16.739+03:00",
+  "target": "cnpg",
+  "fault": "node-freeze",
+  "fault_duration_s": 180,
+  "warmup_s": 10,
+  "old_primary": "pg-exp-1",
+  "new_primary": "pg-exp-2",
+  "target_selected_s": 53.63,
+  "primary_switched_s": 70.848,
+  "fault_healed_s": 180.213,
+  "full_recovery_s": null,
+  "healthy_reported_s": 188.819,
+  "replica_stuck": true,
+  "stuck_replicas": [
+    "pg-exp-3"
+  ],
+  "metrics_max_primaries": 1,
+  "attempt_count": 6218,
+  "max_commit_gap_s": 76.649,
+  "longest_attempt_s": 2.015,
+  "confirmed_writes": 6171,
+  "failed_writes": 47,
+  "first_error_s": 0.25,
+  "rto_write_s": 76.854,
+  "outage_window_s": 76.649,
+  "rpo_lost_count": 0,
+  "rpo_lost_span_s": 0.0,
+  "lost_ids": [],
+  "ambiguous_writes": 0,
+  "error_types": {
+    "TimeoutError": 20,
+    "ConnectionTimeout": 9,
+    "OperationalError": 18
+  },
+  "lost_before_switch": 0,
+  "split_brain_writes": 0,
+  "split_brain_window_s": 0.0
+}
