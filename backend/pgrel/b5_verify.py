@@ -22,6 +22,7 @@ import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 
@@ -192,7 +193,10 @@ def main(arm: str, runs: int) -> None:
     root.mkdir(parents=True, exist_ok=True)
     cfg = ExperimentConfig(target="cnpg", fault="node-freeze", repetitions=runs, fault_duration_s=FREEZE_S,
                            client_timeout_s=2, group="b5-verify", extra={"arm": arm})
-    (root / "config.json").write_text(json.dumps({"arm": arm, "runs": runs, "freeze_s": FREEZE_S,
+    # "config" and "started_at" keep the panel's experiment list (api/main.py) able to read this folder
+    (root / "config.json").write_text(json.dumps({"config": asdict(cfg),
+                                                  "started_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+                                                  "arm": arm, "runs": runs, "freeze_s": FREEZE_S,
                                                   "versions": target.versions(),
                                                   "rw_cluster_ip": kubectl("-n", target.namespace, "get", "svc",
                                                                            f"{target.cluster}-rw", "-o",
