@@ -1,73 +1,84 @@
 # pg-operator-reliability
 
-Yüksek lisans tezi deney düzeneği. **PostgreSQL Kubernetes operatörlerinin** (CloudNativePG ve Percona) ve operatörsüz elle yönetimin yedekleme, yük devretme (failover) ve sürüm yükseltme sırasındaki güvenilirliğini **RTO** ve **RPO** üzerinden ölçer. Deneyler bir web panelinden başlatılır ve aşama aşama canlı izlenir. Grafana panelleri sayfaya gömülüdür.
+**English** · [Türkçe](README.tr.md)
 
-- Büyük resim ve yol haritası: [docs/IMPLEMENTATION-PLAN.md](docs/IMPLEMENTATION-PLAN.md)
-- Panel planı: [docs/UI-PLAN.md](docs/UI-PLAN.md)
-- Örnek raporları: [docs/examples/](docs/examples/)
+Experiment testbed for an MSc thesis on the reliability of **PostgreSQL Kubernetes operators**. It compares CloudNativePG, Percona Operator for PostgreSQL and manual management (StatefulSet + runbook, no operator) during failover, backup and restore, and minor version upgrades, and measures downtime (**RTO**) and data loss (**RPO**) from the application's point of view. Experiments are started from a web panel and followed stage by stage; Grafana panels are embedded in the page.
 
-> Dosya, klasör ve değişken adları İngilizce; belgeler ve arayüz metinleri Türkçe.
+> Thesis (Turkish): *PostgreSQL Kubernetes Operatörleri ile Otomatik Yedekleme, Yük Devretme ve Sürüm Yükseltme İşlemlerinin Güvenilirlik Analizi* (Sakarya University, Computer Engineering MSc).
 
-## Durum
-| Örnek | İçerik | Durum |
-|---|---|---|
-| 1 | CNPG + primary pod öldürme | ✅ [rapor](docs/examples/example-01.md) |
-| Panel | Next.js arayüz + FastAPI + Prometheus/Grafana | ✅ |
-| 4 | Chaos Mesh: pod öldürme, ağ ayrımı (komşu / tam) | 🟡 ilk koşular, [rapor](docs/examples/example-04.md) |
-| 2 | Percona Operator for PostgreSQL v3.1.1 (Patroni) | 🟡 ilk koşular, [rapor](docs/examples/example-02.md) |
-| 3, 5, 6 | Elle yönetim, yedek ve geri yükleme, küçük sürüm yükseltme (deneme koşuları: `results/dev-*`) | ✅ |
-| 8, 9 | Asıl kampanya `campaign-02` (40 senaryo × 10 koşu) çalışıyor; sonra karşılaştırma sayfası | 🟡 |
-
-## Mimari
-```
-Tarayıcı ─► frontend/ (Next.js, :3000) ── REST + SSE ──► backend/ (FastAPI, :8000) ──► pgrel deney motoru
-                 │ iframe                                     │ /metrics                    │
-                 ▼                                            ▼                             ▼
-          Grafana (:13000) ◄── Prometheus (:19090) ◄── API + CNPG metrikleri      Kind kümesi "pgrel"
-                                                                                   PostgreSQL :15432 (NodePort)
-```
-Arayüz ölçmez, deney motorunu çağırır. Tez sayıları her zaman `results/` altındaki dosyalardan gelir.
-
-## Gerekenler (Windows)
-Docker Desktop, `kind` v0.33.0, `kubectl`, Helm v3 (Chaos Mesh için), Python 3.11, Node.js ≥ 20.9.
-
-## Kurulum ve çalıştırma
-```powershell
-powershell -ExecutionPolicy Bypass -File deploy\setup.ps1   # küme + CNPG + PostgreSQL + Prometheus + Grafana + Chaos Mesh + bağımlılıklar
-powershell -File deploy\start.ps1                           # API ve arayüz (iki pencere)
-```
-| Adres | Ne |
+## Versions under test
+| Component | Version |
 |---|---|
-| http://127.0.0.1:3000 | Deney paneli |
-| http://127.0.0.1:8000/docs | API dokümanı |
-| http://127.0.0.1:13000 | Grafana (anonim görüntüleme; düzenleme için admin/admin, yalnız lokal) |
+| CloudNativePG | 1.30.2 (backups: Barman Cloud plugin 0.16.0) |
+| Percona Operator for PostgreSQL | 3.1.1 (Patroni 4.1.5, pgBackRest) |
+| PostgreSQL | 18.7 |
+| Kubernetes | kind 0.33.0 (Kubernetes 1.37.0), 3 instances per cluster, asynchronous replication unless stated |
+| Fault injection | Chaos Mesh, `kubectl delete pod`, `docker pause` on the kind node |
+
+## Status
+- **Main campaign `campaign-02` is complete:** 40 scenarios × 10 runs (2026-12-20 → 2026-12-21). Raw data: [`results/campaign-02/`](results/campaign-02/); data audit: [`docs/campaign-02-audit.md`](docs/campaign-02-audit.md); thesis tables and figures generated from the raw data: [`docs/thesis/campaign-02/`](docs/thesis/campaign-02/).
+- **CloudNativePG finding:** after freezing the primary's node, the non-promoted replica stays connected to the frozen former primary and diverges onto the old timeline when the node thaws, while the operator reports the cluster as healthy (10/10 runs). Write-up with a verification experiment: [`docs/cnpg-stuck-standby.en.md`](docs/cnpg-stuck-standby.en.md). Upstream issue: [cloudnative-pg/cloudnative-pg#12286](https://github.com/cloudnative-pg/cloudnative-pg/issues/12286).
+
+## Architecture
+```
+Browser ─► frontend/ (Next.js, :3000) ── REST + SSE ──► backend/ (FastAPI, :8000) ──► pgrel experiment engine
+                │ iframe                                    │ /metrics                    │
+                ▼                                           ▼                             ▼
+         Grafana (:13000) ◄── Prometheus (:19090) ◄── API + CNPG metrics          kind cluster "pgrel"
+                                                                                  PostgreSQL :15432 (NodePort)
+```
+The panel does not measure anything itself; it calls the experiment engine. Every number in the thesis comes from the files under `results/`.
+
+**How a run is measured:** a writer inserts one row every 50 ms through the cluster's read-write Service and records every attempt (time, success, error). After the fault, the engine follows the cluster until it is healthy again. At the end a verifier checks that every acknowledged write is present in the new primary (RPO). Downtime is the longest gap between successful writes.
+
+## Requirements (Windows)
+Docker Desktop, `kind` v0.33.0, `kubectl`, Helm v3 (for Chaos Mesh), Python 3.11, Node.js ≥ 20.9.
+
+## Setup and running
+```powershell
+powershell -ExecutionPolicy Bypass -File deploy\setup.ps1   # cluster + CNPG + PostgreSQL + Prometheus + Grafana + Chaos Mesh + dependencies
+powershell -File deploy\start.ps1                           # API and panel (two windows)
+```
+| Address | What |
+|---|---|
+| http://127.0.0.1:3000 | Experiment panel |
+| http://127.0.0.1:8000/docs | API docs |
+| http://127.0.0.1:13000 | Grafana (anonymous viewing; admin/admin for editing, local only) |
 | http://127.0.0.1:19090 | Prometheus |
 
-Hedef değiştirme (aynı anda tek PostgreSQL kümesi çalışır; diğeri durdurulur, verisi korunur), `backend/` içinden ya da panelden:
+Switching the target (only one PostgreSQL cluster runs at a time; the other is stopped and its data kept), from `backend/` or from the panel:
 ```powershell
-..\.venv\Scripts\python -m pgrel.switch percona   # ya da: cnpg | status
+..\.venv\Scripts\python -m pgrel.switch percona   # or: cnpg | manual | status
 ```
 
-Komut satırından deney (panel olmadan), `backend/` içinden:
+Running an experiment from the command line (no panel), from `backend/`:
 ```powershell
 ..\.venv\Scripts\python -m pgrel.cli --target cnpg --fault primary-pod-kill --repetitions 3 --group example-01
 ```
 
-Silme: `powershell -File deploy\teardown.ps1` (sonuç dosyalarına dokunmaz).
+Teardown: `powershell -File deploy\teardown.ps1` (result files are not touched).
 
-## Sonuç dosyaları
-`results/<group>/<tarih-saat>/`:
-- `config.json` (ayarlar, sürümler, operatör ayarları), `summary.csv`, `SUMMARY.md` (tablo + otomatik ön yorum)
-- `events.jsonl` (panelden başlatılan deneylerin canlı olay kaydı), `status.json`, `comments.json` (kullanıcı notu)
-- `run-NN/attempts.csv` (her yazma denemesi; zaman T0'a göre), `run-NN/events.csv` (küme durum çizelgesi), `run-NN/summary.json`, `run-NN/operator.log`
+All credentials in `deploy/` (Grafana admin/admin, object-store keys) are test values for the local kind cluster only.
 
-Ölçüm tanımı değişirse ham CSV'lerden yeniden hesaplama: `python -m pgrel.recompute ../results/<group>/<tarih-saat>`
+## Result files
+`results/<group>/<date-time>/`:
+- `config.json` (settings, versions, operator settings), `summary.csv`, `SUMMARY.md` (table + automatic first interpretation)
+- `events.jsonl` (live event log of panel-started experiments), `status.json`, `comments.json` (user notes)
+- `run-NN/attempts.csv` (every write attempt; time relative to the fault, T0), `run-NN/events.csv` (cluster state timeline), `run-NN/summary.json`, `run-NN/operator.log`
 
-## Depo yapısı
+If a metric definition changes, recompute from the raw CSVs: `python -m pgrel.recompute ../results/<group>/<date-time>`
+
+## Repository layout
 ```
-backend/   pgrel/ (writer, verifier, targets/cnpg, experiment, summary, interpretation, cli, recompute, api/)
-frontend/  Next.js arayüz (Türkçe metinler: content/tr.ts)
-deploy/    kind-config, setup/start/teardown betikleri, cnpg/, monitoring/ (Prometheus, Grafana, dashboard)
-results/   ham veri ve özetler
-docs/      plan ve örnek raporları
+backend/   pgrel/ (writer, verifier, targets/{cnpg,percona,manual}, faults, scenarios, experiment, campaign, summary, stats, cli, api/)
+frontend/  Next.js panel
+deploy/    kind config, setup/start/teardown scripts, cnpg/, percona/, manual/, backup/, chaos-mesh/, monitoring/
+results/   raw data and summaries
+docs/      plans, campaign notes, audits, example reports
 ```
+
+## Language
+Code identifiers are English. The panel, the result summaries and most of the working notes under `docs/` and `results/*/NOTES.md` are in Turkish, because they were written for a Turkish thesis. English documents: this README and [`docs/cnpg-stuck-standby.en.md`](docs/cnpg-stuck-standby.en.md).
+
+## License
+[MIT](LICENSE)
