@@ -78,7 +78,7 @@ docs/      planlar, kampanya notları, denetimler, örnek raporları
 ```
 
 ## Dil
-Dosya, klasör ve değişken adları İngilizce. Panel, sonuç özetleri ve `docs/` ile `results/*/NOTES.md` altındaki çalışma notlarının çoğu Türkçedir.
+Dosya, klasör ve değişken adları İngilizce. Panel varsayılan olarak İngilizcedir; üst çubuktaki EN | TR düğmesiyle Türkçeye geçilir (seçim tarayıcıda saklanır). Sonuç özetleri (`SUMMARY.md`) ve `docs/` ile `results/*/NOTES.md` altındaki çalışma notlarının çoğu Türkçedir.
 
 ## Lisans
 [MIT](LICENSE)

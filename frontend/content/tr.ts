@@ -1,4 +1,4 @@
-// All Turkish UI text lives here. Code identifiers stay English.
+// All Turkish UI text lives here (en.ts has the same shape). Code identifiers stay English.
 // Facts carry a source link and the date they were checked (thesis rule: no unverified facts).
 
 export const SOURCES = {
@@ -30,7 +30,7 @@ export const SOURCES = {
     label: "Chaos Mesh PodChaos dokümanı",
     url: "https://github.com/chaos-mesh/website/blob/master/docs/simulate-pod-chaos-on-kubernetes.md",
   },
-} as const;
+};
 export const CHECKED_ON = "2026-12-07";
 
 export const NAV = {
@@ -42,6 +42,7 @@ export const NAV = {
   guide: "Rehber ve durum",
   grafana: "Grafana",
   brand: "pgrel · PostgreSQL operatör güvenilirliği",
+  language: "Dil",
 };
 
 export const FAULTS: Record<string, { label: string; short: string; description: string }> = {
@@ -269,7 +270,7 @@ export const METRICS: { key: string; label: string; definition: string; why: str
     key: "replica_stuck",
     label: "Geride kalan kopya",
     definition: "Küme sağlıklı göründükten 180 s sonra bile bir kopyanın primary'yi izlememesi. T2 bu koşuda boş kalır.",
-    why: "Böyle bir küme bir sonraki arızaya hazır değildir, ama dışarıdan sağlam görünür. CNPG'de node dondurmadan sonra iki kez görüldü.",
+    why: "Böyle bir küme bir sonraki arızaya hazır değildir, ama dışarıdan sağlam görünür. campaign-02'de CNPG node dondurmanın 10 koşusunun 10'unda görüldü.",
   },
   {
     key: "lost_before_crash_s",
@@ -628,8 +629,8 @@ export const GUIDE = {
     { n: "5", title: "Yedekleme ve geri yükleme", detail: "RustFS deposu; yük altında yedek, felaket (zorla silme ve ani çökme), PITR. Üç hedefte de denendi.", status: "done" },
     { n: "6", title: "Küçük sürüm yükseltme (rolling update)", detail: "18.6 → 18.7; yerinde ve önce geçişle. Üç hedefte de denendi.", status: "done" },
     { n: "7", title: "Toplu koşu ve istatistik", detail: "Kampanya aracı, kaldığı yerden devam, üç hedefli rapor, istatistik. campaign-01 ön test sayıldı (docs/campaign-01.md).", status: "done" },
-    { n: "8", title: "Asıl kampanya (campaign-02)", detail: "40 senaryo × 10 koşu, yaklaşık 39 saat → tezin bulgular tabloları. İlerleme: Genel resim sayfası.", status: "next" },
-    { n: "9", title: "Karşılaştırma sayfası", detail: "Kampanya bitince: her senaryo için üç hedefin sonuçları yan yana, grafiklerle.", status: "todo" },
+    { n: "8", title: "Asıl kampanya (campaign-02)", detail: "40 senaryo × 10 koşu (2026-12-20 → 2026-12-21) → tezin bulgular tabloları. Veri denetimi: docs/campaign-02-audit.md.", status: "done" },
+    { n: "9", title: "Karşılaştırma sayfası", detail: "Her senaryo için üç hedefin sonuçları yan yana, grafiklerle (Karşılaştırma sayfası).", status: "done" },
   ] as { n: string; title: string; detail: string; status: Progress }[],
   formsTitle: "Formlarla karşılaştırma (YÖK ve SABİS, 2026-12-07)",
   formsHelp: "Formlar tezin tamamını 'yapılacak' olarak anlatır; çelişen bir şey yok. Tablo, hangi kısmın şimdiden yapıldığını gösterir.",
@@ -641,11 +642,11 @@ export const GUIDE = {
     { item: "İç mimari analizi, akış diyagramları", status: "partial", note: "Genel mimari şeması ve lease / lider kaydı bulguları var; ayrıntılı akış diyagramları yok" },
     { item: "Gecikme değerleri", status: "done", note: "Her yazmanın süresi kaydediliyor; yedek senaryosunda p50, p99 ve en uzun" },
     { item: "Arızalar Chaos Mesh ile: pod öldürme, düğüm kapatma, ağ ayrımı", status: "done", note: "Pod öldürme ve ağ ayrımı Chaos Mesh ile; düğüm arızası Docker ile (Chaos Mesh'in Kubernetes modunda yok). Ön testte (campaign-01) 10'ar koşu" },
-    { item: "Percona Operator for PostgreSQL", status: "done", note: "Bütün senaryolar çalışıyor; asıl sayılar kampanyadan gelecek" },
-    { item: "Operatörsüz elle yönetimle kıyas", status: "done", note: "Bütün senaryolar çalışıyor (2026-12-19); asıl sayılar kampanyadan gelecek" },
-    { item: "Yedekleme ve geri yükleme; küçük sürüm yükseltme", status: "done", note: "Üç hedefte de denendi; asıl sayılar kampanyadan gelecek" },
+    { item: "Percona Operator for PostgreSQL", status: "done", note: "Bütün senaryolar campaign-02'de 10'ar koşu" },
+    { item: "Operatörsüz elle yönetimle kıyas", status: "done", note: "Bütün senaryolar campaign-02'de 10'ar koşu" },
+    { item: "Yedekleme ve geri yükleme; küçük sürüm yükseltme", status: "done", note: "Üç hedefte de campaign-02'de 10'ar koşu" },
     { item: "Kullanıcı panelinden Chaos Mesh ile saldırı (hocanın isteği)", status: "done", note: "Panelde Chaos Mesh arızaları seçilebiliyor" },
-    { item: "Her senaryo en az 10 tekrar", status: "next", note: "campaign-02: 40 senaryo × 10 koşu" },
+    { item: "Her senaryo en az 10 tekrar", status: "done", note: "campaign-02: 40 senaryo × 10 koşu" },
     { item: "Ortalama, medyan, standart sapma, güven aralığı", status: "done", note: "Ortalama ± sd, %95 güven aralığı (Student t), medyan, en az–en çok" },
   ] as { item: string; status: Progress; note: string }[],
 };
@@ -692,4 +693,163 @@ export const COMPARE = {
     "Çizgi T0'dan sonra hiç düşmüyorsa kullanıcı kesinti görmemiştir.",
     "Toparlandıktan sonra çizgi eski seviyesinin altında kalıyorsa sistem henüz tam güçte değildir.",
   ],
+};
+
+// Smaller texts of pages and components.
+export const TEXT = {
+  loading: "Yükleniyor…",
+  sources: "Kaynaklar",
+  checked: "kontrol",
+  home: {
+    title: "Deney kontrol paneli",
+    overviewLink: "Genel resim ve kavramlar →",
+    methodLink: "Amaç, yöntem ve ölçülen değerler →",
+  },
+  method: {
+    diagram: `Tarayıcı ─► Arayüz (Next.js) ──► API (FastAPI) ──► Deney motoru (Python)
+                                                     │
+              Yazıcı ── NodePort 127.0.0.1:15432 ────┼──► Kind kümesi: PostgreSQL (1 primary + 2 standby, CNPG)
+                                                     │
+              Prometheus ◄── /metrics ───────────────┘     Grafana ◄── Prometheus ◄── CNPG metrikleri`,
+    faultTypes: "Arıza türleri",
+    chaosGrace: "Chaos Mesh'in pod-kill işleminde de bekleme süresi (gracePeriod) varsayılan olarak 0'dır;",
+    metricsHeading: "Ölçülen değerler ve neden ölçtüğümüz",
+  },
+  guide: {
+    layers: "Katmanlar",
+    scriptsTitle: "Başlatma komutları: hangisi neyi başlatır, neden?",
+    whatStarts: "Ne başlatır / kurar",
+    whyMatters: "Neden önemli",
+    down: "Kapalı olan",
+    effect: "Ne olur",
+    canMeasure: "Ölçüm yapılabilir mi?",
+    impact: { yes: "✓ Evet, etkilenmez", cli: "✓ Komut satırıyla", no: "✕ Hayır" },
+    example: "Örnek",
+    content: "İçerik",
+    status: "Durum",
+    formItem: "Formda yazan",
+    note: "Not",
+  },
+  components: {
+    up: "✓ Çalışıyor",
+    down: "✕ Kapalı",
+    layer: "Katman",
+    answering: "Cevap veriyor",
+    othersUnknown: "Diğer katmanlar API üzerinden kontrol edildiği için şu an bilinmiyor.",
+    lastCheck: "Son kontrol",
+  },
+  architecture: {
+    cluster: "Kubernetes kümesi",
+    writes: "yazar",
+    archive: "yedek + WAL arşivi",
+    watches: "izler, yeni primary'yi belirler",
+    injects: "arıza verir",
+    writer: "Yazıcı",
+    writerSub: "kesintiyi ölçer",
+    engine: "Deney motoru",
+    serviceSub: "sabit adres",
+    store: "RustFS deposu",
+    storeSub: "yedekler",
+    manager: "Yöneten: her deneyde biri",
+    operator: "operatör",
+    manual: "Elle",
+    manualSub: "insan + betik",
+  },
+  catalogue: {
+    fault: (s: number) => `arıza ${s} s`,
+    sync: "senkron",
+    async: "asenkron",
+    team: (d: number, r: number | undefined) => `fark etme ${d} s + müdahale ${r} s`,
+    warmupRange: (a: number | undefined, b: number) => `önceki yazma ${a}–${b} s, rastgele`,
+    warmup: (a: number) => `önceki yazma ${a} s`,
+    data: (mb: number) => `${mb} MB veri`,
+    client: (s: number) => `istemci ${s} s bekler`,
+    defaults: "varsayılan ayarlar",
+    summary: (scenarios: number, runs: number) => `${scenarios} senaryo × ${runs} koşu`,
+    hours: (h: number) => `~${h} saat`,
+    runsDone: "koşu bitti",
+    errors: (n: number) => `${n} hata`,
+  },
+  experiment: {
+    notSelected: "Deney seçilmedi.",
+    backToList: "Deneyler listesine dön",
+    whatTitle: "Bu deney ne yapıyor?",
+    writerEvery: (ms: number) => `Yazıcı her ${ms} ms'de bir numaralı tek bir satır yazar.`,
+    warmupRandom: (a: number, b: number) => `${a}–${b} s arasında rastgele seçilen`,
+    afterWarmup: (w: string) => `${w} ısınmadan sonra arıza verilir (T0).`,
+    untilHealthy: (s: number) => `Küme yeniden sağlıklı olana kadar her değişiklik kaydedilir, sonra ${s} s daha yazılır ve onaylanmış her yazmanın tabloda olup olmadığı kontrol edilir.`,
+    versions: "Sürümler",
+    before: "önce",
+    ready: "hazır",
+    oldNew: "Eski → yeni primary",
+    yes: "evet",
+    no: "hayır",
+    saveFailed: "kaydedilemedi",
+    lastSaved: "son kayıt",
+    why: "Neden ölçüyoruz?",
+    outage: "kesinti",
+    t0: "T0 arıza",
+    longestAttempt: "en uzun deneme",
+    minutes: "dk",
+  },
+  compare: {
+    runs: "koşu",
+    median: "ortanca",
+  },
+  // Column and tile labels of the experiment page (components/ExperimentParts.tsx).
+  resultColumns: {
+    first_error_s: "İlk hata",
+    rto_write_s: "RTO (yazma)",
+    outage_window_s: "Kesinti penceresi",
+    max_commit_gap_s: "En uzun commit boşluğu",
+    longest_attempt_s: "En uzun tek deneme",
+    target_selected_s: "Aday seçildi",
+    primary_switched_s: "Primary değişti",
+    healthy_reported_s: "Sağlıklı göründü",
+    full_recovery_s: "Tam toparlanma",
+    confirmed_writes: "Onaylı",
+    failed_writes: "Hatalı",
+    rpo_lost_count: "RPO kayıp",
+    split_brain_writes: "Çift primary yazması",
+    ambiguous_writes: "Belirsiz",
+  } as Record<string, string>,
+  operationColumns: {
+    warmup_s: "Arızadan önce yazma",
+    replica_stuck: "Geride kalan kopya",
+    detection_s: "Fark etme süresi (ayar)",
+    reaction_s: "Müdahaleye başlama (ayar)",
+    outage_detected_s: "Alarm anı (T0'dan)",
+    runbook_action: "Nöbetçi ne yaptı",
+    runbook_script_s: "Betik süresi (promote'a kadar)",
+    backup_duration_s: "Yedek süresi",
+    backup_size_bytes: "Yedek boyutu",
+    backup_instance: "Yedeği alan sunucu",
+    latency_before_p99_ms: "Gecikme p99 (önce)",
+    latency_during_p99_ms: "Gecikme p99 (yedek sırasında)",
+    latency_during_max_ms: "En uzun gecikme (yedek sırasında)",
+    lost_before_crash_s: "Kaybın kapsadığı süre",
+    delete_duration_s: "Silme süresi",
+    restore_duration_s: "Geri yükleme süresi",
+    probe_table_restored: "Ölçüm tablosu geri geldi",
+    pitr_target_time: "PITR hedefi",
+    pitr_missing_before_target: "Hedeften önce olup gelmeyen",
+    pitr_present_after_target: "Hedeften sonra olup gelen",
+  } as Record<string, string>,
+  medianTiles: {
+    rto_write_s: "RTO (yazma)",
+    max_commit_gap_s: "En uzun commit boşluğu",
+    full_recovery_s: "Tam toparlanma (T2)",
+    rpo_lost_count: "RPO kayıp yazma",
+  } as Record<string, string>,
+  runbookActions: {
+    "no-alarm": "alarm çalmadı",
+    "recovered-before-action": "müdahale gerekmedi",
+    failover: "failover",
+  } as Record<string, string>,
+  grafanaPanels: {
+    1: "Yazıcı: başarılı / hatalı yazma",
+    3: "PostgreSQL rolü",
+    4: "Replikasyon gecikmesi",
+    5: "Deney aşaması",
+  } as Record<number, string>,
 };

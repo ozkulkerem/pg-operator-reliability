@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { api, experimentHref, type ClusterInfo, type FaultKey } from "@/lib/api";
-import { BACKUP_FAULTS, FAULTS, NOT_FOR_PERCONA_FAULTS, PARTITION_FAULTS, TARGETS, UI, UPGRADE_FAULTS } from "@/content/tr";
+import { BACKUP_FAULTS, NOT_FOR_PERCONA_FAULTS, PARTITION_FAULTS, UPGRADE_FAULTS } from "@/content/tr";
 import MeasurementDiagram from "@/components/MeasurementDiagram";
-
-const T = UI.startForm;
+import { useT } from "@/lib/i18n";
 
 export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) {
+  const { FAULTS, TARGETS, UI, TEXT } = useT();
+  const T = UI.startForm;
   const router = useRouter();
   const [chosenTarget, setChosenTarget] = useState<string | null>(null);
   const target = chosenTarget ?? cluster?.active_target ?? "cnpg";
@@ -216,7 +217,7 @@ export default function StartForm({ cluster }: { cluster: ClusterInfo | null }) 
             {submitting ? T.starting : `▶ ${T.start}`}
           </button>
           <span className="text-sm text-ink-2">
-            {T.estimate}: ~{estimateMin} dk
+            {T.estimate}: ~{estimateMin} {TEXT.experiment.minutes}
           </span>
           {campaign && <span className="text-sm">{T.campaignRunning}</span>}
           {busy && cluster?.active_experiment && (

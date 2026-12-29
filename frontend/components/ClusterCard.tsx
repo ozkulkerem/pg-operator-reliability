@@ -3,9 +3,7 @@
 import { useEffect, useState } from "react";
 import { api, type ClusterInfo } from "@/lib/api";
 import { shortImage } from "@/lib/format";
-import { TARGETS, UI } from "@/content/tr";
-
-const T = UI.clusterCard;
+import { useT } from "@/lib/i18n";
 
 export function useCluster(intervalMs = 3000) {
   const [info, setInfo] = useState<ClusterInfo | null>(null);
@@ -28,6 +26,8 @@ export function useCluster(intervalMs = 3000) {
 }
 
 export default function ClusterCard({ info, error }: { info: ClusterInfo | null; error: string | null }) {
+  const { TARGETS, UI } = useT();
+  const T = UI.clusterCard;
   const s = info?.status;
   return (
     <section className="card">

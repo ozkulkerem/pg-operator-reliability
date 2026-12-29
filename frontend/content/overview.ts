@@ -1,4 +1,4 @@
-// Texts of the overview page ("Genel resim"). Scenario texts come from the API
+// Texts of the overview page ("Genel resim"); the English version is OVERVIEW in en.ts. Scenario texts come from the API
 // (backend/pgrel/scenarios.py), so the page, the campaign and the report say the same thing.
 
 export const OVERVIEW = {
@@ -63,7 +63,7 @@ export const OVERVIEW = {
 
   catalogue: {
     heading: "Kampanyadaki senaryolar",
-    help: "Tezin sayıları buradan gelecek. Her satır aynı arızayı ya da işlemi bütün hedeflerde tekrarlar.",
+    help: "Tezin sayıları buradan geliyor. Her satır aynı arızayı ya da işlemi bütün hedeflerde tekrarlar.",
     what: "Ne yapılıyor?",
     why: "Neden?",
     total: "Tahmini toplam",
@@ -122,4 +122,4 @@ export const OVERVIEW = {
       ["CNPG'nin çökmede daha çok kaybetmesi kötü olduğu anlamına mı gelir?", "Doğrudan değil; kaybı arşivleme aralığı belirler. CNPG'yi varsayılan 300 s ile, elle yönetimi bizim seçtiğimiz 60 s ile ölçüyoruz. Bu bir ayar farkıdır."],
     ],
   },
-} as const;
+};

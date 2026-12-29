@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api, experimentHref, type ExperimentListItem } from "@/lib/api";
 import { count, dateTime, seconds } from "@/lib/format";
-import { FAULTS, STATUS, TARGETS, UI } from "@/content/tr";
-
-const T = UI.list;
+import { useT } from "@/lib/i18n";
 
 export default function ExperimentsPage() {
+  const { FAULTS, STATUS, TARGETS, UI } = useT();
+  const T = UI.list;
   const [items, setItems] = useState<ExperimentListItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {

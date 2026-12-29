@@ -1,7 +1,10 @@
+"use client";
+
 import { MetricGlossary } from "@/components/ExperimentParts";
-import { CHECKED_ON, FAULTS, METHOD, SOURCES, STAGE_ORDER, STAGES } from "@/content/tr";
+import { useT } from "@/lib/i18n";
 
 export default function MethodPage() {
+  const { CHECKED_ON, FAULTS, METHOD, SOURCES, STAGE_ORDER, STAGES, TEXT } = useT();
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold">{METHOD.title}</h1>
@@ -13,18 +16,14 @@ export default function MethodPage() {
 
       <section className="card text-sm">
         <h2 className="mb-2 text-base font-semibold">{METHOD.setup.heading}</h2>
-        <pre className="overflow-x-auto rounded-lg bg-page p-3 font-mono text-[12px] leading-relaxed">{`Tarayıcı ─► Arayüz (Next.js) ──► API (FastAPI) ──► Deney motoru (Python)
-                                                     │
-              Yazıcı ── NodePort 127.0.0.1:15432 ────┼──► Kind kümesi: PostgreSQL (1 primary + 2 standby, CNPG)
-                                                     │
-              Prometheus ◄── /metrics ───────────────┘     Grafana ◄── Prometheus ◄── CNPG metrikleri`}</pre>
+        <pre className="overflow-x-auto rounded-lg bg-page p-3 font-mono text-[12px] leading-relaxed">{TEXT.method.diagram}</pre>
         <ul className="mt-3 list-disc space-y-1 pl-5">
           {METHOD.setup.items.map((i) => <li key={i}>{i}</li>)}
         </ul>
         <p className="mt-3 text-ink-2">
-          Kaynaklar: <a className="underline" href={SOURCES.cnpgServices.url}>{SOURCES.cnpgServices.label}</a>,{" "}
+          {TEXT.sources}: <a className="underline" href={SOURCES.cnpgServices.url}>{SOURCES.cnpgServices.label}</a>,{" "}
           <a className="underline" href={SOURCES.cnpgReplication.url}>{SOURCES.cnpgReplication.label}</a>,{" "}
-          <a className="underline" href={SOURCES.cnpgMonitoring.url}>{SOURCES.cnpgMonitoring.label}</a> (kontrol: {CHECKED_ON}).
+          <a className="underline" href={SOURCES.cnpgMonitoring.url}>{SOURCES.cnpgMonitoring.label}</a> ({TEXT.checked}: {CHECKED_ON}).
         </p>
       </section>
 
@@ -35,22 +34,22 @@ export default function MethodPage() {
             <li key={k}><span className="font-medium">{STAGES[k].label}:</span> {STAGES[k].description}</li>
           ))}
         </ol>
-        <h3 className="mt-4 font-semibold">Arıza türleri</h3>
+        <h3 className="mt-4 font-semibold">{TEXT.method.faultTypes}</h3>
         <ul className="mt-1 list-disc space-y-1 pl-5">
           {Object.entries(FAULTS).map(([k, f]) => (
             <li key={k}><span className="font-medium">{f.label}</span> (<code>{k}</code>): {f.description}</li>
           ))}
         </ul>
         <p className="mt-2 text-ink-2">
-          {"Chaos Mesh'in pod-kill işleminde de bekleme süresi (gracePeriod) varsayılan olarak 0'dır;"}{" "}
-          <a className="underline" href={SOURCES.chaosMeshPodChaos.url}>{SOURCES.chaosMeshPodChaos.label}</a> (kontrol: {CHECKED_ON}).
+          {TEXT.method.chaosGrace}{" "}
+          <a className="underline" href={SOURCES.chaosMeshPodChaos.url}>{SOURCES.chaosMeshPodChaos.label}</a> ({TEXT.checked}: {CHECKED_ON}).
         </p>
         <h3 className="mt-4 font-semibold">{METHOD.whyNodePort.heading}</h3>
         <p className="mt-1">{METHOD.whyNodePort.text}</p>
       </section>
 
       <section className="card">
-        <h2 className="mb-3 text-base font-semibold">Ölçülen değerler ve neden ölçtüğümüz</h2>
+        <h2 className="mb-3 text-base font-semibold">{TEXT.method.metricsHeading}</h2>
         <MetricGlossary />
       </section>
 

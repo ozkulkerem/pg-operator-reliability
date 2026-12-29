@@ -3,11 +3,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { api, experimentHref, type Comparison, type ComparisonScenario, type Describe, type Tick } from "@/lib/api";
-import { count, seconds } from "@/lib/format";
-import { COMPARE } from "@/content/tr";
-import { RUNBOOK_ACTIONS } from "@/components/ExperimentParts";
-
-const T = COMPARE;
+import { count, decimal, seconds } from "@/lib/format";
+import { useT } from "@/lib/i18n";
 type Metrics = Comparison["metrics"];
 
 /** Identity color of a target (categorical slots 1-3); a second variant of the same target is dashed. */
@@ -31,31 +28,33 @@ export function SeriesKey({ s, dash }: { s: ComparisonScenario; dash?: string })
 function fmt(v: number | null | undefined, kind: string): string {
   if (v === null || v === undefined) return "—";
   if (kind === "s") return seconds(v);
-  if (kind === "ms") return `${v.toLocaleString("tr-TR", { maximumFractionDigits: 1 })} ms`;
+  if (kind === "ms") return `${decimal(v, 1)} ms`;
   return count(Math.round(v));
 }
 
 function StatCell({ stat, kind }: { stat: ComparisonScenario["stats"][string]; kind: string }) {
+  const { TEXT } = useT();
   if (!stat) return <span className="text-ink-2">—</span>;
   if (kind === "yes") {
     const s = stat as { count: number; n: number };
-    return <span className="num">{s.count}/{s.n} koşu</span>;
+    return <span className="num">{s.count}/{s.n} {TEXT.compare.runs}</span>;
   }
   if (kind === "text") {
     const s = stat as Record<string, number>;
-    return <span>{Object.entries(s).map(([k, n]) => `${RUNBOOK_ACTIONS[k] ?? k} (${n})`).join(", ")}</span>;
+    return <span>{Object.entries(s).map(([k, n]) => `${TEXT.runbookActions[k] ?? k} (${n})`).join(", ")}</span>;
   }
   const d = stat as Describe;
   return (
     <div className="num">
       <div className="font-medium">{fmt(d.mean, kind)}{d.sd !== null && <span className="font-normal text-ink-2"> ± {fmt(d.sd, kind)}</span>}</div>
       {d.ci95_low !== null && <div className="text-xs text-ink-2">[{fmt(d.ci95_low, kind)}; {fmt(d.ci95_high, kind)}]</div>}
-      <div className="text-xs text-ink-2">ortanca {fmt(d.median, kind)} · {fmt(d.min, kind)}–{fmt(d.max, kind)}</div>
+      <div className="text-xs text-ink-2">{TEXT.compare.median} {fmt(d.median, kind)} · {fmt(d.min, kind)}–{fmt(d.max, kind)}</div>
     </div>
   );
 }
 
 export function MetricTable({ group, metrics }: { group: Comparison["groups"][number]; metrics: Metrics }) {
+  const T = useT().COMPARE;
   const rows = group.metrics.filter((m) => group.scenarios.some((s) => s.stats[m]));
   return (
     <div className="overflow-x-auto">
@@ -97,6 +96,7 @@ const DOT = { rowH: 34, left: 150, right: 20, top: 8, bottom: 30 };
 export function RunDots({ group, metric, kind, onPick, picked }: {
   group: Comparison["groups"][number]; metric: string; kind: string; onPick: (run: number) => void; picked: number;
 }) {
+  const T = useT().COMPARE;
   const [width, setWidth] = useState(800);
   const [hover, setHover] = useState<{ x: number; y: number; text: string } | null>(null);
   const all = group.scenarios.flatMap((s) => (s.values[metric] ?? []).filter((v): v is number => v !== null));
@@ -145,7 +145,7 @@ export function RunDots({ group, metric, kind, onPick, picked }: {
           <g key={v}>
             <line x1={scale.x(v)} x2={scale.x(v)} y1={DOT.top} y2={H - DOT.bottom} stroke="var(--grid)" />
             <text x={scale.x(v)} y={H - 10} textAnchor="middle" fontSize={11} fill="var(--ink-2)">
-              {v.toLocaleString("tr-TR", { maximumFractionDigits: 3 })}
+              {decimal(v, 3)}
             </text>
           </g>
         ))}
@@ -196,6 +196,7 @@ const W = { H: 260, left: 40, right: 16, top: 14, bottom: 30, bin: 1 };
 
 /** Successful writes per second of the picked run, every scenario of the group on one time axis. */
 export function WriteOverlay({ group, run }: { group: Comparison["groups"][number]; run: number }) {
+  const T = useT().COMPARE;
   // Loaded data is tagged with the run and group it belongs to; anything else counts as still loading.
   const want = `${group.key}#${run}`;
   const [loaded, setLoaded] = useState<{ key: string; data: Record<string, { t: number; ok: number }[]> } | null>(null);

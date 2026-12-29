@@ -1,4 +1,6 @@
-import { FAULTS, MEASUREMENT as M } from "@/content/tr";
+"use client";
+
+import { useT } from "@/lib/i18n";
 
 // Schematic (not to scale) of one run: who measures what, and where each metric starts and ends.
 // Positions are fixed x coordinates in a 1000-wide viewBox.
@@ -48,6 +50,7 @@ function ObserverDot({ x, label }: { x: number; label: string }) {
 }
 
 export default function MeasurementDiagram({ fault }: { fault: string }) {
+  const { FAULTS, MEASUREMENT: M } = useT();
   const f = FAULTS[fault];
   return (
     <details open className="mt-3 rounded-lg border border-[var(--border)] p-4">

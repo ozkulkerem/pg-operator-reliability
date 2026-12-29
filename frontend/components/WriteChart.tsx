@@ -3,10 +3,9 @@
 import { useMemo, useState } from "react";
 import type { Tick } from "@/lib/api";
 import type { Milestone } from "@/lib/useExperiment";
-import { MILESTONES, UI } from "@/content/tr";
 import { seconds } from "@/lib/format";
+import { useT } from "@/lib/i18n";
 
-const T = UI.experiment;
 const TICK = 0.25;
 const H = 220;
 const M = { top: 26, right: 16, bottom: 30, left: 36 };
@@ -19,6 +18,9 @@ export default function WriteChart({ ticks, milestones, outage }: {
   milestones: Milestone[];
   outage?: { start: number; end: number } | null;
 }) {
+  const { MILESTONES, UI, TEXT } = useT();
+  const T = UI.experiment;
+  const E = TEXT.experiment;
   const [hover, setHover] = useState<number | null>(null);
   const [width, setWidth] = useState(900);
 
@@ -58,7 +60,7 @@ export default function WriteChart({ ticks, milestones, outage }: {
           <g>
             <rect x={x(outage.start)} y={M.top} width={Math.max(1, x(outage.end) - x(outage.start))} height={geo.innerH} fill="var(--critical-wash)" />
             <text x={(x(outage.start) + x(outage.end)) / 2} y={M.top + 14} textAnchor="middle" fontSize={11} fill="var(--ink-2)">
-              kesinti {seconds(outage.end - outage.start)}
+              {E.outage} {seconds(outage.end - outage.start)}
             </text>
           </g>
         )}
@@ -82,7 +84,7 @@ export default function WriteChart({ ticks, milestones, outage }: {
         <text x={width - M.right} y={H - 10} textAnchor="end" fontSize={11} fill="var(--ink-2)" dx={-2} dy={-12}>s (T0 = 0)</text>
         {/* T0 */}
         <line x1={x(0)} x2={x(0)} y1={M.top - 8} y2={y(0)} stroke="var(--ink)" strokeWidth={1.5} />
-        <text x={x(0) + 4} y={M.top - 12} fontSize={11} fill="var(--ink)">T0 arıza</text>
+        <text x={x(0) + 4} y={M.top - 12} fontSize={11} fill="var(--ink)">{E.t0}</text>
         {/* milestones: numbered markers, names listed below to avoid label collisions */}
         {milestones.map((m, i) => (
           <g key={m.name + i}>
@@ -99,7 +101,7 @@ export default function WriteChart({ ticks, milestones, outage }: {
           <div className="font-medium num">{seconds(hovered.t_s, 2)} … {seconds(hovered.t_s + TICK, 2)}</div>
           <div className="num">✓ {T.success}: {hovered.ok}</div>
           <div className="num">✕ {T.failure}: {hovered.fail}</div>
-          <div className="num text-ink-2">en uzun deneme: {hovered.max_latency_ms} ms</div>
+          <div className="num text-ink-2">{E.longestAttempt}: {hovered.max_latency_ms} ms</div>
         </div>
       )}
       <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-ink-2">

@@ -6,13 +6,12 @@ import { useEffect, useMemo, useState } from "react";
 import { api, type RunTimeline, type Tick } from "@/lib/api";
 import { useExperiment } from "@/lib/useExperiment";
 import { dateTime, seconds, shortImage } from "@/lib/format";
-import { FAULTS, STAGES, STATUS, TARGETS, UI } from "@/content/tr";
+import { useLang, useT } from "@/lib/i18n";
 import WriteChart from "@/components/WriteChart";
 import {
   ClusterTimeline, CommentBox, GrafanaPanels, Interpretation, MedianTiles, MetricGlossary, OperationTable, ResultsTable, StageStepper,
 } from "@/components/ExperimentParts";
 
-const T = UI.experiment;
 const GRAFANA_URL = process.env.NEXT_PUBLIC_GRAFANA_URL ?? "http://127.0.0.1:13000";
 
 /** Outage = from the last success before the first failure to the next success. */
@@ -29,10 +28,11 @@ function outageFrom(ticks: Tick[]): { start: number; end: number } | null {
 
 export default function ExperimentView() {
   const id = useSearchParams().get("id") ?? "";
+  const { TEXT } = useT();
   if (!id) {
     return (
       <p className="text-ink-2">
-        Deney seçilmedi. <Link href="/experiments" className="underline">Deneyler listesine dön</Link>
+        {TEXT.experiment.notSelected} <Link href="/experiments" className="underline">{TEXT.experiment.backToList}</Link>
       </p>
     );
   }
@@ -40,7 +40,11 @@ export default function ExperimentView() {
 }
 
 function ExperimentBody({ id }: { id: string }) {
-  const x = useExperiment(id);
+  const lang = useLang();
+  const { FAULTS, STAGES, STATUS, TARGETS, UI, TEXT } = useT();
+  const T = UI.experiment;
+  const E = TEXT.experiment;
+  const x = useExperiment(id, lang);
   const [selectedRun, setSelectedRun] = useState<number | null>(null);
   const [loaded, setLoaded] = useState<{ key: string; data: RunTimeline } | null>(null);
   const [cancelling, setCancelling] = useState(false);
@@ -107,12 +111,13 @@ function ExperimentBody({ id }: { id: string }) {
 
       {/* explanation of what this experiment does */}
       <section className="card text-sm">
-        <h2 className="text-base font-semibold">Bu deney ne yapıyor?</h2>
+        <h2 className="text-base font-semibold">{E.whatTitle}</h2>
         <p className="mt-2">{fault?.description}</p>
         <p className="mt-2 text-ink-2">
-          {`Yazıcı her ${Math.round(cfg.interval_s * 1000)} ms'de bir numaralı tek bir satır yazar.`} {cfg.warmup_max_s ? `${cfg.warmup_s}–${cfg.warmup_max_s} s arasında rastgele seçilen` : `${cfg.warmup_s} s`} ısınmadan sonra arıza verilir (T0).
-          Küme yeniden sağlıklı olana kadar her değişiklik kaydedilir, sonra {cfg.post_fault_s} s daha yazılır ve onaylanmış her yazmanın tabloda olup olmadığı kontrol edilir.
-          {d.meta.versions && <> Sürümler: <span className="font-mono">{shortImage(d.meta.versions.operator_image)}</span>, <span className="font-mono">{shortImage(d.meta.versions.postgres_image)}</span>.</>}
+          {E.writerEvery(Math.round(cfg.interval_s * 1000))}{" "}
+          {E.afterWarmup(cfg.warmup_max_s ? E.warmupRandom(cfg.warmup_s, cfg.warmup_max_s) : `${cfg.warmup_s} s`)}{" "}
+          {E.untilHealthy(cfg.post_fault_s)}
+          {d.meta.versions && <> {E.versions}: <span className="font-mono">{shortImage(d.meta.versions.operator_image)}</span>, <span className="font-mono">{shortImage(d.meta.versions.postgres_image)}</span>.</>}
         </p>
         {d.meta.migrated_from && <p className="mt-2 text-ink-2">{T.migrated}</p>}
       </section>
@@ -209,7 +214,7 @@ function ExperimentBody({ id }: { id: string }) {
 
       {/* glossary */}
       <details className="card">
-        <summary className="cursor-pointer text-base font-semibold">Ölçülen değerler ve neden ölçtüğümüz</summary>
+        <summary className="cursor-pointer text-base font-semibold">{TEXT.method.metricsHeading}</summary>
         <div className="mt-4"><MetricGlossary compact /></div>
       </details>
     </div>

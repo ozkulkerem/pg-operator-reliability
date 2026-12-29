@@ -78,7 +78,7 @@ docs/      plans, campaign notes, audits, example reports
 ```
 
 ## Language
-Code identifiers are English. The panel, the result summaries and most of the working notes under `docs/` and `results/*/NOTES.md` are in Turkish, because they were written for a Turkish thesis. English documents: this README and [`docs/cnpg-stuck-standby.en.md`](docs/cnpg-stuck-standby.en.md).
+Code identifiers are English. The panel is in English by default; the EN | TR switch in the top bar changes it to Turkish (the choice is kept in the browser). The result summaries (`SUMMARY.md`) and most of the working notes under `docs/` and `results/*/NOTES.md` are in Turkish, because they were written for a Turkish thesis. English documents: this README and [`docs/cnpg-stuck-standby.en.md`](docs/cnpg-stuck-standby.en.md).
 
 ## License
 [MIT](LICENSE)

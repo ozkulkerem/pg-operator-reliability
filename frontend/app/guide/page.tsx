@@ -1,8 +1,11 @@
+"use client";
+
 import ComponentStatus from "@/components/ComponentStatus";
-import { GUIDE, PROGRESS, type Progress } from "@/content/tr";
+import type { Progress } from "@/content/tr";
+import { useT } from "@/lib/i18n";
 
 function Badge({ status }: { status: Progress }) {
-  const p = PROGRESS[status];
+  const p = useT().PROGRESS[status];
   return (
     <span className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium" style={{ color: p.color }}>
       <span aria-hidden>{p.icon}</span>
@@ -11,13 +14,9 @@ function Badge({ status }: { status: Progress }) {
   );
 }
 
-const IMPACT = {
-  yes: "✓ Evet, etkilenmez",
-  cli: "✓ Komut satırıyla",
-  no: "✕ Hayır",
-};
-
 export default function GuidePage() {
+  const { GUIDE, TEXT } = useT();
+  const G = TEXT.guide;
   return (
     <div className="space-y-6">
       <section>
@@ -34,7 +33,7 @@ export default function GuidePage() {
 
       {/* layers */}
       <section className="card">
-        <h2 className="text-base font-semibold">Katmanlar</h2>
+        <h2 className="text-base font-semibold">{G.layers}</h2>
         <ol className="mt-3 space-y-1.5 text-sm">
           {GUIDE.layers.map((l) => (
             <li key={l.n} className="grid grid-cols-[2rem_1fr] items-center gap-3 sm:grid-cols-[2rem_18rem_1fr_8rem]">
@@ -49,7 +48,7 @@ export default function GuidePage() {
 
       {/* scripts */}
       <section className="card space-y-5">
-        <h2 className="text-base font-semibold">Başlatma komutları: hangisi neyi başlatır, neden?</h2>
+        <h2 className="text-base font-semibold">{G.scriptsTitle}</h2>
         {GUIDE.scripts.map((s) => (
           <div key={s.name}>
             <h3 className="font-mono text-sm font-semibold">{s.name}</h3>
@@ -57,8 +56,8 @@ export default function GuidePage() {
             <table className="mt-2 w-full text-sm">
               <thead>
                 <tr className="border-b border-[var(--border)] text-left text-xs text-ink-2">
-                  <th className="w-1/2 py-1.5 pr-3 font-medium">Ne başlatır / kurar</th>
-                  <th className="py-1.5 font-medium">Neden önemli</th>
+                  <th className="w-1/2 py-1.5 pr-3 font-medium">{G.whatStarts}</th>
+                  <th className="py-1.5 font-medium">{G.whyMatters}</th>
                 </tr>
               </thead>
               <tbody>
@@ -80,9 +79,9 @@ export default function GuidePage() {
         <table className="mt-3 w-full text-sm">
           <thead>
             <tr className="border-b border-[var(--border)] text-left text-xs text-ink-2">
-              <th className="py-1.5 pr-3 font-medium">Kapalı olan</th>
-              <th className="py-1.5 pr-3 font-medium">Ne olur</th>
-              <th className="py-1.5 font-medium">Ölçüm yapılabilir mi?</th>
+              <th className="py-1.5 pr-3 font-medium">{G.down}</th>
+              <th className="py-1.5 pr-3 font-medium">{G.effect}</th>
+              <th className="py-1.5 font-medium">{G.canMeasure}</th>
             </tr>
           </thead>
           <tbody>
@@ -90,7 +89,7 @@ export default function GuidePage() {
               <tr key={what} className="border-b border-[var(--border)] last:border-0">
                 <td className="py-1.5 pr-3 font-medium">{what}</td>
                 <td className="py-1.5 pr-3">{effect}</td>
-                <td className="py-1.5" style={{ color: can === "no" ? "var(--critical)" : "var(--good-text)" }}>{IMPACT[can]}</td>
+                <td className="py-1.5" style={{ color: can === "no" ? "var(--critical)" : "var(--good-text)" }}>{G.impact[can]}</td>
               </tr>
             ))}
           </tbody>
@@ -113,9 +112,9 @@ export default function GuidePage() {
         <table className="mt-3 w-full text-sm">
           <thead>
             <tr className="border-b border-[var(--border)] text-left text-xs text-ink-2">
-              <th className="py-1.5 pr-3 font-medium">Örnek</th>
-              <th className="py-1.5 pr-3 font-medium">İçerik</th>
-              <th className="py-1.5 font-medium">Durum</th>
+              <th className="py-1.5 pr-3 font-medium">{G.example}</th>
+              <th className="py-1.5 pr-3 font-medium">{G.content}</th>
+              <th className="py-1.5 font-medium">{G.status}</th>
             </tr>
           </thead>
           <tbody>
@@ -137,9 +136,9 @@ export default function GuidePage() {
         <table className="mt-3 w-full text-sm">
           <thead>
             <tr className="border-b border-[var(--border)] text-left text-xs text-ink-2">
-              <th className="py-1.5 pr-3 font-medium">Formda yazan</th>
-              <th className="py-1.5 pr-3 font-medium">Durum</th>
-              <th className="py-1.5 font-medium">Not</th>
+              <th className="py-1.5 pr-3 font-medium">{G.formItem}</th>
+              <th className="py-1.5 pr-3 font-medium">{G.status}</th>
+              <th className="py-1.5 font-medium">{G.note}</th>
             </tr>
           </thead>
           <tbody>

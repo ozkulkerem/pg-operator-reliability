@@ -1,4 +1,5 @@
 // Typed client for the FastAPI backend (backend/pgrel/api/main.py).
+import type { Lang } from "@/content";
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 
 /** Link to an experiment page (id in the query string, see app/experiments/view/page.tsx). */
@@ -242,13 +243,14 @@ export interface Comparison {
 }
 
 export const api = {
-  comparison: (campaign?: string) =>
-    request<Comparison>(`/api/comparison${campaign ? `?campaign=${encodeURIComponent(campaign)}` : ""}`),
-  campaign: () => request<CampaignInfo>("/api/campaign"),
+  comparison: (lang: Lang, campaign?: string) =>
+    request<Comparison>(`/api/comparison?lang=${lang}${campaign ? `&campaign=${encodeURIComponent(campaign)}` : ""}`),
+  campaign: (lang: Lang) => request<CampaignInfo>(`/api/campaign?lang=${lang}`),
   cluster: () => request<ClusterInfo>("/api/cluster"),
-  components: () => request<{ api: { ok: boolean; busy: boolean }; components: ComponentCheck[] }>("/api/components"),
+  components: (lang: Lang) =>
+    request<{ api: { ok: boolean; busy: boolean }; components: ComponentCheck[] }>(`/api/components?lang=${lang}`),
   experiments: () => request<ExperimentListItem[]>("/api/experiments"),
-  experiment: (id: string) => request<ExperimentDetail>(`/api/experiments/${id}`),
+  experiment: (id: string, lang: Lang) => request<ExperimentDetail>(`/api/experiments/${id}?lang=${lang}`),
   savedEvents: (id: string) => request<StreamEvent[]>(`/api/experiments/${id}/events`),
   timeline: (id: string, run: number) => request<RunTimeline>(`/api/experiments/${id}/runs/${run}/timeline`),
   start: (cfg: Omit<ExperimentConfig, "group">) =>

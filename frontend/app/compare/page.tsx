@@ -3,14 +3,13 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { api, type Comparison } from "@/lib/api";
-import { COMPARE } from "@/content/tr";
 import { MetricTable, RunDots, WriteOverlay } from "@/components/CompareParts";
-
-const T = COMPARE;
+import { useLang, useT } from "@/lib/i18n";
 
 /** Comparison page: one scenario group of a campaign, every approach side by side.
  *  The choice of campaign and group is kept in the query string (?campaign=&group=). */
 export default function ComparePage() {
+  const T = useT().COMPARE;
   // useSearchParams() must stream in under <Suspense> (Next.js 16 with cacheComponents).
   return (
     <Suspense fallback={<p className="text-ink-2">{T.loading}</p>}>
@@ -20,6 +19,8 @@ export default function ComparePage() {
 }
 
 function CompareView() {
+  const lang = useLang();
+  const T = useT().COMPARE;
   const params = useSearchParams();
   const [data, setData] = useState<Comparison | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -29,11 +30,15 @@ function CompareView() {
   const [run, setRun] = useState(1);
 
   useEffect(() => {
-    api.comparison(campaign || undefined).then((d) => {
+    let alive = true;
+    api.comparison(lang, campaign || undefined).then((d) => {
+      if (!alive) return;
       setData(d);
       setGroupKey((g) => (g && d.groups.some((x) => x.key === g) ? g : d.groups[0]?.key ?? null));
-    }).then(() => setError(null)).catch((e: Error) => setError(e.message));
-  }, [campaign]);
+      setError(null);
+    }).catch((e: Error) => alive && setError(e.message));
+    return () => { alive = false; };
+  }, [campaign, lang]);
 
   const group = data?.groups.find((g) => g.key === groupKey) ?? null;
   const numeric = group ? group.metrics.filter((m) => group.scenarios.some((s) => s.values[m]?.some((v) => v !== null))) : [];
@@ -137,6 +142,7 @@ function CompareView() {
 }
 
 function Purpose({ aim, look }: { aim: string; look: string[] }) {
+  const T = useT().COMPARE;
   return (
     <div className="mt-2 rounded-md border border-[var(--border)] p-2 text-xs">
       <p><span className="font-medium">{T.aim}</span> {aim}</p>

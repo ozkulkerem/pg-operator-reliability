@@ -3,13 +3,15 @@
 import { useState } from "react";
 import { api, type ExperimentDetail, type Note, type RunResult, type Stat } from "@/lib/api";
 import type { ClusterEvent, RunState } from "@/lib/useExperiment";
-import { count, dateTime, seconds } from "@/lib/format";
-import { BACKUP_FAULTS, METRICS, STAGE_ORDER, STAGES, UI, UPGRADE_FAULTS } from "@/content/tr";
-
-const T = UI.experiment;
+import { count, dateTime, decimal, seconds } from "@/lib/format";
+import { BACKUP_FAULTS, STAGE_ORDER, UPGRADE_FAULTS } from "@/content/tr";
+import type { Dict } from "@/content";
+import { useT } from "@/lib/i18n";
 
 /* ------------------------------------------------------------ stages */
 export function StageStepper({ run, fault }: { run: RunState | undefined; fault: string }) {
+  const { STAGES, UI } = useT();
+  const T = UI.experiment;
   // Operations rebuild the cluster before every run; that stage takes minutes, so it is shown.
   const hasReset = UPGRADE_FAULTS.includes(fault) || BACKUP_FAULTS.includes(fault);
   const order = hasReset ? ["reset", ...STAGE_ORDER] : STAGE_ORDER;
@@ -46,18 +48,20 @@ export function StageStepper({ run, fault }: { run: RunState | undefined; fault:
 
 /* ------------------------------------------------------------ cluster timeline */
 export function ClusterTimeline({ events }: { events: ClusterEvent[] }) {
+  const { UI, TEXT } = useT();
+  const T = UI.experiment;
   if (events.length === 0) return <p className="text-sm text-ink-2">{T.waiting}</p>;
   return (
     <ol className="space-y-1.5 text-sm">
       {events.map((e, i) => (
         <li key={i} className="grid grid-cols-[4.5rem_1fr] gap-3">
-          <span className="num text-right text-ink-2">{e.t_s === null ? "önce" : seconds(e.t_s, 2)}</span>
+          <span className="num text-right text-ink-2">{e.t_s === null ? TEXT.experiment.before : seconds(e.t_s, 2)}</span>
           <span>
             <span className="font-mono text-[13px]">{e.status.primary}</span>
             {e.status.target_primary && e.status.target_primary !== e.status.primary && (
               <span className="font-mono text-[13px] text-ink-2"> → {e.status.target_primary}</span>
             )}
-            <span className="text-ink-2"> · {e.status.ready}/{e.status.desired} hazır · {e.status.phase}</span>
+            <span className="text-ink-2"> · {e.status.ready}/{e.status.desired} {TEXT.experiment.ready} · {e.status.phase}</span>
           </span>
         </li>
       ))}
@@ -66,32 +70,33 @@ export function ClusterTimeline({ events }: { events: ClusterEvent[] }) {
 }
 
 /* ------------------------------------------------------------ results */
-const COLUMNS: { key: keyof RunResult; label: string; kind: "s" | "n" }[] = [
-  { key: "first_error_s", label: "İlk hata", kind: "s" },
-  { key: "rto_write_s", label: "RTO (yazma)", kind: "s" },
-  { key: "outage_window_s", label: "Kesinti penceresi", kind: "s" },
-  { key: "max_commit_gap_s", label: "En uzun commit boşluğu", kind: "s" },
-  { key: "longest_attempt_s", label: "En uzun tek deneme", kind: "s" },
-  { key: "target_selected_s", label: "Aday seçildi", kind: "s" },
-  { key: "primary_switched_s", label: "Primary değişti", kind: "s" },
-  { key: "healthy_reported_s", label: "Sağlıklı göründü", kind: "s" },
-  { key: "full_recovery_s", label: "Tam toparlanma", kind: "s" },
-  { key: "confirmed_writes", label: "Onaylı", kind: "n" },
-  { key: "failed_writes", label: "Hatalı", kind: "n" },
-  { key: "rpo_lost_count", label: "RPO kayıp", kind: "n" },
-  { key: "split_brain_writes", label: "Çift primary yazması", kind: "n" },
-  { key: "ambiguous_writes", label: "Belirsiz", kind: "n" },
+const COLUMNS: { key: keyof RunResult; kind: "s" | "n" }[] = [
+  { key: "first_error_s", kind: "s" },
+  { key: "rto_write_s", kind: "s" },
+  { key: "outage_window_s", kind: "s" },
+  { key: "max_commit_gap_s", kind: "s" },
+  { key: "longest_attempt_s", kind: "s" },
+  { key: "target_selected_s", kind: "s" },
+  { key: "primary_switched_s", kind: "s" },
+  { key: "healthy_reported_s", kind: "s" },
+  { key: "full_recovery_s", kind: "s" },
+  { key: "confirmed_writes", kind: "n" },
+  { key: "failed_writes", kind: "n" },
+  { key: "rpo_lost_count", kind: "n" },
+  { key: "split_brain_writes", kind: "n" },
+  { key: "ambiguous_writes", kind: "n" },
 ];
 
 export function ResultsTable({ runs, selected, onSelect }: { runs: RunResult[]; selected: number | null; onSelect: (n: number) => void }) {
+  const { UI, TEXT } = useT();
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-[var(--border)] text-left text-xs text-ink-2">
-            <th className="py-2 pr-3 font-medium">Tekrar</th>
-            <th className="py-2 pr-3 font-medium">Eski → yeni primary</th>
-            {COLUMNS.map((c) => <th key={c.key} className="py-2 pr-3 text-right font-medium">{c.label}</th>)}
+            <th className="py-2 pr-3 font-medium">{UI.experiment.run}</th>
+            <th className="py-2 pr-3 font-medium">{TEXT.experiment.oldNew}</th>
+            {COLUMNS.map((c) => <th key={c.key} className="py-2 pr-3 text-right font-medium">{TEXT.resultColumns[c.key]}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -116,45 +121,43 @@ export function ResultsTable({ runs, selected, onSelect }: { runs: RunResult[]; 
 
 /* Operation-specific values (backup/restore, pgrel/backup_ops.py extra_metrics). Shown only for
    the columns that at least one run has. */
-const OPERATION_COLUMNS: { key: string; label: string; kind: "s" | "n" | "ms" | "bytes" | "bool" | "text" | "action" }[] = [
-  { key: "warmup_s", label: "Arızadan önce yazma", kind: "s" },
-  { key: "replica_stuck", label: "Geride kalan kopya", kind: "bool" },
-  { key: "detection_s", label: "Fark etme süresi (ayar)", kind: "s" },
-  { key: "reaction_s", label: "Müdahaleye başlama (ayar)", kind: "s" },
-  { key: "outage_detected_s", label: "Alarm anı (T0'dan)", kind: "s" },
-  { key: "runbook_action", label: "Nöbetçi ne yaptı", kind: "action" },
-  { key: "runbook_script_s", label: "Betik süresi (promote'a kadar)", kind: "s" },
-  { key: "backup_duration_s", label: "Yedek süresi", kind: "s" },
-  { key: "backup_size_bytes", label: "Yedek boyutu", kind: "bytes" },
-  { key: "backup_instance", label: "Yedeği alan sunucu", kind: "text" },
-  { key: "latency_before_p99_ms", label: "Gecikme p99 (önce)", kind: "ms" },
-  { key: "latency_during_p99_ms", label: "Gecikme p99 (yedek sırasında)", kind: "ms" },
-  { key: "latency_during_max_ms", label: "En uzun gecikme (yedek sırasında)", kind: "ms" },
-  { key: "lost_before_crash_s", label: "Kaybın kapsadığı süre", kind: "s" },
-  { key: "delete_duration_s", label: "Silme süresi", kind: "s" },
-  { key: "restore_duration_s", label: "Geri yükleme süresi", kind: "s" },
-  { key: "probe_table_restored", label: "Ölçüm tablosu geri geldi", kind: "bool" },
-  { key: "pitr_target_time", label: "PITR hedefi", kind: "text" },
-  { key: "pitr_missing_before_target", label: "Hedeften önce olup gelmeyen", kind: "n" },
-  { key: "pitr_present_after_target", label: "Hedeften sonra olup gelen", kind: "n" },
+const OPERATION_COLUMNS: { key: string; kind: "s" | "n" | "ms" | "bytes" | "bool" | "text" | "action" }[] = [
+  { key: "warmup_s", kind: "s" },
+  { key: "replica_stuck", kind: "bool" },
+  { key: "detection_s", kind: "s" },
+  { key: "reaction_s", kind: "s" },
+  { key: "outage_detected_s", kind: "s" },
+  { key: "runbook_action", kind: "action" },
+  { key: "runbook_script_s", kind: "s" },
+  { key: "backup_duration_s", kind: "s" },
+  { key: "backup_size_bytes", kind: "bytes" },
+  { key: "backup_instance", kind: "text" },
+  { key: "latency_before_p99_ms", kind: "ms" },
+  { key: "latency_during_p99_ms", kind: "ms" },
+  { key: "latency_during_max_ms", kind: "ms" },
+  { key: "lost_before_crash_s", kind: "s" },
+  { key: "delete_duration_s", kind: "s" },
+  { key: "restore_duration_s", kind: "s" },
+  { key: "probe_table_restored", kind: "bool" },
+  { key: "pitr_target_time", kind: "text" },
+  { key: "pitr_missing_before_target", kind: "n" },
+  { key: "pitr_present_after_target", kind: "n" },
 ];
 
-export const RUNBOOK_ACTIONS: Record<string, string> = {
-  "no-alarm": "alarm çalmadı", "recovered-before-action": "müdahale gerekmedi", failover: "failover",
-};
-
-function operationValue(v: unknown, kind: string): string {
+function operationValue(v: unknown, kind: string, X: Dict["TEXT"]): string {
   if (v === null || v === undefined) return "—";
   if (kind === "s") return seconds(v as number, 2);
-  if (kind === "ms") return `${(v as number).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} ms`;
-  if (kind === "bytes") return `${((v as number) / 1024 / 1024).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} MB`;
-  if (kind === "action") return RUNBOOK_ACTIONS[v as string] ?? String(v);
-  if (kind === "bool") return v ? "evet" : "hayır";
+  if (kind === "ms") return `${decimal(v as number, 1)} ms`;
+  if (kind === "bytes") return `${decimal((v as number) / 1024 / 1024, 1)} MB`;
+  if (kind === "action") return X.runbookActions[v as string] ?? String(v);
+  if (kind === "bool") return v ? X.experiment.yes : X.experiment.no;
   if (kind === "n") return count(v as number);
   return String(v);
 }
 
 export function OperationTable({ runs }: { runs: RunResult[] }) {
+  const { UI, TEXT } = useT();
+  const T = UI.experiment;
   const rows = runs as unknown as Record<string, unknown>[];
   const cols = OPERATION_COLUMNS.filter((c) => rows.some((r) => r[c.key] !== undefined));
   if (cols.length === 0) return null;
@@ -164,8 +167,8 @@ export function OperationTable({ runs }: { runs: RunResult[] }) {
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-[var(--border)] text-left text-xs text-ink-2">
-            <th className="py-2 pr-3 font-medium">Tekrar</th>
-            {cols.map((c) => <th key={c.key} className="py-2 pr-3 text-right font-medium">{c.label}</th>)}
+            <th className="py-2 pr-3 font-medium">{T.run}</th>
+            {cols.map((c) => <th key={c.key} className="py-2 pr-3 text-right font-medium">{TEXT.operationColumns[c.key]}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -174,7 +177,7 @@ export function OperationTable({ runs }: { runs: RunResult[] }) {
               <td className="py-2 pr-3">{String(r.run)}</td>
               {cols.map((c) => (
                 <td key={c.key} className={`py-2 pr-3 text-right ${c.kind === "text" ? "font-mono text-[13px]" : "num"}`}>
-                  {operationValue(r[c.key], c.kind)}
+                  {operationValue(r[c.key], c.kind, TEXT)}
                 </td>
               ))}
             </tr>
@@ -186,11 +189,12 @@ export function OperationTable({ runs }: { runs: RunResult[] }) {
 }
 
 export function MedianTiles({ medians }: { medians: Record<string, Stat | null> }) {
-  const tiles: { key: string; label: string; unit: "s" | "n" }[] = [
-    { key: "rto_write_s", label: "RTO (yazma)", unit: "s" },
-    { key: "max_commit_gap_s", label: "En uzun commit boşluğu", unit: "s" },
-    { key: "full_recovery_s", label: "Tam toparlanma (T2)", unit: "s" },
-    { key: "rpo_lost_count", label: "RPO kayıp yazma", unit: "n" },
+  const { TEXT } = useT();
+  const tiles: { key: string; unit: "s" | "n" }[] = [
+    { key: "rto_write_s", unit: "s" },
+    { key: "max_commit_gap_s", unit: "s" },
+    { key: "full_recovery_s", unit: "s" },
+    { key: "rpo_lost_count", unit: "n" },
   ];
   return (
     <div className="grid gap-3 sm:grid-cols-4">
@@ -199,7 +203,7 @@ export function MedianTiles({ medians }: { medians: Record<string, Stat | null> 
         const fmt = (v: number) => (t.unit === "s" ? seconds(v) : count(v));
         return (
           <div key={t.key} className="rounded-lg border border-[var(--border)] p-3">
-            <div className="text-xs text-ink-2">{t.label}</div>
+            <div className="text-xs text-ink-2">{TEXT.medianTiles[t.key]}</div>
             <div className="num mt-1 text-2xl font-semibold">{m ? fmt(m.median) : "—"}</div>
             <div className="num text-xs text-ink-2">{m ? `${fmt(m.min)} – ${fmt(m.max)}` : ""}</div>
           </div>
@@ -211,6 +215,7 @@ export function MedianTiles({ medians }: { medians: Record<string, Stat | null> 
 
 /* ------------------------------------------------------------ interpretation */
 export function Interpretation({ notes }: { notes: Note[] }) {
+  const T = useT().UI.experiment;
   if (notes.length === 0) return <p className="text-sm text-ink-2">{T.noInterpretation}</p>;
   return (
     <ul className="space-y-3">
@@ -233,6 +238,8 @@ export function Interpretation({ notes }: { notes: Note[] }) {
 
 /* ------------------------------------------------------------ comments */
 export function CommentBox({ id, initial }: { id: string; initial: ExperimentDetail["comments"] }) {
+  const { UI, TEXT } = useT();
+  const T = UI.experiment;
   const [text, setText] = useState(initial.text);
   const [savedAt, setSavedAt] = useState(initial.updated_at);
   const [state, setState] = useState<"idle" | "saving" | "saved" | "error">("idle");
@@ -255,22 +262,19 @@ export function CommentBox({ id, initial }: { id: string; initial: ExperimentDet
           {T.save}
         </button>
         {state === "saved" && <span className="text-good-text">✓ {T.saved}</span>}
-        {state === "error" && <span className="text-critical">✕ kaydedilemedi</span>}
-        {savedAt && <span className="text-xs text-ink-2">son kayıt: {dateTime(savedAt)}</span>}
+        {state === "error" && <span className="text-critical">✕ {TEXT.experiment.saveFailed}</span>}
+        {savedAt && <span className="text-xs text-ink-2">{TEXT.experiment.lastSaved}: {dateTime(savedAt)}</span>}
       </div>
     </div>
   );
 }
 
 /* ------------------------------------------------------------ grafana */
-const PANELS = [
-  { id: 1, title: "Yazıcı: başarılı / hatalı yazma" },
-  { id: 3, title: "PostgreSQL rolü" },
-  { id: 4, title: "Replikasyon gecikmesi" },
-  { id: 5, title: "Deney aşaması" },
-];
+const PANELS = [1, 3, 4, 5];
 
 export function GrafanaPanels({ grafanaUrl, from, to, live }: { grafanaUrl: string; from: number | null; to: number | null; live: boolean }) {
+  const { UI, TEXT } = useT();
+  const T = UI.experiment;
   if (!live && from === null) {
     return <p className="text-sm text-ink-2">{T.noGrafanaData}</p>;
   }
@@ -279,9 +283,9 @@ export function GrafanaPanels({ grafanaUrl, from, to, live }: { grafanaUrl: stri
   return (
     <div>
       <div className="grid gap-3 lg:grid-cols-2">
-        {PANELS.map((p) => (
-          <iframe key={p.id} title={p.title} loading="lazy" className="h-56 w-full rounded-lg border border-[var(--border)]"
-            src={`${grafanaUrl}/d-solo/pgrel-experiment/x?orgId=1&panelId=${p.id}&${range}`} />
+        {PANELS.map((id) => (
+          <iframe key={id} title={TEXT.grafanaPanels[id]} loading="lazy" className="h-56 w-full rounded-lg border border-[var(--border)]"
+            src={`${grafanaUrl}/d-solo/pgrel-experiment/x?orgId=1&panelId=${id}&${range}`} />
         ))}
       </div>
       <a href={dashboard} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm underline">{T.openGrafana} ↗</a>
@@ -291,13 +295,14 @@ export function GrafanaPanels({ grafanaUrl, from, to, live }: { grafanaUrl: stri
 
 /* ------------------------------------------------------------ glossary */
 export function MetricGlossary({ compact = false }: { compact?: boolean }) {
+  const { METRICS, TEXT } = useT();
   return (
     <dl className={`grid gap-4 ${compact ? "sm:grid-cols-2" : "md:grid-cols-2"}`}>
       {METRICS.map((m) => (
         <div key={m.key} className="rounded-lg border border-[var(--border)] p-3 text-sm">
           <dt className="font-medium">{m.label} <code className="text-xs text-ink-2">{m.key}</code></dt>
           <dd className="mt-1">{m.definition}</dd>
-          <dd className="mt-1 text-ink-2"><span className="font-medium">Neden ölçüyoruz?</span> {m.why}</dd>
+          <dd className="mt-1 text-ink-2"><span className="font-medium">{TEXT.experiment.why}</span> {m.why}</dd>
         </div>
       ))}
     </dl>

@@ -21,6 +21,7 @@ from pydantic import BaseModel, Field
 
 from ..experiment import FAULTS, TARGETS, ExperimentConfig
 from ..interpretation import interpret
+from ..i18n import translate
 from ..paths import RESULTS_DIR
 from ..summary import medians
 from .components import check_all
@@ -32,6 +33,8 @@ from ..thesis import ordered, variant
 from ..switch import activate, active_target
 import threading
 from .runner import TICK_S, experiment_dir, experiment_id, manager
+
+Lang = Literal["en", "tr"]
 
 GRAFANA_URL = "http://127.0.0.1:13000"
 PROMETHEUS_URL = "http://127.0.0.1:19090"
@@ -145,13 +148,13 @@ def cluster():
 
 
 @app.get("/api/components")
-def components():
+def components(lang: Lang = "tr"):
     """Up/down state of every layer, for the guide page."""
-    return {"api": {"ok": True, "busy": manager.busy()}, "components": check_all()}
+    return {"api": {"ok": True, "busy": manager.busy()}, "components": check_all(lang)}
 
 
 @app.get("/api/campaign")
-def campaign():
+def campaign(lang: Lang = "tr"):
     """The scenarios of the main campaign with their explanations and progress (overview page)."""
     root = RESULTS_DIR / CAMPAIGN
     entries = (_read_json(root / "progress.json", {}) or {}).get("scenarios", {})
@@ -161,17 +164,18 @@ def campaign():
         for s in g.scenarios:
             e = entries.get(s.key, {})
             folder = e.get("experiment_dir")
-            rows.append({"key": s.key, "label": s.label, "target": s.target, "fault": s.fault, "extra": s.extra,
+            rows.append({"key": s.key, "label": translate(s.label, lang), "target": s.target, "fault": s.fault, "extra": s.extra,
                          "est_min": s.est_min, "status": e.get("status", "waiting"),
                          "runs_done": runs_done(root / folder) if folder else 0,
                          "errors": len(e.get("errors", [])),
                          "experiment_id": experiment_id(CAMPAIGN, folder) if folder else None})
-        groups.append({"key": g.key, "title": g.title, "what": g.what, "why": g.why, "scenarios": rows})
+        groups.append({"key": g.key, "title": translate(g.title, lang), "what": translate(g.what, lang),
+                       "why": translate(g.why, lang), "scenarios": rows})
     return {"name": CAMPAIGN, "repetitions": REPETITIONS, "running": campaign_running() == CAMPAIGN, "groups": groups}
 
 
 @app.get("/api/comparison")
-def comparison(campaign: str = CAMPAIGN):
+def comparison(campaign: str = CAMPAIGN, lang: Lang = "tr"):
     """Comparison page: every group of a finished (or running) campaign, its scenarios side by side,
     the statistics of each metric (same as docs/<campaign>.md) and every run's value for the dot plots."""
     campaigns = sorted(p.name for p in RESULTS_DIR.glob("campaign-*") if (p / "progress.json").exists())
@@ -198,13 +202,15 @@ def comparison(campaign: str = CAMPAIGN):
                 else:
                     stats[m] = describe(vs)
                     values[m] = vs
-            scenarios.append({"key": s.key, "label": variant(s), "target": s.target,
+            scenarios.append({"key": s.key, "label": translate(variant(s), lang), "target": s.target,
                               "experiment_id": experiment_id(campaign, folder),
                               "runs": [r.get("run") for r in runs], "stats": stats, "values": values})
         if scenarios:
-            groups.append({"key": g.key, "title": g.title, "what": g.what, "why": g.why,
+            groups.append({"key": g.key, "title": translate(g.title, lang), "what": translate(g.what, lang),
+                           "why": translate(g.why, lang),
                            "metrics": g.metrics, "scenarios": scenarios})
-    metrics = {k: {"label": v[0], "kind": v[1], "help": v[2]} for k, v in REPORT_METRICS.items()}
+    metrics = {k: {"label": translate(v[0], lang), "kind": v[1], "help": translate(v[2], lang)}
+               for k, v in REPORT_METRICS.items()}
     return {"name": campaign, "campaigns": campaigns, "metrics": metrics, "groups": groups}
 
 
@@ -293,7 +299,7 @@ def list_experiments():
 
 
 @app.get("/api/experiments/{exp_id}")
-def get_experiment(exp_id: str):
+def get_experiment(exp_id: str, lang: Lang = "tr"):
     live = manager.get(exp_id)
     d = experiment_dir(exp_id) if live else _checked_dir(exp_id)
     meta = _read_json(d / "config.json") or {"config": asdict(live.cfg) if live else {}}
@@ -305,7 +311,7 @@ def get_experiment(exp_id: str):
         "meta": meta,
         "runs": runs,
         "medians": medians(runs),
-        "interpretation": interpret(runs, meta) if runs else [],
+        "interpretation": interpret(runs, meta, lang) if runs else [],
         "comments": _read_json(d / "comments.json", {"text": "", "updated_at": None}),
         "live": live is not None and live.status == "running",
     }

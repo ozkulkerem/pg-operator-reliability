@@ -1,12 +1,12 @@
+"use client";
+
 import ArchitectureDiagram from "@/components/ArchitectureDiagram";
 import ScenarioCatalogue from "@/components/ScenarioCatalogue";
-import { OVERVIEW } from "@/content/overview";
-import { CHECKED_ON, SOURCES, TARGETS } from "@/content/tr";
 import { seconds } from "@/lib/format";
-
-const O = OVERVIEW;
+import { useT } from "@/lib/i18n";
 
 function FreezeBars() {
+  const O = useT().OVERVIEW;
   const max = Math.max(...O.freeze.rows.map((r) => r.total));
   return (
     <div className="mt-3 space-y-2 text-sm">
@@ -30,6 +30,7 @@ function FreezeBars() {
 }
 
 export default function OverviewPage() {
+  const { CHECKED_ON, OVERVIEW: O, SOURCES, TARGETS, TEXT } = useT();
   return (
     <div className="space-y-6">
       <section>
@@ -62,7 +63,7 @@ export default function OverviewPage() {
               {O.managers.rows.map(([head, ...cells]) => (
                 <tr key={head} className="border-b border-[var(--border)] align-top last:border-0">
                   <th scope="row" className="py-2 pr-3 text-left font-normal text-ink-2">{head}</th>
-                  {cells.map((c) => <td key={c} className="py-2 pr-3">{c}</td>)}
+                  {cells.map((c, i) => <td key={i} className="py-2 pr-3">{c}</td>)}
                 </tr>
               ))}
             </tbody>
@@ -70,8 +71,8 @@ export default function OverviewPage() {
         </div>
         <p className="mt-3 text-ink-2">{O.managers.note}</p>
         <p className="mt-2 text-xs text-ink-2">
-          Kaynaklar: <a className="underline" href={SOURCES.cnpgFailover.url}>{SOURCES.cnpgFailover.label}</a>,{" "}
-          <a className="underline" href={SOURCES.patroniHa.url}>{SOURCES.patroniHa.label}</a> (kontrol: {CHECKED_ON}).
+          {TEXT.sources}: <a className="underline" href={SOURCES.cnpgFailover.url}>{SOURCES.cnpgFailover.label}</a>,{" "}
+          <a className="underline" href={SOURCES.patroniHa.url}>{SOURCES.patroniHa.label}</a> ({TEXT.checked}: {CHECKED_ON}).
         </p>
       </section>
 

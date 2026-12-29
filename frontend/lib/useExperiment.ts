@@ -1,5 +1,6 @@
 "use client";
 
+import type { Lang } from "@/content";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, type ClusterStatus, type ExperimentDetail, type RunResult, type StreamEvent, type Tick } from "./api";
 
@@ -100,7 +101,7 @@ function applyEvent(runs: Record<number, RunState>, e: StreamEvent, warmup: numb
   return { ...runs, [e.run]: r };
 }
 
-export function useExperiment(id: string): ExperimentState {
+export function useExperiment(id: string, lang: Lang): ExperimentState {
   const [detail, setDetail] = useState<ExperimentDetail | null>(null);
   const [runs, setRuns] = useState<Record<number, RunState>>({});
   const [currentRun, setCurrentRun] = useState<number | null>(null);
@@ -110,33 +111,50 @@ export function useExperiment(id: string): ExperimentState {
   const [lastEventTs, setLast] = useState<number | null>(null);
   const [version, setVersion] = useState(0);
   const warmupRef = useRef(10);
+  // The interpretation text comes from the API in the panel language.
+  const langRef = useRef(lang);
 
   const reload = useCallback(() => setVersion((v) => v + 1), []);
 
   useEffect(() => {
+    if (langRef.current === lang) return;
+    langRef.current = lang;
+    let alive = true;
+    api.experiment(id, lang).then((d) => alive && setDetail(d)).catch(() => undefined);
+    return () => { alive = false; };
+  }, [id, lang]);
+
+  useEffect(() => {
     let source: EventSource | null = null;
     let cancelled = false;
+
+    const refresh = () => {
+      const asked = langRef.current;
+      api.experiment(id, asked).then((d) => !cancelled && asked === langRef.current && setDetail(d)).catch(() => undefined);
+    };
 
     const handle = (e: StreamEvent) => {
       setFirst((f) => f ?? e.ts);
       setLast(e.ts);
       if (e.run !== undefined) setCurrentRun(e.run);
       if (e.kind === "run_result") {
-        api.experiment(id).then((d) => !cancelled && setDetail(d)).catch(() => undefined);
+        refresh();
       }
       if (e.kind === "experiment_finished") {
         setLive(false);
         source?.close();
-        api.experiment(id).then((d) => !cancelled && setDetail(d)).catch(() => undefined);
+        refresh();
       }
       setRuns((prev) => applyEvent(prev, e, warmupRef.current));
     };
 
     (async () => {
       try {
-        const d = await api.experiment(id);
+        const asked = langRef.current;
+        const d = await api.experiment(id, asked);
         if (cancelled) return;
-        setDetail(d);
+        // If the language changed meanwhile, the language effect has fetched the right text.
+        if (asked === langRef.current) setDetail(d);
         warmupRef.current = d.meta.config?.warmup_s ?? 10;
         setRuns({});
         if (d.live) {
