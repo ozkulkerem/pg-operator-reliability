@@ -4,6 +4,8 @@
 
 Experiment testbed for an MSc thesis on the reliability of **PostgreSQL Kubernetes operators**. It compares CloudNativePG, Percona Operator for PostgreSQL and manual management (StatefulSet + runbook, no operator) during failover, backup and restore, and minor version upgrades, and measures downtime (**RTO**) and data loss (**RPO**) from the application's point of view. Experiments are started from a web panel and followed stage by stage; Grafana panels are embedded in the page.
 
+![What is compared: the same writer, Service, primary/standbys and backup store; only the manager changes](docs/images/architecture.svg)
+
 > Thesis (Turkish): *PostgreSQL Kubernetes Operatörleri ile Otomatik Yedekleme, Yük Devretme ve Sürüm Yükseltme İşlemlerinin Güvenilirlik Analizi* (Sakarya University, Computer Engineering MSc).
 
 ## Versions under test
@@ -20,16 +22,20 @@ Experiment testbed for an MSc thesis on the reliability of **PostgreSQL Kubernet
 - **CloudNativePG finding:** after freezing the primary's node, the non-promoted replica stays connected to the frozen former primary and diverges onto the old timeline when the node thaws, while the operator reports the cluster as healthy (10/10 runs). Write-up with a verification experiment: [`docs/cnpg-stuck-standby.en.md`](docs/cnpg-stuck-standby.en.md). Upstream issue: [cloudnative-pg/cloudnative-pg#12286](https://github.com/cloudnative-pg/cloudnative-pg/issues/12286).
 
 ## Architecture
-```
-Browser ─► frontend/ (Next.js, :3000) ── REST + SSE ──► backend/ (FastAPI, :8000) ──► pgrel experiment engine
-                │ iframe                                    │ /metrics                    │
-                ▼                                           ▼                             ▼
-         Grafana (:13000) ◄── Prometheus (:19090) ◄── API + CNPG metrics          kind cluster "pgrel"
-                                                                                  PostgreSQL :15432 (NodePort)
-```
+![Test setup: the experiment engine on the computer, PostgreSQL and the management components in a kind cluster](docs/images/testbed.svg)
+
+Everything runs on one computer. The management components (operator, Chaos Mesh, Prometheus, Grafana, RustFS) sit on the control-plane node and each PostgreSQL server on its own worker node, so a node fault does not take the operator with it. The panel (Next.js) talks to the API (FastAPI) over REST and server-sent events.
+
 The panel does not measure anything itself; it calls the experiment engine. Every number in the thesis comes from the files under `results/`.
 
 **How a run is measured:** a writer inserts one row every 50 ms through the cluster's read-write Service and records every attempt (time, success, error). After the fault, the engine follows the cluster until it is healthy again. At the end a verifier checks that every acknowledged write is present in the new primary (RPO). Downtime is the longest gap between successful writes.
+
+## Panel
+The panel starts experiments, follows them stage by stage and compares the approaches run by run. It is in English by default; the **EN | TR** switch in the top bar changes it to Turkish.
+
+![Experiment page: stages and the writer's successful and failed writes around the fault](docs/images/panel-experiment.png)
+
+![Comparison page: every run as a dot, and the writes of one run overlaid on one time axis](docs/images/panel-compare.png)
 
 ## Requirements (Windows)
 Docker Desktop, `kind` v0.33.0, `kubectl`, Helm v3 (for Chaos Mesh), Python 3.11, Node.js ≥ 20.9.

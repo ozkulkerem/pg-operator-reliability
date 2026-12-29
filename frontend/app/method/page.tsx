@@ -1,6 +1,7 @@
 "use client";
 
 import { MetricGlossary } from "@/components/ExperimentParts";
+import SetupDiagram from "@/components/SetupDiagram";
 import { useT } from "@/lib/i18n";
 
 export default function MethodPage() {
@@ -16,7 +17,7 @@ export default function MethodPage() {
 
       <section className="card text-sm">
         <h2 className="mb-2 text-base font-semibold">{METHOD.setup.heading}</h2>
-        <pre className="overflow-x-auto rounded-lg bg-page p-3 font-mono text-[12px] leading-relaxed">{TEXT.method.diagram}</pre>
+        <SetupDiagram />
         <ul className="mt-3 list-disc space-y-1 pl-5">
           {METHOD.setup.items.map((i) => <li key={i}>{i}</li>)}
         </ul>

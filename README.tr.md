@@ -4,6 +4,8 @@
 
 Yüksek lisans tezi deney düzeneği. **PostgreSQL Kubernetes operatörlerinin** (CloudNativePG ve Percona Operator for PostgreSQL) ve operatörsüz elle yönetimin (StatefulSet + çalışma kılavuzu) yük devretme, yedekleme ve geri yükleme, küçük sürüm yükseltme sırasındaki güvenilirliğini uygulamanın gözünden kesinti (**RTO**) ve veri kaybı (**RPO**) olarak ölçer. Deneyler bir web panelinden başlatılır ve aşama aşama izlenir; Grafana panelleri sayfaya gömülüdür.
 
+![Karşılaştırılan düzen: yazıcı, Service, birincil/kopyalar ve yedek deposu aynı; yalnızca yöneten değişir](docs/images/architecture.svg)
+
 > Tez: *PostgreSQL Kubernetes Operatörleri ile Otomatik Yedekleme, Yük Devretme ve Sürüm Yükseltme İşlemlerinin Güvenilirlik Analizi* (Sakarya Üniversitesi, Bilgisayar Mühendisliği yüksek lisans).
 
 ## Sınanan sürümler
@@ -20,16 +22,20 @@ Yüksek lisans tezi deney düzeneği. **PostgreSQL Kubernetes operatörlerinin**
 - **CloudNativePG bulgusu:** Birincilin düğümü dondurulunca terfi etmeyen kopya donmuş eski birincile bağlı kalıyor ve düğüm çözülünce eski zaman çizgisine sapıyor; operatör bu sırada kümeyi sağlıklı bildiriyor (10 koşunun 10'u). Doğrulama deneyiyle birlikte: [`docs/cnpg-stuck-standby.md`](docs/cnpg-stuck-standby.md), [`docs/b5-verification-plan.md`](docs/b5-verification-plan.md), İngilizce özet: [`docs/cnpg-stuck-standby.en.md`](docs/cnpg-stuck-standby.en.md). CNPG hata kaydı: [#12286](https://github.com/cloudnative-pg/cloudnative-pg/issues/12286).
 
 ## Mimari
-```
-Tarayıcı ─► frontend/ (Next.js, :3000) ── REST + SSE ──► backend/ (FastAPI, :8000) ──► pgrel deney motoru
-                 │ iframe                                     │ /metrics                    │
-                 ▼                                            ▼                             ▼
-          Grafana (:13000) ◄── Prometheus (:19090) ◄── API + CNPG metrikleri      Kind kümesi "pgrel"
-                                                                                   PostgreSQL :15432 (NodePort)
-```
+![Deney düzeneği: deney motoru bilgisayarda, PostgreSQL ve yönetim bileşenleri kind kümesinde](docs/images/testbed.svg)
+
+Her şey tek bilgisayarda çalışır. Yönetim bileşenleri (operatör, Chaos Mesh, Prometheus, Grafana, RustFS) kontrol düzlemi düğümünde, her PostgreSQL sunucusu ayrı bir işçi düğümünde durur; böylece bir düğüm arızası operatörü götürmez. Panel (Next.js) API ile (FastAPI) REST ve sunucu olaylarıyla (SSE) konuşur. Şekillerdeki metinler İngilizcedir; panelde aynı çizimler Türkçe de görülebilir.
+
 Arayüz ölçmez, deney motorunu çağırır. Tez sayıları her zaman `results/` altındaki dosyalardan gelir.
 
 **Bir koşu nasıl ölçülür:** Yazıcı, kümenin okuma-yazma Service'i üzerinden her 50 ms'de bir satır ekler ve her denemeyi (zaman, başarı, hata) kaydeder. Arızadan sonra motor kümeyi yeniden sağlıklı olana kadar izler. Sonda doğrulayıcı, onaylanmış her yazmanın yeni birincilde olup olmadığına bakar (RPO). Kesinti, başarılı yazmalar arasındaki en uzun boşluktur.
+
+## Panel
+Panel deneyleri başlatır, aşama aşama izler ve yaklaşımları koşu koşu karşılaştırır. Varsayılan dili İngilizcedir; üst çubuktaki **EN | TR** düğmesiyle Türkçeye geçilir.
+
+![Deney sayfası: aşamalar ve arıza çevresinde yazıcının başarılı ve hatalı yazmaları](docs/images/panel-experiment.png)
+
+![Karşılaştırma sayfası: her koşu bir nokta, seçilen koşunun yazmaları aynı zaman ekseninde](docs/images/panel-compare.png)
 
 ## Gerekenler (Windows)
 Docker Desktop, `kind` v0.33.0, `kubectl`, Helm v3 (Chaos Mesh için), Python 3.11, Node.js ≥ 20.9.

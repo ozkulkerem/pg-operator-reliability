@@ -701,11 +701,6 @@ export const TEXT = {
     methodLink: "Aim, method and measured values →",
   },
   method: {
-    diagram: `Browser ─► Panel (Next.js) ──► API (FastAPI) ──► Experiment engine (Python)
-                                                     │
-              Writer ── NodePort 127.0.0.1:15432 ────┼──► kind cluster: PostgreSQL (1 primary + 2 standbys, CNPG)
-                                                     │
-              Prometheus ◄── /metrics ───────────────┘     Grafana ◄── Prometheus ◄── CNPG metrics`,
     faultTypes: "Fault types",
     chaosGrace: "Chaos Mesh's pod-kill also uses a grace period (gracePeriod) of 0 by default;",
     metricsHeading: "Measured values and why we measure them",
@@ -786,6 +781,28 @@ export const TEXT = {
     t0: "T0 fault",
     longestAttempt: "longest attempt",
     minutes: "min",
+  },
+  setup: {
+    caption: "Everything runs on one computer: the experiment engine on the computer, PostgreSQL and the management components in the kind cluster inside Docker. The management components sit on the control-plane node, the PostgreSQL servers on separate worker nodes, so a node fault does not take the operator with it.",
+    host: "Computer (Docker Desktop)",
+    browser: "Browser",
+    browserSub: "panel + embedded Grafana",
+    panel: "Panel",
+    engine: "Experiment engine",
+    engineSub1: "writer · fault · observer",
+    engineSub2: "verifier (Python)",
+    cluster: "kind cluster (Kubernetes 1.37.0)",
+    controlPlane: "control-plane node",
+    operator: "Operator",
+    chaosSub: "fault tool",
+    storeSub: "backup store",
+    workers: "worker nodes",
+    node: (n: number) => `worker node ${n}`,
+    writes: "writes",
+    manages: "manages",
+    archive: "backup + WAL archive",
+    fault1: "red arrow: injects faults",
+    fault2: "(Chaos Mesh, docker pause)",
   },
   compare: {
     runs: "runs",

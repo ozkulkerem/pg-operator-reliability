@@ -706,11 +706,6 @@ export const TEXT = {
     methodLink: "Amaç, yöntem ve ölçülen değerler →",
   },
   method: {
-    diagram: `Tarayıcı ─► Arayüz (Next.js) ──► API (FastAPI) ──► Deney motoru (Python)
-                                                     │
-              Yazıcı ── NodePort 127.0.0.1:15432 ────┼──► Kind kümesi: PostgreSQL (1 primary + 2 standby, CNPG)
-                                                     │
-              Prometheus ◄── /metrics ───────────────┘     Grafana ◄── Prometheus ◄── CNPG metrikleri`,
     faultTypes: "Arıza türleri",
     chaosGrace: "Chaos Mesh'in pod-kill işleminde de bekleme süresi (gracePeriod) varsayılan olarak 0'dır;",
     metricsHeading: "Ölçülen değerler ve neden ölçtüğümüz",
@@ -791,6 +786,28 @@ export const TEXT = {
     t0: "T0 arıza",
     longestAttempt: "en uzun deneme",
     minutes: "dk",
+  },
+  setup: {
+    caption: "Her şey tek bilgisayarda çalışır: deney motoru bilgisayarda, PostgreSQL ve yönetim bileşenleri Docker içindeki Kind kümesinde. Yönetim bileşenleri kontrol düzleminde, PostgreSQL sunucuları ayrı işçi node'larında durur; böylece bir node arızası operatörü götürmez.",
+    host: "Bilgisayar (Docker Desktop)",
+    browser: "Tarayıcı",
+    browserSub: "panel + gömülü Grafana",
+    panel: "Panel",
+    engine: "Deney motoru",
+    engineSub1: "yazıcı · arıza · gözlemci",
+    engineSub2: "doğrulayıcı (Python)",
+    cluster: "Kind kümesi (Kubernetes 1.37.0)",
+    controlPlane: "kontrol düzlemi node'u",
+    operator: "Operatör",
+    chaosSub: "arıza aracı",
+    storeSub: "yedek deposu",
+    workers: "işçi node'ları",
+    node: (n: number) => `işçi node ${n}`,
+    writes: "yazar",
+    manages: "yönetir",
+    archive: "yedek + WAL arşivi",
+    fault1: "kırmızı ok: arıza verir",
+    fault2: "(Chaos Mesh, docker pause)",
   },
   compare: {
     runs: "koşu",
